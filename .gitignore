@@ -1,0 +1,14 @@
+/dist/
+/work/
+/original/
+/arte.json
+/Letra_muerta_v*.html
+/Fuentes_v*.zip
+/*.mp4
+/*.raw
+/*.jpg
+/capitulos.txt
+node_modules/
+__pycache__/
+/.openai/
+/.sites-checkout/
