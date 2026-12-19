@@ -1,8 +1,8 @@
 # Letra muerta · Duelo de escritores
 
-## [▶ Jugar en el navegador](https://rawcdn.githack.com/Mandingaprod/MortalKombat-escritores/a58031ece97612617a17785f2e7e5094e1ba96c1/index.html)
+## [▶ Jugar en el navegador](https://mandingaprod.github.io/MortalKombat-escritores/)
 
-**Versión 0.19** · Si GitHack muestra un aviso, elegí **Open the page**. Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
+**Versión 0.19** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
 
 Juego de combate en español para teclado o mando. El título es provisional. La versión 0.19 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Los modos de dos jugadores comparten una computadora.
 
