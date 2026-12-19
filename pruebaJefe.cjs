@@ -12,7 +12,13 @@ check('mode===2&&leg===0&&tour.length===5&&tour[4]===6&&new Set(tour).size===5')
 for(let t=0;t<5;t++){
  check('!openBoss&&leg==='+t)
  if(t===4){
-  show('entradaJefe');run('intro=0');sim(94);check("actors[1].call12>0");sim(37);console.log(run("[tick,p2,actors[1].friend,actors[1].friendCD]"));check('extras.some(e=>e.kind==="friend")');run('actors[0].hp=100')
+  show('entradaJefe');run('intro=0')
+  // La invocación espera si hay una técnica en curso. Cronometrar desde su aviso.
+  run('for(let n=0;n<420&&!actors[1].call12;n++)simulate()')
+  check('tick>=82&&actors[1].call12===39');show('avisoJefe')
+  run('for(let n=0;n<100&&actors[1].call12;n++)simulate()')
+  check('actors[1].friendCD===470')
+  console.log(run("[tick,p2,actors[1].friend,actors[1].friendCD]"));check('extras.some(e=>e.kind==="friend")');run('actors[0].hp=100')
  }
  run('intro=0;actors[1].hp=1;roundTime=1');sim(102);check('round===2&&!openBoss');run('intro=0;actors[1].hp=1;roundTime=1');sim(56);if(t<4)key('Enter')
 }

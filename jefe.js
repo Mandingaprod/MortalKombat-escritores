@@ -9,6 +9,7 @@ function bossLock(i){return i===6&&mode!==3&&(!openBoss||mode===2&&pick)}
 function ally(a,n){
  if(a.who!==6||a.friendCD||ending||intro||a.hp<=0)return
  const b=actors[1-a.side],d=a.x<b.x?1:-1
+ a.anterior21=a.friend
  a.friendCD=mode===3?140:452;a.friend=n
  let x=Math.min(1122,Math.max(158,b.x-322*d))
  if(abs(x-a.x)<145)x=Math.min(1122,Math.max(158,b.x+241*d))
@@ -25,11 +26,11 @@ function bossTick(a,b,hits){
  if(a.who!==6)return
  if(a.friendCD)a.friendCD--
  if(a.side===1&&cpuMatch()&&!a.friendCD&&tick>=(mode===2?82:133)){
-  if(!a.call12){
-   a.next12=a.friend===7?10:a.friend===10?7:b.latest?10:7
+  if(!a.call12&&(!jefe21(a)||(!pausaJefe21(a,b)&&a.attack!=='power'))){
    a.call12=a.wait12=[60,39,28][difficulty]
+   a.next12=jefe21(a)?aliado21(a,b):a.friend===7?10:a.friend===10?7:b.latest?10:7
    tone(326,.26,.06,'triangle',588)
-  }else if(!--a.call12){
+  }else if(a.call12&&!--a.call12){
    ally(a,a.next12)
    if(a.friendCD)a.friendCD=[615,470,392][difficulty]
   }
@@ -45,7 +46,7 @@ function bossTick(a,b,hits){
  if(!m.wind){
  if(m.recover>0){m.recover--;return}
  m.x+=Math.max(-6,Math.min(6,goal-m.x));m.d=m.x>b.x?-1:1
- if(m.clock>=m.next&&abs(m.x-b.x)<302){m.wind=1;m.next=m.clock+(cpuMatch()&&a.side===1?[183,145,123][difficulty]:139);effect('air',6,.62)}
+ if(m.clock>=m.next&&abs(m.x-b.x)<302&&(!jefe21(a)||(!a.call12&&!b.down&&!b.bind&&a.attack!=='power'&&!ocupado21(a)))){m.wind=1;m.next=m.clock+(cpuMatch()&&a.side===1?[183,145,123][difficulty]:139);effect('air',6,.62)}
  }else if(++m.wind===23){
  let dx=(b.x-m.x)*m.d
  if(dx>-18&&dx<296&&!b.down&&!b.invulnerable&&b.y<105)hits.push([a,b,'power',m.d,243,11,true])

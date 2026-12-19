@@ -5,7 +5,7 @@ const read=n=>fs.readFileSync(base+'/'+n,'utf8')
 let parts=JSON.parse(read('preparar.py').split('parts=')[1].split('\n')[0].replaceAll("'",'"')).filter(k=>k!=='entrada')
 let js=parts.map(k=>read(k+'.js')).join('\n').replace('a.side===1&&cpuMatch()&&!a.friendCD','cpuMatch()&&!a.friendCD').replace('a.side&&cpuMatch()&&clinch.b','cpuMatch()&&clinch.b')
 let sim=new Function('loops','places','Math',js+`
-decor=()=>1;effect=tone=announce=strum=()=>{};sound=false;mode=2
+decor=()=>1;effect=tone=announce=strum=()=>{};sound=false;mode=0
 let seed=1;Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
 let brains
 command=(a,b)=>{ai=brains[a.side];let cmd=intel10(a,b);brains[a.side]=ai;return cmd}

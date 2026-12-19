@@ -1,0 +1,260 @@
+{
+  "metodo": "Asaltos simulados a 60 Hz. J1 usa la CPU de Versus en Normal. J2 usa Arcade. En cada una de las cuatro primeras columnas, los 19 personajes iniciales se enfrentan a cada rival distinto de sí mismos y de Borges. Última columna contra Borges, 18 semillas por personaje. Las filas corresponden a Fácil, Normal y Difícil. No mide victorias de jugadores humanos.",
+  "indicadores": "n es el número de asaltos, gana y porcentaje corresponden a J2, saldo es la diferencia media de vida J2 menos J1, segundos es la duración media simulada y split cuenta desdoblamientos del jefe.",
+  "v020": [
+    [
+      {
+        "n": 342,
+        "gana": 7,
+        "porcentaje": 2,
+        "saldo": -65.7,
+        "segundos": 9.1,
+        "split": 0
+      },
+      {
+        "n": 342,
+        "gana": 7,
+        "porcentaje": 2,
+        "saldo": -65.7,
+        "segundos": 9.1,
+        "split": 0
+      },
+      {
+        "n": 342,
+        "gana": 7,
+        "porcentaje": 2,
+        "saldo": -65.7,
+        "segundos": 9.1,
+        "split": 0
+      },
+      {
+        "n": 342,
+        "gana": 7,
+        "porcentaje": 2,
+        "saldo": -65.7,
+        "segundos": 9.1,
+        "split": 0
+      },
+      {
+        "n": 342,
+        "gana": 28,
+        "porcentaje": 8.2,
+        "saldo": -47.4,
+        "segundos": 10.2,
+        "split": 336
+      }
+    ],
+    [
+      {
+        "n": 342,
+        "gana": 170,
+        "porcentaje": 49.7,
+        "saldo": 3.8,
+        "segundos": 10.9,
+        "split": 0
+      },
+      {
+        "n": 342,
+        "gana": 170,
+        "porcentaje": 49.7,
+        "saldo": 3.8,
+        "segundos": 10.9,
+        "split": 0
+      },
+      {
+        "n": 342,
+        "gana": 170,
+        "porcentaje": 49.7,
+        "saldo": 3.8,
+        "segundos": 10.9,
+        "split": 0
+      },
+      {
+        "n": 342,
+        "gana": 170,
+        "porcentaje": 49.7,
+        "saldo": 3.8,
+        "segundos": 10.9,
+        "split": 0
+      },
+      {
+        "n": 342,
+        "gana": 240,
+        "porcentaje": 70.2,
+        "saldo": 15,
+        "segundos": 10.8,
+        "split": 221
+      }
+    ],
+    [
+      {
+        "n": 342,
+        "gana": 308,
+        "porcentaje": 90.1,
+        "saldo": 48.5,
+        "segundos": 10.1,
+        "split": 0
+      },
+      {
+        "n": 342,
+        "gana": 308,
+        "porcentaje": 90.1,
+        "saldo": 48.5,
+        "segundos": 10.1,
+        "split": 0
+      },
+      {
+        "n": 342,
+        "gana": 308,
+        "porcentaje": 90.1,
+        "saldo": 48.5,
+        "segundos": 10.1,
+        "split": 0
+      },
+      {
+        "n": 342,
+        "gana": 308,
+        "porcentaje": 90.1,
+        "saldo": 48.5,
+        "segundos": 10.1,
+        "split": 0
+      },
+      {
+        "n": 342,
+        "gana": 316,
+        "porcentaje": 92.4,
+        "saldo": 49.6,
+        "segundos": 9.7,
+        "split": 93
+      }
+    ]
+  ],
+  "v021": [
+    [
+      {
+        "n": 342,
+        "gana": 13,
+        "porcentaje": 3.8,
+        "saldo": -60.7,
+        "segundos": 9.5,
+        "split": 0
+      },
+      {
+        "n": 342,
+        "gana": 44,
+        "porcentaje": 12.9,
+        "saldo": -45.9,
+        "segundos": 10.1,
+        "split": 0
+      },
+      {
+        "n": 342,
+        "gana": 55,
+        "porcentaje": 16.1,
+        "saldo": -34.3,
+        "segundos": 10.7,
+        "split": 0
+      },
+      {
+        "n": 342,
+        "gana": 93,
+        "porcentaje": 27.2,
+        "saldo": -25.3,
+        "segundos": 10.8,
+        "split": 0
+      },
+      {
+        "n": 342,
+        "gana": 126,
+        "porcentaje": 36.8,
+        "saldo": -14.4,
+        "segundos": 11.4,
+        "split": 278
+      }
+    ],
+    [
+      {
+        "n": 342,
+        "gana": 73,
+        "porcentaje": 21.3,
+        "saldo": -31,
+        "segundos": 10.7,
+        "split": 0
+      },
+      {
+        "n": 342,
+        "gana": 118,
+        "porcentaje": 34.5,
+        "saldo": -17.4,
+        "segundos": 10.9,
+        "split": 0
+      },
+      {
+        "n": 342,
+        "gana": 165,
+        "porcentaje": 48.2,
+        "saldo": -3.1,
+        "segundos": 10.9,
+        "split": 0
+      },
+      {
+        "n": 342,
+        "gana": 180,
+        "porcentaje": 52.6,
+        "saldo": 4.6,
+        "segundos": 11,
+        "split": 0
+      },
+      {
+        "n": 342,
+        "gana": 215,
+        "porcentaje": 62.9,
+        "saldo": 10.7,
+        "segundos": 11.1,
+        "split": 212
+      }
+    ],
+    [
+      {
+        "n": 342,
+        "gana": 170,
+        "porcentaje": 49.7,
+        "saldo": 2.4,
+        "segundos": 10.8,
+        "split": 0
+      },
+      {
+        "n": 342,
+        "gana": 207,
+        "porcentaje": 60.5,
+        "saldo": 12.3,
+        "segundos": 10.9,
+        "split": 0
+      },
+      {
+        "n": 342,
+        "gana": 234,
+        "porcentaje": 68.4,
+        "saldo": 19.9,
+        "segundos": 11.1,
+        "split": 0
+      },
+      {
+        "n": 342,
+        "gana": 250,
+        "porcentaje": 73.1,
+        "saldo": 25.2,
+        "segundos": 10.9,
+        "split": 0
+      },
+      {
+        "n": 342,
+        "gana": 273,
+        "porcentaje": 79.8,
+        "saldo": 34.2,
+        "segundos": 10.6,
+        "split": 140
+      }
+    ]
+  ]
+}

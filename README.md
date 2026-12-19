@@ -2,15 +2,23 @@
 
 ## [▶ Jugar en el navegador](https://mandingaprod.github.io/MortalKombat-escritores/)
 
-**Versión 0.20** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
+**Versión 0.21** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
 
-Juego de combate en español para teclado o mando. El título es provisional. La versión 0.20 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Los modos de dos jugadores comparten una computadora.
+Juego de combate en español para teclado o mando. El título es provisional. La versión 0.21 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Los modos de dos jugadores comparten una computadora.
 
 ## Cómo jugar
 
 En la portada pulsá **Q** para entrenar o **V** para ver los movimientos. Usá **A** y **D** para desplazarte, **W** para saltar, **S** para agacharte y **U**, **I** y **O** para atacar. Para la voladora pulsá **I** en el aire. Para bajar en picada, usá **S + I** cerca del punto más alto del salto.
 
 En el visor (**V**), buscá los movimientos **09 a 11** para comparar las reacciones y caídas con las de la versión anterior.
+
+## Los cinco duelos de Arcade · 0.21
+
+Antes del primer asalto aparece una pista sobre el rival. Podés volver a leerla en pausa con **Esc**. A partir del tercer duelo, la computadora puede reconocer un golpe que acabás de repetir. En el cuarto también intenta aprovechar que mantenés la misma guardia. Alterná alturas y dejá que el rival falle para contraatacar.
+
+**Borges** se fija en tus ataques recientes para elegir a quién convocar. Bioy puede repetirlos y Silvina puede inmovilizarte con el flash. Cuando veas el nombre del aliado, tenés hasta que se llene la barra para acertarle un golpe a Borges. Si lo bloquea, la convocatoria sigue.
+
+A distancia, cubrite de *El Aleph*. Con 35 puntos de vida o menos, el Borges enciclopédico puede arrojarte libros mientras el montonero busca tu espalda. Cuando aparezca **FACÓN**, saltá o cubrite. Los dos Borges comparten una sola barra de vida.
 
 ## Continuar una partida de Arcade
 
@@ -36,7 +44,7 @@ node prueba19.cjs
 
 El sitio estático se genera en `dist/`. Se sirve por HTTP con esa carpeta como raíz. La rama `gh-pages` contiene la distribución pública. La compilación web no requiere claves ni consultas a Drive.
 
-Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v020.html`. Consultá `Guia_v020.md` para los controles y `LEEME.md` para los guiones de prueba y video.
+Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v021.html`. Consultá `Guia_v021.md` para los controles y `LEEME.md` para los guiones de prueba y video.
 
 ## Cómo actualizar
 

@@ -63,11 +63,13 @@ function combo12(a,b,m){
 function esquivaCPU12(a,b,dx,u){
  if(a.lock12||a.y||a.attack||a.guardHit||b.y||!b.attack||b.landed||b.age<3||b.age>=attacks[b.attack].first||dx>278||dx<157)return false
  if(b.attack==='power'||a.d>0&&a.x<253||a.d<0&&a.x>1027)return false
- return u<[.05,.17,.28][difficulty]&&retroceso12(a)
+ return u<valor21(a,.05,.17,.28)&&retroceso12(a)
 }
 function avisoJefe12(){
  const boss=actors[1]
- if(!cpuMatch()||boss.who!==6||!boss.call12||ending||finish9)return
+ if(!cpuMatch()||boss.who!==6||ending||finish9)return
+ if(jefe21(boss))return aviso21(boss)
+ if(!boss.call12)return
  let name=boss.next12===7?'SILVINA':'BIOY'
  rect(455,131,370,37,'#0d0f18',.91)
  textAt('BORGES CONVOCA A '+name,640,156,17,gold,'center',false,1.5)

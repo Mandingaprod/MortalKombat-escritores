@@ -1,10 +1,18 @@
-# Escritores argentinos  ·  Edición 0.20
+# Escritores argentinos  ·  Edición 0.21
 
 *Letra muerta* es el título provisional.
 
 [Jugar en el navegador](https://mandingaprod.github.io/MortalKombat-escritores/) · Esperá a que aparezca la portada y pulsá **Q** para practicar.
 
-Para jugar sin conexión, descargá **Letra_muerta_v020.html** en la computadora y abrilo con Chrome o Firefox. Esperá a que aparezca la portada. El juego incluye los gráficos y el sonido y funciona sin conexión. Usá la vista de pantalla completa para jugar con teclado.
+Para jugar sin conexión, descargá **Letra_muerta_v021.html** en la computadora y abrilo con Chrome o Firefox. Esperá a que aparezca la portada. El juego incluye los gráficos y el sonido y funciona sin conexión. Usá la vista de pantalla completa para jugar con teclado.
+
+## Los cinco duelos de Arcade · 0.21
+
+Antes del primer asalto aparece una pista sobre el rival. Podés volver a leerla en pausa con **Esc**. A partir del tercer duelo, la computadora puede reconocer un golpe que acabás de repetir. En el cuarto también intenta aprovechar que mantenés la misma guardia. Alterná alturas y dejá que el rival falle para contraatacar.
+
+**Borges** se fija en tus ataques recientes para elegir a quién convocar. Bioy puede repetirlos y Silvina puede inmovilizarte con el flash. Cuando veas el nombre del aliado, tenés hasta que se llene la barra para acertarle un golpe a Borges. Si lo bloquea, la convocatoria sigue.
+
+A distancia, cubrite de *El Aleph*. Con 35 puntos de vida o menos, el Borges enciclopédico puede arrojarte libros mientras el montonero busca tu espalda. Cuando aparezca **FACÓN**, saltá o cubrite. Los dos Borges comparten una sola barra de vida.
 
 ## Continuar en Arcade · 0.20
 

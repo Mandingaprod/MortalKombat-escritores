@@ -17,7 +17,7 @@ if(!same)escenaTick=0;clinch=null;completed=0;finish9=null;roundOnly=false
 extras=[];recordings=[[],[]];gates=[];foams=[];ties=[];
 goTo('duelo');actors=[fighter(p1,0),fighter(p2,1)]
 if(!same||place<0)place=otroFondo20()
-if(!same||!ground)ground=decor(places[place]);missiles=[];sigils=[];sparks=[];intro=mode===3?0:75;roundTime=3600;winIndex=-1;freeze=0;shake=0;tick=0;ai={};ending=0;finishReady=false;finalTick=0;guardar20();tone(160,.38,.13)}
+if(!same||!ground)ground=decor(places[place]);missiles=[];sigils=[];sparks=[];intro=mode===3?0:mode===2&&round===1&&!same?151:75;roundTime=3600;winIndex=-1;freeze=0;shake=0;tick=0;ai={};ending=0;finishReady=false;finalTick=0;guardar20();tone(160,.38,.13)}
 function queueInput(a,key,alt=false,arrow=false){
 if(clinch||a.down>8||ending||key==='power'&&a.cd)return
 limpiarCola20(a)
@@ -95,7 +95,7 @@ if(a.rest)a.rest--
 if(a.parry)a.parry--
 if(a.trailWait)a.trailWait--;else a.trail=Math.max(a.hp,a.trail-1.15)
 if(a.show)a.show--
-if(clinch){if(a.side&&cpuMatch()&&clinch.b===a&&clinch.t===8&&Math.random()<[.03,.18,.4][difficulty])release10(true);return}
+if(clinch){if(a.side&&cpuMatch()&&clinch.b===a&&clinch.t===8&&Math.random()<valor21(a,.03,.18,.4))release10(true);return}
 if(a.land)a.land--
 if(a.guardHit)a.guardHit--
 if(a.stun)a.stun--
@@ -150,6 +150,7 @@ if(blocked){
  }
 bloqueo11(a,b,m,precise)
 }else{
+cortar21(a,b)
 b.ret12=0;b.inercia20=0;soltar18(b);b.parry=0;b.history9=[];b.air=0
 if(punish){let n=a.who===18?6:3;amount+=n;note10(a,'CONTRAATAQUE  +'+(n+bonus))}
 b.queue=[];b.attack='';b.guard='';b.guardHit=0;b.launch=0;b.move=0;b.land=0

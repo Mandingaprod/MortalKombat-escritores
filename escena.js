@@ -161,7 +161,8 @@ if(block){oval(s.x,s.y,21+s.t*2,49+s.t*2,col,1-s.t/12,3)}
 else for(let d of [-1,1])line([s.x-28,s.y+28*d,s.x+28,s.y-28*d],4,'#ffecbe',.8-s.t/6)}
 lluvia16(true)
 g.restore();hud();avisoJefe12();if(mode===3&&screenName==='duelo')drill9();for(let e of extras)if(e.kind==='cruz')cruzCaption9(e)
-if(intro&&screenName==='duelo'){rect(325,271,630,122,'#0b1018',.89);textAt(intro>18?(round===3?'DESEMPATE':mode===2&&leg===4&&round===1?'BORGES   /   JEFE FINAL':'ASALTO '+round):'¡A PELEAR!',640,351,50,gold,'center',true,2)}
+if(intro>18&&screenName==='duelo'&&mode===2&&round===1)entrada21()
+else if(intro&&screenName==='duelo'){rect(325,271,630,122,'#0b1018',.89);textAt(intro>18?(round===3?'DESEMPATE':mode===2&&leg===4&&round===1?'BORGES   /   JEFE FINAL':'ASALTO '+round):'¡A PELEAR!',640,351,50,gold,'center',true,2)}
 if(roundOnly&&ending&&ending<83&&screenName==='duelo'){
  rect(285,253,710,152,'#0c0e17',.94);border(292,260,696,138,'#a78b5c',1)
  textAt(winIndex<0?'EMPATE':'GANA '+shortName(actors[winIndex].who).toUpperCase(),640,319,41,cream,'center',true,1,660)
@@ -188,5 +189,6 @@ textAt(!result?options[mode]:champion()?'Borges desbloqueado'+(permanent?'':' en
 ribbon(266)
 let opts=[!result?'Seguir jugando':champion()?'Nuevo Arcade':mode===2&&winIndex===0?'Siguiente rival':'Revancha','Elegir personajes','Volver al inicio']
 for(let i=0;i<3;i++)btn(640,327+78*i,372,opts[i],cursor===i,()=>{cursor=i;enter()})
+if(mode===2&&!result)textAt(consejos21[p2],640,615,20,cream,'center',false,0,630)
 if(mode===2&&partida20)textAt(local20?'Progreso guardado en este navegador':'Sin almacenamiento · El progreso se pierde al cerrar la pestaña',640,548,17,local20?blue:gold,'center',false,0,585)
 if(result&&w&&!roundOnly){g.restore();for(let b of buttons)b[0]+=191}}

@@ -59,22 +59,31 @@ function drawGrip10(a){
  return true
 }
 function intel10(a,b){
- const speed=[24,14,8][difficulty],dx=abs(a.x-b.x)
+ observar21(a,b)
+ const speed=Math.round(valor21(a,24,14,8)),dx=abs(a.x-b.x)
  if(a.ret12||a.down||a.stun||a.bind||a.land||a.guardHit||a.launch){ai={next:tick+1};return ai}
  if(a.attack){
-  if(a.attack==='kick'&&a.landed&&a.path12==='PK'&&a.combo===2&&a.age===15&&Math.random()<[.07,.38,.70][difficulty])queueInput(a,'cross')
+  if(a.attack==='kick'&&a.landed&&a.path12==='PK'&&a.combo===2&&a.age===15&&Math.random()<valor21(a,.07,.38,.70))queueInput(a,'cross')
   if(a.landed&&a.combo&&a.combo<3&&!a.queue.length&&['jab','cross','body'].includes(a.attack)&&a.aiChain!==a.turn){
    a.aiChain=a.turn
-   if(Math.random()<[.14,.49,.78][difficulty])queueInput(a,a.combo===2?(a.path12==='BC'?'sweep':'kick'):Math.random()<.68?'cross':'kick')
+   if(Math.random()<valor21(a,.14,.49,.78))queueInput(a,a.combo===2?(a.path12==='BC'?'sweep':'kick'):Math.random()<.68?'cross':'kick')
   }
   return {}
  }
  if(tick<(ai.next||0))return ai
- const u=Math.random(),v=Math.random(),odds=[.17,.45,.73][difficulty]
+ const u=Math.random(),v=Math.random(),odds=valor21(a,.17,.45,.73)
  const danger=missiles.some(p=>p.side!==a.side&&abs(p.x-a.x)<280)||extras.some(p=>p.side!==a.side&&p.kind==='roc'&&p.t>=10&&p.t<=30)
  ai={move:0,next:tick+speed+Math.floor(Math.random()*6)}
  const hit=(m,alt=false)=>{queueInput(a,m,alt);return ai}
  if(esquivaCPU12(a,b,dx,u))return ai
+ if(lectura21(a,b,dx,u))return ai
+ if(jefe21(a)&&!a.y){
+  if(a.call12||a.split&&(a.split.clock<28||a.split.wind)){
+   ai.move=dx<205?-a.d:0;ai.next=tick+6;return ai
+  }
+  if(!a.split&&!a.cd&&dx>405&&dx<880&&!b.down&&!b.bind&&
+     a.friendCD>80&&!ocupado21(a)&&v<valor21(a,.09,.26,.43))return hit('power',true)
+ }
  if(a.split&&dx>275&&!a.cd&&a.split.clock>=28)return hit('power')
  if(extras.some(e=>e.kind==='lluvia'&&e.side!==a.side&&e.t>9&&e.t<84&&abs(e.x-a.x)<102)&&u<odds&&!a.y){ai.guard='high';ai.move=0;ai.next=tick+17;return ai}
  if(danger&&a.who===8&&!a.cd&&u<.68)return hit('power',true)
@@ -83,19 +92,19 @@ function intel10(a,b){
   ai.move=a.d;return hit('jump')
  }
  if(a.y){
-  if(dx<310&&a.vy<3&&a.y>66&&v<[.18,.49,.74][difficulty])return hit(u<.33?'jab':'kick',true)
+  if(dx<310&&a.vy<3&&a.y>66&&v<valor21(a,.18,.49,.74))return hit(u<.33?'jab':'kick',true)
   if(dx<257&&a.vy<0)return hit('kick')
   ai.move=a.d;return ai
  }
- if(b.bind>0&&dx<366&&v<[.48,.86,.97][difficulty]){if(dx<215)return hit('jab');ai.move=a.d;ai.next=tick+5;return ai}
+ if(b.bind>0&&dx<366&&v<valor21(a,.48,.86,.97)){if(dx<215)return hit('jab');ai.move=a.d;ai.next=tick+5;return ai}
  if(b.down>12){ai.move=dx>221?a.d:dx<184?-a.d:0;return ai}
- if(b.attack&&dx<292&&b.age>=([8,5,3][difficulty])&&u<odds){
+ if(b.attack&&dx<292&&b.age>=Math.round(valor21(a,8,5,3))&&u<odds){
   if(b.age>attacks[b.attack].last&&dx<226)return hit('jab')
   if(b.attack==='grab'&&dx<194)return hit('grab')
   ai.guard=attacks[b.attack].level==='high'?'high':'low';ai.next+=7;return ai
  }
  
- let choice=tactica11(a,b,dx,u);if(choice&&v<[.3,.68,.89][difficulty])return hit(choice)
+ let choice=tactica11(a,b,dx,u);if(choice&&v<valor21(a,.3,.68,.89))return hit(choice)
  if(dx<185&&b.guard&&u<odds)return hit('grab')
  if(b.guard==='low'&&dx>=185&&dx<310&&u<odds){ai.move=a.d;ai.next=tick+7;return ai}
  if(dx<252&&b.guard==='high'&&u<odds)return hit(dx<212?'body':'sweep')
@@ -104,10 +113,10 @@ function intel10(a,b){
  if(!a.cd&&a.who===17&&dx>370&&v<.42)return hit('power',true)
  if(!a.cd&&a.who===11&&dx>456&&dx<756&&v<.46)return hit('power')
  if(a.who===8&&dx>335&&dx<777&&!a.cd&&v<.62)return hit('power')
- if(!a.cd&&dx<(a.split?1120:a.who===14?554:a.who===12?685:a.who===4||a.who===6||a.who===7?465:960)&&u>[.88,.76,.62][difficulty])
-  return hit('power',!!secondMoves[a.who]&&(a.who===8?danger:v<(a.who===6?[.17,.33,.53][difficulty]:.45)))
+ if(!a.cd&&!(jefe21(a)&&ocupado21(a))&&dx<(a.split?1120:a.who===14?554:a.who===12?685:a.who===4||a.who===6||a.who===7?465:960)&&u>valor21(a,.88,.76,.62))
+  return hit('power',!!secondMoves[a.who]&&(a.who===8?danger:v<(a.who===6?valor21(a,.17,.33,.53):.45)))
  if(dx>277&&dx<440&&v<(a.who===3?.44:.16)){ai.move=a.d;return hit('jump')}
- if(dx<269&&v>[.48,.26,.11][difficulty])return hit(dx>226?u<.32?'sweep':'kick':u<.12?'body':u<.26?'sweep':u<.44?'cross':u<.58?'kick':'jab')
+ if(dx<269&&v>valor21(a,.48,.26,.11))return hit(dx>226?u<.32?'sweep':'kick':u<.12?'body':u<.26?'sweep':u<.44?'cross':u<.58?'kick':'jab')
  ai.move=dx>205?a.d:dx<183&&v<.16?-a.d:0
  return ai
 }
