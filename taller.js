@@ -22,7 +22,7 @@ function coach10(a,b){
 function guide10(){
  const pad=using9[0],stage=['Combinación','Barrida','Agarre','Bloqueo justo'][lesson]
  let pulse=tick%108
- let input=[pad?'A   ·   A   ·   B':'U   ·   U   ·   I',pad?'↓  +  B':'S  +  I',pad?'Pulsá la palanca derecha':'J',pad?'Y':'P'][lesson]
+ let input=[pad?'A   ·   A   ·   B':'U   ·   U   ·   I',pad?'↓  +  B':'S  +  I',pad?'Pulsá la palanca derecha':'P',pad?'LT':'O'][lesson]
  let hint=['Dos puños y una patada. Marcá el golpe siguiente cuando conecte el anterior.',
  'La guardia alta deja libres las piernas. Mantené abajo y pateá.',
  'A corta distancia podés agarrar al rival aunque se cubra de pie.',

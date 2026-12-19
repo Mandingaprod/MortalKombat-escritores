@@ -2,13 +2,23 @@
 
 ## [▶ Jugar en el navegador](https://mandingaprod.github.io/MortalKombat-escritores/)
 
-**Versión 0.23** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
+**Versión 0.24** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
 
-Juego de combate en español para teclado o mando. El título es provisional. La versión 0.23 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Los modos de dos jugadores comparten una computadora.
+Juego de combate en español para teclado o mando. El título es provisional. La versión 0.24 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Los modos de dos jugadores comparten una computadora.
 
 ## Cómo jugar
 
-En la portada pulsá **Q** para entrenar o **V** para ver los movimientos. Usá **A** y **D** para desplazarte, **W** para saltar, **S** para agacharte y **U**, **I** y **O** para atacar. Para la voladora pulsá **I** en el aire. Para bajar en picada, usá **S + I** cerca del punto más alto del salto.
+En la portada pulsá **Q** para entrenar o **V** para ver los movimientos. Usá **A** y **D** para desplazarte, **W** para saltar, **S** para agacharte y **U**, **I**, **J** y **K** para atacar. Para la voladora pulsá **I** en el aire. Para bajar en picada, usá **S + I** cerca del punto más alto del salto.
+
+## Cuatro botones de ataque · 0.24
+
+Con la mano derecha, usá **U** e **I** para el puño y la patada altos. Una fila más abajo, **J** y **K** atacan al cuerpo y a la pierna. **O** bloquea de pie y **P** agarra o permite escapar de una toma.
+
+- **S + U** da un gancho ascendente. A corta distancia levanta al rival. Si falla, quedás expuesto hasta recuperar la guardia.
+- **K** da una patada baja rápida. **S + I** barre las piernas y derriba. En el aire, **J** y **K** sirven para atacar en picada.
+- **Adelante + J** da un cruzado. También sale al encadenar dos puños bajos o al cerrar la serie **U, I, J**.
+- En modo individual, las combinaciones de especiales y remates que terminaban en **O** ahora terminan en **J**. Consultá las listas con **Z** y **B**.
+- En el visor **V**, las muestras **14** y **15** comparan puños y patadas a la misma escala. Pulsá **S** para verlos más despacio.
 
 ## Movimiento y escenarios · 0.23
 
@@ -58,7 +68,7 @@ node prueba19.cjs
 
 El sitio estático se genera en `dist/`. Se sirve por HTTP con esa carpeta como raíz. La rama `gh-pages` contiene la distribución pública. La compilación web no requiere claves ni consultas a Drive.
 
-Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v023.html`. Consultá `Guia_v023.md` para los controles y `LEEME.md` para los guiones de prueba y video.
+Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v024.html`. Consultá `Guia_v024.md` para los controles y `LEEME.md` para los guiones de prueba y video.
 
 ## Cómo actualizar
 

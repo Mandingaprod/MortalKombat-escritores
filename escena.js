@@ -1,7 +1,7 @@
 function drawActor(a){
  if(a.lana&&a.bind)return atrapado13(a)
  if(a.who===2&&a.attack==='power'&&a.alt)return tiro13(a)
- if(drawGrip10(a)||pasos23(a)||continuidad22(a)||pose12(a)||reaccion19(a))return
+ if(drawGrip10(a)||ataque24(a)||pasos23(a)||continuidad22(a)||pose12(a)||reaccion19(a))return
  if(a.glare9&&a.bind){drawActor({...a,glare9:0,bind:0,stun:14,shock8:21,hurt:'head'});return}
  if(a.who===18&&a.attack==='power'&&a.alt){let t=a.age;let p={...a,attack:'jab',age:t<10?2:t<38?5+(t-10)%9:Math.min(19,10+t-38)};if(elenco9(p))return}
  if(a.who===8&&a.attack==='power'&&!a.alt&&!a.arrow&&!a.bind){drawVictoria9(a);return}
@@ -127,7 +127,7 @@ for(let n=1;n<10;n++)rect(x+49.8*n*d,61,1,20,'#110c14',.38)
 rect(x,88,498*d,5,'#34313b');rect(x,88,498*d*(1-a.cd/(mode===3?75:270)),5,a.cd?'#b2a396':cream)
 textAt(((a.alt&&a.attack==='power')&&secondMoves[a.who]||(a.split?'Enciclopédico · Libros':a.who===8&&(a.attack==='power'&&a.arrow)?'Flecha de Sur':roster[a.who][2]))+(a.cd?'   ·   '+Math.ceil(a.cd/60)+' s':'   ·   LISTO'),x,116,15,cream,align)
 if(a.who===6&&mode!==3)textAt((a.split?'MONTONERO    ·    ':'')+(a.friendCD?'ALIADOS   '+Math.ceil(a.friendCD/60)+' s':i?(mode===1?'Z   ESPECIALES':'BIOY    /    SILVINA'):'Z   ESPECIALES'),x,193,15,col,align,false,1)
-let msg=a.lana&&a.bind?'SUÉTER   ·   '+(a.bind/60).toFixed(1).replace('.',',')+' s':clinch&&clinch.b===a&&clinch.t<=10?(i&&mode!==1?'AGARRE':'ESCAPE   ·   '+(using9[i]?'R3':mode!==1?'J':i?'Y':'E')):a.notice?a.note:a.answer>0?'CONTRAPUNTO':a.heat>0?'PISO ARDIENTE':a.bind?'INMOVILIZADO':a.guardHit?'BLOQUEO':a.combo>1&&a.show>0?a.combo+' GOLPES  ·  '+a.total+' DE DAÑO':a.down>26?'DERRIBO':''
+let msg=a.lana&&a.bind?'SUÉTER   ·   '+(a.bind/60).toFixed(1).replace('.',',')+' s':clinch&&clinch.b===a&&clinch.t<=10?(i&&mode!==1?'AGARRE':'ESCAPE   ·   '+(using9[i]?'R3':mode!==1?'P':i?'Y':'E')):a.notice?a.note:a.answer>0?'CONTRAPUNTO':a.heat>0?'PISO ARDIENTE':a.bind?'INMOVILIZADO':a.guardHit?'BLOQUEO':a.combo>1&&a.show>0?a.combo+' GOLPES  ·  '+a.total+' DE DAÑO':a.down>26?'DERRIBO':''
 if(msg){let y=mode===3&&lesson<0?207:134;rect(x-8*d,y,296*d,43,'#090c17',.84);textAt(msg,x+5*d,y+28,20,col,align,false,1,270)}}
 textAt(mode===3?'LIBRE':String(Math.ceil(roundTime/60)).padStart(2,'0'),640,84,mode===3?26:51,cream,'center',mode!==3)
 if(mode===2)textAt(leg===4?'JEFE FINAL':'DUELO '+(leg+1)+' / 5',640,34,16,gold)

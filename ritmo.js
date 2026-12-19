@@ -54,7 +54,7 @@ function pose12(a){
 }
 function combo12(a,b,m){
  let path=b.stun&&a.combo>0?(a.path12||''):''
- path+=({body:'B',jab:'P',kick:'K',cross:'C',sweep:'S'})[m]||'-'
+ path+=({body:'B',jab:'P',kick:'K',cross:'C',sweep:'S',shin:'L',upper:'H'})[m]||'-'
  a.path12=path.slice(-3)
  if(a.path12==='PKC'){note10(a,'REMATE CRUZADO   +2');return 2}
  if(a.path12==='BCS'){note10(a,'CAMBIO DE NIVEL   +3');return 3}

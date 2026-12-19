@@ -1,10 +1,20 @@
-# Escritores argentinos  ·  Edición 0.23
+# Escritores argentinos  ·  Edición 0.24
 
 *Letra muerta* es el título provisional.
 
 [Jugar en el navegador](https://mandingaprod.github.io/MortalKombat-escritores/) · Esperá a que aparezca la portada y pulsá **Q** para practicar.
 
-Para jugar sin conexión, descargá **Letra_muerta_v023.html** en la computadora y abrilo con Chrome o Firefox. Esperá a que aparezca la portada. El juego incluye los gráficos y el sonido y funciona sin conexión. Usá la vista de pantalla completa para jugar con teclado.
+Para jugar sin conexión, descargá **Letra_muerta_v024.html** en la computadora y abrilo con Chrome o Firefox. Esperá a que aparezca la portada. El juego incluye los gráficos y el sonido y funciona sin conexión. Usá la vista de pantalla completa para jugar con teclado.
+
+## Cuatro botones de ataque · 0.24
+
+Con la mano derecha, usá **U** e **I** para el puño y la patada altos. Una fila más abajo, **J** y **K** atacan al cuerpo y a la pierna. **O** bloquea de pie y **P** agarra o permite escapar de una toma.
+
+- **S + U** da un gancho ascendente. A corta distancia levanta al rival. Si falla, quedás expuesto hasta recuperar la guardia.
+- **K** da una patada baja rápida. **S + I** barre las piernas y derriba. En el aire, **J** y **K** sirven para atacar en picada.
+- **Adelante + J** da un cruzado. También sale al encadenar dos puños bajos o al cerrar la serie **U, I, J**.
+- En modo individual, las combinaciones de especiales y remates que terminaban en **O** ahora terminan en **J**. Consultá las listas con **Z** y **B**.
+- En el visor **V**, las muestras **14** y **15** comparan puños y patadas a la misma escala. Pulsá **S** para verlos más despacio.
 
 ## Movimiento y escenarios · 0.23
 
@@ -42,7 +52,7 @@ El guardado es local. Usá el mismo dispositivo, perfil de navegador y sitio. La
 
 ## Combate y carga · 0.20
 
-Probá **U, I, O** a corta distancia. Para cambiar de altura, hacé **S + U**, soltá **S**, pulsá **O** y terminá con **S + I**. Podés anticipar el tercer botón si conectan los dos primeros golpes. Con **P** descartás los golpes pendientes y levantás la guardia cuando termina el ataque en curso.
+Probá **U, I, J** a corta distancia. Para cambiar de altura, hacé **J, J** y terminá con **S + I**. Podés anticipar el tercer botón si conectan los dos primeros golpes. Con **O** descartás los golpes pendientes y levantás la guardia cuando termina el ataque en curso.
 
 La portada carga primero tres imágenes. El escenario y las animaciones se preparan al elegir el duelo. Si la conexión falla durante esa carga, pulsá **Enter** para reintentar o **Esc** para volver al inicio.
 
@@ -76,15 +86,15 @@ En modo individual, con Pizarnik a la izquierda, marcá **S, A, D, I**. Pulsá l
 | J2 local | ↓ ← → K | ↓ → ← K |
 | Mando | ↓ ← → B | ↓ → ← B |
 
-Para defenderte, mantené la guardia alta con **P** o salí del círculo violeta antes de que caiga la primera palabra. La guardia baja deja la cabeza expuesta. En Práctica libre podés cambiar la guardia del rival con **T**.
+Para defenderte, mantené la guardia alta con **O** o salí del círculo violeta antes de que caiga la primera palabra. La guardia baja deja la cabeza expuesta. En Práctica libre podés cambiar la guardia del rival con **T**.
 
-*Barco de papel* conserva la combinación **A, S, D, O** desde la izquierda.
+*Barco de papel* conserva la combinación **A, S, D, J** desde la izquierda.
 
 ## Sarmiento · 1420
 
 Al sonar la campana, aparecen dos maestras con guardapolvo blanco. La primera da un reglazo de 8 puntos. La segunda derriba al rival de un librazo y le quita otros 13. Si hay espacio, lo rodean. Cerca de una esquina las dos entran por el lado libre.
 
-Para bloquear ambos golpes, mantené la guardia alta con **P**. Para salir del alcance de las maestras, movete apenas suene la campana. Sarmiento conserva *Sombra terrible*.
+Para bloquear ambos golpes, mantené la guardia alta con **O**. Para salir del alcance de las maestras, movete apenas suene la campana. Sarmiento conserva *Sombra terrible*.
 
 ## Mujica Láinez · El hombrecito del azulejo
 
@@ -98,7 +108,7 @@ Marcá una tecla por vez. Para repetir una dirección, soltá la tecla entre los
 
 | Movimiento | Individual desde la izquierda | Individual desde la derecha | J1 local desde la izquierda | J2 local desde la derecha | Mando desde la izquierda |
 |---|---|---|---|---|---|
-| 1420 | A S D O | D S A O | A S D H | → ↓ ← L | ← ↓ → X |
+| 1420 | A S D J | D S A J | A S D H | → ↓ ← L | ← ↓ → X |
 | El hombrecito del azulejo | S S D I | S S A I | S S D G | ↓ ↓ ← K | ↓ ↓ → B |
 
 ## Julio Cortázar · No se culpe a nadie
@@ -124,13 +134,13 @@ En Práctica libre, acercate hasta quedar a distancia de puño. Los signos + ind
 
 | Movimiento | Teclas | Cuándo usarlo |
 |---|---|---|
-| Remate cruzado | **U, I, O** | Pulsá cada tecla al conectar el golpe anterior. El cruzado suma 2 puntos y derriba. |
-| Cambio de nivel | **S + U, O, S + I** | Soltá S para el cruzado y volvé a apretarla para cerrar con una barrida. Suma 3 puntos. |
-| Esquiva | **Atrás + P** | A la izquierda usá A y a la derecha D. Retrocedé justo antes del impacto y volvé a entrar cuando el rival esté recuperándose. Los especiales pueden alcanzarte. |
+| Remate cruzado | **U, I, J** | Pulsá cada tecla al conectar el golpe anterior. El cruzado suma 2 puntos y derriba. |
+| Cambio de nivel | **J, J, S + I** | El segundo puño sale cruzado. Cerrá con una barrida. Suma 3 puntos. |
+| Esquiva | **Atrás + O** | A la izquierda usá A y a la derecha D. Retrocedé justo antes del impacto y volvé a entrar cuando el rival esté recuperándose. Los especiales pueden alcanzarte. |
 | Puño descendente | **W** y en el aire **S + U** | Cerca de la parte más alta del salto, bajá sobre un rival cercano. |
 | Patada en picada | **W** y en el aire **S + I** | Dejá más distancia que para el puño. La patada avanza más. |
 
-En modo local de dos jugadores, para esquivar usá **Atrás + R** con J1 y **Atrás + U** con J2. Con mando usá **Atrás + Y**. Para los ataques descendentes combiná abajo con el botón de puño o de patada.
+En modo local de dos jugadores, para esquivar usá **Atrás + R** con J1 y **Atrás + U** con J2. Con mando usá **Atrás + LT**. Para los ataques descendentes combiná abajo con el botón de puño o de patada.
 
 La computadora cambia el momento de la defensa, la frecuencia de las esquivas y la continuidad de los combos según el nivel. Cuando la computadora maneja a Borges, un aviso te muestra si viene Bioy o Silvina. La barra se completa en 1 segundo en Fácil, 0,65 en Normal y 0,47 en Difícil. Con 35 puntos de vida o menos, Borges puede desdoblarse.
 
@@ -145,9 +155,9 @@ En Práctica libre, **Re Pág** y **Av Pág** cambian el escenario sin reiniciar
 ### Cuatro maneras de probarlo
 
 - Con Pizarnik, acercate, pegá un puño con U y retrocedé enseguida.
-- Con Sarmiento, mantené P ante un golpe alto y fijate cuánto terreno cedés.
-- Con Viñas, abrí con O a corta distancia para pasar de 8 a 12 de daño.
-- Con Cortázar, usá O desde más lejos o probá saltar sobre tu rival mientras avanzás.
+- Con Sarmiento, mantené O ante un golpe alto y fijate cuánto terreno cedés.
+- Con Viñas, abrí con adelante + J a corta distancia para pasar de 8 a 12 de daño.
+- Con Cortázar, usá adelante + J desde más lejos o probá saltar sobre tu rival mientras avanzás.
 
 ### Elenco
 
@@ -180,8 +190,8 @@ Pulsá **Q** en la portada para entrar directamente en la práctica guiada de Sa
 
 1. Tocá **U, U, I** en orden. Marcá cada golpe al conectar el anterior. Si entran los tres, el rival pierde 30 puntos y cae.
 2. Mantené **S** y pulsá **I** para barrer a un rival que se cubre de pie.
-3. Acercate y pulsá **J**. El agarre atraviesa ambas guardias y derriba por 14 puntos. Para escapar, pulsá tu propia tecla de agarre al inicio de la toma. También podés anticipar el agarre con un salto.
-4. Cubrite con **P** cuando se complete la barra. Un bloqueo justo de un golpe común reduce la espera de ocho a tres pasos de simulación. Soltá la guardia entre intentos.
+3. Acercate y pulsá **P**. El agarre atraviesa ambas guardias y derriba por 14 puntos. Para escapar, pulsá tu propia tecla de agarre al inicio de la toma. También podés anticipar el agarre con un salto.
+4. Cubrite con **O** cuando se complete la barra. Un bloqueo justo de un golpe común reduce la espera de ocho a tres pasos de simulación. Soltá la guardia entre intentos.
 
 Si tu rival falla un ataque y lo golpeás durante la recuperación, tu golpe común suma 3 puntos de daño. El tramo rojo de la barra de vida muestra el daño reciente. Al pegar en el aire conservás el impulso horizontal.
 
@@ -201,7 +211,7 @@ Con **Z** podés consultar las combinaciones de cada personaje. También están 
 
 1. Elegí Práctica, Sarmiento y un rival.
 2. Pulsá **5**. El rival queda grogui y empieza la cuenta de cuatro segundos.
-3. Con Sarmiento a la izquierda, pulsá **S D D O**, una tecla por vez. Soltá la D entre los dos toques. Se activa *La primera edición*.
+3. Con Sarmiento a la izquierda, pulsá **S D D J**, una tecla por vez. Soltá la D entre los dos toques. Se activa *La primera edición*.
 4. Volvé a pulsar **5** y dejá que el tiempo se agote. El rival cae. En ambos casos volvés a Práctica.
 
 En un duelo, la ocasión aparece al vaciar la barra del adversario y ganar tu segundo asalto. Podés caminar, ajustar la distancia y reintentar. El cartel indica qué teclas marcar desde tu posición. Si el reloj del asalto llega a cero, gana quien tenga más vida y el resultado se decide por puntos, sin remate.
@@ -216,13 +226,17 @@ Contra la computadora, Dos jugadores y Arcade se juegan al mejor de tres. El seg
 |---|---|---|---|---|
 | Moverse | A, D | A, D | Izq., Der. | Palanca o cruceta |
 | Saltar y agacharse | W, S | W, S | Arriba, abajo | Arriba, abajo |
-| Cubrirse | P o R | R | U | Y o LT |
-| Agarre y escape | J | E | Y | Clic de palanca derecha |
-| Puño | U | F | J | A |
-| Patada | I | G | K | B |
-| Cruzado | O | H | L | X |
+| Puño alto | U | F | J | A |
+| Patada alta | I | G | K | B |
+| Puño bajo | J | H | L | X |
+| Patada baja | K | V | I | Y |
+| Guardia alta | O | R | U | LT |
+| Agarre y escape | P | E | Y | Clic de palanca derecha |
+| Gancho ascendente | S + U | S + F | ↓ + J | ↓ + A |
+| Barrida | S + I | S + G | ↓ + K | ↓ + B |
+| Cruzado | Adelante + J | Adelante + H | Adelante + L | Adelante + X |
 
-Mantené abajo para golpear bajo o barrer. Para los especiales, marcá las direcciones en orden y terminá con el golpe. Tenés hasta 0,65 segundos para la secuencia, con una separación máxima de 0,27 segundos entre pulsaciones. Tocá la dirección dos veces si está repetida. Cuando te des vuelta, invertí izquierda y derecha.
+Mantené abajo para cubrirte las piernas. Para los especiales, marcá las direcciones en orden y terminá con el golpe. Tenés hasta 0,65 segundos para la secuencia, con una separación máxima de 0,27 segundos entre pulsaciones. Tocá la dirección dos veces si está repetida. Cuando te des vuelta, invertí izquierda y derecha.
 
 **Z** abre el índice de especiales. Las flechas eligen personaje y la barra espaciadora invierte los lados. En Práctica se muestran las entradas recientes. Con **C** ves la ayuda, **Esc** pausa o retrocede, **M** alterna el sonido y **N**, la música.
 
@@ -232,15 +246,15 @@ Con el jugador a la izquierda y en modo individual, probá estas secuencias.
 
 | Personaje | Movimiento | Teclas |
 |---|---|---|
-| Borges | El Aleph | A S D D O |
+| Borges | El Aleph | A S D D J |
 | Victoria Ocampo | Mirada de Sur | A S D U |
-| Victoria Ocampo | Flecha de Sur | S D D O |
+| Victoria Ocampo | Flecha de Sur | S D D J |
 | Gallardo | Jauría de galgos | A D D U |
-| Gallardo | Enero | S S D O |
+| Gallardo | Enero | S S D J |
 | Saer | El limonero real | A S D I |
 | Mansilla | Malón ranquel | A D D I |
 | Mansilla | Tiempo muerto | D A A U |
-| Hernández | Sargento Cruz | A A D O |
+| Hernández | Sargento Cruz | A A D J |
 
 ### Mando
 
@@ -256,9 +270,11 @@ Conectalo y pulsá un botón con la ventana del juego activa. En la portada debe
 
 Desde la portada pulsá **V**. Arriba y abajo cambian de personaje. Izquierda y derecha recorren los movimientos. En paso y salto, Sarmiento y Pizarnik comparan la 0.22 con la 0.23. Los otros 18 conservan la comparación de la 0.8 con la 0.9. Las dos patadas aéreas comparan la 0.17 con la 0.18. Usá **S** para alternar velocidad normal, media y un cuarto. La barra espaciadora pausa, la coma retrocede un cuadro, el punto avanza uno y **R** reinicia. También podés hacer clic en la línea de tiempo. El visor permite revisar a Borges sin desbloquearlo en Arcade.
 
-Los 20 personajes tienen trece secuencias comunes, incluidas las dos patadas aéreas. Sarmiento conserva además la muestra de *Sombra terrible*. En esta edición se revisaron sus apoyos al caminar y al barrer. Los otros 19 suman poses de desplazamiento, puños, patada, guardia, salto, impacto y caída. Se renovaron las páginas de El libro de arena y las tapas de Sur. El locutor y la intervención de Cruz usan síntesis de voz con pronunciación aproximada. Las animaciones se dibujan con fotogramas discretos. La simulación avanza a 60 pasos por segundo.
+Los 20 personajes tienen quince secuencias comunes, incluidas las dos patadas aéreas. Sarmiento conserva además la muestra de *Sombra terrible*. En esta edición se revisaron sus apoyos al caminar y al barrer. Los otros 19 suman poses de desplazamiento, puños, patada, guardia, salto, impacto y caída. Se renovaron las páginas de El libro de arena y las tapas de Sur. El locutor y la intervención de Cruz usan síntesis de voz con pronunciación aproximada. Las animaciones se dibujan con fotogramas discretos. La simulación avanza a 60 pasos por segundo.
 
 ## Video
+
+**Combate_v024.mp4** muestra los cuatro botones, el gancho, la barrida, el agarre y dos combinaciones en Práctica. Cierra con una comparación de golpes en cámara lenta.
 
 **Combate_v023.mp4** dura 28,5 segundos. Incluye cuatro duelos breves y las comparaciones de marcha a media velocidad y salto a un cuarto de velocidad.
 

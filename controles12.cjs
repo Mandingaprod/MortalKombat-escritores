@@ -16,7 +16,7 @@ function ck(b,txt){
 for(let i=0;i<20;i++)for(let facing of [1,-1]){
  setup(i,176,facing);queueInput(actors[1],'kick');sim(4);k(7,true);k(facing===1?0:1);up(7);sim(32);ck(actors[0].hp===100&&actors[0].note==='ESQUIVA','patada larga')
  setup(i,180,facing);k(4);sim(10);k(5);sim(19);k(6);sim(26);ck(actors[0].path12==='PKC'&&actors[1].down,'PKC')
- setup(i,180,facing);k(3,true);k(4);sim(12);up(3);k(6);sim(14);k(3,true);k(5);sim(24);ck(actors[0].path12==='BCS'&&actors[1].down,'BCS')
+ setup(i,180,facing);k(3,true);k(6);sim(12);up(3);k(6);sim(14);k(3,true);k(5);sim(24);ck(actors[0].path12==='BCS'&&actors[1].down,'BCS')
  setup(i,231,facing);k(2);sim(20);k(3,true);k(5);up(3);sim(12);ck(actors[0].dive12&&actors[1].hp<=84,'patada')
  setup(i,206,facing);k(2);sim(19);k(3,true);k(4);up(3);sim(10);ck(actors[0].drop12&&actors[1].hp<=90,'puño')
  setup(i,176,facing);queueInput(actors[1],'jab');k(7,true);k(facing===1?0:1);up(7);sim(26);ck(actors[0].hp===100&&actors[0].lock12>0&&abs(actors[0].x-640)>178,'esquiva')

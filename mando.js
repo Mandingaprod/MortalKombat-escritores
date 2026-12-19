@@ -5,7 +5,7 @@ let sources9=new Map(),pads9=[null,null],using9=[false,false],padWarning='',focu
 function press9(source,code,player=-1){
  if(!code||sources9.has(source))return
  if(player>=0)using9[player]=true
- else if(screenName==='duelo')for(let side of [0,1])if(keys[side].includes(code))using9[side]=false
+ else if(screenName==='duelo')for(let side of [0,1])if(keys[side].includes(code)||code===(side?'KeyY':'KeyE'))using9[side]=false
  sources9.set(source,code)
  held.add(code);press(code)
 }
@@ -14,14 +14,14 @@ function releaseKey9(source){
  if(![...sources9.values()].includes(code))held.delete(code)
 }
 function physical9(code){
- if(screenName==='duelo'&&mode!==1)return ({KeyU:'KeyF',KeyI:'KeyG',KeyO:'KeyH',KeyP:'KeyR'})[code]||code
+ if(screenName==='duelo'&&mode!==1)return ({KeyU:'KeyF',KeyI:'KeyG',KeyJ:'KeyH',KeyK:'KeyV',KeyO:'KeyR',KeyP:'KeyE'})[code]||code
  return code
 }
 function padCode9(btn,side){
  const row=keys[side]
  if(screenName==='duelo'){
   if(side===1&&mode!==1)return
-  return ({12:row[2],13:row[3],14:row[0],15:row[1],0:row[4],1:row[5],2:row[6],3:row[7],4:'KeyZ',5:'KeyB',6:row[7],7:mode===3?'Digit5':undefined,8:mode===3?'Space':'KeyB',9:'Escape',11:side===0?"KeyE":"KeyY",10:mode===3?'KeyT':undefined})[btn]
+  return ({12:row[2],13:row[3],14:row[0],15:row[1],0:row[4],1:row[5],2:row[6],3:row[8],4:'KeyZ',5:'KeyB',6:row[7],7:mode===3?'Digit5':undefined,8:mode===3?'Space':'KeyB',9:'Escape',11:side===0?"KeyE":"KeyY",10:mode===3?'KeyT':undefined})[btn]
  }
  let move=({12:'ArrowUp',13:'ArrowDown',14:'ArrowLeft',15:'ArrowRight'})[btn]
  if(move)return move
@@ -76,6 +76,6 @@ function hint9(symbol){
   return ({'>':d>0?'DER':'IZQ','<':d>0?'IZQ':'DER',v:'ABAJO',P:'A',K:'B',E:'X'})[symbol]
  }
  let code=codes9()[symbol]
- if(mode!==1)code=({KeyF:'KeyU',KeyG:'KeyI',KeyH:'KeyO'})[code]||code
+ if(mode!==1)code=({KeyF:'KeyU',KeyG:'KeyI',KeyH:'KeyJ'})[code]||code
  return code.replace('Key','').replace('ArrowLeft','IZQ').replace('ArrowRight','DER').replace('ArrowDown','ABAJO')
 }

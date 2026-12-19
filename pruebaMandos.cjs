@@ -16,11 +16,11 @@ const {load,run,key,sim,show,ctx,assert,combo}=require('./qa.cjs')
  all=[pad];poll();tap(7);assert(run('finish9!==null'))
  for(let i of [13,15,15,2])tap(i)
  assert(run('screenName==="remate"'));tap(0)
- for(let [code,a] of [['KeyU','jab'],['KeyI','kick'],['KeyO','cross']]){
+ for(let [code,a] of [['KeyU','jab'],['KeyI','kick'],['KeyJ','body'],['KeyK','shin']]){
   run('setup9(0)');key(code);sim(2);assert.equal(run('actors[0].attack'),a)
  }
  run('setup9(0)');key('KeyS');sim(22);key('KeyD');key('KeyD');key('KeyU');sim(2);assert(run('actors[0].attack==="jab"'))
- console.log('OK mando simulado, recorrido de menú, analógico, desconexión y remate. U I O y rechazo por demora.')
+ console.log('OK mando simulado, recorrido de menú, analógico, desconexión y remate. U I J K y rechazo por demora.')
  let total=0
  for(let j=0;j<20;j++)for(let n=0;n<run('sequences9['+j+'].length');n++)for(let side of [0,1])for(let orientation of [0,1]){
   run('setup9('+(side?1:j)+','+(side?j:1)+',1);if('+orientation+'){actors[0].x=810;actors[1].x=300;actors[0].d=-1;actors[1].d=1}')

@@ -1,5 +1,7 @@
 // Un paso de simulación equivale a 1/60 s. Altura desde las suelas, en píxeles.
 const attacks={
+ shin:{first:9,last:12,end:24,reach:241,z:115,h:34,damage:9,stun:17,level:'low'},
+ upper:{first:10,last:14,end:36,reach:202,z:328,h:63,damage:17,stun:26,level:'high'},
  grab:{first:9,last:9,end:32,reach:184,z:214,h:38,damage:14,stun:24,level:'grab'},
  jab:  {first:6, last:9, end:19,reach:218,z:336,h:39,damage:7,stun:21,level:'high'},
  cross:{first:7, last:10,end:22,reach:235,z:317,h:47,damage:8,stun:24,level:'high'},
@@ -46,7 +48,7 @@ limpiarCola20(a)
 let m=a.queue[0]?.key,chain=a.landed&&['jab','cross','body'].includes(a.attack)&&a.age>=attacks[a.attack].last+1&&a.combo>0&&a.combo<3
 if(a.attack==='kick'&&a.path12==='PK'&&a.combo===2&&a.landed&&a.age>=18&&a.age<=25&&m==='cross'&&b.stun)chain=true
 if(!a.stun&&!a.attack&&!a.launch)a.d=(b.split&&b.split.clock>28&&abs(b.split.x-a.x)<abs(b.x-a.x)&&m!=='power'?a.x<b.split.x:a.x<b.x)?1:-1
-if(m&&!a.launch&&(!a.attack||chain&&m!=='jump')&&!(a.y>0&&['jump','power','body','sweep'].includes(m))&&!(m==='power'&&a.cd)){
+if(m&&!a.launch&&(!a.attack||chain&&m!=='jump')&&!(a.y>0&&['jump','power','body','sweep','shin','upper'].includes(m))&&!(m==='power'&&a.cd)){
 if(m==='jump'&&inpt.move&&!a.move)a.move=inpt.move
 a.arrow=!!a.queue[0].arrow;a.alt=!!a.queue.shift().alt;startMove(a,m)}
 if(a.launch){
@@ -75,7 +77,7 @@ return}
 m=a.attack;let q=ventana18(a),prevAge=a.age;a.age+=age12(a)
 if(prevAge<q.first-4&&a.age>=q.first-4){
 effect(m==='power'?'invoke':'air',a.who,m==='jab'?.53:1)
-if(m==='power'||m==='kick'||m==='cross'||m==='sweep')effect('voice',a.who,.78)}
+if(m==='power'||m==='kick'||m==='cross'||m==='sweep'||m==='upper')effect('voice',a.who,.78)}
 if(!a.y&&a.age<=q.first){
 a.x+=a.d*pasoAtaque(a,m)}
 if(m==='power'){
@@ -141,7 +143,7 @@ if(!blocked){
 let bonus=blocked?0:premio11(a,b,m)
 if(bonus){amount+=bonus;note10(a,perfiles[a.who][0].toUpperCase()+'  +'+bonus)}
 let x=b.x-dir*(q.level==='low'?58:41),y=641-z
-let down=!blocked&&(letras?amount>=b.hp||specialType==='soledad16':clase||pie?amount>=b.hp||specialType==="libro14"||specialType==="caida14":specialType==="lana"?amount>=b.hp: specialType==='houndsEnd'||specialType==='cosmosEnd'||specialType!=='cash'&&specialType!=='hound'&&specialType!=='cosmos'&&specialType!=='glare'&&(a.combo>=2&&b.stun>0||m==='sweep'||m==='grab'||m==='power'&&specialType!=='flash'&&![4,7,19].includes(a.who)&&dmg!==9&&dmg!==7&&dmg!==6&&(a.who!==6||echo)||b.y>33||amount>=b.hp))
+let down=!blocked&&(letras?amount>=b.hp||specialType==='soledad16':clase||pie?amount>=b.hp||specialType==="libro14"||specialType==="caida14":specialType==="lana"?amount>=b.hp: specialType==='houndsEnd'||specialType==='cosmosEnd'||specialType!=='cash'&&specialType!=='hound'&&specialType!=='cosmos'&&specialType!=='glare'&&(a.combo>=2&&b.stun>0||m==='sweep'||m==='upper'||m==='grab'||m==='power'&&specialType!=='flash'&&![4,7,19].includes(a.who)&&dmg!==9&&dmg!==7&&dmg!==6&&(a.who!==6||echo)||b.y>33||amount>=b.hp))
 const precise=blocked&&b.parry>0&&m!=='power'
 const punish=!blocked&&m!=='grab'&&m!=='power'&&b.attack&&b.age>ventana18(b).last&&!b.landed
 if(blocked){
@@ -160,7 +162,7 @@ if(punish){let n=a.who===18?6:3;amount+=n;note10(a,'CONTRAATAQUE  +'+(n+bonus))}
 b.queue=[];b.attack='';b.guard='';b.guardHit=0;b.launch=0;b.move=0;b.land=0
 let count=b.stun>0&&a.combo<(letras?4:3)?a.combo+1:1
 a.total=(count>1?a.total:0)+amount;a.combo=count;a.show=48
-b.hurt=m==='body'||m==='sweep'?'body':'head'
+b.hurt=m==='body'||m==='sweep'||m==='shin'?'body':'head'
 b.shock8=q.stun;b.stun=down?0:q.stun;b.down=down?48:0;b.bind=0;b.cage=0;b.web=0;b.heat=0
 if(specialType==='flash'&&!down){b.photo=true;b.bind=66;b.stun=0;b.y=0;b.vy=0}
 if(m==='power'&&dmg===9&&!down){b.web=85;b.bind=85;b.stun=0;b.y=0;b.vy=0;b.photo=false}
@@ -170,6 +172,8 @@ b.vx=b.bind?0:dir*(down?12:m==='kick'?14:m==='body'?6:3.5)
 if(m==='power'&&a.who===19&&!down&&!specialType){b.heat=40;b.stun=40;b.vy=6.2;b.vx=0}
 if(m==='kick'&&a.path12==='PK'&&!down)b.vx=dir*3.2
 if(down)b.vy=Math.max(0,b.vy)*.33+4
+if(m==='upper'){b.vy=10.6;b.vx=dir*16;note10(a,'GANCHO ASCENDENTE')}
+if(m==='shin'&&!down)b.vx=dir*5
 b.glare9=0;b.lana=false
 if(letras&&!down){b.stun=b.shock8=21;b.vx=.46*dir;b.vy=0;b.y=0}
 if(letras&&down){b.vx=dir*11;b.vy=5.4}
@@ -243,7 +247,7 @@ if(!o.split&&o.who>=5&&o.who<10)extraHit(o,t,impacts)
 if(o.who===2&&!o.alt&&o.age>=30&&o.age<=34&&abs(o.x-t.x)<256&&t.y<117){o.landed=true;impacts.push([o,t,m,o.d,282])}
 if(o.who===4&&o.age===23&&abs(o.x-t.x)<500&&t.y<91){o.landed=true;impacts.push([o,t,m,o.d,242])}
 continue}
-let q=ventana18(o),dx=(t.x-o.x)*o.d,z=q.z+o.y-(o.drop12&&m==='jab'?78:0),top=t.y+((t.guard==='low'||['body','sweep'].includes(t.attack))?260:tall9[t.who])
+let q=ventana18(o),dx=(t.x-o.x)*o.d,z=(m==='upper'?282+26*clamp((o.age-10)/4)*4:q.z)+o.y-(o.drop12&&m==='jab'?78:0),top=t.y+((t.guard==='low'||['body','sweep'].includes(t.attack)||t.attack==='upper'&&t.age<7)?260:tall9[t.who])
 if(t.split&&t.split.clock>28&&!t.split.stun&&o.age>=q.first&&o.age<=q.last&&abs(t.split.x-o.x)<Math.min(q.reach,abs(t.x-o.x))&&o.y<100){
   let mnt=t.split;mnt.stun=37;mnt.wind=0;o.landed=true
   let save=t.x;t.x=mnt.x;let block=t.guard;t.guard='';connect(o,t,m,mnt.x>o.x?1:-1,z);t.x=save;t.guard=block;t.vx=0;continue}

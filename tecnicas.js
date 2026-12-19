@@ -13,9 +13,9 @@ function moveNames9(i){
  return v
 }
 function txt9(s,dir=1,device=0){
- let a=[['D','A','S','U','I','O'],['D','A','S','F','G','H'],['Der','Izq','Ab','J','K','L'],['Der','Izq','Ab','A','B','X']][device]
+ let a=[['D','A','S','U','I','J','K'],['D','A','S','F','G','H','V'],['Der','Izq','Ab','J','K','L','I'],['Der','Izq','Ab','A','B','X','Y']][device]
  if(dir<0)[a[0],a[1]]=[a[1],a[0]]
- return [...s].map(k=>a['><vPKE'.indexOf(k)]).join('  ')
+ return [...s].map(k=>a['><vPKEL'.indexOf(k)]).join('  ')
 }
 function register9(i,j){
  const a=actors[i],d=a.d
@@ -26,7 +26,7 @@ function register9(i,j){
  if(j===7){a.queue=a.queue.filter(o=>o.key==='jump');return}
  if(a.ret12&&a.ret12<16)return
  if(j===2){a.history9=[];queueInput(a,'jump');return}
- const k=[d>0?'<':'>',d>0?'>':'<','','v','P','K','E'][j]
+ const k=[d>0?'<':'>',d>0?'>':'<','','v','P','K','E','','L'][j]
  a.history9=(a.history9||[]).filter(m=>tick-m.t<=39)
  if(a.history9.length&&tick-a.history9[a.history9.length-1].t>16)a.history9=[]
  a.history9.push({k,t:tick})
@@ -44,9 +44,20 @@ function register9(i,j){
  }
  a.match9=''
  const low=held.has(keys[i][3])
- if(j===5&&(a.y>0||a.launch)){queueInput(a,'kick',low);return}
- if(low&&a.y>43&&j===4){queueInput(a,'jab',true);return}
-queueInput(a,j===4?low?'body':'jab':j===5?low?'sweep':'kick':'cross')
+ // En vuelo, los botones inferiores piden la variante descendente.
+ if(a.y>0||a.launch){
+  queueInput(a,j===5||j===8?'kick':'jab',low||j===6||j===8)
+  return
+ }
+ if(j===6){
+  // Resolver el cruzado antes de encolar incluso si se anticipa el tercer golpe.
+  const previo=a.queue.at(-1)?.key||a.attack
+  const combina=previo==='body'||previo==='kick'&&(a.path12==='PK'||a.path12==='P'&&a.combo===1||a.attack==='jab'||a.queue[0]?.key==='jab')
+  const cruza=combina||!low&&held.has(row[1-back])
+  queueInput(a,cruza?'cross':'body')
+ }else if(j===8)queueInput(a,'shin')
+ else if(j===4)queueInput(a,low?'upper':'jab')
+ else queueInput(a,low?'sweep':'kick')
 }
 let book9={actor:0,d:1,screen:'inicio',cursor:0}
 function list9(){

@@ -8,13 +8,13 @@ show('work/home');key('KeyQ');show('work/taller');chk('mode===3&&lesson===0')
 key('KeyU');sim(9);key('KeyU');sim(11);key('KeyI');sim(24);chk('completed>0&&actors[1].hp===70')
 function next(n){sim(run('completed+freeze+1'));chk('lesson==='+n)}
 next(1);down('KeyS');key('KeyI');sim(17);up('KeyS');chk('completed>0')
-next(2);key('KeyJ');sim(14);show('work/agarre');sim(14);chk('completed>0')
-next(3);sim(56);down('KeyP');sim(5);show('work/justo');up('KeyP');chk('completed>0');next(-1)
+next(2);key('KeyP');sim(14);show('work/agarre');sim(14);chk('completed>0')
+next(3);sim(56);down('KeyO');sim(5);show('work/justo');up('KeyO');chk('completed>0');next(-1)
 console.log('Guía completa')
 for(let i=0;i<20;i++){
  let j=(i+1)%20
  setup(i,j);down('ArrowDown');key('KeyH');sim(23);chk('actors[1].hp===100')
- setup(i,j);down('KeyD');key('KeyW');sim(12);key('KeyG');sim(13);chk('actors[0].x>640&&actors[0].y>110')
+ setup(i,j);down('KeyD');key('KeyW');sim(12);key('KeyG');sim(13);sim(run('27-tick+freeze'));chk('actors[0].x>640&&actors[0].y>110')
  setup(i,j);down('KeyU');key('KeyE');sim(27);chk('actors[1].hp===86&&actors[1].down>0')
  setup(i,j);down('ArrowDown');key('KeyE');sim(28);chk('actors[1].hp===86&&!clinch')
  setup(i,j);key('ArrowUp');key('KeyE');sim(28);chk('actors[1].hp===100&&!clinch')

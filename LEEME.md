@@ -1,6 +1,6 @@
-# Fuentes de Letra muerta 0.23
+# Fuentes de Letra muerta 0.24
 
-Para reconstruir el HTML en la carpeta descomprimida, ejecutá `python3 preparar.py`. No requiere conexión ni bibliotecas de Python externas. Los recursos gráficos comprimidos están en arte.json, los recortes y los apoyos en atlas.json y elenco.json, los estados del visor en muestras.json. La carpeta tipografias contiene las fuentes integradas. El compilador genera Letra_muerta_v023.html.
+Para reconstruir el HTML en la carpeta descomprimida, ejecutá `python3 preparar.py`. No requiere conexión ni bibliotecas de Python externas. Los recursos gráficos comprimidos están en arte.json, los recortes y los apoyos en atlas.json y elenco.json, los estados del visor en muestras.json. La carpeta tipografias contiene las fuentes integradas. El compilador genera Letra_muerta_v024.html.
 
 Para repetir las pruebas instalá Node.js y @napi-rs/canvas, creá el directorio work y ejecutá `node prueba9.cjs`, `node pruebaJefe.cjs`, `node muestra.cjs` y `node test.cjs`. Para regenerar las secuencias del visor usá `node muestras.cjs` y recompilá el HTML. Los videos requieren FFmpeg. Ejecutá `sh video.sh remates Duelos_y_remates_v09.mp4` y después `sh video.sh elenco Elenco_v09.mp4`. Ambos usan los mismos archivos temporales.
 
@@ -96,3 +96,10 @@ La curva de Arcade y los consejos por rival están en `rival21.js`. El controlad
 - `pasos23.js` articula las figuras de guardia de Sarmiento y Pizarnik a partir de los puntos medidos en cada lámina. La fase del paso se calcula después de separar a los rivales. El visor la reconstruye aunque se recorran los cuadros hacia atrás.
 - `escena23.js` define el origen y el color de la luz, el material y la reflectancia de cada escenario. Las reacciones del suelo usan el reloj de simulación. En la galería, la tecla I lanza una muestra de la misma reacción.
 - Ejecutá `node prueba23.cjs` para verificar los apoyos en ambas direcciones, los saltos y la galería. Con el HTML compilado, la carpeta work creada, @napi-rs/canvas y FFmpeg, ejecutá `node video23.cjs` para grabar Combate_v023.mp4.
+
+## Versión 0.24
+
+- El traductor de entradas de mando.js asigna U, I, J y K a cuatro ataques. El lector de tecnicas.js reconoce la secuencia de direcciones antes de interpretar la última tecla como ataque común. Los índices Z y B mantienen las mismas direcciones y usan J para las recetas que terminaban en O.
+- ataques24.js usa las planchas de puño y patada del elenco para el gancho y la patada baja. combate.js define su alcance, duración y efecto.
+- Ejecutá `node prueba24.cjs` para comprobar los dos lados, el modo individual, el teclado compartido y ambos mandos simulados. `node pruebaMandos.cjs` verifica también las entradas analógicas y la desconexión del dispositivo.
+- Con el HTML compilado, la carpeta work creada, @napi-rs/canvas y FFmpeg, ejecutá `node video24.cjs` para grabar Combate_v024.mp4.

@@ -22,7 +22,7 @@ const roster=[
 ['Ricardo','Piglia','La ciudad ausente','Repetí el último ataque rival desde atrás.',12],
 ['Sara','Gallardo','Jauría de galgos','Lanzá una jauría. También podés usar Enero.',13]]
 const shortName=i=>i===7?'Silvina Ocampo':i===8?'Victoria Ocampo':roster[i][1]
-const keys=[['KeyA','KeyD','KeyW','KeyS','KeyF','KeyG','KeyH','KeyR'],['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyJ','KeyK','KeyL','KeyU']]
+const keys=[['KeyA','KeyD','KeyW','KeyS','KeyF','KeyG','KeyH','KeyR','KeyV'],['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyJ','KeyK','KeyL','KeyU','KeyI']]
 const options=['Contra la computadora','Dos jugadores','Arcade','Práctica','Controles']
 const levels=['Fácil','Normal','Difícil'],training=['Libre','Guardia alta','Guardia baja','Salto']
 let mode=0,screenName='inicio',lastScreen='inicio',cursor=0,pick=0,p1=0,p2=1,ground,home,place=-1,ready=false
@@ -117,22 +117,22 @@ let rows=[
  ['Acción','Solo','J1  /  J2','Mando'],
  ['Movimiento','A    D','A D   /   Izq. Der.','Palanca o cruceta'],
  ['Salto  ·  Guardia baja','W    S','W S   /   Arr. Ab.','Arriba  ·  Abajo'],
- ['Puño','U','F    /    J','A   ·   Inferior'],
- ['Patada','I','G    /    K','B   ·   Derecho'],
- ['Cruzado','O','H    /    L','X   ·   Izquierdo'],
- ['Guardia alta','P o R','R    /    U','Y o LT'],
- ['Esquiva','Atrás + P','Atrás + R / Atrás + U','Atrás + Y'],
- ['Ataque en salto','S + U o I','Abajo + puño o patada','Abajo + A o B'],
- ['Agarre y escape','J','E    /    Y','Palanca der. (clic)'],
- ['Ver especiales','Z','Z','LB'],
- ['Ensayar remate','5 en Práctica','—','RT en Práctica']]
+ ['Puño alto   /   bajo','U   /   J','F H    /    J L','A   /   X'],
+ ['Patada alta   /   baja','I   /   K','G V    /    K I','B   /   Y'],
+ ['Bloqueo alto','O','R    /    U','LT'],
+ ['Agarre y escape','P','E    /    Y','Palanca derecha (clic)'],
+ ['Gancho ascendente','S + U','Abajo + F   /   ↓ + J','Abajo + A'],
+ ['Barrida','S + I','Abajo + G   /   ↓ + K','Abajo + B'],
+ ['Cruzado','Adelante + J','Adelante + H o L','Adelante + X'],
+ ['Esquiva','Atrás + O','Atrás + R o U','Atrás + LT'],
+ ['Especiales   /   Remates','Z   /   B','Z    /    B','LB   /   RB']]
 rows.forEach((row,i)=>{
  let y=169+i*31
  rect(101,y-24,1078,29,i%2?'#111b2a':'#24232a',.94)
  row.forEach((s,k)=>textAt(s,[125,511,733,1013][k],y,19,i?cream:gold,k?'center':'left',false,0,k?257:340))
 })
-textAt('Combos     U, I, O     /     S + U, O, S + I        ·        Q   Práctica guiada        ·        Esc   Pausa',640,553,19,gold)
-textAt('En el último K. O. tenés cuatro segundos para el remate. Pulsá B para consultar las combinaciones.',640,589,18,cream)
+textAt('Combos     U, I, J     /     J, J, S + I        ·        Q   Práctica guiada        ·        Esc   Pausa',640,553,19,gold)
+textAt('En el aire, usá J o K para atacar en picada. En Práctica, pulsá 5 o RT para ensayar el remate.',640,589,18,cream)
 btn(448,644,307,'Remates   ·   B',false,indexToggle9);btn(818,644,276,'Volver  ·  Esc',true,()=>closeHelp())}
 function goTo(name){
 screenName=name;if(name==='resultado')unlockBoss();if(name==='inicio'||name==='seleccion')lesson=-1;screenTicks=0;held.clear();sources9.clear();cursor=0;buttons=[];for(const a of actors)a.queue=[]}
@@ -212,7 +212,7 @@ winIndex=0;decisive=code.endsWith('2')?'power':'kick'
 finalTick=0;shake=0;selectEnd();goTo('remate');return}
 if(mode===3&&code==='KeyT'){drill=(drill+1)%training.length;tone(681);return}
 if(intro>10||ending)return
-if(code==='KeyE'||code==='KeyY'&&mode===1||code==='KeyJ'&&mode!==1){grabKey10(code==='KeyY'?1:0);return}
+if(code==='KeyE'||code==='KeyY'&&mode===1){grabKey10(code==='KeyY'?1:0);return}
 if(clinch)return
 keys.forEach((row,i)=>{
 if(i===1&&mode!==1)return

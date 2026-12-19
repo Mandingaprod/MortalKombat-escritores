@@ -1,5 +1,5 @@
 // Una receta por remate. > es hacia el rival, < es atrás, v es abajo.
-// P, K y E son puño, patada y especial. 0 libre, 1 cerca y 2 a media distancia.
+// P, K y E son puño alto, patada alta y puño bajo. 0 libre, 1 cerca y 2 a media distancia.
 const finales9=[
  [[0,'v>>E',0]],[[1,'<vvP',1]],[[5,'><vE',2],[2,'vv>K',0]],[[3,'v<vE',0]],[[4,'>>vK',1]],
  [[6,'<v>P',1]],[[7,'v<>E',0],[11,'><<P',2],[26,'>v>K',1]],[[8,'vv<P',1],[12,'<<>E',0]],

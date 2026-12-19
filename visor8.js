@@ -1,10 +1,20 @@
 // La comparación usa la misma trayectoria en ambos paneles para aislar la pose.
 if(typeof series8!=='undefined'&&typeof saltos18!=='undefined'){
+ const solo24=['U','D   /   A','W','I','J','S + I','O   /   S','U   ·   U','J2   ·   J','J2   ·   L','J2   ·   ABAJO + K']
+ solo24.forEach((tecla,i)=>{series8[i].keys=tecla})
  series8.splice(11,0,...saltos18.map((rutas,n)=>({
   name:n?'Patada en picada':'Patada voladora',
   caption:n?'W  ·  En el aire, S + I. El talón apunta hacia abajo.':'D + W  ·  En el aire, I. La pierna de atrás se recoge durante el vuelo.',
   keys:n?'W   ·   S + I':'D + W   ·   I',size:.67,center:650,
   vuelo:true,frames:rutas[0].map((_,t)=>({t})),rutas
+ })))
+ // Misma escala, misma línea de piso y ventana de contacto sincronizada.
+ series8.splice(13,0,...[
+  ['Puños','U    /    S + U','Puño alto','Gancho ascendente','jab','upper','S + U cerca del rival. El gancho lo levanta y lo deja caer.'],
+  ['Patadas','I    /    K','Patada alta','Patada baja','kick','shin','K golpea la pierna. S + I permite barrer y derribar al rival.']
+ ].map(([name,keys,izq,der,m1,m2,caption])=>({
+  name,keys,caption,center:640,size:.89,pares:[m1,m2],titulos:[izq,der],
+  frames:Array.from({length:70},(_,t)=>({t}))
  })))
 }
 function muestraAerea18(item,frame,j){
@@ -58,7 +68,7 @@ function labDraw(record=false){
  const {k,frame,rate,playing}=lab,item=series8[k],v=item.frames[frame],n=item.frames.length
  const prev=[tick,p1,p2,sigils,missiles]
  tick=v.t;p1=0;p2=1;sigils=v.s||[];missiles=v.p||[]
- const a=item.vuelo?muestraAerea18(item,frame,lab.who):{...v.a,who:lab.who}
+ const a=item.pares?{...fighter(lab.who,0),x:640}:item.vuelo?muestraAerea18(item,frame,lab.who):{...v.a,who:lab.who}
  const nuevo23=(k===1||k===2)&&a.who<2
  if(nuevo23){
   // Recalcular desde la muestra, incluso al mover el cursor hacia atrás.
@@ -103,11 +113,14 @@ function labDraw(record=false){
  g.drawImage(lab.back,0,0)
  rect(0,0,W,H,'#0b0d1b',.29)
  if(item.fx){apparition()}
- if(nuevo23)drawActor(z?a:{...a,previo23:true});else if(comparacion){drawActor(z?a:{...a,previo22:true});if(z&&a.hit19?.suelo!=null&&48-a.down-a.hit19.suelo<19)polvo19(a.x-57*a.d,48-a.down-a.hit19.suelo,.92)}else if(z)drawActor(a);else if(item.vuelo)anterior18(a);else if(!a.who)drawSarmiento(a,true);else drawLegacy(a)
+ if(item.pares){
+  const m=item.pares[z],age=frame-23+attacks[m].first
+  drawActor({...a,attack:age>0&&age<=finAtaque(a,m)?m:'',age:Math.max(0,age)})
+ }else if(nuevo23)drawActor(z?a:{...a,previo23:true});else if(comparacion){drawActor(z?a:{...a,previo22:true});if(z&&a.hit19?.suelo!=null&&48-a.down-a.hit19.suelo<19)polvo19(a.x-57*a.d,48-a.down-a.hit19.suelo,.92)}else if(z)drawActor(a);else if(item.vuelo)anterior18(a);else if(!a.who)drawSarmiento(a,true);else drawLegacy(a)
  if(item.fx)for(let p of missiles)inkWave(p)
  })
  rect(left,92,640,47,'#0c0d16',.8)
- textAt(nuevo23?(z?'0.23    /    ACTUAL':'0.22    /    ANTERIOR'):comparacion?(z?'0.22    /    ACTUAL':'0.21    /    ANTERIOR'):item.vuelo?(z?'0.18    /    EN VUELO':'0.17    /    POSE ANTERIOR'):z?'0.9    /    NUEVA SECUENCIA':'0.8    /    ANTERIOR',x,123,19,col,'center',false,2)
+ textAt(item.pares?item.titulos[z].toUpperCase()+'    /    '+item.keys.split('/')[z].trim():nuevo23?(z?'0.23    /    ACTUAL':'0.22    /    ANTERIOR'):comparacion?(z?'0.22    /    ACTUAL':'0.21    /    ANTERIOR'):item.vuelo?(z?'0.18    /    EN VUELO':'0.17    /    POSE ANTERIOR'):z?'0.9    /    NUEVA SECUENCIA':'0.8    /    ANTERIOR',x,123,19,col,'center',false,2)
  line([left+15,557,left+625,557],1,col,.37)
  }
  line([640,92,640,586],2,'#090a10')

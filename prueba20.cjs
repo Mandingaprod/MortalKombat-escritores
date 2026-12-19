@@ -16,7 +16,7 @@ mode=1
 let series20=0
 for(let j of [3,5,7,9,11,13])for(let i=0;i<20;i++)for(let d of [-1,1]){
  setup(i,180,d);k(4);sim(j);k(5);sim(j);k(6);sim(48);assert.equal(actors[0].path12,'PKC');assert(actors[1].down)
- setup(i,180,d);k(3,true);k(4);sim(j);up(3);k(6);sim(j);k(3,true);k(5);up(3);sim(48);assert.equal(actors[0].path12,'BCS');assert(actors[1].down)
+ setup(i,180,d);k(3,true);k(6);sim(j);up(3);k(6);sim(j);k(3,true);k(5);up(3);sim(48);assert.equal(actors[0].path12,'BCS');assert(actors[1].down)
  setup(i,180,d);k(4);sim(j);k(4);sim(j);k(5);sim(48);assert.equal(actors[0].path12,'PCK');assert(actors[1].down)
  series20+=3
 }
