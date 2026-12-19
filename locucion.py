@@ -1,49 +1,77 @@
-from ctypes import *
-import sys
-for lib in ['','_usenglish','_cmulex','_cmu_us_kal16']:
- f=CDLL('libflite'+lib+'.so.1',mode=RTLD_GLOBAL)
- if not lib:
-  core=f
-  core.flite_init()
-f.register_cmu_us_kal16.restype=c_void_p
-v=c_void_p(f.register_cmu_us_kal16(None))
-core.flite_phones_to_speech.restype=c_float
+"""Genera voz.json con español fonético. El juego sólo usa el archivo final."""
 from pathlib import Path
-from scipy.io import wavfile
-from scipy.signal import butter,sosfilt
-import numpy as np,base64,json
-Path('work/voz').mkdir(exist_ok=True,parents=True)
-# Dicción por fonemas y contorno tonal diferente para cada llamada.
-words=['s aa r m y eh n t ow','p iy s aa r n iy k','k ow r t aa s aa r','eh s t ow r n iy','b iy n y aa s','aa r l t','b ow r hh eh s','s iy l b iy n aa pau ow k aa m p ow','b iy k t ow r y aa pau ow k aa m p ow','ay r aa','b y oy pau k aa s aa r eh s','m uw hh iy k aa pau l aa iy n eh s','f ow g w iy l','s aa eh r','m aa n s iy sh aa','p w iy g','m aa r eh ch aa l','eh r n aa n d eh s','p iy g l y aa','g aa sh aa r d ow','g aa n aa','aa p eh l eh aa r','r eh m aa t eh','eh m p aa t eh','k r uw s n ow k ow n s y eh n t eh k eh s eh k ow m eh t aa eh l d eh l iy t ow pau d eh m aa t aa r aa n s iy aa uw n b aa l y eh n t eh']
-out=[]
-for i,phones in enumerate(words):
- tmp='work/voz/%02d.wav'%i
- core.flite_phones_to_speech(('pau '+phones+' pau').encode(),v,tmp.encode())
- rate,x=wavfile.read(tmp)
- x=x.astype(float)/32768
- idx=np.where(abs(x)>.003)[0]
- x=x[max(0,idx.min()-450):idx.max()+490]
- x=sosfilt(butter(2,63,fs=rate,btype='highpass',output='sos'),x)
- ph=np.linspace(0,1,len(x))
- speed=np.interp(ph,[0,.16,.37,.56,.8,1],[.91,.94,.87,.81,.76,.72] if i!=20 else [.87,.78,.80,.92,.95,.83])
- t=np.cumsum(24000/rate/speed*1)
- z=np.interp(np.arange(t[-1]),t,x)
- z=np.tanh(z/(np.std(z)*3.7))
- low=sosfilt(butter(2,360,fs=24000,output='sos'),z)
- y=.84*z+.48*low+.26*np.interp(np.arange(len(z))*.966-191,np.arange(len(z)),z,left=0)
+import base64, hashlib, json
+import numpy as np
+import onnxruntime as ort
+from urllib.request import urlopen
+D=Path('work/modelo')
+D.mkdir(parents=True,exist_ok=True)
+base='https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/'
+def recurso(name,url,sha):
+    path=D/name
+    if not path.exists():
+        data=urlopen(url,timeout=180).read()
+        if hashlib.sha256(data).hexdigest()!=sha: raise ValueError(name)
+        path.write_bytes(data)
+    if hashlib.sha256(path.read_bytes()).hexdigest()!=sha: raise ValueError(name)
+    return path
+modelo=recurso('model_quantized.onnx',base+'onnx/model_quantized.onnx','fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478')
+estilos=recurso('em_santa.bin',base+'voices/em_santa.bin','ad43b774e1ca24d05c6161297d8aeb770ac3d29bb95daf516727af5f7d543683')
+config=recurso('kokoro.json','https://huggingface.co/hexgrad/Kokoro-82M/resolve/main/config.json','5abb01e2403b072bf03d04fde160443e209d7a0dad49a423be15196b9b43c17f')
+V=json.loads(config.read_text())['vocab']
+style=np.fromfile(estilos,dtype=np.float32).reshape(-1,256)
+opt=ort.SessionOptions()
+opt.intra_op_num_threads=4
+a=ort.InferenceSession(str(modelo),opt)
+def hablar(t,vel):
+    ids=[V[l] for l in t]
+    args=dict(input_ids=np.array([[0,*ids,0]],np.int64),style=style[len(ids)][None,:],speed=np.array([vel],np.float32))
+    return a.run(None,args)[0][0]
+
+# Orden de roster en menus.js. La sílaba tónica se especifica para cada nombre.
+frases=[
+ 'saɾmjˈento','pisˈaɾnik','koɾtˈasaɾ','estˈoɾni','bˈiɲas',
+ 'ˈaɾlt','bˈoɾxes','silβˈina okˈampo','biktˈoɾja okˈampo','ˈaiɾa',
+ 'bjˈoi kasˈaɾes','muxˈika lˈaines','fˈoɣil','saˈeɾ','mansˈiʃa',
+ 'pwˈiɡ','maɾeʧˈal','eɾnˈandes','pˈilja','ɡaʃˈaɾdo']
+# El contexto previo mejora la k inicial de Cruz y se recorta antes de mezclar.
+guion=['ɡˈana, '+x+'!' for x in frases]+[
+ 'a peleˈaɾ!', 'remˈate!', 'empˈate!',
+ 'el saɾxˈento, kɾˈus no konsjˈente ke se komˈeta el delˈito ðe matˈaɾ ansˈi a un baljˈente!']
+import parselmouth as pm
+from scipy.signal import sosfilt,butter
+SR=24000
+def locutar(x,i):
+ # Recorte con margen para las consonantes iniciales y finales.
+ x=x.astype(float); x/=max(abs(x))
+ a=np.flatnonzero(abs(x)>.012)
+ x=x[max(0,a[0]-990):a[-1]+1150]
+ x=np.pad(x,(2150,2800))
+ s=pm.Sound(x,SR)
+ cruz=i==23
+ y=pm.praat.call(s,"Change gender",78,365,.89,102 if cruz else 89,.82,1.0 if cruz else 1.09).values[0]
+ y=y[1440:];y=sosfilt(butter(2,63,fs=SR,btype='highpass',output='sos'),y)
+ # Mismo refuerzo de graves, segunda voz y cinco ecos de la versión anterior.
+ z=np.tanh(y/(np.std(y)*3.85))
+ low=sosfilt(butter(2,360,fs=SR,output='sos'),z)
+ y=.84*z+.48*low+.24*np.interp(np.arange(len(z))*.966-191,np.arange(len(z)),z,left=0)
  y=np.pad(y,(0,11000))
- for delay,gain in [(1010,.12),(1480,.13),(2820,.23),(5380,.13),(8100,.06)]:y[delay:]+=y[:-delay]*gain
+ for delay,gain in [(1010,.12),(1480,.13),(2820,.23),(5380,.13),(8100,.06)]:
+  y[delay:]+=y[:-delay]*gain*(.58 if cruz else .90)
  y=np.tanh(y*1.24)*.83
- if i==24:
-  import subprocess
-  outpcm=subprocess.check_output(['ffmpeg','-loglevel','error','-f','f32le','-ar','24000','-ac','1','-i','-','-af','atempo=1.38','-f','f32le','-'],input=y.astype('float32').tobytes())
-  y=np.frombuffer(outpcm,dtype='float32')
- if i==20:intro=y
- if i<20:out.append(y)
- if i>=21:out.append(y)
-def pack(x):
- return base64.b64encode(np.int8(np.sign(x)*np.log1p(127*abs(x))/np.log(128)*127).tobytes()).decode()
-out=[np.concatenate([intro[:-5600],x]) if i<20 else x for i,x in enumerate(out)]
-Path('voz.json').write_text(json.dumps([pack(x) for x in out]))
-wavfile.write('work/locutor.wav',24000,np.int16(np.concatenate([out[i] for i in [20,21,0,6,8,19]])*31000))
-print(len(out),[round(len(x)/24000,2) for x in out])
+ y[:240]*=np.linspace(0,1,240)
+ y[-2000:]*=np.linspace(1,0,2000)
+ return y
+
+def editar(x,i):
+    if i==23: x=x[21600:]
+    # Acortar la salida de /t/ en Arlt y evitar una vocal añadida en Puig.
+    if i in (5,15):
+        x=x[:23260 if i==5 else 21400].copy()
+        x[-360:]*=np.linspace(1,0,360)
+    y=locutar(x,i)
+    return base64.b64encode(np.int8(np.sign(y)*np.log1p(127*abs(y))/np.log(128)*127).tobytes()).decode()
+
+if __name__=='__main__':
+    samples=[editar(hablar(t,1.16 if i==23 else 1),i) for i,t in enumerate(guion)]
+    Path('voz.json').write_text(json.dumps(samples))

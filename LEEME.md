@@ -1,4 +1,4 @@
-# Fuentes de Letra muerta 0.16
+# Fuentes de Letra muerta 0.17
 
 Para reconstruir el HTML en la carpeta descomprimida, ejecutá `python3 preparar.py`. No requiere conexión ni bibliotecas de Python externas. Los recursos gráficos comprimidos están en arte.json, los recortes y los apoyos en atlas.json y elenco.json, los estados del visor en muestras.json. La carpeta tipografias contiene las fuentes integradas. El compilador genera Letra_muerta_v016.html.
 
@@ -10,7 +10,7 @@ Para volver a preparar los gráficos desde los PNG de Planchas_v09.zip, descompr
 
 La lista real de comandos está en tecnicas.js. El lector de mandos está en mando.js. Para probar mandos virtuales y comandos de teclado ejecutá `node pruebaMandos.cjs`. Los dibujos de los ataques y los finales revisados están en efectos9.js. El video de los cambios se genera con `sh video.sh novedades Especiales_v09.mp4`.
 
-La voz comprimida está en voz.json. Para regenerarla se necesitan Flite y sus voces, NumPy, SciPy y FFmpeg. En el entorno de trabajo se usó libflite1 de Linux. El archivo Licencia_Flite.txt recoge sus créditos. Los guiones fonéticos y el tratamiento de sonido están en locucion.py. El listado de comandos se obtiene con `node listar.cjs`.
+La voz comprimida está en voz.json. La compilación habitual utiliza estos audios sin instalar herramientas de sonido. El listado de comandos se obtiene con `node listar.cjs`.
 
 
 En esta entrega, cuerpo.js reúne los agarres y el control de la computadora. taller.js contiene la práctica guiada, y rocambole.js los efectos de Arlt y Piglia. Sus planchas PNG se incluyen en este ZIP. Tras modificar esas dos planchas, usá node recorte.cjs con sharp instalado y luego python3 preparar.py. Las planchas anteriores siguen en la carpeta 0.9.
@@ -53,3 +53,11 @@ Para reconstruir el HTML, ejecutá `python3 preparar.py`. Si editaste la imagen,
 lluvia.js define las palabras, el lugar de caída, los tiempos de impacto y las letras que se dispersan. El dibujo usa la tipografía integrada en el HTML. combate.js resuelve los impactos y las guardias, cuerpo.js incorpora la respuesta de la computadora y tecnicas.js contiene la combinación.
 
 Ejecutá `python3 preparar.py` para compilar y `node prueba16.cjs` para verificar los 720 casos. Para reconstruir el video, creá el directorio work y ejecutá `sh video16.sh demo Pizarnik_Pero_hace_tanta_soledad_v016.mp4` con FFmpeg y @napi-rs/canvas.
+
+## Versión 0.17
+
+El locutor usa la voz sintética masculina em_santa de Kokoro 82M v1.0, con un guion fonético en español para los veinte nombres y los cuatro avisos. El acento de cada palabra se ajusta en `locucion.py`. Los nombres visibles siguen en `menus.js`. La licencia de Flite corresponde a las versiones anteriores.
+
+Para regenerar la locución en un entorno Python 3.12, instalá NumPy, SciPy, onnxruntime 1.32.0 y praat-parselmouth 0.4.7. Ejecutá `python3 locucion.py`. La primera ejecución requiere conexión para descargar el modelo, la voz y el vocabulario a `work/modelo`. El script controla las sumas SHA-256. Verificá los recortes de Arlt, Puig y Cruz si modificás esos textos.
+
+`node prueba17.cjs` prueba la decodificación, la asignación de voces, la duración, el volumen y el silencio. Para escuchar el resultado tal como se reproduce en el juego, usá `ffmpeg -f f32le -ar 24000 -ac 1 -i work/Elenco.f32 Elenco.wav`. El archivo `work/Muestra.f32` contiene una selección breve.

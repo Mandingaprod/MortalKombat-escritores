@@ -1,8 +1,8 @@
-# Escritores argentinos  ·  Edición 0.16
+# Escritores argentinos  ·  Edición 0.17
 
 *Letra muerta* es el título provisional.
 
-Descargá **Letra_muerta_v016.html** en la computadora y abrilo con Chrome o Firefox. Esperá a que aparezca la portada. El juego incluye los gráficos y el sonido y funciona sin conexión. Usá la vista de pantalla completa para jugar con teclado.
+Descargá **Letra_muerta_v017.html** en la computadora y abrilo con Chrome o Firefox. Esperá a que aparezca la portada. El juego incluye los gráficos y el sonido y funciona sin conexión. Usá la vista de pantalla completa para jugar con teclado.
 
 ## Pizarnik · Pero hace tanta soledad…
 
@@ -206,3 +206,9 @@ Los 20 personajes tienen once secuencias comunes. Sarmiento conserva además la 
 ## Pruebas
 
 La versión 0.16 incluye 720 pruebas de Pizarnik contra los 20 rivales. Se verificaron los cuatro impactos, la caída, ambas guardias, la salida de la zona de lluvia, la interrupción, el golpe de cierre y *Barco de papel*. La planilla de balance conserva el torneo de la versión 0.12.
+
+## Locución en español · 0.17
+
+Al ganar un combate vas a escuchar el apellido de quien ganó. Para distinguir a las hermanas Ocampo, el anuncio incluye también el nombre. La voz de inicio, el aviso de remate, el empate y el grito del sargento Cruz se renovaron en la misma sesión. Todos los audios están incluidos en el juego y funcionan sin conexión.
+
+Con **M** silenciás el juego. Con **N** podés apagar solo la música para escuchar mejor los anuncios.
