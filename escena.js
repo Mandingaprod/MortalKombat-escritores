@@ -136,7 +136,9 @@ rect(0,663,W,57,'#080a12',.83)
 textAt(lesson>=0?'ESPACIO   Repetir      ·      Q   Práctica libre':mode===3?'Q  Guía     T  '+training[drill]+'     ESPACIO  Reiniciar     1 / 2  Ver     5  Ensayar'+(p1===6?'     3   El Sur     4   Doble':''):places[place][0].toUpperCase(),640,698,16,gold,'center',false,2)
 textAt('C   CONTROLES',42,698,14,cream,'left',false,1);textAt('ESC   PAUSA',1238,698,14,cream,'right',false,1)}
 function fight(){
-g.save();rect(0,0,W,H,ink);g.translate(shake*sin((tick+freeze)*7),shake*cos((tick+freeze)*4)*.65)
+g.save();rect(0,0,W,H,ink);const impulso=sparks.find(s=>s.m&&s.t<4)
+const vibracion=Math.min(shake,7)
+g.translate(impulso?impulso.dir*vibracion*(freeze?1:-.45):vibracion*sin(tick*7),vibracion*cos((tick+freeze)*4)*.36)
 g.drawImage(ground,-7,-5,W+14,H+10)
 if(screenName!=='remate')ambiente11(place,escenaTick,ground)
 if(finish9&&screenName==='duelo'){finishDraw9();g.restore();return}
@@ -150,6 +152,7 @@ for(let p of missiles)p.kind?drawShot(p):p.wave?drawWave(p):inkWave(p)
 for(let p of foams)drawWave(p,true)
 drawTies();drawExtra();setPieces(true);otherPieces(true);verseDraw(true);packDraw9(true);ray9()
 for(let s of sparks){
+if(s.m){contacto20(s);continue}
 if(s.type==='suelo19'){polvo19(s.x,s.t,s.peso);continue}
 if(s.type==='dust'){sand(s.x,s.y,s.t,30);continue}
 let heavy=s.type==='heavy',block=s.type==='guard',col=block?'#afe8ff':heavy?'#ff9752':'#ffce78'
@@ -185,4 +188,5 @@ textAt(!result?options[mode]:champion()?'Borges desbloqueado'+(permanent?'':' en
 ribbon(266)
 let opts=[!result?'Seguir jugando':champion()?'Nuevo Arcade':mode===2&&winIndex===0?'Siguiente rival':'Revancha','Elegir personajes','Volver al inicio']
 for(let i=0;i<3;i++)btn(640,327+78*i,372,opts[i],cursor===i,()=>{cursor=i;enter()})
+if(mode===2&&partida20)textAt(local20?'Progreso guardado en este navegador':'Sin almacenamiento · El progreso se pierde al cerrar la pestaña',640,548,17,local20?blue:gold,'center',false,0,585)
 if(result&&w&&!roundOnly){g.restore();for(let b of buttons)b[0]+=191}}

@@ -1,7 +1,7 @@
 const {combo}=require('./qa.cjs')
 const {ctx,load,run,key,down,up,show,assert,sim}=require('./qa.cjs')
 let saved={}
-ctx.localStorage={setItem:(k,v)=>saved[k]=v,getItem:k=>saved[k]}
+ctx.localStorage={setItem:(k,v)=>saved[k]=v,getItem:k=>saved[k],removeItem:k=>delete saved[k]}
 const check=s=>assert(run(s),s)
 ;(async()=>{
 await load()
@@ -16,7 +16,7 @@ for(let t=0;t<5;t++){
  }
  run('intro=0;actors[1].hp=1;roundTime=1');sim(102);check('round===2&&!openBoss');run('intro=0;actors[1].hp=1;roundTime=1');sim(56);if(t<4)key('Enter')
 }
-check('openBoss&&champion()&&permanent');assert.equal(Object.values(saved)[0],'1');show('desbloqueado')
+check('openBoss&&champion()&&permanent');assert.equal(saved[run('bossSave')],'1');show('desbloqueado')
 console.log('Arcade, bloqueo inicial, cinco duelos, invocación automática y desbloqueo local OK')
 let reset=(l=6,r=19,x=260,y=733)=>run('mode=1;p1='+l+';p2='+r+';newDuel();intro=0;actors[0].x='+x+';actors[1].x='+y)
 for(let side of [0,1]){

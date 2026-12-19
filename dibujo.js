@@ -35,6 +35,7 @@ function sand(x,y,t,n=120){if(t<0||t>38)return;for(let i=0;i<n;i++){let k=rand(i
 rect(x+d*cos(u),y+d*sin(u)+.22*t*t,k*4+1,2+4*k,i%2?'#ffd689':'#fdf0ba',(1-r(t,0,26+11*k)))}}
 function decor(place){
 let stage=createCanvas(W,H),s=stage.getContext('2d'),code=place[1],im=images[code[0]]
+if(!im)return null
 if(code[1]==='2')s.drawImage(im,0,0,W,H)
 else s.drawImage(im,1,im.height*.5*Number(code[1])+2,im.width-2,im.height/2-4,0,0,W,H)
 s.fillStyle=grad(s.createRadialGradient(640,320,70,640,320,783),['#0812250d','#060e1c3a','#030414b6']);s.fillRect(0,0,W,H);return stage}

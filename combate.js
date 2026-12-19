@@ -16,11 +16,15 @@ function begin(same=false){
 if(!same)escenaTick=0;clinch=null;completed=0;finish9=null;roundOnly=false
 extras=[];recordings=[[],[]];gates=[];foams=[];ties=[];
 goTo('duelo');actors=[fighter(p1,0),fighter(p2,1)]
-if(!same||place<0)place=place<0?Math.floor(Math.random()*places.length):(place+1+Math.floor(Math.random()*(places.length-1)))%places.length
-if(!same||!ground)ground=decor(places[place]);missiles=[];sigils=[];sparks=[];intro=mode===3?0:75;roundTime=3600;winIndex=-1;freeze=0;shake=0;tick=0;ai={};ending=0;finishReady=false;finalTick=0;tone(160,.38,.13)}
+if(!same||place<0)place=otroFondo20()
+if(!same||!ground)ground=decor(places[place]);missiles=[];sigils=[];sparks=[];intro=mode===3?0:75;roundTime=3600;winIndex=-1;freeze=0;shake=0;tick=0;ai={};ending=0;finishReady=false;finalTick=0;guardar20();tone(160,.38,.13)}
 function queueInput(a,key,alt=false,arrow=false){
 if(clinch||a.down>8||ending||key==='power'&&a.cd)return
-if(a.queue.length<2)a.queue.push({key,alt,arrow,aerea18:key==='kick'&&(a.y>0||!!a.launch),expires:tick+(a.attack?16:10)})}
+limpiarCola20(a)
+if(key==='power')a.queue=[]
+if(a.queue.length>=2)return
+const enlace20=anticipar20(a,key)
+a.queue.push({key,alt,arrow,enlace20,aerea18:key==='kick'&&(a.y>0||!!a.launch),expires:tick+(enlace20?30:a.attack?16:10)})}
 function command(a,b){
 if(a.side&&cpuMatch())return intel10(a,b)
 if(a.side&&mode===3){
@@ -30,17 +34,18 @@ return {move:0,guard:drill===1?'high':drill===2?'low':''}}
 let row=keys[a.side]
 return{move:Number(held.has(row[1]))-Number(held.has(row[0])),guard:held.has(row[3])?'low':held.has(row[7])?'high':''}}
 function startMove(a,m){
-prepararEstilo(a,m);if(m==="jump"){a.air=a.move*5.6*perfiles[a.who][5];a.launch=4;a.guard='';return}
+a.inercia20=0;prepararEstilo(a,m);if(m==="jump"){a.air=a.move*5.6*perfiles[a.who][5];a.launch=4;a.guard='';return}
 if(m==='power'){a.cd=mode===3?75:270;a.origin=a.x}
 if(m==='jab'&&a.attack==='jab')m='cross'
 specialAir12(a,m);a.evaded12=false;a.turn++;a.latest=m;a.parry=0
 a.attack=m;a.age=0;a.guard='';a.landed=false;a.move=0}
 function action(a,b,inpt){
-a.queue=a.queue.filter(o=>o.expires>=tick&&(!o.aerea18||a.y>0||a.launch))
+limpiarCola20(a)
 let m=a.queue[0]?.key,chain=a.landed&&['jab','cross','body'].includes(a.attack)&&a.age>=attacks[a.attack].last+1&&a.combo>0&&a.combo<3
 if(a.attack==='kick'&&a.path12==='PK'&&a.combo===2&&a.landed&&a.age>=18&&a.age<=25&&m==='cross'&&b.stun)chain=true
 if(!a.stun&&!a.attack&&!a.launch)a.d=(b.split&&b.split.clock>28&&abs(b.split.x-a.x)<abs(b.x-a.x)&&m!=='power'?a.x<b.split.x:a.x<b.x)?1:-1
 if(m&&!a.launch&&(!a.attack||chain&&m!=='jump')&&!(a.y>0&&['jump','power','body','sweep'].includes(m))&&!(m==='power'&&a.cd)){
+if(m==='jump'&&inpt.move&&!a.move)a.move=inpt.move
 a.arrow=!!a.queue[0].arrow;a.alt=!!a.queue.shift().alt;startMove(a,m)}
 if(a.launch){
 if(--a.launch===0){a.vy=perfiles[a.who][4];effect('air',a.who,.47)}
@@ -51,13 +56,19 @@ a.guard=a.y===0?inpt.guard||'':''
 if(a.guard!==prev&&a.guard&&!a.rest){a.parry=4;a.rest=21}
 if(!a.guard)a.parry=0
 let moving=a.move; a.move=a.guard?0:inpt.move||0
-if(!a.move&&moving&&!a.y&&!a.guard)a.brake12=5
+if(!a.move&&moving&&!a.y&&!a.guard){a.brake12=5;a.inercia20=moving*2.4}
+if(a.guard||a.move||a.y)a.inercia20=0
 if(a.y){a.walk=0;return}
 a.run11=a.move===a.d?a.run11+1:0
-if(a.move){let speed=marcha(a,a.move===a.d)
+if(a.move){
+ let speed=marcha(a,a.move===a.d)
+ if(moving!==a.move)speed*=moving?.52:.74
 a.x+=a.move*speed;a.walk+=a.move*a.d*speed
 if(!a.y&&abs(a.walk)%64<speed)effect('step',a.who,.32)}
-else a.walk=0
+else {
+ a.walk=0
+ if(a.brake12&&a.inercia20){a.x+=a.inercia20;a.inercia20*=.48}
+}
 return}
 m=a.attack;let q=ventana18(a),prevAge=a.age;a.age+=age12(a)
 if(prevAge<q.first-4&&a.age>=q.first-4){
@@ -130,6 +141,7 @@ let down=!blocked&&(letras?amount>=b.hp||specialType==='soledad16':clase||pie?am
 const precise=blocked&&b.parry>0&&m!=='power'
 const punish=!blocked&&m!=='grab'&&m!=='power'&&b.attack&&b.age>ventana18(b).last&&!b.landed
 if(blocked){
+ a.queue=a.queue.filter(o=>!o.enlace20)
  b.guardHit=precise?3:8;b.vx=dir*(precise?1:5);a.combo=0;effect('guard',b.who)
  if(precise){
   note10(b,'BLOQUEO JUSTO');b.parry=0;a.queue=[];a.vx=-dir*2.3
@@ -138,7 +150,7 @@ if(blocked){
  }
 bloqueo11(a,b,m,precise)
 }else{
-b.ret12=0;soltar18(b);b.parry=0;b.history9=[];b.air=0
+b.ret12=0;b.inercia20=0;soltar18(b);b.parry=0;b.history9=[];b.air=0
 if(punish){let n=a.who===18?6:3;amount+=n;note10(a,'CONTRAATAQUE  +'+(n+bonus))}
 b.queue=[];b.attack='';b.guard='';b.guardHit=0;b.launch=0;b.move=0;b.land=0
 let count=b.stun>0&&a.combo<(letras?4:3)?a.combo+1:1
@@ -179,7 +191,7 @@ if(lesson>=0&&a.side===0&&!blocked){
 if(b.hp<=amount)decisive=a.split?'split':m;b.hp=mode===3?Math.max(1,b.hp-amount):Math.max(0,b.hp-amount)
 freeze=Math.max(freeze,precise?6:blocked?2:down?7:m==='kick'?5:3)
 shake=Math.max(shake,blocked?1.5:down?7:m==='kick'?5:3)
-sparks.push({x,y,t:0,type:blocked?'guard':down?'heavy':'hit',dir})}
+sparks.push({x,y,t:0,m,precise,type:blocked?'guard':down?'heavy':'hit',dir})}
 function simulate(){
 if(screenName==='remate'){
 if(++finalTick>=finLength()*2){if(mode===3){begin(true);return}goTo('resultado');announce('Gana '+shortName(actors[winIndex].who))}
@@ -260,6 +272,7 @@ if(!a.hp||!b.hp||!roundTime){
 winIndex=a.hp===b.hp?-1:a.hp>b.hp?0:1
 if(mode!==3&&winIndex>=0)score[winIndex]++
 roundOnly=mode!==3&&Math.max(...score)<2
+guardar20(true)
 finishReady=!roundOnly&&winIndex>=0&&!actors[1-winIndex].hp
 if(finishReady){
  const victim=actors[1-winIndex]

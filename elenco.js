@@ -1,8 +1,9 @@
 // Cada corte se registra en sus propias coordenadas de imagen. La altura se fija
 // por pose y escala uniforme. Los puntos de contacto se miden desde la suela.
 const tall9=[402,386,430,386,399,406,398,385,401,407,404,406,392,406,418,408,392,419,405,400]
-function clean9(){
+function clean9(solo){
  for(let [id,s] of Object.entries(atlas9)){
+  if(solo&&solo!==id)continue
   if(!s.matte&&!["A14","A3"].includes(id)|| !/^(?:[ABS]|jinete)/.test(id))continue
   let im=images[id],cv=createCanvas(im.width,im.height),ctx=cv.getContext('2d')
   ctx.drawImage(im,0,0);let pic=ctx.getImageData(0,0,im.width,im.height),b=pic.data

@@ -1,6 +1,6 @@
-# Fuentes de Letra muerta 0.18
+# Fuentes de Letra muerta 0.20
 
-Para reconstruir el HTML en la carpeta descomprimida, ejecutá `python3 preparar.py`. No requiere conexión ni bibliotecas de Python externas. Los recursos gráficos comprimidos están en arte.json, los recortes y los apoyos en atlas.json y elenco.json, los estados del visor en muestras.json. La carpeta tipografias contiene las fuentes integradas. El compilador genera Letra_muerta_v018.html.
+Para reconstruir el HTML en la carpeta descomprimida, ejecutá `python3 preparar.py`. No requiere conexión ni bibliotecas de Python externas. Los recursos gráficos comprimidos están en arte.json, los recortes y los apoyos en atlas.json y elenco.json, los estados del visor en muestras.json. La carpeta tipografias contiene las fuentes integradas. El compilador genera Letra_muerta_v020.html.
 
 Para repetir las pruebas instalá Node.js y @napi-rs/canvas, creá el directorio work y ejecutá `node prueba9.cjs`, `node pruebaJefe.cjs`, `node muestra.cjs` y `node test.cjs`. Para regenerar las secuencias del visor usá `node muestras.cjs` y recompilá el HTML. Los videos requieren FFmpeg. Ejecutá `sh video.sh remates Duelos_y_remates_v09.mp4` y después `sh video.sh elenco Elenco_v09.mp4`. Ambos usan los mismos archivos temporales.
 
@@ -67,3 +67,9 @@ Para regenerar la locución en un entorno Python 3.12, instalá NumPy, SciPy, on
 La patada horizontal y la picada comparten sus fases de impacto con la pose del visor. Los pivotes de la cadera, la rodilla y el talón están en `voladoras.js`. Las dos comparaciones usan la trayectoria actual y sincronizan el momento de extensión de la versión previa.
 
 Después de modificar los tiempos de ataque, la gravedad o el salto de un personaje, ejecutá `node muestras18.cjs` para volver a registrar los 40 saltos en `saltos18.json` antes de compilar. Ejecutá `node prueba18.cjs` para probar las dos direcciones, la guardia, el alcance, los choques en el aire y el aterrizaje. Para reconstruir el video, compilá el HTML y ejecutá `sh video18.sh demo Patadas_voladoras_v018.mp4` con FFmpeg y @napi-rs/canvas disponibles.
+
+## Versión 0.20
+
+- El HTML portátil se genera con `python3 preparar.py`. Para la web, reconstruí los recursos con `python3 recursos.py importar` si solo tenés arte.json y usá `python3 web.py`. Serví todo dist/ por HTTP, incluida la pista de voz voz.json.
+- `node prueba20.cjs` prueba las combinaciones rápidas, la guardia y la reanudación de Arcade. `node pruebaCarga20.cjs` comprueba que los recursos previstos para cada duelo incluyan las planchas utilizadas por los especiales, los remates y el visor.
+- Con el HTML compilado y @napi-rs/canvas instalado, ejecutá `node pruebaJefe.cjs` para comprobar el jefe final. Para recrear el video, creá la carpeta work y ejecutá `sh video20.sh demo Combate_y_Arcade_v020.mp4` con FFmpeg disponible.

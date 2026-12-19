@@ -22,7 +22,9 @@ function register9(i,j){
  if(j<0||a.lana&&a.bind)return
  const row=keys[i],back=d>0?0:1
  if((j===7&&held.has(row[back])||j===back&&held.has(row[7]))&&retroceso12(a))return
- if(j===7||a.ret12&&a.ret12<16)return
+ // La guardia explícita descarta golpes pendientes. No corta el ataque en curso.
+ if(j===7){a.queue=a.queue.filter(o=>o.key==='jump');return}
+ if(a.ret12&&a.ret12<16)return
  if(j===2){a.history9=[];queueInput(a,'jump');return}
  const k=[d>0?'<':'>',d>0?'>':'<','','v','P','K','E'][j]
  a.history9=(a.history9||[]).filter(m=>tick-m.t<=39)

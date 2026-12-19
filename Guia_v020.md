@@ -1,10 +1,26 @@
-# Escritores argentinos  ·  Edición 0.19
+# Escritores argentinos  ·  Edición 0.20
 
 *Letra muerta* es el título provisional.
 
 [Jugar en el navegador](https://mandingaprod.github.io/MortalKombat-escritores/) · Esperá a que aparezca la portada y pulsá **Q** para practicar.
 
-Para jugar sin conexión, descargá **Letra_muerta_v019.html** en la computadora y abrilo con Chrome o Firefox. Esperá a que aparezca la portada. El juego incluye los gráficos y el sonido y funciona sin conexión. Usá la vista de pantalla completa para jugar con teclado.
+Para jugar sin conexión, descargá **Letra_muerta_v020.html** en la computadora y abrilo con Chrome o Firefox. Esperá a que aparezca la portada. El juego incluye los gráficos y el sonido y funciona sin conexión. Usá la vista de pantalla completa para jugar con teclado.
+
+## Continuar en Arcade · 0.20
+
+Elegí **Arcade** en la portada. Si hay una partida, elegí **Continuar partida** con **Enter**, el botón **A** del mando o un clic. La ficha muestra el rival, el escenario, la dificultad y el marcador. Si cerraste con un asalto ganado por lado, entrás al desempate.
+
+El juego guarda al comienzo del duelo y al terminar cada asalto. Si cerrás a mitad de uno, se repite ese asalto con la vida completa. Cuando vencés al rival, queda guardado el siguiente. Una derrota te deja volver a intentar el duelo perdido desde 0–0. Si derrotás a Borges, termina la partida y se conserva su desbloqueo.
+
+Para salir, pulsá **Esc → Volver al inicio**. En **Nueva partida**, cambiá el nivel con **← →**. La nueva partida reemplaza la anterior cuando empieza el primer duelo.
+
+El guardado es local. Usá el mismo dispositivo, perfil de navegador y sitio. La versión de GitHub, la otra web y el HTML descargado no comparten partidas. Si el navegador bloquea el almacenamiento, solo podés continuar en la misma pestaña mientras siga abierta. Al borrar los datos del sitio se pierde el progreso.
+
+## Combate y carga · 0.20
+
+Probá **U, I, O** a corta distancia. Para cambiar de altura, hacé **S + U**, soltá **S**, pulsá **O** y terminá con **S + I**. Podés anticipar el tercer botón si conectan los dos primeros golpes. Con **P** descartás los golpes pendientes y levantás la guardia cuando termina el ataque en curso.
+
+La portada carga primero tres imágenes. El escenario y las animaciones se preparan al elegir el duelo. Si la conexión falla durante esa carga, pulsá **Enter** para reintentar o **Esc** para volver al inicio.
 
 ## Golpes y caídas · 0.19
 
@@ -23,7 +39,7 @@ Para entrar en combate, mantené la dirección hacia tu rival y saltá. Si quer�
 | Voladora | W y luego I | W y luego G | ↑ y luego K | ↑ y luego B |
 | Picada | W y luego S + I | W y luego S + G | ↑ y luego ↓ + K | ↑ y luego ↓ + B |
 
-La picada necesita margen de altura. En el video **Patadas_voladoras_v019.mp4** se ven ambas variantes a media velocidad y tres pruebas a velocidad de juego.
+La picada necesita margen de altura. En el video **Patadas_voladoras_v018.mp4** se ven ambas variantes a media velocidad y tres pruebas a velocidad de juego.
 
 ## Pizarnik · Pero hace tanta soledad…
 

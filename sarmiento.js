@@ -1,8 +1,8 @@
 // Duraciones en pasos de simulación de 1/60 s. Cada pose se dibuja entera, sin fundidos.
 // El origen vertical se mide en las suelas. Los pivotes horizontales se fijan por plancha.
-function cleanSheets8(){
+function cleanSheets8(solo){
  for(let [name,s] of Object.entries(atlas8)){
-  if(!s.matte)continue
+  if(!s.matte||solo&&solo!=="s8_"+name)continue
   const k='s8_'+name,im=images[k],cv=createCanvas(im.width,im.height),ctx=cv.getContext('2d')
   ctx.drawImage(im,0,0);const data=ctx.getImageData(0,0,im.width,im.height),p=data.data
   for(let i=0;i<p.length;i+=4)p[i+3]*=clamp((199-Math.min(p[i],p[i+1],p[i+2]))/58)

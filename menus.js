@@ -72,10 +72,10 @@ for(let [s,y,z] of [['LETRA',179,107],['MUERTA',264,116]]){
 for(let j=5;j>=1;j--)textAt(s,640,y+j,z,'#752825','center',true,2)
 textAt(s,640,y,z,grad(g.createLinearGradient(0,y-80,0,y),['#fff4d7','#f4d298','#d6974a']),'center',true,2)}
 ribbon(289,640,390)
-for(let i=0;i<options.length;i++)btn(640,333+i*52,396,options[i],cursor===i,()=>{cursor=i;enter()},44)
+for(let i=0;i<options.length;i++)btn(640,333+i*52,396,i===2&&partida20?"Arcade   ·   Continuar":options[i],cursor===i,()=>{cursor=i;enter()},44)
 let l=cursor===0||cursor===2
-textAt(l?'‹   Nivel   ·   '+levels[difficulty]+'   ›':cursor===1?'Dos personas en un teclado':cursor===3?'Sin reloj y con vida recargable':'Guía de movimientos',640,595,21,gold)
-if(l)for(let d of [-1,1])buttons.push([640+(d<0?-145:0),567,145,39,()=>{difficulty=(difficulty+3+d)%3}])
+textAt(cursor===2&&partida20?shortName(partida20.p1)+'   ·   Duelo '+(partida20.leg+1)+' de 5   ·   '+levels[partida20.difficulty]:l?'‹   Nivel   ·   '+levels[difficulty]+'   ›':cursor===1?'Dos personas en un teclado':cursor===3?'Sin reloj y con vida recargable':'Guía de movimientos',640,595,21,gold)
+if(l&&!(cursor===2&&partida20))for(let d of [-1,1])buttons.push([640+(d<0?-145:0),567,145,39,()=>{difficulty=(difficulty+3+d)%3}])
 textAt('Q    /    PRÁCTICA GUIADA     ·     SARMIENTO Y HERNÁNDEZ',640,626,16,blue,'center',false,1);buttons.push([353,608,574,29,start10])
 textAt(pads9.some(Boolean)?'MANDO CONECTADO     ·     CRUCETA   ELEGIR     ·     A   CONFIRMAR':padWarning||'FLECHAS   ELEGIR     ·     ENTER   CONFIRMAR',640,660,15,cream,'center',false,1)
 for(let [x,k,fn] of [[250,'V    /    MOVIMIENTOS',openLab],[516,'Z    /    ESPECIALES',list9],[770,'B    /    REMATES',indexToggle9],[1030,'G    /    ESCENARIOS',galleryOpen11]]){
@@ -139,7 +139,7 @@ screenName=name;if(name==='resultado')unlockBoss();if(name==='inicio'||name==='s
 function closeHelp(){goTo(lastScreen);cursor=saveCursor}
 function openHelp(){
 if(screenName==='controles'){closeHelp();return}
-if(screenName==='remate')return
+if(screenName==='remate'||screenName==='archivo')return
 saveCursor=screenName==='duelo'?0:cursor;lastScreen=screenName==='duelo'?'pausa':screenName;goTo('controles')}
 function newDuel(){score=[0,0];round=1;roundOnly=false;begin()}
 function startTour(){
@@ -149,24 +149,33 @@ tour=tour.slice(0,4).concat(6);newDuel()}
 function champion(){return mode===2&&!roundOnly&&winIndex===0&&leg===tour.length-1}
 function resultAction(){
 
+if(mode===2&&partida20&&winIndex===0&&!champion()){reanudar20();return}
 if(mode===2&&winIndex===0){if(champion()){pick=0;goTo('seleccion');cursor=p1;return}p2=tour[++leg]}
 newDuel()}
 function enter(){
 tone(434,.12)
 if(screenName==='inicio'){
 if(cursor===4){openHelp();return}
-mode=cursor;pick=0;drill=0;goTo('seleccion')}
+mode=cursor;pick=0;drill=0;goTo(mode===2&&partida20?'archivo':'seleccion')}
+else if(screenName==='archivo'){
+ if(cursor===0)reanudar20()
+ else if(cursor===1){pick=0;goTo('seleccion')}
+ else {goTo('inicio');cursor=2}
+}
 else if(screenName==='seleccion'){
 if(bossLock(cursor)||cursor>=20||pick&&mode===2&&cursor===p1){tone(97,.24);invalid=34;return}
-if(!pick){p1=cursor;pick=1;cursor=(p1+1)%20;if(bossLock(cursor))cursor++}
+if(!pick){p1=cursor;pick=1;
+ if(typeof web20!=='undefined'&&web20)cargarLote20(recursosActor20(p1),()=>{},2).catch(()=>{})
+ cursor=(p1+1)%20;if(bossLock(cursor))cursor++}
 else{p2=cursor;if(mode===2)startTour();else newDuel()}}
 else if(screenName==='pausa'||screenName==='resultado'){
 if(cursor===0){if(screenName==='pausa')goTo('duelo');else resultAction()}
-else if(cursor===1){pick=0;goTo('seleccion');cursor=p1}
+else if(cursor===1){pick=0;if(mode===2&&partida20){goTo('archivo');cursor=1}else{goTo('seleccion');cursor=p1}}
 else goTo('inicio')}
 else if(screenName==='controles')closeHelp()}
 function toggleSound(){sound=!sound;if(!sound&&announcer9)try{announcer9.stop()}catch{};el('sound').textContent=(sound?'Silenciar':'Activar sonido')+' [M]';tone(530)}
 function press(code){
+if(typeof carga20!=="undefined"&&carga20){entradaCarga20(code);return}
 if(screenName==='galeria'&&code!=='KeyM'&&code!=='KeyN'){galleryInput11(code);return}
 if(screenName==='inicio'&&code==='KeyG'){galleryOpen11();return}
 if(screenName==='duelo'&&mode===3&&lesson<0&&!finish9&&['PageUp','PageDown'].includes(code)){
@@ -182,7 +191,8 @@ if(screenName==='inicio'&&code==='KeyQ'){start10();return}
 if(screenName==='inicio'&&code==='KeyV'){openLab();return}
 if(code==='KeyM'){toggleSound();return}if(code==='KeyN'){toggleMusic();return}if(code==='KeyC'){openHelp();return}
 if(code==='Escape'){
-if(screenName==='duelo')goTo('pausa')
+if(screenName==='archivo'){goTo('inicio');cursor=2}
+else if(screenName==='duelo')goTo('pausa')
 else if(screenName==='pausa')goTo('duelo')
 else if(screenName==='controles')closeHelp()
 else if(screenName==='seleccion'&&pick){pick=0;cursor=p1}
@@ -215,7 +225,8 @@ if(screenName==='controles')return
 let d=['ArrowLeft','KeyA','ArrowUp','KeyW'].includes(code)?-1:['ArrowRight','KeyD','ArrowDown','KeyS'].includes(code)?1:0
 if(d===0)return
 let h=['ArrowLeft','ArrowRight','KeyA','KeyD'].includes(code)
-if(screenName==='seleccion'){cursor=h?cursor-cursor%5+(cursor%5+d+5)%5:(cursor+d*5+20)%20;invalid=0}
-else if(screenName==='inicio'&&h&&(cursor===0||cursor===2))difficulty=(difficulty+3+d)%3
+if(screenName==='archivo'&&h){if(cursor===1)difficulty=(difficulty+3+d)%3}
+else if(screenName==='seleccion'){cursor=h?cursor-cursor%5+(cursor%5+d+5)%5:(cursor+d*5+20)%20;invalid=0}
+else if(screenName==='inicio'&&h&&(cursor===0||cursor===2)){if(!cursor||!partida20)difficulty=(difficulty+3+d)%3}
 else {let n=screenName==='inicio'?5:3;cursor=(cursor+d+n)%n}
 tone(310,.075)}
