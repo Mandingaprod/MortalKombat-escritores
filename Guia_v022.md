@@ -1,10 +1,18 @@
-# Escritores argentinos  ·  Edición 0.21
+# Escritores argentinos  ·  Edición 0.22
 
 *Letra muerta* es el título provisional.
 
 [Jugar en el navegador](https://mandingaprod.github.io/MortalKombat-escritores/) · Esperá a que aparezca la portada y pulsá **Q** para practicar.
 
-Para jugar sin conexión, descargá **Letra_muerta_v021.html** en la computadora y abrilo con Chrome o Firefox. Esperá a que aparezca la portada. El juego incluye los gráficos y el sonido y funciona sin conexión. Usá la vista de pantalla completa para jugar con teclado.
+Para jugar sin conexión, descargá **Letra_muerta_v022.html** en la computadora y abrilo con Chrome o Firefox. Esperá a que aparezca la portada. El juego incluye los gráficos y el sonido y funciona sin conexión. Usá la vista de pantalla completa para jugar con teclado.
+
+## Del golpe a la guardia · 0.22
+
+Desde la portada pulsá **V**. Elegí **11 · Caída y recuperación** con las flechas horizontales. A la izquierda se ve la secuencia de la 0.21 y a la derecha, la de la 0.22. Fijate en el momento en que el personaje se apoya en una mano, recoge las piernas y vuelve a ponerse de pie. Para comparar los mismos cuadros con otro personaje usá **↑** o **↓**.
+
+Con **S** pasás a media velocidad y con otra pulsación, a un cuarto. Pulsá **Espacio** para pausar. La coma retrocede un cuadro y el punto avanza uno. Con **R** volvés al inicio de la secuencia.
+
+También podés comparar el directo (**01**), la patada frontal (**04**), el puño bajo (**05**), el barrido (**06**), la guardia (**07**), la combinación de puños (**08**) y las reacciones al golpe (**09 y 10**). Los ajustes usan las láminas existentes. Las ventanas para acertar, cubrirte y encadenar golpes se mantienen.
 
 ## Los cinco duelos de Arcade · 0.21
 
@@ -30,9 +38,7 @@ Probá **U, I, O** a corta distancia. Para cambiar de altura, hacé **S + U**, s
 
 La portada carga primero tres imágenes. El escenario y las animaciones se preparan al elegir el duelo. Si la conexión falla durante esa carga, pulsá **Enter** para reintentar o **Esc** para volver al inicio.
 
-## Golpes y caídas · 0.19
-
-En el visor (**V**), avanzá con **→** a los movimientos **09, 10 y 11**. La izquierda muestra la versión 0.18 y la derecha, la 0.19. Cambiá de personaje con **↑** o **↓** y usá **S** para ver la secuencia más despacio.
+## Reacciones al impacto
 
 El golpe alto lleva el torso hacia atrás. El golpe al cuerpo hace que el rival se pliegue sobre el abdomen. En un barrido pierde primero el apoyo de las piernas. El sonido y el polvo acompañan el contacto con el piso, incluso si el golpe lo alcanzó durante un salto. Se mantienen el daño y los tiempos de recuperación.
 
@@ -240,11 +246,13 @@ Conectalo y pulsá un botón con la ventana del juego activa. En la portada debe
 
 ## Visor de movimiento
 
-Desde la portada pulsá **V**. Arriba y abajo cambian de personaje. Izquierda y derecha recorren los movimientos. Las secuencias históricas comparan la versión 0.8 con la 0.9. Las dos patadas aéreas comparan la 0.17 con la 0.18. Usá **S** para alternar velocidad normal, media y un cuarto. La barra espaciadora pausa, la coma retrocede un cuadro, el punto avanza uno y **R** reinicia. También podés hacer clic en la línea de tiempo. El visor permite revisar a Borges sin desbloquearlo en Arcade.
+Desde la portada pulsá **V**. Arriba y abajo cambian de personaje. Izquierda y derecha recorren los movimientos. Las muestras de pasos y salto comparan la 0.8 con la 0.9. Las dos patadas aéreas comparan la 0.17 con la 0.18. Usá **S** para alternar velocidad normal, media y un cuarto. La barra espaciadora pausa, la coma retrocede un cuadro, el punto avanza uno y **R** reinicia. También podés hacer clic en la línea de tiempo. El visor permite revisar a Borges sin desbloquearlo en Arcade.
 
 Los 20 personajes tienen trece secuencias comunes, incluidas las dos patadas aéreas. Sarmiento conserva además la muestra de *Sombra terrible*. En esta edición se revisaron sus apoyos al caminar y al barrer. Los otros 19 suman poses de desplazamiento, puños, patada, guardia, salto, impacto y caída. Se renovaron las páginas de El libro de arena y las tapas de Sur. El locutor y la intervención de Cruz usan síntesis de voz con pronunciación aproximada. Las animaciones se dibujan con fotogramas discretos. La simulación avanza a 60 pasos por segundo.
 
 ## Video
+
+**Combate_v022.mp4** muestra a Sarmiento y Pizarnik en combate y compara las dos versiones en cámara lenta. La grabación usa las teclas del modo de dos jugadores.
 
 **Pizarnik_Pero_hace_tanta_soledad_v016.mp4** muestra los cuatro impactos a media velocidad, el ataque a velocidad normal y una defensa con guardia alta.
 

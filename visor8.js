@@ -59,6 +59,13 @@ function labDraw(record=false){
  const prev=[tick,p1,p2,sigils,missiles]
  tick=v.t;p1=0;p2=1;sigils=v.s||[];missiles=v.p||[]
  const a=item.vuelo?muestraAerea18(item,frame,lab.who):{...v.a,who:lab.who}
+ const comparacion=[0,3,4,5,6,7,8,9,10].includes(k)
+ if(comparacion){
+  // El visor se puede recorrer en ambas direcciones sin depender del cuadro previo.
+  a.flex22=0
+  for(let i=Math.max(0,frame-10);i<=frame;i++)a.flex22=flexion22(item.frames[i].a,a.flex22)
+  a.enlace22=a.age===1&&!!item.frames[frame-1]?.a.attack
+ }
  const reaccion=k>=8&&k<=10
  if(reaccion&&(a.down||a.stun)){
   recibir19(a,['jab','body','sweep'][k-8],-a.d)
@@ -85,11 +92,11 @@ function labDraw(record=false){
  g.drawImage(lab.back,0,0)
  rect(0,0,W,H,'#0b0d1b',.29)
  if(item.fx){apparition()}
- if(reaccion){drawActor(z?a:{...a,hit19:null});if(z&&a.hit19?.suelo!=null&&48-a.down-a.hit19.suelo<19)polvo19(a.x-57*a.d,48-a.down-a.hit19.suelo,.92)}else if(z)drawActor(a);else if(item.vuelo)anterior18(a);else if(!a.who)drawSarmiento(a,true);else drawLegacy(a)
+ if(comparacion){drawActor(z?a:{...a,previo22:true});if(z&&a.hit19?.suelo!=null&&48-a.down-a.hit19.suelo<19)polvo19(a.x-57*a.d,48-a.down-a.hit19.suelo,.92)}else if(z)drawActor(a);else if(item.vuelo)anterior18(a);else if(!a.who)drawSarmiento(a,true);else drawLegacy(a)
  if(item.fx)for(let p of missiles)inkWave(p)
  })
  rect(left,92,640,47,'#0c0d16',.8)
- textAt(reaccion?(z?'0.19    /    IMPACTO':'0.18    /    ANTERIOR'):item.vuelo?(z?'0.18    /    EN VUELO':'0.17    /    POSE ANTERIOR'):z?'0.9    /    NUEVA SECUENCIA':'0.8    /    ANTERIOR',x,123,19,col,'center',false,2)
+ textAt(comparacion?(z?'0.22    /    ACTUAL':'0.21    /    ANTERIOR'):item.vuelo?(z?'0.18    /    EN VUELO':'0.17    /    POSE ANTERIOR'):z?'0.9    /    NUEVA SECUENCIA':'0.8    /    ANTERIOR',x,123,19,col,'center',false,2)
  line([left+15,557,left+625,557],1,col,.37)
  }
  line([640,92,640,586],2,'#090a10')

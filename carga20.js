@@ -28,7 +28,11 @@ function recortar20(k,im){
   const cv=createCanvas(1536,1024),m=cv.getContext('2d')
   m.drawImage(im,0,0)
   const frame=m.getImageData(0,0,1536,1024),px=frame.data
+  // Estas planchas ya traen una máscara parcial. Conservar su silueta incluso
+  // cuando el fondo sea gris o el vestuario tenga zonas blancas.
+  const corte={caida5:105,caida8:226,golpe9:184,golpe16:207,paso13:216,paso12:217}[k]
   for(let i=3;i<px.length;i+=4){
+   if(corte){px[i]=255*clamp((px[i]-corte)/(251-corte));continue}
    const l=Math.min(px[i-3],px[i-2],px[i-1])
    if(k==='p')px[i]*=clamp((244-l)/38)
    else px[i]=k==='enciclopedia'?255*clamp((px[i-1]-202)/50):matte.includes(k)?px[i]*clamp((201-l)/54):255*clamp((255-l)/22)

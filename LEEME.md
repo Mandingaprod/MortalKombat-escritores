@@ -1,6 +1,6 @@
-# Fuentes de Letra muerta 0.21
+# Fuentes de Letra muerta 0.22
 
-Para reconstruir el HTML en la carpeta descomprimida, ejecutá `python3 preparar.py`. No requiere conexión ni bibliotecas de Python externas. Los recursos gráficos comprimidos están en arte.json, los recortes y los apoyos en atlas.json y elenco.json, los estados del visor en muestras.json. La carpeta tipografias contiene las fuentes integradas. El compilador genera Letra_muerta_v021.html.
+Para reconstruir el HTML en la carpeta descomprimida, ejecutá `python3 preparar.py`. No requiere conexión ni bibliotecas de Python externas. Los recursos gráficos comprimidos están en arte.json, los recortes y los apoyos en atlas.json y elenco.json, los estados del visor en muestras.json. La carpeta tipografias contiene las fuentes integradas. El compilador genera Letra_muerta_v022.html.
 
 Para repetir las pruebas instalá Node.js y @napi-rs/canvas, creá el directorio work y ejecutá `node prueba9.cjs`, `node pruebaJefe.cjs`, `node muestra.cjs` y `node test.cjs`. Para regenerar las secuencias del visor usá `node muestras.cjs` y recompilá el HTML. Los videos requieren FFmpeg. Ejecutá `sh video.sh remates Duelos_y_remates_v09.mp4` y después `sh video.sh elenco Elenco_v09.mp4`. Ambos usan los mismos archivos temporales.
 
@@ -81,3 +81,12 @@ La curva de Arcade y los consejos por rival están en `rival21.js`. El controlad
 - `node prueba21.cjs` comprueba una partida 0.20, los perfiles, la memoria de ataques y la convocatoria, interrupción y división de Borges.
 - `node medir21.cjs . 18 resultado.json` simula 5130 asaltos con semillas fijas. Para comparar otra versión, sustituí el punto por la carpeta de sus fuentes.
 - `balance_v021.json` conserva las dos mediciones. Son resultados de una simulación contra un controlador fijo. Hacen falta partidas con personas para evaluar la dificultad percibida.
+
+## Versión 0.22
+
+`continuidad22.js` dibuja una sola pose por personaje. El giro usa una escala uniforme. El apoyo vertical se interpola en una tabla de 17 ángulos por pose, medida una vez sobre la silueta sin fondo. El juego no necesita procesar la imagen en cada cuadro. Las variables de presentación `flex22` y `enlace22` se actualizan en la simulación y no se consultan para decidir impactos.
+
+- `node prueba22.cjs` comprueba la geometría en ambas direcciones, las caídas en los extremos y la invariancia de los personajes al dibujar.
+- `node medir21.cjs . 18 resultado.json` permite cotejar el balance con la sección v021 de `balance_v021.json`.
+- Para regenerar los apoyos después de cambiar las imágenes, compilá el HTML, ejecutá `node medirApoyos22.cjs` con @napi-rs/canvas y volvé a compilar. Se incluye la tabla ya calculada.
+- Para grabar la comparación, compilá el HTML, creá el directorio work y ejecutá `node video22.cjs` con @napi-rs/canvas y FFmpeg. El resultado es Combate_v022.mp4.

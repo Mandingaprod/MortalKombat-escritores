@@ -10,7 +10,7 @@ const attacks={
 }
 let missiles=[],sigils=[],ending=0,finishReady=false
 function fighter(who,side){
-return{who,side,run11:0,turn:0,trail:100,notice:0,parry:0,rest:0,air:0,x:side?949:331,d:side?-1:1,y:0,vy:0,vx:0,move:0,walk:0,land:0,hp:100,cd:0,
+return{who,side,flex22:0,enlace22:false,run11:0,turn:0,trail:100,notice:0,parry:0,rest:0,air:0,x:side?949:331,d:side?-1:1,y:0,vy:0,vx:0,move:0,walk:0,land:0,hp:100,cd:0,
 guard:'',stun:0,down:0,hurt:'',guardHit:0,attack:'',age:0,landed:false,queue:[],combo:0,total:0,show:0,bind:0,invulnerable:0,origin:0,delay:0,launch:0,low:0}}
 function begin(same=false){
 if(!same)escenaTick=0;clinch=null;completed=0;finish9=null;roundOnly=false
@@ -37,6 +37,7 @@ function startMove(a,m){
 a.inercia20=0;prepararEstilo(a,m);if(m==="jump"){a.air=a.move*5.6*perfiles[a.who][5];a.launch=4;a.guard='';return}
 if(m==='power'){a.cd=mode===3?75:270;a.origin=a.x}
 if(m==='jab'&&a.attack==='jab')m='cross'
+a.enlace22=!!a.attack&&a.landed
 specialAir12(a,m);a.evaded12=false;a.turn++;a.latest=m;a.parry=0
 a.attack=m;a.age=0;a.guard='';a.landed=false;a.move=0}
 function action(a,b,inpt){
@@ -104,6 +105,7 @@ if(!a.down&&!a.stun)a.hit19=null
 let inp=command(a,b)
 if(a.ret12)step12(a);else if(!a.bind&&!a.down&&!a.stun&&!a.guardHit&&!a.land)action(a,b,inp)
 if(a.release9)a.release9--
+a.flex22=flexion22(a,a.flex22||0)
 a.cover8=a.guard==="high"?(a.cover8||0)+1:0
 a.low=Math.min(5,Math.max(0,a.low+(a.guard==='low'?1:-1)))
 if((a.y||a.vy>0||a.launch)&&!a.down&&!a.stun){
