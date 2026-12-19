@@ -59,6 +59,12 @@ function labDraw(record=false){
  const prev=[tick,p1,p2,sigils,missiles]
  tick=v.t;p1=0;p2=1;sigils=v.s||[];missiles=v.p||[]
  const a=item.vuelo?muestraAerea18(item,frame,lab.who):{...v.a,who:lab.who}
+ const reaccion=k>=8&&k<=10
+ if(reaccion&&(a.down||a.stun)){
+  recibir19(a,['jab','body','sweep'][k-8],-a.d)
+  a.hit19.duracion=a.shock8
+  if(a.down&&!a.y&&!a.vy)a.hit19.suelo=48-item.frames.find(v=>v.a.down&&!v.a.y&&!v.a.vy).a.down
+ }
  rect(0,0,W,H,'#0d0e16')
  let q=String(k+1).padStart(2,'0')+'   /   '+count9()
  textAt('PERSONAJE    '+String(lab.who+1).padStart(2,'0')+'  /  20',90,33,16,gold,'left',false,2)
@@ -79,11 +85,11 @@ function labDraw(record=false){
  g.drawImage(lab.back,0,0)
  rect(0,0,W,H,'#0b0d1b',.29)
  if(item.fx){apparition()}
- if(z)drawActor(a);else if(item.vuelo)anterior18(a);else if(!a.who)drawSarmiento(a,true);else drawLegacy(a)
+ if(reaccion){drawActor(z?a:{...a,hit19:null});if(z&&a.hit19?.suelo!=null&&48-a.down-a.hit19.suelo<19)polvo19(a.x-57*a.d,48-a.down-a.hit19.suelo,.92)}else if(z)drawActor(a);else if(item.vuelo)anterior18(a);else if(!a.who)drawSarmiento(a,true);else drawLegacy(a)
  if(item.fx)for(let p of missiles)inkWave(p)
  })
  rect(left,92,640,47,'#0c0d16',.8)
- textAt(item.vuelo?(z?'0.18    /    EN VUELO':'0.17    /    POSE ANTERIOR'):z?'0.9    /    NUEVA SECUENCIA':'0.8    /    ANTERIOR',x,123,19,col,'center',false,2)
+ textAt(reaccion?(z?'0.19    /    IMPACTO':'0.18    /    ANTERIOR'):item.vuelo?(z?'0.18    /    EN VUELO':'0.17    /    POSE ANTERIOR'):z?'0.9    /    NUEVA SECUENCIA':'0.8    /    ANTERIOR',x,123,19,col,'center',false,2)
  line([left+15,557,left+625,557],1,col,.37)
  }
  line([640,92,640,586],2,'#090a10')

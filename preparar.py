@@ -1,9 +1,9 @@
 from pathlib import Path as P
 import base64
-parts=['dibujo','menus','sonido','musica','estilos','ritmo','voladoras','sueter','visitas','lluvia','cine','ambiente','cuerpo','taller','rocambole','combate','escena','especiales','biblioteca','ultimos','finales','remates','indice','mando','tecnicas','efectos9','versos','jefe','sarmiento','elenco','visor8','entrada']
+parts=['dibujo','menus','sonido','musica','estilos','ritmo','voladoras','impactos19','sueter','visitas','lluvia','cine','ambiente','cuerpo','taller','rocambole','combate','escena','especiales','biblioteca','ultimos','finales','remates','indice','mando','tecnicas','efectos9','versos','jefe','sarmiento','elenco','visor8','entrada']
 js='const voz9='+P('voz.json').read_text()+';\n'+'const atlas9='+P('elenco.json').read_text()+';\n'+'const saltos18='+P('saltos18.json').read_text()+';\nconst series8='+P('muestras.json').read_text()+',atlas8='+P('atlas.json').read_text()+';\n'+'const places='+P('escenarios.json').read_text()+',assets='+P('arte.json').read_text()+';\n'+'\n'.join(P(k+'.js').read_text() for k in parts)
 s=P('base.html').read_text()
 for f,name in [('serif','Edicion'),('palo','Cartel')]:
  enc=base64.b64encode(P('tipografias/'+f+'.ttf').read_bytes()).decode()
  s=s.replace('<style>','<style>\n@font-face{font-family:'+name+';font-weight:700;src:url(data:font/ttf;base64,'+enc+') format("truetype")}\n')
-P('Letra_muerta_v018.html').write_text(s.replace('/*JUEGO*/',js))
+P('Letra_muerta_v019.html').write_text(s.replace('/*JUEGO*/',js))

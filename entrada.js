@@ -23,6 +23,7 @@ async function readArt(){
 while(files.length){
 let [k,url]=files.shift(),im=images[k]=new Image()
 if('naturalWidth' in im&&'addEventListener' in im){
+if(!url.startsWith('data:'))im.crossOrigin='anonymous'
 await new Promise((ok,fail)=>{im.onload=()=>{im.onload=im.onerror=null;ok()};im.onerror=()=>fail(Error('No se pudo leer '+k));im.src=url})
 }else{im.src=url;await im.decode()}
 if(++done%8===0)el('load').textContent='Preparando la biblioteca… '+Math.floor(done*100/(done+files.length))+' %'
@@ -52,4 +53,4 @@ if(screenName==='estudio'&&x>=60&&x<=1220&&y>=626&&y<=654){lab.playing=false;lab
 c.onmousemove=e=>{let r=c.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;c.style.cursor=buttons.some(([a,b,w,h])=>x>=a&&x<a+w&&y>=b&&y<b+h)?'pointer':'default'}
 el('music').onclick=()=>{unlock();toggleMusic();c.focus()};el('help').onclick=()=>{unlock();if(screenName==='tecnicas'){list9();return}if(screenName==='indice'){indexToggle9();return}if(screenName==='estudio')labKey('Escape');openHelp();c.focus()};el('sound').onclick=()=>{unlock();toggleSound();c.focus()};el('sound').textContent='Silenciar [M]'
 el('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else c.requestFullscreen?.();c.focus()}}
-init().catch(err=>{console.error(err.name,err.message,err.stack);el('load').textContent='Abrí la descarga completa en Chrome o Firefox para jugar.'})
+init().catch(err=>{console.error(err.name,err.message,err.stack);el('load').textContent='No se pudo cargar el juego. Recargá la página para reintentar.'})

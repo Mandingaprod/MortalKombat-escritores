@@ -1,8 +1,16 @@
-# Escritores argentinos  ·  Edición 0.18
+# Escritores argentinos  ·  Edición 0.19
 
 *Letra muerta* es el título provisional.
 
-Descargá **Letra_muerta_v018.html** en la computadora y abrilo con Chrome o Firefox. Esperá a que aparezca la portada. El juego incluye los gráficos y el sonido y funciona sin conexión. Usá la vista de pantalla completa para jugar con teclado.
+[Jugar en el navegador](https://rawcdn.githack.com/Mandingaprod/MortalKombat-escritores/a58031ece97612617a17785f2e7e5094e1ba96c1/index.html) · Si GitHack muestra un aviso, elegí **Open the page**. Esperá a que aparezca la portada y pulsá **Q** para practicar.
+
+Para jugar sin conexión, descargá **Letra_muerta_v019.html** en la computadora y abrilo con Chrome o Firefox. Esperá a que aparezca la portada. El juego incluye los gráficos y el sonido y funciona sin conexión. Usá la vista de pantalla completa para jugar con teclado.
+
+## Golpes y caídas · 0.19
+
+En el visor (**V**), avanzá con **→** a los movimientos **09, 10 y 11**. La izquierda muestra la versión 0.18 y la derecha, la 0.19. Cambiá de personaje con **↑** o **↓** y usá **S** para ver la secuencia más despacio.
+
+El golpe alto lleva el torso hacia atrás. El golpe al cuerpo hace que el rival se pliegue sobre el abdomen. En un barrido pierde primero el apoyo de las piernas. El sonido y el polvo acompañan el contacto con el piso, incluso si el golpe lo alcanzó durante un salto. Se mantienen el daño y los tiempos de recuperación.
 
 ## Patadas voladoras · 0.18
 
@@ -15,7 +23,7 @@ Para entrar en combate, mantené la dirección hacia tu rival y saltá. Si quer�
 | Voladora | W y luego I | W y luego G | ↑ y luego K | ↑ y luego B |
 | Picada | W y luego S + I | W y luego S + G | ↑ y luego ↓ + K | ↑ y luego ↓ + B |
 
-La picada necesita margen de altura. En el video **Patadas_voladoras_v018.mp4** se ven ambas variantes a media velocidad y tres pruebas a velocidad de juego.
+La picada necesita margen de altura. En el video **Patadas_voladoras_v019.mp4** se ven ambas variantes a media velocidad y tres pruebas a velocidad de juego.
 
 ## Pizarnik · Pero hace tanta soledad…
 
