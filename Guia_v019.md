@@ -2,7 +2,7 @@
 
 *Letra muerta* es el título provisional.
 
-[Jugar en el navegador](https://rawcdn.githack.com/Mandingaprod/MortalKombat-escritores/a58031ece97612617a17785f2e7e5094e1ba96c1/index.html) · Si GitHack muestra un aviso, elegí **Open the page**. Esperá a que aparezca la portada y pulsá **Q** para practicar.
+[Jugar en el navegador](https://mandingaprod.github.io/MortalKombat-escritores/) · Esperá a que aparezca la portada y pulsá **Q** para practicar.
 
 Para jugar sin conexión, descargá **Letra_muerta_v019.html** en la computadora y abrilo con Chrome o Firefox. Esperá a que aparezca la portada. El juego incluye los gráficos y el sonido y funciona sin conexión. Usá la vista de pantalla completa para jugar con teclado.
 
