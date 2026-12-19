@@ -1,0 +1,83 @@
+// El visor usa estados del mismo motor registrados con entradas de teclado.
+let lab={who:0,k:0,frame:0,rate:1,playing:true,back:null,source:null,phase:0}
+function openLab(){
+  if(screenName!=='inicio')return
+  lab.back=decor(places[13]);lab.source=cursor;goTo('estudio')
+  changeClip(0);lab.playing=true;lab.rate=1
+}
+function count9(){return lab.who?11:12}
+function changeClip(n){
+ lab.k=(n+count9())%count9()
+ lab.phase=0;lab.frame=0
+}
+function labKey(code){
+ let e=series8[lab.k],n=e.frames.length
+ if(code==='Escape'||code==='KeyV'){goTo('inicio');cursor=lab.source;lab.back=null;return}
+ if(code==='Space'||code==='Enter')lab.playing=!lab.playing
+ if(code==='KeyR'){lab.frame=lab.phase=0;lab.playing=true}
+ if(code==='KeyS')lab.rate=lab.rate===1?.5:lab.rate===.5?.25:1
+ if(['ArrowUp','ArrowDown'].includes(code)){lab.who=(20+lab.who+(code==='ArrowUp'?-1:1))%20;if(lab.k>=count9())changeClip(0)}
+ if(['ArrowLeft','ArrowRight'].includes(code)){changeClip(lab.k+(code==='ArrowLeft'?-1:1));lab.playing=true}
+ if(['Period','Comma'].includes(code)){
+ lab.playing=false;lab.frame=(lab.frame+n+(code==='Comma'?-1:1))%n;lab.phase=0}
+}
+function labTick(){
+ if(!lab.playing)return
+ if((lab.phase+=lab.rate)>=1){lab.phase--;lab.frame=(lab.frame+1)%series8[lab.k].frames.length}
+}
+function labDraw(record=false){
+ const {k,frame,rate,playing}=lab,item=series8[k],v=item.frames[frame],n=item.frames.length
+ const prev=[tick,p1,p2,sigils,missiles]
+ tick=v.t;p1=0;p2=1;sigils=v.s||[];missiles=v.p||[]
+ const a={...v.a,who:lab.who}
+ rect(0,0,W,H,'#0d0e16')
+ let q=String(k+1).padStart(2,'0')+'   /   '+count9()
+ textAt('PERSONAJE    '+String(lab.who+1).padStart(2,'0')+'  /  20',90,33,16,gold,'left',false,2)
+ for(let [y,code,dir] of [[28,'ArrowUp',1],[65,'ArrowDown',-1]]){
+  rect(24,y-16,48,32,'#292735');line([40,y+dir*4,48,y-dir*4,56,y+dir*4],2,gold)
+  buttons.push([24,y-16,48,32,()=>labKey(code)])
+ }
+ textAt(roster[a.who].slice(0,2).join(' ').trim().toUpperCase(),90,68,21,cream,'left',true,0,273)
+ textAt(item.name,640,58,42,cream,'center',true,0,560)
+ textAt('MOVIMIENTO   '+q,1241,39,17,gold,'right',false,2)
+ textAt((playing?'':'PAUSA     ·     ')+({'1':'VELOCIDAD NORMAL','0.5':'MEDIA VELOCIDAD','0.25':'UN CUARTO DE VELOCIDAD'}[String(rate)]),1241,67,15,blue,'right',false,1)
+ for(let z=0;z<2;z++){
+ let left=z*640,x=left+320,col=z?gold:blue
+ clip(left,92,640,494,()=>{
+ g.translate(x,557)
+ let size=item.fx?.78:k===2?.704:Math.min(.974,396/tall9[a.who],item.size||.97)
+ g.scale(size,size);g.translate(-item.center,-641)
+ g.drawImage(lab.back,0,0)
+ rect(0,0,W,H,'#0b0d1b',.29)
+ if(item.fx){apparition()}
+ if(z)drawActor(a);else if(!a.who)drawSarmiento(a,true);else drawLegacy(a)
+ if(item.fx)for(let p of missiles)inkWave(p)
+ })
+ rect(left,92,640,47,'#0c0d16',.8)
+ textAt(z?'0.9    /    NUEVA SECUENCIA':'0.8    /    ANTERIOR',x,123,19,col,'center',false,2)
+ line([left+15,557,left+625,557],1,col,.37)
+ }
+ line([640,92,640,586],2,'#090a10')
+ for(let y of [91,586])line([0,y,W,y],1,gold,.75)
+ textAt(k===9?'El cuerpo se repliega para proteger el abdomen.':k===5?'El peso pasa a la pierna de apoyo antes de extender la otra a ras del piso.':item.caption,640,618,21,cream,'center',false,.4,1060)
+ let xx=64+1152*frame/Math.max(1,n-1)
+ rect(64,637,1152,3,'#49434a');rect(64,637,xx-64,3,gold);diamond(xx,638,6,gold)
+ if(!record)buttons.push([60,626,1162,28,()=>{}])
+ if(record){
+   textAt('LETRA MUERTA      /      ESTUDIO DE MOVIMIENTO',48,686,17,gold,'left',false,2)
+   textAt(item.keys,1232,686,19,cream,'right',false,1)
+ }else{
+ const action=(x,w,s,code)=>{rect(x-w/2,660,w,39,'#272531');border(x-w/2,660,w,39,'#71634e',1)
+ textAt(s,x,686,17,cream,'center',false,.7);buttons.push([x-w/2,660,w,39,()=>labKey(code)])}
+ action(94,142,'‹   ANTERIOR','ArrowLeft')
+ action(250,148,'SIGUIENTE   ›','ArrowRight')
+ action(424,178,playing?'ESPACIO   PAUSA':'ESPACIO   SEGUIR','Space')
+ action(605,160,'S   VELOCIDAD','KeyS')
+ action(750,112,',    −1','Comma')
+ textAt((frame+1)+' / '+n,882,686,19,gold)
+ action(1013,112,'.    +1','Period')
+ action(1172,169,'ESC   VOLVER','Escape')
+ }
+ ;[tick,p1,p2,sigils,missiles]=prev
+}
+

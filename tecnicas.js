@@ -1,0 +1,91 @@
+// Las direcciones se leen al pulsar, según la orientación del personaje.
+const sequences9=[
+ ['v>>P','<v>E'],['<v>E','v<>K'],['>v<K','v<>P'],['v>>K','<vvP'],['>>vP'],['<>>E','<v<P'],
+ ['v><P','<v>>E','<<vP','>>vK'],['vv>P'],['<v>P','>v<K','v>>E'],['><>K','<vvE'],
+ ['vv<E'],['v<>P','vv>K'],['>>vE','v<<K'],['<v>K'],['><<P','<>>K'],['v><E'],
+ ['vv<K'],['>v<P','<<>E'],['<v<E','vv>K'],['<>>P','vv>E']
+]
+function moveNames9(i){
+ let v=[roster[i][2]]
+ if(secondMoves[i])v.push(secondMoves[i])
+ if(i===8)v.push('Flecha de Sur')
+ if(i===6)v.push('Convocar a Bioy','Convocar a Silvina')
+ return v
+}
+function txt9(s,dir=1,device=0){
+ let a=[['D','A','S','U','I','O'],['D','A','S','F','G','H'],['Der','Izq','Ab','J','K','L'],['Der','Izq','Ab','A','B','X']][device]
+ if(dir<0)[a[0],a[1]]=[a[1],a[0]]
+ return [...s].map(k=>a['><vPKE'.indexOf(k)]).join('  ')
+}
+function register9(i,j){
+ const a=actors[i],d=a.d
+ if(j<0||a.lana&&a.bind)return
+ const row=keys[i],back=d>0?0:1
+ if((j===7&&held.has(row[back])||j===back&&held.has(row[7]))&&retroceso12(a))return
+ if(j===7||a.ret12&&a.ret12<16)return
+ if(j===2){a.history9=[];queueInput(a,'jump');return}
+ const k=[d>0?'<':'>',d>0?'>':'<','','v','P','K','E'][j]
+ a.history9=(a.history9||[]).filter(m=>tick-m.t<=39)
+ if(a.history9.length&&tick-a.history9[a.history9.length-1].t>16)a.history9=[]
+ a.history9.push({k,t:tick})
+ const seq=a.history9.map(m=>m.k).join('')
+ a.read9=seq.slice(-6);a.readTick=tick
+ if(j<4)return
+ a.history9=[]
+ const n=sequences9[a.who].findIndex(s=>seq.endsWith(s))
+ if(n>=0&&!a.y){
+  const friend=a.who===6&&n>=2
+  a.match9=(friend?a.friendCD:a.cd)?'En recarga':moveNames9(a.who)[n]
+  if(friend)ally(a,n===2?10:7)
+  else queueInput(a,'power',n===1,n===2)
+  return
+ }
+ a.match9=''
+ const low=held.has(keys[i][3])
+ if(low&&a.y>43&&(j===4||j===5)){queueInput(a,j===4?'jab':'kick',true);return}
+queueInput(a,j===4?low?'body':'jab':j===5?low?'sweep':'kick':'cross')
+}
+let book9={actor:0,d:1,screen:'inicio',cursor:0}
+function list9(){
+ if(screenName==='tecnicas'){goTo(book9.screen);cursor=book9.cursor;return}
+ if(!['inicio','seleccion','duelo','pausa','controles'].includes(screenName))return
+ const live=['duelo','pausa'].includes(screenName)
+ book9={actor:live?p1:screenName==='seleccion'?cursor:0,d:live?actors[0].d:1,screen:screenName==='duelo'?'pausa':screenName,cursor:screenName==='duelo'?0:cursor}
+ goTo('tecnicas')
+}
+function browse9(code){
+ if(['KeyZ','Enter','Escape','KeyC'].includes(code))list9()
+ if(code==='Space')book9.d*=-1
+ if(code.startsWith('Arrow'))book9.actor=(20+book9.actor+(['ArrowLeft','ArrowUp'].includes(code)?-1:1))%20
+}
+function techDraw9(){
+ title(true)
+ let {actor:i,d}=book9
+ textAt(roster[i].slice(0,2).join(' ').trim(),640,142,44,cream,'center',true)
+ textAt('ESPECIALES     /     '+String(i+1).padStart(2,'0')+' DE 20      ·      J1 A LA '+(d===1?'IZQUIERDA':'DERECHA'),640,182,17,gold,'center',false,2)
+ for(let [n,title] of ['Movimiento','Solo','J1 local','J2 local','Mando J1'].entries())textAt(title,[92,491,671,872,1082][n],238,20,blue,n?'center':'left')
+ let names=moveNames9(i)
+ if(i===6)names[0]='El otro / Libros en la división'
+ for(let [j,s] of sequences9[i].entries()){
+  let y=284+j*52
+  rect(77,y-30,1126,48,j%2?'#161824':'#25242a')
+  textAt(names[j],93,y,21,cream,'left',false,0,303)
+  for(let dev=0;dev<4;dev++)textAt(txt9(s,dev===2?-d:d,dev),[491,671,872,1082][dev],y,20,gold,'center',false,.5,199)
+ }
+ textAt('Marcá las direcciones y cerrá con el golpe. Soltá cada tecla antes de repetirla.',640,521,21,cream)
+ textAt('Espacio invierte los lados. Ab indica abajo. El mando de J2 usa sus propias direcciones y A, B o X.',640,558,17,blue)
+ btn(250,630,264,'‹   Anterior',false,()=>browse9('ArrowLeft'))
+ btn(640,630,310,'Siguiente   ›',false,()=>browse9('ArrowRight'))
+ btn(1020,630,266,'Volver   ·   Esc',true,list9)
+ frameEdge()
+}
+function drill9(){
+ if(lesson>=0){guide10();return}
+ const a=actors[0],dev=using9[0]?3:0,v=moveNames9(a.who)
+ if(a.split)v[0]='Libros'
+ const list=v.map((name,i)=>name+'   '+txt9(sequences9[a.who][i],a.d,dev))
+ rect(0,129,W,72,'#090911',.86)
+ textAt(list.join('      /      '),640,155,18,gold,'center',false,.1,1210)
+ let recent=a.read9&&tick-a.readTick<105
+ textAt(recent?txt9(a.read9,a.d,dev)+'      '+(a.match9||''):'Z    /    Especiales de todos los personajes',640,186,19,recent?blue:cream)
+}
