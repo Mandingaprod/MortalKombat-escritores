@@ -1,6 +1,0 @@
-const fs=require('fs'),vm=require('vm')
-const src=['menus','tecnicas','remates','finales','versos','jefe'].map(k=>fs.readFileSync(k+'.js','utf8'))
-let names=[...src[3].split('const finishes=[')[1].split('let finType')[0].matchAll(/\['([^']+)'\s*,\s*'/g)].map(m=>m[1])
-const data=vm.runInNewContext(src.slice(0,3).join('\n')+'\nroster.map((r,i)=>({name:r.slice(0,2).join(" ").trim(),id:r[4],moves:sequences9[i].map((s,j)=>[moveNames9(i)[j],...[0,1,2,3].map(m=>txt9(s,m===2?-1:1,m))]),ends:finales9[i].map(([n,s,d])=>[names[n],["Libre","Cerca","Media"][d],...[0,1,2,3].map(m=>txt9(s,m===2?-1:1,m))])}))',{names})
-fs.writeFileSync('work/lista.json',JSON.stringify(data))
-console.log(data.length,names.length,data[6].ends)
