@@ -25,7 +25,7 @@ function padCode9(btn,side){
  }
  let move=({12:'ArrowUp',13:'ArrowDown',14:'ArrowLeft',15:'ArrowRight'})[btn]
  if(move)return move
- if(screenName==='galeria')return ({0:'Enter',1:'Escape',2:'Space',9:'Escape'})[btn]
+ if(screenName==='galeria')return ({0:'Enter',1:'Escape',2:'Space',3:'KeyI',9:'Escape'})[btn]
  if(screenName==='estudio')return ({0:'Space',1:'Escape',2:'KeyS',3:'KeyR',4:'Comma',5:'Period',9:'Escape'})[btn]
  if(screenName==='tecnicas')return ({0:'Enter',1:'Escape',2:'Space',4:'Escape',9:'Escape'})[btn]
  if(btn===4)return 'KeyZ'

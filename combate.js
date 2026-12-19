@@ -13,6 +13,7 @@ function fighter(who,side){
 return{who,side,flex22:0,enlace22:false,run11:0,turn:0,trail:100,notice:0,parry:0,rest:0,air:0,x:side?949:331,d:side?-1:1,y:0,vy:0,vx:0,move:0,walk:0,land:0,hp:100,cd:0,
 guard:'',stun:0,down:0,hurt:'',guardHit:0,attack:'',age:0,landed:false,queue:[],combo:0,total:0,show:0,bind:0,invulnerable:0,origin:0,delay:0,launch:0,low:0}}
 function begin(same=false){
+ondas23=[]
 if(!same)escenaTick=0;clinch=null;completed=0;finish9=null;roundOnly=false
 extras=[];recordings=[[],[]];gates=[];foams=[];ties=[];
 goTo('duelo');actors=[fighter(p1,0),fighter(p2,1)]
@@ -116,6 +117,7 @@ if((a.y||a.vy>0||a.launch)&&!a.down&&!a.stun){
 a.y+=a.vy;a.vy-=.665
 if(a.y<=0){if(a.vy<-3&&!a.down){a.land=perfiles[a.who][6];a.brake12=a.land+4;
  aterrizar18(a)
+ pulso23(a.x,.65)
  effect('step',a.who,.65)}a.y=0;a.vy=0}
 if(a.hit19)suelo19(a);else if(a.down===32){effect('drop',a.who);shake=Math.max(shake,4);sparks.push({x:a.x,y:633,t:0,type:'dust'})}
 a.x+=a.vx;a.vx*=a.down?.89:.73;a.x=Math.max(126,Math.min(1154,a.x))}
@@ -229,7 +231,7 @@ goTo('resultado');announce(winIndex<0?'Empate':'Gana '+shortName(actors[winIndex
 return}
 if(mode!==3&&!actors.some(a=>a.who===14&&!a.alt&&a.attack==="power"&&a.age>=5&&a.age<28))roundTime--
 else if(mode===3)for(let a of actors)if(a.hp<100&&!a.stun&&!a.down&&!a.bind&&tick%4===0)a.hp=Math.min(100,a.hp+2)
-update(a,b);update(b,a);separate(a,b);savePoses()
+const xA23=a.x,xB23=b.x;update(a,b);update(b,a);separate(a,b);avance23(a,xA23);avance23(b,xB23);savePoses()
 let impacts=[];bossTick(a,b,impacts);bossTick(b,a,impacts)
 for(let o of actors){
 let m=o.attack,t=actors[1-o.side]

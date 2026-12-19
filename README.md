@@ -2,13 +2,21 @@
 
 ## [▶ Jugar en el navegador](https://mandingaprod.github.io/MortalKombat-escritores/)
 
-**Versión 0.22** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
+**Versión 0.23** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
 
-Juego de combate en español para teclado o mando. El título es provisional. La versión 0.22 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Los modos de dos jugadores comparten una computadora.
+Juego de combate en español para teclado o mando. El título es provisional. La versión 0.23 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Los modos de dos jugadores comparten una computadora.
 
 ## Cómo jugar
 
 En la portada pulsá **Q** para entrenar o **V** para ver los movimientos. Usá **A** y **D** para desplazarte, **W** para saltar, **S** para agacharte y **U**, **I** y **O** para atacar. Para la voladora pulsá **I** en el aire. Para bajar en picada, usá **S + I** cerca del punto más alto del salto.
+
+## Movimiento y escenarios · 0.23
+
+Desde la portada pulsá **V**. Elegí **02 · Paso y retroceso** o **03 · Salto**. Con las flechas verticales alternás entre los personajes. Para Sarmiento y Pizarnik, el panel izquierdo reproduce la 0.22 y el derecho muestra la 0.23. Pulsá **S** para bajar la velocidad o **Espacio** para pausar. La coma y el punto permiten revisar el apoyo de cada pie cuadro por cuadro.
+
+En esta prueba, los dos personajes flexionan las piernas al tomar impulso y amortiguan la caída al tocar el piso. Durante la marcha, una pierna sostiene el peso mientras la otra se adelanta. El resto del elenco conserva sus pasos y saltos anteriores.
+
+Con **G** abrís la galería de los 20 escenarios. Elegí uno con las flechas y pulsá **I** para simular un impacto. **Enter** oculta los títulos. Probá el cuarto inundado, la biblioteca y el jardín de San Isidro. En combate, el fondo sigue a los jugadores, los golpes iluminan la escena y la intensidad de la reacción del suelo depende de cómo caen. Se conservan el daño, las distancias y los tiempos de recuperación.
 
 ## Del golpe a la guardia · 0.22
 
@@ -50,7 +58,7 @@ node prueba19.cjs
 
 El sitio estático se genera en `dist/`. Se sirve por HTTP con esa carpeta como raíz. La rama `gh-pages` contiene la distribución pública. La compilación web no requiere claves ni consultas a Drive.
 
-Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v022.html`. Consultá `Guia_v022.md` para los controles y `LEEME.md` para los guiones de prueba y video.
+Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v023.html`. Consultá `Guia_v023.md` para los controles y `LEEME.md` para los guiones de prueba y video.
 
 ## Cómo actualizar
 

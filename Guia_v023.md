@@ -1,10 +1,18 @@
-# Escritores argentinos  ·  Edición 0.22
+# Escritores argentinos  ·  Edición 0.23
 
 *Letra muerta* es el título provisional.
 
 [Jugar en el navegador](https://mandingaprod.github.io/MortalKombat-escritores/) · Esperá a que aparezca la portada y pulsá **Q** para practicar.
 
-Para jugar sin conexión, descargá **Letra_muerta_v022.html** en la computadora y abrilo con Chrome o Firefox. Esperá a que aparezca la portada. El juego incluye los gráficos y el sonido y funciona sin conexión. Usá la vista de pantalla completa para jugar con teclado.
+Para jugar sin conexión, descargá **Letra_muerta_v023.html** en la computadora y abrilo con Chrome o Firefox. Esperá a que aparezca la portada. El juego incluye los gráficos y el sonido y funciona sin conexión. Usá la vista de pantalla completa para jugar con teclado.
+
+## Movimiento y escenarios · 0.23
+
+Desde la portada pulsá **V**. Elegí **02 · Paso y retroceso** o **03 · Salto**. Con las flechas verticales alternás entre los personajes. Para Sarmiento y Pizarnik, el panel izquierdo reproduce la 0.22 y el derecho muestra la 0.23. Pulsá **S** para bajar la velocidad o **Espacio** para pausar. La coma y el punto permiten revisar el apoyo de cada pie cuadro por cuadro.
+
+En esta prueba, los dos personajes flexionan las piernas al tomar impulso y amortiguan la caída al tocar el piso. Durante la marcha, una pierna sostiene el peso mientras la otra se adelanta. El resto del elenco conserva sus pasos y saltos anteriores.
+
+Con **G** abrís la galería de los 20 escenarios. Elegí uno con las flechas y pulsá **I** para simular un impacto. **Enter** oculta los títulos. Probá el cuarto inundado, la biblioteca y el jardín de San Isidro. En combate, el fondo sigue a los jugadores, los golpes iluminan la escena y la intensidad de la reacción del suelo depende de cómo caen. Se conservan el daño, las distancias y los tiempos de recuperación.
 
 ## Del golpe a la guardia · 0.22
 
@@ -130,7 +138,7 @@ La computadora cambia el momento de la defensa, la frecuencia de las esquivas y 
 
 En la selección, cada ficha muestra la ventaja del personaje y tres barras comparativas de avance, retroceso y altura de salto. Todos empiezan con 100 de vida. Las ventajas se aplican automáticamente. Pulsá **Z** para consultar los especiales. Los porcentajes de Estilos en la planilla toman como referencia el movimiento de la versión 0.10.
 
-Con **G** en la portada abrís la galería. Usá las flechas para recorrer los escenarios, **Espacio** para pausar la acción y **Enter** para ocultar o recuperar los títulos. Con **Esc** volvés. En un mando estándar, X abre la galería y pausa la imagen dentro de ella. A alterna los títulos y B vuelve a la portada.
+Con **G** en la portada abrís la galería. Usá las flechas para recorrer los escenarios, **Espacio** para pausar la acción y **Enter** para ocultar o recuperar los títulos. Con **Esc** volvés. En un mando estándar, X abre la galería y pausa la imagen dentro de ella. A alterna los títulos, Y simula un impacto y B vuelve a la portada.
 
 En Práctica libre, **Re Pág** y **Av Pág** cambian el escenario sin reiniciar a los luchadores. En los combates, la elección sigue siendo al azar y el escenario se mantiene al pasar de asalto. Los efectos son visuales y sonoros. No modifican el daño ni las distancias.
 
@@ -246,11 +254,13 @@ Conectalo y pulsá un botón con la ventana del juego activa. En la portada debe
 
 ## Visor de movimiento
 
-Desde la portada pulsá **V**. Arriba y abajo cambian de personaje. Izquierda y derecha recorren los movimientos. Las muestras de pasos y salto comparan la 0.8 con la 0.9. Las dos patadas aéreas comparan la 0.17 con la 0.18. Usá **S** para alternar velocidad normal, media y un cuarto. La barra espaciadora pausa, la coma retrocede un cuadro, el punto avanza uno y **R** reinicia. También podés hacer clic en la línea de tiempo. El visor permite revisar a Borges sin desbloquearlo en Arcade.
+Desde la portada pulsá **V**. Arriba y abajo cambian de personaje. Izquierda y derecha recorren los movimientos. En paso y salto, Sarmiento y Pizarnik comparan la 0.22 con la 0.23. Los otros 18 conservan la comparación de la 0.8 con la 0.9. Las dos patadas aéreas comparan la 0.17 con la 0.18. Usá **S** para alternar velocidad normal, media y un cuarto. La barra espaciadora pausa, la coma retrocede un cuadro, el punto avanza uno y **R** reinicia. También podés hacer clic en la línea de tiempo. El visor permite revisar a Borges sin desbloquearlo en Arcade.
 
 Los 20 personajes tienen trece secuencias comunes, incluidas las dos patadas aéreas. Sarmiento conserva además la muestra de *Sombra terrible*. En esta edición se revisaron sus apoyos al caminar y al barrer. Los otros 19 suman poses de desplazamiento, puños, patada, guardia, salto, impacto y caída. Se renovaron las páginas de El libro de arena y las tapas de Sur. El locutor y la intervención de Cruz usan síntesis de voz con pronunciación aproximada. Las animaciones se dibujan con fotogramas discretos. La simulación avanza a 60 pasos por segundo.
 
 ## Video
+
+**Combate_v023.mp4** dura 28,5 segundos. Incluye cuatro duelos breves y las comparaciones de marcha a media velocidad y salto a un cuarto de velocidad.
 
 **Combate_v022.mp4** muestra a Sarmiento y Pizarnik en combate y compara las dos versiones en cámara lenta. La grabación usa las teclas del modo de dos jugadores.
 

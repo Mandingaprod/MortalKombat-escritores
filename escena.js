@@ -1,7 +1,7 @@
 function drawActor(a){
  if(a.lana&&a.bind)return atrapado13(a)
  if(a.who===2&&a.attack==='power'&&a.alt)return tiro13(a)
- if(drawGrip10(a)||continuidad22(a)||pose12(a)||reaccion19(a))return
+ if(drawGrip10(a)||pasos23(a)||continuidad22(a)||pose12(a)||reaccion19(a))return
  if(a.glare9&&a.bind){drawActor({...a,glare9:0,bind:0,stun:14,shock8:21,hurt:'head'});return}
  if(a.who===18&&a.attack==='power'&&a.alt){let t=a.age;let p={...a,attack:'jab',age:t<10?2:t<38?5+(t-10)%9:Math.min(19,10+t-38)};if(elenco9(p))return}
  if(a.who===8&&a.attack==='power'&&!a.alt&&!a.arrow&&!a.bind){drawVictoria9(a);return}
@@ -139,13 +139,13 @@ function fight(){
 g.save();rect(0,0,W,H,ink);const impulso=sparks.find(s=>s.m&&s.t<4)
 const vibracion=Math.min(shake,7)
 g.translate(impulso?impulso.dir*vibracion*(freeze?1:-.45):vibracion*sin(tick*7),vibracion*cos((tick+freeze)*4)*.36)
-g.drawImage(ground,-7,-5,W+14,H+10)
-if(screenName!=='remate')ambiente11(place,escenaTick,ground)
+if(screenName==='remate')g.drawImage(ground,-7,-5,W+14,H+10);else fondo23(place,escenaTick,ground)
 if(finish9&&screenName==='duelo'){finishDraw9();g.restore();return}
 if(screenName==='remate'){
 playFinish();g.restore();return}
 lluvia16(false);visitas14(false);packDraw9(false);verseDraw(false);drawBoss();otherPieces(false);setPieces(false);apparition();for(let gate of gates)drawGate(gate)
-for(let a of [...actors].sort((a,b)=>+!!a.attack-+!!b.attack))drawActor(a)
+elenco23(place,escenaTick)
+for(const e of ondas23)reaccionSuelo23(place,e.x,tick-e.inicio,e.peso)
 for(let e of extras){if(e.kind==="roc")thiefDraw10(e);if(e.kind==="cash")burn10(e)}
 visitas14(true)
 for(let p of missiles)p.kind?drawShot(p):p.wave?drawWave(p):inkWave(p)
@@ -153,7 +153,7 @@ for(let p of foams)drawWave(p,true)
 drawTies();drawExtra();setPieces(true);otherPieces(true);verseDraw(true);packDraw9(true);ray9()
 for(let s of sparks){
 if(s.m){contacto20(s);continue}
-if(s.type==='suelo19'){polvo19(s.x,s.t,s.peso);continue}
+if(s.type==='suelo19'){continue}
 if(s.type==='dust'){sand(s.x,s.y,s.t,30);continue}
 let heavy=s.type==='heavy',block=s.type==='guard',col=block?'#afe8ff':heavy?'#ff9752':'#ffce78'
 burst(s.x,s.y,s.t,heavy?54:23,col,heavy?.9:.56)

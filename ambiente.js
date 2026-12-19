@@ -15,11 +15,12 @@ const paisajes11=[
 function galleryOpen11(){gallery11.returnTo=cursor;goTo('galeria');gallery11.clean=false;gallery11.paused=false;gallerySet11(0)}
 function gallerySet11(step){
  const o=gallery11
- o.n=(o.n+step+places.length)%places.length;o.t=0;o.bg=decor(places[o.n])
+ o.n=(o.n+step+places.length)%places.length;o.t=0;o.golpe=-100;o.bg=decor(places[o.n])
 }
 function galleryInput11(k){
  let o=gallery11
  if(k==='Escape'||k==='KeyG'){o.bg=null;goTo('inicio');cursor=o.returnTo;return}
+ if(k==='KeyI'){o.golpe=o.t;o.altura= o.clean?641:506;o.paused=false;return}
  if(k==='KeyC'){gallerySet11(15-o.n);return}
  if(k==='ArrowLeft'||k==='KeyA')gallerySet11(-1)
  if(k==='ArrowRight'||k==='KeyD')gallerySet11(1)
@@ -28,7 +29,8 @@ function galleryInput11(k){
 }
 function galleryDraw11(){
  const {n,t,bg,paused,clean}=gallery11
- g.drawImage(bg,-7,-5,W+14,H+10);ambiente11(n,t,bg)
+ fondo23(n,t,bg,true)
+ reaccionSuelo23(n,640,t-gallery11.golpe,1.21,gallery11.altura)
  if(clean){buttons.push([0,0,W,H,()=>galleryInput11('Enter')]);return}
  rect(0,0,W,128,grad(g.createLinearGradient(0,0,0,128),['#070813ea','#07081300']))
  rect(0,457,W,263,grad(g.createLinearGradient(0,457,0,720),['#06081200','#080916f5','#080916']))
@@ -44,8 +46,11 @@ function galleryDraw11(){
  textAt(places[n][0],640,577,51,cream,'center',true,0,1100)
  textAt(paisajes11[n],640,612,20,cream,'center',false,.5)
  for(let j=0;j<20;j++){let x=640+(j-9.5)*32;diamond(x,644,j===n?4:2.3,j===n?gold:'#827870');buttons.push([x-13,632,26,24,()=>gallerySet11(j-n)])}
- textAt('←  →   RECORRER    /    C   CINE    /    ESPACIO   '+(paused?'REANUDAR':'PAUSAR')+'         /         ENTER    OCULTAR TEXTO',640,686,16,blue,'center',false,1.2)
- buttons.push([448,660,300,55,()=>galleryInput11('Space')],[760,660,310,55,()=>galleryInput11('Enter')])
+ for(const [x,txt,tecla] of [[215,'←  →   RECORRER','ArrowRight'],[407,'C   CINE','KeyC'],[570,'I   IMPACTO','KeyI'],[816,paused?'ESPACIO   REANUDAR':'ESPACIO   PAUSAR','Space'],[1070,'ENTER   OCULTAR TEXTO','Enter']]){
+  textAt(txt,x,686,16,tecla==='KeyI'?gold:blue,'center',false,1.2)
+  const ancho=tecla==='Enter'||tecla==='Space'?240:148
+  buttons.push([x-ancho/2,659,ancho,56,()=>galleryInput11(tecla)])
+ }
 }
 function ambiente11(n,t,bg){
  g.save()

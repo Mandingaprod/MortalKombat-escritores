@@ -59,6 +59,17 @@ function labDraw(record=false){
  const prev=[tick,p1,p2,sigils,missiles]
  tick=v.t;p1=0;p2=1;sigils=v.s||[];missiles=v.p||[]
  const a=item.vuelo?muestraAerea18(item,frame,lab.who):{...v.a,who:lab.who}
+ const nuevo23=(k===1||k===2)&&a.who<2
+ if(nuevo23){
+  // Recalcular desde la muestra, incluso al mover el cursor hacia atrás.
+  const base={...a}
+  for(let i=0;i<=frame;i++){
+   const anterior=item.frames[Math.max(0,i-1)].a
+   Object.assign(a,item.frames[i].a,{who:lab.who})
+   avance23(a,anterior.x)
+  }
+  Object.assign(a,base)
+ }
  const comparacion=[0,3,4,5,6,7,8,9,10].includes(k)
  if(comparacion){
   // El visor se puede recorrer en ambas direcciones sin depender del cuadro previo.
@@ -92,11 +103,11 @@ function labDraw(record=false){
  g.drawImage(lab.back,0,0)
  rect(0,0,W,H,'#0b0d1b',.29)
  if(item.fx){apparition()}
- if(comparacion){drawActor(z?a:{...a,previo22:true});if(z&&a.hit19?.suelo!=null&&48-a.down-a.hit19.suelo<19)polvo19(a.x-57*a.d,48-a.down-a.hit19.suelo,.92)}else if(z)drawActor(a);else if(item.vuelo)anterior18(a);else if(!a.who)drawSarmiento(a,true);else drawLegacy(a)
+ if(nuevo23)drawActor(z?a:{...a,previo23:true});else if(comparacion){drawActor(z?a:{...a,previo22:true});if(z&&a.hit19?.suelo!=null&&48-a.down-a.hit19.suelo<19)polvo19(a.x-57*a.d,48-a.down-a.hit19.suelo,.92)}else if(z)drawActor(a);else if(item.vuelo)anterior18(a);else if(!a.who)drawSarmiento(a,true);else drawLegacy(a)
  if(item.fx)for(let p of missiles)inkWave(p)
  })
  rect(left,92,640,47,'#0c0d16',.8)
- textAt(comparacion?(z?'0.22    /    ACTUAL':'0.21    /    ANTERIOR'):item.vuelo?(z?'0.18    /    EN VUELO':'0.17    /    POSE ANTERIOR'):z?'0.9    /    NUEVA SECUENCIA':'0.8    /    ANTERIOR',x,123,19,col,'center',false,2)
+ textAt(nuevo23?(z?'0.23    /    ACTUAL':'0.22    /    ANTERIOR'):comparacion?(z?'0.22    /    ACTUAL':'0.21    /    ANTERIOR'):item.vuelo?(z?'0.18    /    EN VUELO':'0.17    /    POSE ANTERIOR'):z?'0.9    /    NUEVA SECUENCIA':'0.8    /    ANTERIOR',x,123,19,col,'center',false,2)
  line([left+15,557,left+625,557],1,col,.37)
  }
  line([640,92,640,586],2,'#090a10')

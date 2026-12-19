@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm'),canvas=require('@napi-rs/canvas'),assert=require('assert')
-const html=fs.readFileSync('Letra_muerta_v022.html','utf8')
+const html=fs.readFileSync('Letra_muerta_v023.html','utf8')
 canvas.GlobalFonts.registerFromPath('tipografias/palo.ttf','Cartel');canvas.GlobalFonts.registerFromPath('tipografias/serif.ttf','Edicion')
 let nodes={game:canvas.createCanvas(1280,720),load:{},sound:{},music:{},help:{},full:{}},events={},frame
 const ctx=vm.createContext({atob,window:{addEventListener:(k,fn)=>events[k]=fn},document:{getElementById:k=>nodes[k],createElement:()=>canvas.createCanvas(1,1)},Image:canvas.Image,performance,requestAnimationFrame:cb=>frame=cb,console,fs,assert})

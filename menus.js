@@ -180,7 +180,7 @@ if(screenName==='galeria'&&code!=='KeyM'&&code!=='KeyN'){galleryInput11(code);re
 if(screenName==='inicio'&&code==='KeyG'){galleryOpen11();return}
 if(screenName==='duelo'&&mode===3&&lesson<0&&!finish9&&['PageUp','PageDown'].includes(code)){
  place=(place+places.length+(code==='PageUp'?-1:1))%places.length
- ground=decor(places[place]);escenaTick=0;note10(actors[0],places[place][0],80);return
+ ground=decor(places[place]);escenaTick=0;ondas23=[];note10(actors[0],places[place][0],80);return
 }
 if(screenName==='tecnicas'){browse9(code);return}
 if(code==='KeyZ'){list9();return}
