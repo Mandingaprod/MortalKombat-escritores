@@ -5,7 +5,7 @@
 @font-face{font-family:Edicion;font-weight:700;src:url(./serif.ttf) format("truetype")}
 
 *{box-sizing:border-box}body{background:#090c12;color:#f8ebd4;margin:0;min-height:100vh;font:17px/1.5 Cartel;display:grid;place-items:center}main{width:min(98vw,1440px,calc((100vh - 66px)*1.77778));min-width:min(96vw,660px)}canvas{display:block;width:100%;height:auto;outline:1px solid #826842;box-shadow:0 8px 65px #000;touch-action:manipulation}footer{display:flex;flex-wrap:wrap;justify-content:space-between;padding:12px 0;gap:10px;color:#cbbda9;font-size:16px}button{border:0;color:#efd19a;background:none;cursor:pointer;font:inherit}canvas:fullscreen{object-fit:contain;background:#07080c}button:hover{text-decoration:underline}b{color:#e9ce9b}
-</style></head><body><main><div id="load">Preparando la biblioteca…</div><canvas width="1280" height="720" id="game" aria-label="Letra muerta. Elegí un modo con las flechas y pulsá Enter. C para ver los controles." tabindex="0"></canvas><footer><span><b>LETRA MUERTA</b> &nbsp; / &nbsp; 0.23 · Título provisional &nbsp; · &nbsp; Teclado + mando</span><div><button id="help">Controles [C]</button> · <button id="sound">Sonido [M]</button> · <button id="music">Música [N]</button> · <button id="full">Pantalla completa</button></div></footer></main>
+</style></head><body><main><div id="load">Preparando la biblioteca…</div><canvas width="1280" height="720" id="game" aria-label="Letra muerta. Elegí un modo con las flechas y pulsá Enter. C para ver los controles." tabindex="0"></canvas><footer><span><b>LETRA MUERTA</b> &nbsp; / &nbsp; 0.24 · Título provisional &nbsp; · &nbsp; Teclado + mando</span><div><button id="help">Controles [C]</button> · <button id="sound">Sonido [M]</button> · <button id="music">Música [N]</button> · <button id="full">Pantalla completa</button></div></footer></main>
 <script>
 const el=i=>document.getElementById(i),c=el('game'),createCanvas=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h})
 let g=c.getContext('2d')
@@ -100,7 +100,7 @@ const roster=[
 ['Ricardo','Piglia','La ciudad ausente','Repetí el último ataque rival desde atrás.',12],
 ['Sara','Gallardo','Jauría de galgos','Lanzá una jauría. También podés usar Enero.',13]]
 const shortName=i=>i===7?'Silvina Ocampo':i===8?'Victoria Ocampo':roster[i][1]
-const keys=[['KeyA','KeyD','KeyW','KeyS','KeyF','KeyG','KeyH','KeyR'],['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyJ','KeyK','KeyL','KeyU']]
+const keys=[['KeyA','KeyD','KeyW','KeyS','KeyF','KeyG','KeyH','KeyR','KeyV'],['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyJ','KeyK','KeyL','KeyU','KeyI']]
 const options=['Contra la computadora','Dos jugadores','Arcade','Práctica','Controles']
 const levels=['Fácil','Normal','Difícil'],training=['Libre','Guardia alta','Guardia baja','Salto']
 let mode=0,screenName='inicio',lastScreen='inicio',cursor=0,pick=0,p1=0,p2=1,ground,home,place=-1,ready=false
@@ -195,22 +195,22 @@ let rows=[
  ['Acción','Solo','J1  /  J2','Mando'],
  ['Movimiento','A    D','A D   /   Izq. Der.','Palanca o cruceta'],
  ['Salto  ·  Guardia baja','W    S','W S   /   Arr. Ab.','Arriba  ·  Abajo'],
- ['Puño','U','F    /    J','A   ·   Inferior'],
- ['Patada','I','G    /    K','B   ·   Derecho'],
- ['Cruzado','O','H    /    L','X   ·   Izquierdo'],
- ['Guardia alta','P o R','R    /    U','Y o LT'],
- ['Esquiva','Atrás + P','Atrás + R / Atrás + U','Atrás + Y'],
- ['Ataque en salto','S + U o I','Abajo + puño o patada','Abajo + A o B'],
- ['Agarre y escape','J','E    /    Y','Palanca der. (clic)'],
- ['Ver especiales','Z','Z','LB'],
- ['Ensayar remate','5 en Práctica','—','RT en Práctica']]
+ ['Puño alto   /   bajo','U   /   J','F H    /    J L','A   /   X'],
+ ['Patada alta   /   baja','I   /   K','G V    /    K I','B   /   Y'],
+ ['Bloqueo alto','O','R    /    U','LT'],
+ ['Agarre y escape','P','E    /    Y','Palanca derecha (clic)'],
+ ['Gancho ascendente','S + U','Abajo + F   /   ↓ + J','Abajo + A'],
+ ['Barrida','S + I','Abajo + G   /   ↓ + K','Abajo + B'],
+ ['Cruzado','Adelante + J','Adelante + H o L','Adelante + X'],
+ ['Esquiva','Atrás + O','Atrás + R o U','Atrás + LT'],
+ ['Especiales   /   Remates','Z   /   B','Z    /    B','LB   /   RB']]
 rows.forEach((row,i)=>{
  let y=169+i*31
  rect(101,y-24,1078,29,i%2?'#111b2a':'#24232a',.94)
  row.forEach((s,k)=>textAt(s,[125,511,733,1013][k],y,19,i?cream:gold,k?'center':'left',false,0,k?257:340))
 })
-textAt('Combos     U, I, O     /     S + U, O, S + I        ·        Q   Práctica guiada        ·        Esc   Pausa',640,553,19,gold)
-textAt('En el último K. O. tenés cuatro segundos para el remate. Pulsá B para consultar las combinaciones.',640,589,18,cream)
+textAt('Combos     U, I, J     /     J, J, S + I        ·        Q   Práctica guiada        ·        Esc   Pausa',640,553,19,gold)
+textAt('En el aire, usá J o K para atacar en picada. En Práctica, pulsá 5 o RT para ensayar el remate.',640,589,18,cream)
 btn(448,644,307,'Remates   ·   B',false,indexToggle9);btn(818,644,276,'Volver  ·  Esc',true,()=>closeHelp())}
 function goTo(name){
 screenName=name;if(name==='resultado')unlockBoss();if(name==='inicio'||name==='seleccion')lesson=-1;screenTicks=0;held.clear();sources9.clear();cursor=0;buttons=[];for(const a of actors)a.queue=[]}
@@ -290,7 +290,7 @@ winIndex=0;decisive=code.endsWith('2')?'power':'kick'
 finalTick=0;shake=0;selectEnd();goTo('remate');return}
 if(mode===3&&code==='KeyT'){drill=(drill+1)%training.length;tone(681);return}
 if(intro>10||ending)return
-if(code==='KeyE'||code==='KeyY'&&mode===1||code==='KeyJ'&&mode!==1){grabKey10(code==='KeyY'?1:0);return}
+if(code==='KeyE'||code==='KeyY'&&mode===1){grabKey10(code==='KeyY'?1:0);return}
 if(clinch)return
 keys.forEach((row,i)=>{
 if(i===1&&mode!==1)return
@@ -562,7 +562,7 @@ function pose12(a){
 }
 function combo12(a,b,m){
  let path=b.stun&&a.combo>0?(a.path12||''):''
- path+=({body:'B',jab:'P',kick:'K',cross:'C',sweep:'S'})[m]||'-'
+ path+=({body:'B',jab:'P',kick:'K',cross:'C',sweep:'S',shin:'L',upper:'H'})[m]||'-'
  a.path12=path.slice(-3)
  if(a.path12==='PKC'){note10(a,'REMATE CRUZADO   +2');return 2}
  if(a.path12==='BCS'){note10(a,'CAMBIO DE NIVEL   +3');return 3}
@@ -1175,6 +1175,57 @@ function reaccionSuelo23(n,x,t,peso,piso=641){
   }else if(agua)line([px,py,px-dir*4*(1-p),py+9*(.5-p)],1.2+2*k,i%2?luz:'#e7fbff',a*.9)
   else oval(px,py,1+2*k,1+z,luz,a*.75)
  }
+}
+
+// Dos golpes de suelo. Las articulaciones se miden sobre la misma referencia
+// de 194 unidades que las patadas en el aire. Las suelas conservan su anclaje.
+function ataque24(a){
+ const m=a.attack
+ if(a.stun||a.down||a.bind||a.cage||a.y||a.launch||m!=='upper'&&m!=='shin')return false
+ const j=a.who,t=a.age,pierna=m==='shin'
+ if(pierna&&(t<7||t>15)){
+  const fase=t<7?t:Math.max(0,24-t)
+  return patada22({...a,attack:'kick',age:fase<3?1:fase<5?4:8})
+ }
+ if(!pierna){
+  if(t<=6)return agachar22(a,t<4?Math.min(5,2+t):Math.max(1,8-t))
+  if(t>=20)return mano22({...a,attack:'jab',age:Math.min(19,11+Math.floor((t-20)*.72))})
+ }
+ const id=j?'A'+j:pierna?'s8_kick':'s8_jab',sheet=j?atlas9[id]:pierna?atlas8.kick:atlas8.jab
+ const [sx,sy,w,h,base,,l,r]=sheet.cells[j?(pierna?11:6):(pierna?5:4)]
+ const k=tall9[j]/194,u=194/h,ancho=w*u,alto=j?base*u:(h-6)*u
+ const q=pierna?win(t,5,9,12,17):win(t,7,13,15,21)
+ const eje=pierna?articulaciones18[j][2]:ancho-43
+ const y=pierna?92:39
+ const origen=pierna?eje-4:(j?(l+r)*u*.5:69)-13*q
+ // Al subir el antebrazo, el puño pasa de la altura del pecho a la mandíbula.
+ const ang=pierna?Math.min(.87,Math.asin(Math.min(.78,47/(ancho-eje-5)))-Math.atan2(articulaciones18[j][4]-92,ancho-eje-5)):.51-1.60*q
+ glow(a.x,643,182,21,'#03040a',.85);glow(a.x,642,124,11,'#01030a',.91)
+ g.save();g.translate(a.x,641);g.scale(k*a.d,k);g.translate(-origen,-alto)
+ const pintar=()=>g.drawImage(images[id],sx,sy,w,h,0,0,ancho,194)
+ // La punta del zapato puede quedar más alta que la rodilla.
+ // Recortar a partir de la separación entre la guardia y el muslo.
+ const radio=pierna?15:10
+ const borde=()=>{
+  g.moveTo(eje,y-radio)
+  if(pierna){
+   g.lineTo(eje+13, [0,3,8,11,12,17,19].includes(j)?65:70);g.lineTo(eje+43,58)
+   g.lineTo(ancho-24,43);g.lineTo(ancho+2,43)
+   g.lineTo(ancho+2,138);g.lineTo(eje+27,117)
+  }else{
+   g.lineTo(ancho+2,y-28);g.lineTo(ancho+2,y+24)
+  }
+  g.lineTo(eje,y+radio)
+ }
+ g.save();g.beginPath();borde()
+ g.arc(eje,y,radio,pi/2,-pi/2,true);g.closePath()
+ g.rect(-1,-1,ancho+3,196);g.clip('evenodd');pintar();g.restore()
+ g.translate(eje,y);g.rotate(ang);g.translate(-eje,-y)
+ g.beginPath();borde();g.arc(eje,y,radio,pi/2,1.5*pi)
+ g.closePath();g.clip()
+ pintar();g.restore()
+ if(p1===p2)textAt(a.side?(mode===1?'J2':mode===3?'PRÁCTICA':'CPU'):'J1',a.x,181,18,a.side?blue:gold)
+ return true
 }
 
 // No se culpe a nadie. La duración se mide en pasos activos de combate.
@@ -2014,7 +2065,7 @@ function coach10(a,b){
 function guide10(){
  const pad=using9[0],stage=['Combinación','Barrida','Agarre','Bloqueo justo'][lesson]
  let pulse=tick%108
- let input=[pad?'A   ·   A   ·   B':'U   ·   U   ·   I',pad?'↓  +  B':'S  +  I',pad?'Pulsá la palanca derecha':'J',pad?'Y':'P'][lesson]
+ let input=[pad?'A   ·   A   ·   B':'U   ·   U   ·   I',pad?'↓  +  B':'S  +  I',pad?'Pulsá la palanca derecha':'P',pad?'LT':'O'][lesson]
  let hint=['Dos puños y una patada. Marcá el golpe siguiente cuando conecte el anterior.',
  'La guardia alta deja libres las piernas. Mantené abajo y pateá.',
  'A corta distancia podés agarrar al rival aunque se cubra de pie.',
@@ -2143,6 +2194,8 @@ function contacto20(s){
 
 // Un paso de simulación equivale a 1/60 s. Altura desde las suelas, en píxeles.
 const attacks={
+ shin:{first:9,last:12,end:24,reach:241,z:115,h:34,damage:9,stun:17,level:'low'},
+ upper:{first:10,last:14,end:36,reach:202,z:328,h:63,damage:17,stun:26,level:'high'},
  grab:{first:9,last:9,end:32,reach:184,z:214,h:38,damage:14,stun:24,level:'grab'},
  jab:  {first:6, last:9, end:19,reach:218,z:336,h:39,damage:7,stun:21,level:'high'},
  cross:{first:7, last:10,end:22,reach:235,z:317,h:47,damage:8,stun:24,level:'high'},
@@ -2189,7 +2242,7 @@ limpiarCola20(a)
 let m=a.queue[0]?.key,chain=a.landed&&['jab','cross','body'].includes(a.attack)&&a.age>=attacks[a.attack].last+1&&a.combo>0&&a.combo<3
 if(a.attack==='kick'&&a.path12==='PK'&&a.combo===2&&a.landed&&a.age>=18&&a.age<=25&&m==='cross'&&b.stun)chain=true
 if(!a.stun&&!a.attack&&!a.launch)a.d=(b.split&&b.split.clock>28&&abs(b.split.x-a.x)<abs(b.x-a.x)&&m!=='power'?a.x<b.split.x:a.x<b.x)?1:-1
-if(m&&!a.launch&&(!a.attack||chain&&m!=='jump')&&!(a.y>0&&['jump','power','body','sweep'].includes(m))&&!(m==='power'&&a.cd)){
+if(m&&!a.launch&&(!a.attack||chain&&m!=='jump')&&!(a.y>0&&['jump','power','body','sweep','shin','upper'].includes(m))&&!(m==='power'&&a.cd)){
 if(m==='jump'&&inpt.move&&!a.move)a.move=inpt.move
 a.arrow=!!a.queue[0].arrow;a.alt=!!a.queue.shift().alt;startMove(a,m)}
 if(a.launch){
@@ -2218,7 +2271,7 @@ return}
 m=a.attack;let q=ventana18(a),prevAge=a.age;a.age+=age12(a)
 if(prevAge<q.first-4&&a.age>=q.first-4){
 effect(m==='power'?'invoke':'air',a.who,m==='jab'?.53:1)
-if(m==='power'||m==='kick'||m==='cross'||m==='sweep')effect('voice',a.who,.78)}
+if(m==='power'||m==='kick'||m==='cross'||m==='sweep'||m==='upper')effect('voice',a.who,.78)}
 if(!a.y&&a.age<=q.first){
 a.x+=a.d*pasoAtaque(a,m)}
 if(m==='power'){
@@ -2284,7 +2337,7 @@ if(!blocked){
 let bonus=blocked?0:premio11(a,b,m)
 if(bonus){amount+=bonus;note10(a,perfiles[a.who][0].toUpperCase()+'  +'+bonus)}
 let x=b.x-dir*(q.level==='low'?58:41),y=641-z
-let down=!blocked&&(letras?amount>=b.hp||specialType==='soledad16':clase||pie?amount>=b.hp||specialType==="libro14"||specialType==="caida14":specialType==="lana"?amount>=b.hp: specialType==='houndsEnd'||specialType==='cosmosEnd'||specialType!=='cash'&&specialType!=='hound'&&specialType!=='cosmos'&&specialType!=='glare'&&(a.combo>=2&&b.stun>0||m==='sweep'||m==='grab'||m==='power'&&specialType!=='flash'&&![4,7,19].includes(a.who)&&dmg!==9&&dmg!==7&&dmg!==6&&(a.who!==6||echo)||b.y>33||amount>=b.hp))
+let down=!blocked&&(letras?amount>=b.hp||specialType==='soledad16':clase||pie?amount>=b.hp||specialType==="libro14"||specialType==="caida14":specialType==="lana"?amount>=b.hp: specialType==='houndsEnd'||specialType==='cosmosEnd'||specialType!=='cash'&&specialType!=='hound'&&specialType!=='cosmos'&&specialType!=='glare'&&(a.combo>=2&&b.stun>0||m==='sweep'||m==='upper'||m==='grab'||m==='power'&&specialType!=='flash'&&![4,7,19].includes(a.who)&&dmg!==9&&dmg!==7&&dmg!==6&&(a.who!==6||echo)||b.y>33||amount>=b.hp))
 const precise=blocked&&b.parry>0&&m!=='power'
 const punish=!blocked&&m!=='grab'&&m!=='power'&&b.attack&&b.age>ventana18(b).last&&!b.landed
 if(blocked){
@@ -2303,7 +2356,7 @@ if(punish){let n=a.who===18?6:3;amount+=n;note10(a,'CONTRAATAQUE  +'+(n+bonus))}
 b.queue=[];b.attack='';b.guard='';b.guardHit=0;b.launch=0;b.move=0;b.land=0
 let count=b.stun>0&&a.combo<(letras?4:3)?a.combo+1:1
 a.total=(count>1?a.total:0)+amount;a.combo=count;a.show=48
-b.hurt=m==='body'||m==='sweep'?'body':'head'
+b.hurt=m==='body'||m==='sweep'||m==='shin'?'body':'head'
 b.shock8=q.stun;b.stun=down?0:q.stun;b.down=down?48:0;b.bind=0;b.cage=0;b.web=0;b.heat=0
 if(specialType==='flash'&&!down){b.photo=true;b.bind=66;b.stun=0;b.y=0;b.vy=0}
 if(m==='power'&&dmg===9&&!down){b.web=85;b.bind=85;b.stun=0;b.y=0;b.vy=0;b.photo=false}
@@ -2313,6 +2366,8 @@ b.vx=b.bind?0:dir*(down?12:m==='kick'?14:m==='body'?6:3.5)
 if(m==='power'&&a.who===19&&!down&&!specialType){b.heat=40;b.stun=40;b.vy=6.2;b.vx=0}
 if(m==='kick'&&a.path12==='PK'&&!down)b.vx=dir*3.2
 if(down)b.vy=Math.max(0,b.vy)*.33+4
+if(m==='upper'){b.vy=10.6;b.vx=dir*16;note10(a,'GANCHO ASCENDENTE')}
+if(m==='shin'&&!down)b.vx=dir*5
 b.glare9=0;b.lana=false
 if(letras&&!down){b.stun=b.shock8=21;b.vx=.46*dir;b.vy=0;b.y=0}
 if(letras&&down){b.vx=dir*11;b.vy=5.4}
@@ -2386,7 +2441,7 @@ if(!o.split&&o.who>=5&&o.who<10)extraHit(o,t,impacts)
 if(o.who===2&&!o.alt&&o.age>=30&&o.age<=34&&abs(o.x-t.x)<256&&t.y<117){o.landed=true;impacts.push([o,t,m,o.d,282])}
 if(o.who===4&&o.age===23&&abs(o.x-t.x)<500&&t.y<91){o.landed=true;impacts.push([o,t,m,o.d,242])}
 continue}
-let q=ventana18(o),dx=(t.x-o.x)*o.d,z=q.z+o.y-(o.drop12&&m==='jab'?78:0),top=t.y+((t.guard==='low'||['body','sweep'].includes(t.attack))?260:tall9[t.who])
+let q=ventana18(o),dx=(t.x-o.x)*o.d,z=(m==='upper'?282+26*clamp((o.age-10)/4)*4:q.z)+o.y-(o.drop12&&m==='jab'?78:0),top=t.y+((t.guard==='low'||['body','sweep'].includes(t.attack)||t.attack==='upper'&&t.age<7)?260:tall9[t.who])
 if(t.split&&t.split.clock>28&&!t.split.stun&&o.age>=q.first&&o.age<=q.last&&abs(t.split.x-o.x)<Math.min(q.reach,abs(t.x-o.x))&&o.y<100){
   let mnt=t.split;mnt.stun=37;mnt.wind=0;o.landed=true
   let save=t.x;t.x=mnt.x;let block=t.guard;t.guard='';connect(o,t,m,mnt.x>o.x?1:-1,z);t.x=save;t.guard=block;t.vx=0;continue}
@@ -2431,7 +2486,7 @@ ending=finishReady?16:roundOnly?97:51;missiles=[];sigils=[];tone(170,.61,.09,'tr
 function drawActor(a){
  if(a.lana&&a.bind)return atrapado13(a)
  if(a.who===2&&a.attack==='power'&&a.alt)return tiro13(a)
- if(drawGrip10(a)||pasos23(a)||continuidad22(a)||pose12(a)||reaccion19(a))return
+ if(drawGrip10(a)||ataque24(a)||pasos23(a)||continuidad22(a)||pose12(a)||reaccion19(a))return
  if(a.glare9&&a.bind){drawActor({...a,glare9:0,bind:0,stun:14,shock8:21,hurt:'head'});return}
  if(a.who===18&&a.attack==='power'&&a.alt){let t=a.age;let p={...a,attack:'jab',age:t<10?2:t<38?5+(t-10)%9:Math.min(19,10+t-38)};if(elenco9(p))return}
  if(a.who===8&&a.attack==='power'&&!a.alt&&!a.arrow&&!a.bind){drawVictoria9(a);return}
@@ -2557,7 +2612,7 @@ for(let n=1;n<10;n++)rect(x+49.8*n*d,61,1,20,'#110c14',.38)
 rect(x,88,498*d,5,'#34313b');rect(x,88,498*d*(1-a.cd/(mode===3?75:270)),5,a.cd?'#b2a396':cream)
 textAt(((a.alt&&a.attack==='power')&&secondMoves[a.who]||(a.split?'Enciclopédico · Libros':a.who===8&&(a.attack==='power'&&a.arrow)?'Flecha de Sur':roster[a.who][2]))+(a.cd?'   ·   '+Math.ceil(a.cd/60)+' s':'   ·   LISTO'),x,116,15,cream,align)
 if(a.who===6&&mode!==3)textAt((a.split?'MONTONERO    ·    ':'')+(a.friendCD?'ALIADOS   '+Math.ceil(a.friendCD/60)+' s':i?(mode===1?'Z   ESPECIALES':'BIOY    /    SILVINA'):'Z   ESPECIALES'),x,193,15,col,align,false,1)
-let msg=a.lana&&a.bind?'SUÉTER   ·   '+(a.bind/60).toFixed(1).replace('.',',')+' s':clinch&&clinch.b===a&&clinch.t<=10?(i&&mode!==1?'AGARRE':'ESCAPE   ·   '+(using9[i]?'R3':mode!==1?'J':i?'Y':'E')):a.notice?a.note:a.answer>0?'CONTRAPUNTO':a.heat>0?'PISO ARDIENTE':a.bind?'INMOVILIZADO':a.guardHit?'BLOQUEO':a.combo>1&&a.show>0?a.combo+' GOLPES  ·  '+a.total+' DE DAÑO':a.down>26?'DERRIBO':''
+let msg=a.lana&&a.bind?'SUÉTER   ·   '+(a.bind/60).toFixed(1).replace('.',',')+' s':clinch&&clinch.b===a&&clinch.t<=10?(i&&mode!==1?'AGARRE':'ESCAPE   ·   '+(using9[i]?'R3':mode!==1?'P':i?'Y':'E')):a.notice?a.note:a.answer>0?'CONTRAPUNTO':a.heat>0?'PISO ARDIENTE':a.bind?'INMOVILIZADO':a.guardHit?'BLOQUEO':a.combo>1&&a.show>0?a.combo+' GOLPES  ·  '+a.total+' DE DAÑO':a.down>26?'DERRIBO':''
 if(msg){let y=mode===3&&lesson<0?207:134;rect(x-8*d,y,296*d,43,'#090c17',.84);textAt(msg,x+5*d,y+28,20,col,align,false,1,270)}}
 textAt(mode===3?'LIBRE':String(Math.ceil(roundTime/60)).padStart(2,'0'),640,84,mode===3?26:51,cream,'center',mode!==3)
 if(mode===2)textAt(leg===4?'JEFE FINAL':'DUELO '+(leg+1)+' / 5',640,34,16,gold)
@@ -3452,7 +3507,7 @@ if(a>0){glow(815,512,258,229,'#ffdb9f',a*.48)
 obj('finq',3,818,529,.486,0,a)}}
 
 // Una receta por remate. > es hacia el rival, < es atrás, v es abajo.
-// P, K y E son puño, patada y especial. 0 libre, 1 cerca y 2 a media distancia.
+// P, K y E son puño alto, patada alta y puño bajo. 0 libre, 1 cerca y 2 a media distancia.
 const finales9=[
  [[0,'v>>E',0]],[[1,'<vvP',1]],[[5,'><vE',2],[2,'vv>K',0]],[[3,'v<vE',0]],[[4,'>>vK',1]],
  [[6,'<v>P',1]],[[7,'v<>E',0],[11,'><<P',2],[26,'>v>K',1]],[[8,'vv<P',1],[12,'<<>E',0]],
@@ -3607,7 +3662,7 @@ function indexDraw9(){
   if(!s)textAt(who,col[0],cy,19,gold,'left',false,0,231)
   textAt(finishes[id][0],col[1],cy,20,cream,'left',true,0,314)
   for(let side of [0,1]){
-   const vals=index9.device===2||side&&index9.device===0?(side&&index9.device===2?['Izq','Der','Ab','A','B','X']:['Der','Izq','Ab','A','B','X']):!index9.device?['D','A','S','U','I','O']:side?['Izq','Der','Ab','J','K','L']:['D','A','S','F','G','H']
+   const vals=index9.device===2||side&&index9.device===0?(side&&index9.device===2?['Izq','Der','Ab','A','B','X']:['Der','Izq','Ab','A','B','X']):!index9.device?['D','A','S','U','I','J']:side?['Izq','Der','Ab','J','K','L']:['D','A','S','F','G','H']
    if(reverse)[vals[0],vals[1]]=[vals[1],vals[0]]
    textAt([...seq].map(k=>vals['><vPKE'.indexOf(k)]).join('   '),col[side+2],cy,18,side?blue:cream,'center',false,.4,180)
   }
@@ -3629,7 +3684,7 @@ let sources9=new Map(),pads9=[null,null],using9=[false,false],padWarning='',focu
 function press9(source,code,player=-1){
  if(!code||sources9.has(source))return
  if(player>=0)using9[player]=true
- else if(screenName==='duelo')for(let side of [0,1])if(keys[side].includes(code))using9[side]=false
+ else if(screenName==='duelo')for(let side of [0,1])if(keys[side].includes(code)||code===(side?'KeyY':'KeyE'))using9[side]=false
  sources9.set(source,code)
  held.add(code);press(code)
 }
@@ -3638,14 +3693,14 @@ function releaseKey9(source){
  if(![...sources9.values()].includes(code))held.delete(code)
 }
 function physical9(code){
- if(screenName==='duelo'&&mode!==1)return ({KeyU:'KeyF',KeyI:'KeyG',KeyO:'KeyH',KeyP:'KeyR'})[code]||code
+ if(screenName==='duelo'&&mode!==1)return ({KeyU:'KeyF',KeyI:'KeyG',KeyJ:'KeyH',KeyK:'KeyV',KeyO:'KeyR',KeyP:'KeyE'})[code]||code
  return code
 }
 function padCode9(btn,side){
  const row=keys[side]
  if(screenName==='duelo'){
   if(side===1&&mode!==1)return
-  return ({12:row[2],13:row[3],14:row[0],15:row[1],0:row[4],1:row[5],2:row[6],3:row[7],4:'KeyZ',5:'KeyB',6:row[7],7:mode===3?'Digit5':undefined,8:mode===3?'Space':'KeyB',9:'Escape',11:side===0?"KeyE":"KeyY",10:mode===3?'KeyT':undefined})[btn]
+  return ({12:row[2],13:row[3],14:row[0],15:row[1],0:row[4],1:row[5],2:row[6],3:row[8],4:'KeyZ',5:'KeyB',6:row[7],7:mode===3?'Digit5':undefined,8:mode===3?'Space':'KeyB',9:'Escape',11:side===0?"KeyE":"KeyY",10:mode===3?'KeyT':undefined})[btn]
  }
  let move=({12:'ArrowUp',13:'ArrowDown',14:'ArrowLeft',15:'ArrowRight'})[btn]
  if(move)return move
@@ -3700,7 +3755,7 @@ function hint9(symbol){
   return ({'>':d>0?'DER':'IZQ','<':d>0?'IZQ':'DER',v:'ABAJO',P:'A',K:'B',E:'X'})[symbol]
  }
  let code=codes9()[symbol]
- if(mode!==1)code=({KeyF:'KeyU',KeyG:'KeyI',KeyH:'KeyO'})[code]||code
+ if(mode!==1)code=({KeyF:'KeyU',KeyG:'KeyI',KeyH:'KeyJ'})[code]||code
  return code.replace('Key','').replace('ArrowLeft','IZQ').replace('ArrowRight','DER').replace('ArrowDown','ABAJO')
 }
 
@@ -3719,9 +3774,9 @@ function moveNames9(i){
  return v
 }
 function txt9(s,dir=1,device=0){
- let a=[['D','A','S','U','I','O'],['D','A','S','F','G','H'],['Der','Izq','Ab','J','K','L'],['Der','Izq','Ab','A','B','X']][device]
+ let a=[['D','A','S','U','I','J','K'],['D','A','S','F','G','H','V'],['Der','Izq','Ab','J','K','L','I'],['Der','Izq','Ab','A','B','X','Y']][device]
  if(dir<0)[a[0],a[1]]=[a[1],a[0]]
- return [...s].map(k=>a['><vPKE'.indexOf(k)]).join('  ')
+ return [...s].map(k=>a['><vPKEL'.indexOf(k)]).join('  ')
 }
 function register9(i,j){
  const a=actors[i],d=a.d
@@ -3732,7 +3787,7 @@ function register9(i,j){
  if(j===7){a.queue=a.queue.filter(o=>o.key==='jump');return}
  if(a.ret12&&a.ret12<16)return
  if(j===2){a.history9=[];queueInput(a,'jump');return}
- const k=[d>0?'<':'>',d>0?'>':'<','','v','P','K','E'][j]
+ const k=[d>0?'<':'>',d>0?'>':'<','','v','P','K','E','','L'][j]
  a.history9=(a.history9||[]).filter(m=>tick-m.t<=39)
  if(a.history9.length&&tick-a.history9[a.history9.length-1].t>16)a.history9=[]
  a.history9.push({k,t:tick})
@@ -3750,9 +3805,20 @@ function register9(i,j){
  }
  a.match9=''
  const low=held.has(keys[i][3])
- if(j===5&&(a.y>0||a.launch)){queueInput(a,'kick',low);return}
- if(low&&a.y>43&&j===4){queueInput(a,'jab',true);return}
-queueInput(a,j===4?low?'body':'jab':j===5?low?'sweep':'kick':'cross')
+ // En vuelo, los botones inferiores piden la variante descendente.
+ if(a.y>0||a.launch){
+  queueInput(a,j===5||j===8?'kick':'jab',low||j===6||j===8)
+  return
+ }
+ if(j===6){
+  // Resolver el cruzado antes de encolar incluso si se anticipa el tercer golpe.
+  const previo=a.queue.at(-1)?.key||a.attack
+  const combina=previo==='body'||previo==='kick'&&(a.path12==='PK'||a.path12==='P'&&a.combo===1||a.attack==='jab'||a.queue[0]?.key==='jab')
+  const cruza=combina||!low&&held.has(row[1-back])
+  queueInput(a,cruza?'cross':'body')
+ }else if(j===8)queueInput(a,'shin')
+ else if(j===4)queueInput(a,low?'upper':'jab')
+ else queueInput(a,low?'sweep':'kick')
 }
 let book9={actor:0,d:1,screen:'inicio',cursor:0}
 function list9(){
@@ -4758,11 +4824,21 @@ function elenco9(a){
 
 // La comparación usa la misma trayectoria en ambos paneles para aislar la pose.
 if(typeof series8!=='undefined'&&typeof saltos18!=='undefined'){
+ const solo24=['U','D   /   A','W','I','J','S + I','O   /   S','U   ·   U','J2   ·   J','J2   ·   L','J2   ·   ABAJO + K']
+ solo24.forEach((tecla,i)=>{series8[i].keys=tecla})
  series8.splice(11,0,...saltos18.map((rutas,n)=>({
   name:n?'Patada en picada':'Patada voladora',
   caption:n?'W  ·  En el aire, S + I. El talón apunta hacia abajo.':'D + W  ·  En el aire, I. La pierna de atrás se recoge durante el vuelo.',
   keys:n?'W   ·   S + I':'D + W   ·   I',size:.67,center:650,
   vuelo:true,frames:rutas[0].map((_,t)=>({t})),rutas
+ })))
+ // Misma escala, misma línea de piso y ventana de contacto sincronizada.
+ series8.splice(13,0,...[
+  ['Puños','U    /    S + U','Puño alto','Gancho ascendente','jab','upper','S + U cerca del rival. El gancho lo levanta y lo deja caer.'],
+  ['Patadas','I    /    K','Patada alta','Patada baja','kick','shin','K golpea la pierna. S + I permite barrer y derribar al rival.']
+ ].map(([name,keys,izq,der,m1,m2,caption])=>({
+  name,keys,caption,center:640,size:.89,pares:[m1,m2],titulos:[izq,der],
+  frames:Array.from({length:70},(_,t)=>({t}))
  })))
 }
 function muestraAerea18(item,frame,j){
@@ -4816,7 +4892,7 @@ function labDraw(record=false){
  const {k,frame,rate,playing}=lab,item=series8[k],v=item.frames[frame],n=item.frames.length
  const prev=[tick,p1,p2,sigils,missiles]
  tick=v.t;p1=0;p2=1;sigils=v.s||[];missiles=v.p||[]
- const a=item.vuelo?muestraAerea18(item,frame,lab.who):{...v.a,who:lab.who}
+ const a=item.pares?{...fighter(lab.who,0),x:640}:item.vuelo?muestraAerea18(item,frame,lab.who):{...v.a,who:lab.who}
  const nuevo23=(k===1||k===2)&&a.who<2
  if(nuevo23){
   // Recalcular desde la muestra, incluso al mover el cursor hacia atrás.
@@ -4861,11 +4937,14 @@ function labDraw(record=false){
  g.drawImage(lab.back,0,0)
  rect(0,0,W,H,'#0b0d1b',.29)
  if(item.fx){apparition()}
- if(nuevo23)drawActor(z?a:{...a,previo23:true});else if(comparacion){drawActor(z?a:{...a,previo22:true});if(z&&a.hit19?.suelo!=null&&48-a.down-a.hit19.suelo<19)polvo19(a.x-57*a.d,48-a.down-a.hit19.suelo,.92)}else if(z)drawActor(a);else if(item.vuelo)anterior18(a);else if(!a.who)drawSarmiento(a,true);else drawLegacy(a)
+ if(item.pares){
+  const m=item.pares[z],age=frame-23+attacks[m].first
+  drawActor({...a,attack:age>0&&age<=finAtaque(a,m)?m:'',age:Math.max(0,age)})
+ }else if(nuevo23)drawActor(z?a:{...a,previo23:true});else if(comparacion){drawActor(z?a:{...a,previo22:true});if(z&&a.hit19?.suelo!=null&&48-a.down-a.hit19.suelo<19)polvo19(a.x-57*a.d,48-a.down-a.hit19.suelo,.92)}else if(z)drawActor(a);else if(item.vuelo)anterior18(a);else if(!a.who)drawSarmiento(a,true);else drawLegacy(a)
  if(item.fx)for(let p of missiles)inkWave(p)
  })
  rect(left,92,640,47,'#0c0d16',.8)
- textAt(nuevo23?(z?'0.23    /    ACTUAL':'0.22    /    ANTERIOR'):comparacion?(z?'0.22    /    ACTUAL':'0.21    /    ANTERIOR'):item.vuelo?(z?'0.18    /    EN VUELO':'0.17    /    POSE ANTERIOR'):z?'0.9    /    NUEVA SECUENCIA':'0.8    /    ANTERIOR',x,123,19,col,'center',false,2)
+ textAt(item.pares?item.titulos[z].toUpperCase()+'    /    '+item.keys.split('/')[z].trim():nuevo23?(z?'0.23    /    ACTUAL':'0.22    /    ANTERIOR'):comparacion?(z?'0.22    /    ACTUAL':'0.21    /    ANTERIOR'):item.vuelo?(z?'0.18    /    EN VUELO':'0.17    /    POSE ANTERIOR'):z?'0.9    /    NUEVA SECUENCIA':'0.8    /    ANTERIOR',x,123,19,col,'center',false,2)
  line([left+15,557,left+625,557],1,col,.37)
  }
  line([640,92,640,586],2,'#090a10')
