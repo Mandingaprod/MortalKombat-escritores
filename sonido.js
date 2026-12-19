@@ -3,7 +3,7 @@ const pcmCache=new Map(),audioCache=new Map(),hz=24000
 let captureSound=null
 function renderSound(kind,who=0){
 let key=kind+'-'+who;if(pcmCache.has(key))return pcmCache.get(key)
-let len={step:.12,air:.21,hit:.29,heavy:.37,guard:.25,drop:.45,boom:.63,voice:.23,hurt:.28,invoke:.73}[kind]
+let len={cierre:.41,step:.12,air:.21,hit:.29,heavy:.37,guard:.25,drop:.45,boom:.63,voice:.23,hurt:.28,invoke:.73}[kind]
 let out=new Float32Array(Math.ceil(len*hz)),seed=297+who,low=0,mid=0,prev=0,phase=0
 let formants=kind==='voice'?[765,1300,2650]:[570,1030,2430]
 let filters=formants.map((j,i)=>{let freq=j*([1,1.16,.98,1.22,.95,1.02,.91,1.19,1.11,.99,.98,1.04,.89,.97,.96,1.08,.94,.87,1.01,1.17][who]),d=Math.exp(-pi*(78+38*i)/hz);return {a:2*d*cos(tau*freq/hz),b:-d*d,x:0,y:0,m:[.6,.46,.21][i]}})
@@ -20,6 +20,11 @@ for(let h of filters){let z=input+h.a*h.x+h.b*h.y;h.y=h.x;h.x=z;value+=h.m*z*.02
 value=(value+.056*mid)*Math.min(1,u*12)*(1-S(u,.32,.97))*(1-u*.3)
 break}
 case 'air':value=(.56*low+.13*mid)*Math.pow(sin(pi*u),2.3);break
+case 'cierre':{
+ const cola=Math.max(0,t-.036)
+ value=.48*n*exp(-110*t)+.76*sin(tau*(49*t+1.1*(1-exp(-75*t))))*exp(-11*t)
+ if(t>.036)value+=(.42*mid+.24*sin(tau*86*cola))*exp(-24*cola)
+ break}
 case 'step':value=(mid*.31+sin(540*t)*.17)*exp(-36*t);break
 case 'guard':value=(.28*mid+.22*n+.33*sin(tau*420*t))*exp(-27*t)+.097*sin(tau*1164*t)*exp(-18*t);break
 case 'invoke':value=(who?.36*mid+.245*low:.55*low+.13*sin(tau*(48*t+60*t*t)))*sin(pi*u)**1.45;break

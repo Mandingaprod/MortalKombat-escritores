@@ -26,11 +26,11 @@ for(difficulty=0;difficulty<3;difficulty++){
 }
 difficulty=1;leg=2;mode=2;tick=14
 Object.assign(yo,{attack:'sweep',turn:1,age:3})
-observar21(cpu,yo);assert.equal(cpu.visto21,undefined)
-yo.age=4;observar21(cpu,yo);observar21(cpu,yo);assert(!cpu.repite21)
-yo.turn++;tick+=40;observar21(cpu,yo);assert(cpu.repite21)
-assert(lectura21(cpu,yo,211,0));assert.equal(ai.guard,'low')
-yo.turn++;tick+=130;observar21(cpu,yo);assert(!cpu.repite21)
+memoria25(cpu,yo);assert.equal(cpu.memoria25.turno,-1)
+yo.age=4;memoria25(cpu,yo);memoria25(cpu,yo);assert(!cpu.memoria25.patron)
+yo.turn++;tick+=40;memoria25(cpu,yo);assert.equal(cpu.memoria25.patron,'sweep')
+assert(respuesta25(cpu,yo,211,0));assert.equal(ai.guard,'low')
+tick+=130;memoria25(cpu,yo);assert(!cpu.memoria25.patron)
 leg=4;p2=6;newDuel();intro=0;tick=82
 ;[yo,cpu]=actors
 assert.equal(cpu.hp,100);assert.equal(yo.hp,100)

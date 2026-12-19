@@ -26,8 +26,8 @@ if(clinch||a.down>8||ending||key==='power'&&a.cd)return
 limpiarCola20(a)
 if(key==='power')a.queue=[]
 if(a.queue.length>=2)return
-const enlace20=anticipar20(a,key)
-a.queue.push({key,alt,arrow,enlace20,aerea18:key==='kick'&&(a.y>0||!!a.launch),expires:tick+(enlace20?30:a.attack?16:10)})}
+const enlace20=!!prefijo25(a,key)||anticipar20(a,key)
+a.queue.push({key,alt,arrow,enlace20,aerea18:key==='kick'&&(a.y>0||!!a.launch),expires:tick+(enlace20?42:a.attack?16:10)})}
 function command(a,b){
 if(a.side&&cpuMatch())return intel10(a,b)
 if(a.side&&mode===3){
@@ -37,7 +37,7 @@ return {move:0,guard:drill===1?'high':drill===2?'low':''}}
 let row=keys[a.side]
 return{move:Number(held.has(row[1]))-Number(held.has(row[0])),guard:held.has(row[3])?'low':held.has(row[7])?'high':''}}
 function startMove(a,m){
-a.inercia20=0;prepararEstilo(a,m);if(m==="jump"){a.air=a.move*5.6*perfiles[a.who][5];a.launch=4;a.guard='';return}
+preparar25(a,m);a.inercia20=0;prepararEstilo(a,m);if(m==="jump"){a.air=a.move*5.6*perfiles[a.who][5];a.launch=4;a.guard='';return}
 if(m==='power'){a.cd=mode===3?75:270;a.origin=a.x}
 if(m==='jab'&&a.attack==='jab')m='cross'
 a.enlace22=!!a.attack&&a.landed
@@ -46,6 +46,7 @@ a.attack=m;a.age=0;a.guard='';a.landed=false;a.move=0}
 function action(a,b,inpt){
 limpiarCola20(a)
 let m=a.queue[0]?.key,chain=a.landed&&['jab','cross','body'].includes(a.attack)&&a.age>=attacks[a.attack].last+1&&a.combo>0&&a.combo<3
+if(m&&enlace25(a,b,m))chain=true
 if(a.attack==='kick'&&a.path12==='PK'&&a.combo===2&&a.landed&&a.age>=18&&a.age<=25&&m==='cross'&&b.stun)chain=true
 if(!a.stun&&!a.attack&&!a.launch)a.d=(b.split&&b.split.clock>28&&abs(b.split.x-a.x)<abs(b.x-a.x)&&m!=='power'?a.x<b.split.x:a.x<b.x)?1:-1
 if(m&&!a.launch&&(!a.attack||chain&&m!=='jump')&&!(a.y>0&&['jump','power','body','sweep','shin','upper'].includes(m))&&!(m==='power'&&a.cd)){
@@ -79,7 +80,7 @@ if(prevAge<q.first-4&&a.age>=q.first-4){
 effect(m==='power'?'invoke':'air',a.who,m==='jab'?.53:1)
 if(m==='power'||m==='kick'||m==='cross'||m==='sweep'||m==='upper')effect('voice',a.who,.78)}
 if(!a.y&&a.age<=q.first){
-a.x+=a.d*pasoAtaque(a,m)}
+a.x+=a.d*(pasoAtaque(a,m)+(a.serie25?.length>1?1.35:0))}
 if(m==='power'){
 if(a.alt&&(a.who===0||a.who===11))invoca14(a,b)
 if(a.who===0&&!a.alt&&a.age===10)sigils.push({side:a.side,x:Math.max(192,Math.min(1088,a.x+a.d*(abs(b.x-a.x)>445?140:-267))),d:a.d,t:0})
@@ -135,7 +136,10 @@ const letras=specialType==='verso16'||specialType==='soledad16'
 const blocked=letras?b.guard==='high':pie?b.guard==='low':clase?b.guard==='high':!!b.guard&&(b.guard===q.level||m==='power')
 let amount=blocked&&(letras||pie||clase||specialType==="lana")?0:blocked&&(specialType.startsWith('hound')||specialType.startsWith('cash'))?1:blocked?(m==='power'?3:0):q.damage
 if(m==='power'&&!blocked)amount=dmg||[21,21,16,18,8,19,10,9,17,14,17,16,15,19,16,9,17,14,14,12][a.who]
+const firma=!blocked&&firma25(a,b,m)
 if(!blocked){
+  if(!a.y&&['upper','shin','sweep'].includes(m))amount+=estilos25[a.who].fuerza
+  if(firma)amount=Math.max(amount,32+estilos25[a.who].fuerza-a.total)
   amount+=combo12(a,b,m)
   if(enVuelo18(a)&&!a.dive12)note10(a,'PATADA VOLADORA')
   if(active12(a)&&m!=='power'){amount+=a.dive12?1:3;note10(a,a.dive12?'PATADA EN PICADA':'PUÑO DESCENDENTE')}
@@ -174,6 +178,11 @@ if(m==='kick'&&a.path12==='PK'&&!down)b.vx=dir*3.2
 if(down)b.vy=Math.max(0,b.vy)*.33+4
 if(m==='upper'){b.vy=10.6;b.vx=dir*16;note10(a,'GANCHO ASCENDENTE')}
 if(m==='shin'&&!down)b.vx=dir*5
+if(!down&&a.serie25&&a.attack===m&&a.serie25.length===count&&count<=2){
+ b.vx=dir*2.4
+ // El tiempo hasta el siguiente contacto incluye dos cuadros de recogida.
+ b.stun=b.shock8=Math.max(b.stun,attacks[golpe25[estilos25[a.who].serie[count]]].first+6)
+}
 b.glare9=0;b.lana=false
 if(letras&&!down){b.stun=b.shock8=21;b.vx=.46*dir;b.vy=0;b.y=0}
 if(letras&&down){b.vx=dir*11;b.vy=5.4}
@@ -189,6 +198,7 @@ if(specialType==='cosmosEnd'){a.combo=7;a.total=28;a.show=54;a.cosmos9=0}
 if(specialType==='hound'||specialType==='cash'){b.down=0;b.stun=18;b.vx=dir*2.1;b.hurt='body'}
 if(specialType==='houndsEnd'||specialType==='cashEnd'){b.vy=6;b.vx=dir*13}
 impacto11(a,b,m,down)
+if(firma)golpeFinal25(a,b,dir,m)
 recibir19(b,m,dir)
 effect(letras&&!down?'hit':m==='power'?'boom':down?'heavy':m==='kick'?'heavy':'hit',b.who)
 effect('hurt',b.who,down?.95:.58)}
@@ -198,9 +208,9 @@ if(lesson>=0&&a.side===0&&!blocked){
  if(lesson===1&&m==='sweep')pass10()
 }
 if(b.hp<=amount)decisive=a.split?'split':m;b.hp=mode===3?Math.max(1,b.hp-amount):Math.max(0,b.hp-amount)
-freeze=Math.max(freeze,precise?6:blocked?2:down?7:m==='kick'?5:3)
+freeze=Math.max(freeze,firma?9:precise?6:blocked?2:down?7:m==='kick'?5:3)
 shake=Math.max(shake,blocked?1.5:down?7:m==='kick'?5:3)
-sparks.push({x,y,t:0,m,precise,type:blocked?'guard':down?'heavy':'hit',dir})}
+sparks.push({x,y,t:0,m,firma,precise,type:blocked?'guard':down?'heavy':'hit',dir})}
 function simulate(){
 if(screenName==='remate'){
 if(++finalTick>=finLength()*2){if(mode===3){begin(true);return}goTo('resultado');announce('Gana '+shortName(actors[winIndex].who))}

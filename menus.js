@@ -125,7 +125,7 @@ let rows=[
  ['Barrida','S + I','Abajo + G   /   ↓ + K','Abajo + B'],
  ['Cruzado','Adelante + J','Adelante + H o L','Adelante + X'],
  ['Esquiva','Atrás + O','Atrás + R o U','Atrás + LT'],
- ['Especiales   /   Remates','Z   /   B','Z    /    B','LB   /   RB']]
+ ['Especiales y combos   /   Remates','Z   /   B','Z    /    B','LB   /   RB']]
 rows.forEach((row,i)=>{
  let y=169+i*31
  rect(101,y-24,1078,29,i%2?'#111b2a':'#24232a',.94)
@@ -204,6 +204,9 @@ if(mode===3&&code==='Space'){if(lesson>=0)reset10();else begin(true);return}
 if(mode===3&&code==='KeyQ'&&!finish9){if(lesson>=0){lesson=-1;drill=0;begin(true)}else{lesson=0;reset10()}return}
 if(lesson>=0&&['KeyT','Digit1','Digit2','Digit3','Digit4','Digit5','Numpad1','Numpad2','Numpad3','Numpad4','Numpad5'].includes(code))return
 if(finish9){stepInput9(code);return}
+if(mode===3&&lesson<0&&['Digit6','Numpad6'].includes(code)){
+ begin(true);actors[0].x=549;actors[1].x=731;drill=0;return
+}
 if(mode===3&&['Digit5','Numpad5'].includes(code)){winIndex=0;startFinish9();return}
 if(mode===3&&p1===6&&['Digit4','Numpad4'].includes(code)){actors[0].hp=Math.min(35,actors[0].hp);splitBoss(actors[0]);return}
 if(mode===3&&p1===6&&['Digit3','Numpad3'].includes(code)){winIndex=0;decisive='split';finalTick=0;shake=0;selectEnd();goTo('remate');return}

@@ -14,9 +14,14 @@ function limpiarCola20(a){
 }
 function contacto20(s){
  const {dir:d,t,x,y}=s,amparo=s.type==='guard',bajo=s.m==='sweep'
- const fuerza=s.type==='heavy'?1.24:s.m==='kick'?1.09:s.m==='jab'?.75:.92
+ const fuerza=s.firma?1.53:s.type==='heavy'?1.24:s.m==='kick'?1.09:s.m==='jab'?.75:.92
  const q=clamp(t/16),luz=(1-q)**2,color=amparo?'#88ddff':s.type==='heavy'?'#ff873e':'#ffcb6d'
  g.save();g.translate(x,y);g.scale(d,1)
+ if(s.firma){
+  const radio=18+93*(1-(1-q)**3)
+  g.save();g.globalAlpha=luz*.83;g.strokeStyle='#ffdea0';g.lineWidth=4*luz
+  g.beginPath();g.ellipse(0,0,radio*.64,radio,-.35,-2.1,1.6);g.stroke();g.restore()
+ }
  glow(0,0,61*fuerza,49*fuerza,color,luz*.65)
  if(amparo){
   g.strokeStyle=s.precise?'#edffff':color
@@ -26,7 +31,7 @@ function contacto20(s){
   }
  }
  for(let i=0;i<(amparo?7:12);i++){
-  const angle=(amparo?pi:0)+(rand(i+73)-.5)*(bajo?1.65:3.35)-(bajo?.81:.18)
+  const angle=(amparo?pi:s.m==='upper'?-1.01:s.m==='shin'?.44:0)+(rand(i+73)-.5)*(bajo?1.65:3.35)-(bajo?.81:.18)
   const largo=fuerza*(12+rand(i+47)*24)*(1-q)
   const distancia=(1-(1-q)**3)*fuerza*(37+90*rand(i+30))+6
   const u=cos(angle),v=sin(angle),py=Math.min(639-y,distancia*v+t*t*.143)

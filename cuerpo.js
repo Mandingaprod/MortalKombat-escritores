@@ -59,10 +59,11 @@ function drawGrip10(a){
  return true
 }
 function intel10(a,b){
- observar21(a,b)
+ memoria25(a,b)
  const speed=Math.round(valor21(a,24,14,8)),dx=abs(a.x-b.x)
  if(a.ret12||a.down||a.stun||a.bind||a.land||a.guardHit||a.launch){ai={next:tick+1};return ai}
  if(a.attack){
+  if(continuar25(a,b))return {}
   if(a.attack==='kick'&&a.landed&&a.path12==='PK'&&a.combo===2&&a.age===15&&Math.random()<valor21(a,.07,.38,.70))queueInput(a,'cross')
   if(a.landed&&a.combo&&a.combo<3&&!a.queue.length&&['jab','cross','body'].includes(a.attack)&&a.aiChain!==a.turn){
    a.aiChain=a.turn
@@ -76,7 +77,7 @@ function intel10(a,b){
  ai={move:0,next:tick+speed+Math.floor(Math.random()*6)}
  const hit=(m,alt=false)=>{queueInput(a,m,alt);return ai}
  if(esquivaCPU12(a,b,dx,u))return ai
- if(lectura21(a,b,dx,u))return ai
+
  if(jefe21(a)&&!a.y){
   if(a.call12||a.split&&(a.split.clock<28||a.split.wind)){
    ai.move=dx<205?-a.d:0;ai.next=tick+6;return ai
@@ -98,12 +99,15 @@ function intel10(a,b){
  }
  if(b.bind>0&&dx<366&&v<valor21(a,.48,.86,.97)){if(dx<215)return hit('jab');ai.move=a.d;ai.next=tick+5;return ai}
  if(b.down>12){ai.move=dx>221?a.d:dx<184?-a.d:0;return ai}
+ if(respuesta25(a,b,dx,Math.random()))return ai
  if(b.attack&&dx<292&&b.age>=Math.round(valor21(a,8,5,3))&&u<odds){
-  if(b.age>attacks[b.attack].last&&dx<226)return hit('jab')
+  if(b.age>ventana18(b).last&&dx<226)return hit(dx<191&&v<.43?'upper':'jab')
   if(b.attack==='grab'&&dx<194)return hit('grab')
   ai.guard=attacks[b.attack].level==='high'?'high':'low';ai.next+=7;return ai
  }
  
+ const plan=plan25(a,b,dx,u,v,hit)
+ if(plan)return plan
  let choice=tactica11(a,b,dx,u);if(choice&&v<valor21(a,.3,.68,.89))return hit(choice)
  if(dx<185&&b.guard&&u<odds)return hit('grab')
  if(b.guard==='low'&&dx>=185&&dx<310&&u<odds){ai.move=a.d;ai.next=tick+7;return ai}

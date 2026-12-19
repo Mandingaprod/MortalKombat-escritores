@@ -1,7 +1,7 @@
 // Patadas en el aire. El comienzo de la extensión y la colisión comparten reloj.
 function enVuelo18(a){return a.attack==='kick'&&a.vuelo18}
 function ventana18(a){
- if(!enVuelo18(a))return attacks[a.attack]
+ if(!enVuelo18(a))return alcance25(a,a.attack)
  const dive=a.dive12
  return {...attacks.kick,first:dive?6:8,last:dive?14:17,end:26,
    reach:dive?252:274,h:31,z:suela18(a)}
@@ -32,8 +32,10 @@ const articulaciones18=[
 ]
 function dibujarVuelo18(a){
  const j=a.who,dive=a.dive12,t=a.age,first=dive?6:8,last=dive?14:17
- const carga=win(t,0,first,last,25)
- const etapa=t<2||t>=24?-1:t<first-3||t>=last+4?0:t<first||t>last?1:2
+ // Recoger la rodilla antes del contacto con el suelo durante un ataque tardío.
+ const suelo=!a.previo25&&a.vy<0?S(a.y,0,58):1
+ const carga=win(t,0,first,last,25)*(.54+.46*suelo)
+ const etapa=t<2||t>=24||!a.previo25&&a.vy<0&&a.y<17&&t>last?-1:t<first-3||t>=last+4?0:t<first||t>last?1:2
  if(etapa<0){
   const salto={...a,attack:'',guard:'',low:0,move:0}
   if(!j)drawSarmiento(salto);else if(!elenco9(salto))drawLegacy(salto)
@@ -51,8 +53,9 @@ function dibujarVuelo18(a){
  // es independiente del tronco y del muslo, incluso durante la picada.
  const falda=j===3||j===7,abrigo=j===0||j===14
  const union=falda?133:abrigo?131:etapa===0?(j===13?134:117):j===2||j===17?115:106,rod=139
- const flex=win(t,1,first+1,last,25)
- const muslo=-.21-.71*flex,canilla=.36+.69*flex
+ const flex=win(t,1,first+1,last,25)*(.26+.74*suelo)
+ const muslo=-.21-(a.previo25?.71:.39)*flex
+ const canilla=.36+(a.previo25?.69:.48)*flex+(a.previo25?0:.1*sin(pi*flex))
  const pintar=()=>g.drawImage(images[id],sx,sy,an,al,-hip,-92,w,194)
  // Se usa la misma pierna de atrás durante toda la rotación. Las máscaras
  // redondeadas se superponen en la rodilla para evitar huecos y esquinas.
@@ -60,7 +63,12 @@ function dibujarVuelo18(a){
  const pierna=()=>g.drawImage(images[id],bx,by,bw,bh,-p[2],-92,bw*194/bh,194)
  const x=p[3]-p[2],y=rod-92,rad=falda?7:j===8?13:j===2||j===19?8:10
  g.save()
- g.translate(0,union-99);g.rotate(muslo);g.translate(0,99-union)
+ // El pivote del muslo viaja con la pelvis, incluso al inclinarse en picada.
+ if(a.previo25){g.translate(0,union-99);g.rotate(muslo);g.translate(0,99-union)}
+ else{
+  const cadera=union-97
+  g.rotate(ang);g.translate(0,cadera);g.rotate(muslo-ang);g.translate(0,-cadera)
+ }
  g.save()
  g.beginPath();g.moveTo(x-rad,union-94);g.quadraticCurveTo(x,union-103,x+rad,union-94)
  g.lineTo(x+rad,y);g.arc(x,y,rad,0,pi);g.closePath();g.clip()

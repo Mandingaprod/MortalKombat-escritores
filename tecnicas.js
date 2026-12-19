@@ -81,19 +81,20 @@ function techDraw9(){
  let names=moveNames9(i)
  if(i===6)names[0]='El otro / Libros en la división'
  for(let [j,s] of sequences9[i].entries()){
-  let y=284+j*52
-  rect(77,y-30,1126,48,j%2?'#161824':'#25242a')
+  let y=275+j*48
+  rect(77,y-30,1126,45,j%2?'#161824':'#25242a')
   textAt(names[j],93,y,21,cream,'left',false,0,303)
   for(let dev=0;dev<4;dev++)textAt(txt9(s,dev===2?-d:d,dev),[491,671,872,1082][dev],y,20,gold,'center',false,.5,199)
  }
- textAt('Marcá las direcciones y cerrá con el golpe. Soltá cada tecla antes de repetirla.',640,521,21,cream)
- textAt('Espacio invierte los lados. Ab indica abajo. El mando de J2 usa sus propias direcciones y A, B o X.',640,558,17,blue)
+ fila25(i)
+ textAt('Espacio invierte los lados. Para el combo, soltá las direcciones y pulsá los tres botones en orden.',640,558,17,blue)
  btn(250,630,264,'‹   Anterior',false,()=>browse9('ArrowLeft'))
  btn(640,630,310,'Siguiente   ›',false,()=>browse9('ArrowRight'))
  btn(1020,630,266,'Volver   ·   Esc',true,list9)
  frameEdge()
 }
 function drill9(){
+ if(actors.some(o=>o.y>12))return
  if(lesson>=0){guide10();return}
  const a=actors[0],dev=using9[0]?3:0,v=moveNames9(a.who)
  if(a.split)v[0]='Libros'
@@ -101,5 +102,6 @@ function drill9(){
  rect(0,129,W,72,'#090911',.86)
  textAt(list.join('      /      '),640,155,18,gold,'center',false,.1,1210)
  let recent=a.read9&&tick-a.readTick<105
- textAt(recent?txt9(a.read9,a.d,dev)+'      '+(a.match9||''):'Z    /    Especiales de todos los personajes',640,186,19,recent?blue:cream)
+ practica25(a,dev)
+ textAt(recent?txt9(a.read9,a.d,dev)+'    '+(a.match9||''):'Z    /    Especiales y combos',966,186,17,recent?blue:cream,'center',false,0,408)
 }

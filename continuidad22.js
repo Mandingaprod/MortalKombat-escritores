@@ -32,7 +32,10 @@ function caida22(a){
  const piso=h?h.suelo:n<16?null:16
  const fig=(...args)=>pose22(a,...args)
  if(piso===null){
-  const t=n+(h?.m==='sweep'?1:0)
+  // Repartir el giro entre el despegue y el impacto. Una caída larga
+  // ya no mantiene al personaje tendido en el aire durante el descenso.
+  const resto=((a.vy||0)+.3325+Math.sqrt(((a.vy||0)+.3325)**2+1.33*a.y))/.665
+  const t=n*16/Math.max(16,n+resto)+(h?.m==='sweep'?1:0)
   if(!j){
    const i=phase8(t,[[3,0],[6,1],[9,2],[12,3],[15,4],[99,5]])
    return fig('caida',i,.83,8-13*S(t,0,12),-.06*sin(pi*r(t,0,15)))
@@ -40,7 +43,7 @@ function caida22(a){
   if(t<3)return fig('B',6,.972,-5,.06-.06*t)
   if(t<6)return fig('B',8,.874,-10,.045-.046*(t-3))
   if(t<9)return fig('caida',3,.695,-6,.062-.057*(t-6))
-  if(t<12)return fig('B',9,.567,0,-.065-.042*(t-9))
+  if(t<12)return fig('B',9,.567,0,-.065-.042*Math.min(2,t-9))
   if(t<15)return fig('B',10,.404,1,-.042*(t-12))
   return fig('caida',4,1.107,0,.048*(1-S(t,15,26)))
  }

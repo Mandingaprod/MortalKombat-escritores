@@ -1,8 +1,8 @@
 // 0, 1 y 2 son los perfiles originales de Versus. Cada fila recorre cinco duelos.
 const curva21=[
- [.12,.30,.47,.61,.87],
- [.53,.72,.88,1.06,1.38],
- [.98,1.16,1.34,1.55,1.81]
+ [.10,.27,.42,.59,1.03],
+ [.49,.72,.90,1.09,1.60],
+ [.96,1.17,1.36,1.59,1.97]
 ]
 function rival21(a){return mode===2&&a.side===1}
 function jefe21(a){return rival21(a)&&a.who===6}
@@ -12,31 +12,6 @@ function valor21(a,f,n,d){
  if(k===1)return n
  if(k===2)return d
  return k<1?f+(n-f)*k:n+(d-n)*(k-1)
-}
-// Memoria de un solo asalto. Solo cuentan los ataques que ya se ven.
-function observar21(a,b){
- if(!rival21(a)||leg<2||!b.attack||b.age<4||a.turno21===b.turn)return
- a.turno21=b.turn
- a.repite21=a.visto21===b.attack&&tick-a.instante21<122
- a.visto21=b.attack;a.instante21=tick
-}
-function lectura21(a,b,dx,u){
- if(!rival21(a)||leg<2||a.y||b.y||dx>274||b.down||b.stun||b.bind)return false
- const prob=valor21(a,.12,.36,.65)*(leg===2?.65:1)
- if(u>=prob)return false
- if(a.repite21&&b.turn===a.turno21&&b.attack&&b.age<=attacks[b.attack].last&&
-    b.attack!=='grab'&&b.attack!=='power'){
-  ai.guard=attacks[b.attack].level
-  ai.next=tick+attacks[b.attack].last-b.age+2
-  return true
- }
- if(leg>=3&&(b.low===5||b.cover8>=10)&&b.guard){
-  if(dx<=180)queueInput(a,'grab')
-  else if(b.guard==='high')queueInput(a,'sweep')
-  else{ai.move=a.d;ai.next=tick+5}
-  return true
- }
- return false
 }
 function aliado21(a,b){
  // Solo sirve lo que seguirá en la película cuando aparezca Bioy.
