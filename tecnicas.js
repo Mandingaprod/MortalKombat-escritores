@@ -42,7 +42,8 @@ function register9(i,j){
  }
  a.match9=''
  const low=held.has(keys[i][3])
- if(low&&a.y>43&&(j===4||j===5)){queueInput(a,j===4?'jab':'kick',true);return}
+ if(j===5&&(a.y>0||a.launch)){queueInput(a,'kick',low);return}
+ if(low&&a.y>43&&j===4){queueInput(a,'jab',true);return}
 queueInput(a,j===4?low?'body':'jab':j===5?low?'sweep':'kick':'cross')
 }
 let book9={actor:0,d:1,screen:'inicio',cursor:0}

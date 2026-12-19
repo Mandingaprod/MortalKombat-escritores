@@ -20,7 +20,7 @@ if(!same||place<0)place=place<0?Math.floor(Math.random()*places.length):(place+1
 if(!same||!ground)ground=decor(places[place]);missiles=[];sigils=[];sparks=[];intro=mode===3?0:75;roundTime=3600;winIndex=-1;freeze=0;shake=0;tick=0;ai={};ending=0;finishReady=false;finalTick=0;tone(160,.38,.13)}
 function queueInput(a,key,alt=false,arrow=false){
 if(clinch||a.down>8||ending||key==='power'&&a.cd)return
-if(a.queue.length<2)a.queue.push({key,alt,arrow,expires:tick+(a.attack?16:10)})}
+if(a.queue.length<2)a.queue.push({key,alt,arrow,aerea18:key==='kick'&&(a.y>0||!!a.launch),expires:tick+(a.attack?16:10)})}
 function command(a,b){
 if(a.side&&cpuMatch())return intel10(a,b)
 if(a.side&&mode===3){
@@ -36,11 +36,11 @@ if(m==='jab'&&a.attack==='jab')m='cross'
 specialAir12(a,m);a.evaded12=false;a.turn++;a.latest=m;a.parry=0
 a.attack=m;a.age=0;a.guard='';a.landed=false;a.move=0}
 function action(a,b,inpt){
-a.queue=a.queue.filter(o=>o.expires>=tick)
+a.queue=a.queue.filter(o=>o.expires>=tick&&(!o.aerea18||a.y>0||a.launch))
 let m=a.queue[0]?.key,chain=a.landed&&['jab','cross','body'].includes(a.attack)&&a.age>=attacks[a.attack].last+1&&a.combo>0&&a.combo<3
 if(a.attack==='kick'&&a.path12==='PK'&&a.combo===2&&a.landed&&a.age>=18&&a.age<=25&&m==='cross'&&b.stun)chain=true
 if(!a.stun&&!a.attack&&!a.launch)a.d=(b.split&&b.split.clock>28&&abs(b.split.x-a.x)<abs(b.x-a.x)&&m!=='power'?a.x<b.split.x:a.x<b.x)?1:-1
-if(m&&(!a.attack||chain&&m!=='jump')&&!(a.y>0&&['jump','power','body','sweep'].includes(m))&&!(m==='power'&&a.cd)){
+if(m&&!a.launch&&(!a.attack||chain&&m!=='jump')&&!(a.y>0&&['jump','power','body','sweep'].includes(m))&&!(m==='power'&&a.cd)){
 a.arrow=!!a.queue[0].arrow;a.alt=!!a.queue.shift().alt;startMove(a,m)}
 if(a.launch){
 if(--a.launch===0){a.vy=perfiles[a.who][4];effect('air',a.who,.47)}
@@ -59,7 +59,7 @@ a.x+=a.move*speed;a.walk+=a.move*a.d*speed
 if(!a.y&&abs(a.walk)%64<speed)effect('step',a.who,.32)}
 else a.walk=0
 return}
-m=a.attack;let q=attacks[m],prevAge=a.age;a.age+=age12(a)
+m=a.attack;let q=ventana18(a),prevAge=a.age;a.age+=age12(a)
 if(prevAge<q.first-4&&a.age>=q.first-4){
 effect(m==='power'?'invoke':'air',a.who,m==='jab'?.53:1)
 if(m==='power'||m==='kick'||m==='cross'||m==='sweep')effect('voice',a.who,.78)}
@@ -76,7 +76,7 @@ if(a.who===6&&a.alt){
 else if(a.who>=17)verseMove(a,b);else if(a.who>=14)otherMove(a,b);else if(a.who>=10||a.who===3&&a.alt)libraryMove(a,b);else if(a.who>=5)newAction(a,b);else if(a.who>=2)specialAction(a,b)
 if(a.who===1&&a.alt)invoca16(a,b)
 if(a.who===1&&!a.alt&&a.age>=14&&a.age<39&&!a.landed)a.x+=a.d*15}
-if(a.age>finAtaque(a,m)){a.dive12=a.drop12=false;if(['body','sweep'].includes(m))a.release9=6;a.attack=''}}
+if(a.age>(enVuelo18(a)?q.end:finAtaque(a,m))){soltar18(a);if(['body','sweep'].includes(m))a.release9=6;a.attack=''}}
 function update(a,b){
 if(a.glare9)a.glare9--;if(a.answer)a.answer--;if(a.heat&&--a.heat===21&&a.stun)a.vy=5.8;if(a.web)a.web--;if(a.cage)a.cage--;if(a.bind&&!--a.bind&&a.lana){a.lana=false;effect("air",a.who,.5)}if(a.invulnerable)a.invulnerable--;if(a.cd)a.cd--
 if(a.brake12)a.brake12--;if(a.lock12)a.lock12--;if(a.notice)a.notice--
@@ -101,10 +101,7 @@ if((a.y||a.vy>0||a.launch)&&!a.down&&!a.stun){
 }else a.air=0
 a.y+=a.vy;a.vy-=.665
 if(a.y<=0){if(a.vy<-3&&!a.down){a.land=perfiles[a.who][6];a.brake12=a.land+4;
- if(active12(a)){
-   a.land+=a.landed?2:7;a.attack='';a.drop12=a.dive12=false
-   sparks.push({x:a.x,y:633,t:0,type:'dust'})
- }
+ aterrizar18(a)
  effect('step',a.who,.65)}a.y=0;a.vy=0}
 if(a.down===32){effect('drop',a.who);shake=Math.max(shake,4);sparks.push({x:a.x,y:633,t:0,type:'dust'})}
 a.x+=a.vx;a.vx*=a.down?.89:.73;a.x=Math.max(126,Math.min(1154,a.x))}
@@ -122,6 +119,7 @@ let amount=blocked&&(letras||pie||clase||specialType==="lana")?0:blocked&&(speci
 if(m==='power'&&!blocked)amount=dmg||[21,21,16,18,8,19,10,9,17,14,17,16,15,19,16,9,17,14,14,12][a.who]
 if(!blocked){
   amount+=combo12(a,b,m)
+  if(enVuelo18(a)&&!a.dive12)note10(a,'PATADA VOLADORA')
   if(active12(a)&&m!=='power'){amount+=a.dive12?1:3;note10(a,a.dive12?'PATADA EN PICADA':'PUÑO DESCENDENTE')}
  }
 let bonus=blocked?0:premio11(a,b,m)
@@ -129,7 +127,7 @@ if(bonus){amount+=bonus;note10(a,perfiles[a.who][0].toUpperCase()+'  +'+bonus)}
 let x=b.x-dir*(q.level==='low'?58:41),y=641-z
 let down=!blocked&&(letras?amount>=b.hp||specialType==='soledad16':clase||pie?amount>=b.hp||specialType==="libro14"||specialType==="caida14":specialType==="lana"?amount>=b.hp: specialType==='houndsEnd'||specialType==='cosmosEnd'||specialType!=='cash'&&specialType!=='hound'&&specialType!=='cosmos'&&specialType!=='glare'&&(a.combo>=2&&b.stun>0||m==='sweep'||m==='grab'||m==='power'&&specialType!=='flash'&&![4,7,19].includes(a.who)&&dmg!==9&&dmg!==7&&dmg!==6&&(a.who!==6||echo)||b.y>33||amount>=b.hp))
 const precise=blocked&&b.parry>0&&m!=='power'
-const punish=!blocked&&m!=='grab'&&m!=='power'&&b.attack&&b.age>attacks[b.attack].last&&!b.landed
+const punish=!blocked&&m!=='grab'&&m!=='power'&&b.attack&&b.age>ventana18(b).last&&!b.landed
 if(blocked){
  b.guardHit=precise?3:8;b.vx=dir*(precise?1:5);a.combo=0;effect('guard',b.who)
  if(precise){
@@ -139,7 +137,7 @@ if(blocked){
  }
 bloqueo11(a,b,m,precise)
 }else{
-b.ret12=0;b.drop12=b.dive12=false;b.parry=0;b.history9=[];b.air=0
+b.ret12=0;soltar18(b);b.parry=0;b.history9=[];b.air=0
 if(punish){let n=a.who===18?6:3;amount+=n;note10(a,'CONTRAATAQUE  +'+(n+bonus))}
 b.queue=[];b.attack='';b.guard='';b.guardHit=0;b.launch=0;b.move=0;b.land=0
 let count=b.stun>0&&a.combo<(letras?4:3)?a.combo+1:1
@@ -226,7 +224,7 @@ if(!o.split&&o.who>=5&&o.who<10)extraHit(o,t,impacts)
 if(o.who===2&&!o.alt&&o.age>=30&&o.age<=34&&abs(o.x-t.x)<256&&t.y<117){o.landed=true;impacts.push([o,t,m,o.d,282])}
 if(o.who===4&&o.age===23&&abs(o.x-t.x)<500&&t.y<91){o.landed=true;impacts.push([o,t,m,o.d,242])}
 continue}
-let q=attacks[m],dx=(t.x-o.x)*o.d,z=q.z+o.y-(active12(o)?(o.dive12?109:78):0),top=t.y+((t.guard==='low'||['body','sweep'].includes(t.attack))?260:tall9[t.who])
+let q=ventana18(o),dx=(t.x-o.x)*o.d,z=q.z+o.y-(o.drop12&&m==='jab'?78:0),top=t.y+((t.guard==='low'||['body','sweep'].includes(t.attack))?260:tall9[t.who])
 if(t.split&&t.split.clock>28&&!t.split.stun&&o.age>=q.first&&o.age<=q.last&&abs(t.split.x-o.x)<Math.min(q.reach,abs(t.x-o.x))&&o.y<100){
   let mnt=t.split;mnt.stun=37;mnt.wind=0;o.landed=true
   let save=t.x;t.x=mnt.x;let block=t.guard;t.guard='';connect(o,t,m,mnt.x>o.x?1:-1,z);t.x=save;t.guard=block;t.vx=0;continue}

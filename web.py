@@ -18,7 +18,7 @@ for k,n in data.items():
 def fuente(n):
     return P(n+'.json').read_text()
 parts=ast.literal_eval(P('preparar.py').read_text().split('parts=')[1].splitlines()[0])
-js='const voz9='+fuente('voz')+';\nconst atlas9='+fuente('elenco')+';\nconst series8='+fuente('muestras')+',atlas8='+fuente('atlas')+';\nconst places='+fuente('escenarios')+',assets='+json.dumps(data,ensure_ascii=False)+';\n'+'\n'.join(P(k+'.js').read_text() for k in parts)
+js='const voz9='+fuente('voz')+';\nconst atlas9='+fuente('elenco')+';\nconst saltos18='+fuente('saltos18')+';\nconst series8='+fuente('muestras')+',atlas8='+fuente('atlas')+';\nconst places='+fuente('escenarios')+',assets='+json.dumps(data,ensure_ascii=False)+';\n'+'\n'.join(P(k+'.js').read_text() for k in parts)
 s=P('base.html').read_text()
 for f,name in [('serif','Edicion'),('palo','Cartel')]:
     file=P('tipografias')/(f+'.ttf')

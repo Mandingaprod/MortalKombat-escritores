@@ -1,8 +1,21 @@
-# Escritores argentinos  ·  Edición 0.17
+# Escritores argentinos  ·  Edición 0.18
 
 *Letra muerta* es el título provisional.
 
-Descargá **Letra_muerta_v017.html** en la computadora y abrilo con Chrome o Firefox. Esperá a que aparezca la portada. El juego incluye los gráficos y el sonido y funciona sin conexión. Usá la vista de pantalla completa para jugar con teclado.
+Descargá **Letra_muerta_v018.html** en la computadora y abrilo con Chrome o Firefox. Esperá a que aparezca la portada. El juego incluye los gráficos y el sonido y funciona sin conexión. Usá la vista de pantalla completa para jugar con teclado.
+
+## Patadas voladoras · 0.18
+
+En la portada, pulsá **V**. Con Sarmiento, apretá **←** tres veces para ver la voladora. Una vez ahí, **→** pasa a la picada. **↑** y **↓** cambian de escritor. Con **S** bajás la velocidad, con **Espacio** pausás y con **,** y **.** retrocedés o avanzás un cuadro. La comparación muestra la pose de la edición 0.17 y la actual sobre una misma trayectoria, con las fases de ambas patadas sincronizadas.
+
+Para entrar en combate, mantené la dirección hacia tu rival y saltá. Si querés interceptarlo en el aire, pateá durante el ascenso. Si sigue en el piso, esperá hasta cerca del punto más alto. La voladora hace 15 puntos de daño base y la picada hace 16. La guardia alta detiene las dos. El ataque termina al tocar el suelo, incluso si apretaste el botón dos veces.
+
+| Ataque | Individual | Dos jugadores · J1 | Dos jugadores · J2 | Mando |
+|---|---|---|---|---|
+| Voladora | W y luego I | W y luego G | ↑ y luego K | ↑ y luego B |
+| Picada | W y luego S + I | W y luego S + G | ↑ y luego ↓ + K | ↑ y luego ↓ + B |
+
+La picada necesita margen de altura. En el video **Patadas_voladoras_v018.mp4** se ven ambas variantes a media velocidad y tres pruebas a velocidad de juego.
 
 ## Pizarnik · Pero hace tanta soledad…
 
@@ -195,9 +208,9 @@ Conectalo y pulsá un botón con la ventana del juego activa. En la portada debe
 
 ## Visor de movimiento
 
-Desde la portada pulsá **V**. Arriba y abajo cambian de personaje. Izquierda y derecha recorren los movimientos. A la izquierda se ve la versión 0.8 y a la derecha la 0.9. Usá **S** para alternar velocidad normal, media y un cuarto. La barra espaciadora pausa, la coma retrocede un cuadro, el punto avanza uno y **R** reinicia. También podés hacer clic en la línea de tiempo. El visor permite revisar a Borges sin desbloquearlo en Arcade.
+Desde la portada pulsá **V**. Arriba y abajo cambian de personaje. Izquierda y derecha recorren los movimientos. Las secuencias históricas comparan la versión 0.8 con la 0.9. Las dos patadas aéreas comparan la 0.17 con la 0.18. Usá **S** para alternar velocidad normal, media y un cuarto. La barra espaciadora pausa, la coma retrocede un cuadro, el punto avanza uno y **R** reinicia. También podés hacer clic en la línea de tiempo. El visor permite revisar a Borges sin desbloquearlo en Arcade.
 
-Los 20 personajes tienen once secuencias comunes. Sarmiento conserva además la muestra de *Sombra terrible*. En esta edición se revisaron sus apoyos al caminar y al barrer. Los otros 19 suman poses de desplazamiento, puños, patada, guardia, salto, impacto y caída. Se renovaron las páginas de El libro de arena y las tapas de Sur. El locutor y la intervención de Cruz usan síntesis de voz con pronunciación aproximada. Las animaciones se dibujan con fotogramas discretos. La simulación avanza a 60 pasos por segundo.
+Los 20 personajes tienen trece secuencias comunes, incluidas las dos patadas aéreas. Sarmiento conserva además la muestra de *Sombra terrible*. En esta edición se revisaron sus apoyos al caminar y al barrer. Los otros 19 suman poses de desplazamiento, puños, patada, guardia, salto, impacto y caída. Se renovaron las páginas de El libro de arena y las tapas de Sur. El locutor y la intervención de Cruz usan síntesis de voz con pronunciación aproximada. Las animaciones se dibujan con fotogramas discretos. La simulación avanza a 60 pasos por segundo.
 
 ## Video
 

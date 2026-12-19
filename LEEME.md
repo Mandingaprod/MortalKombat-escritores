@@ -1,6 +1,6 @@
-# Fuentes de Letra muerta 0.17
+# Fuentes de Letra muerta 0.18
 
-Para reconstruir el HTML en la carpeta descomprimida, ejecutá `python3 preparar.py`. No requiere conexión ni bibliotecas de Python externas. Los recursos gráficos comprimidos están en arte.json, los recortes y los apoyos en atlas.json y elenco.json, los estados del visor en muestras.json. La carpeta tipografias contiene las fuentes integradas. El compilador genera Letra_muerta_v016.html.
+Para reconstruir el HTML en la carpeta descomprimida, ejecutá `python3 preparar.py`. No requiere conexión ni bibliotecas de Python externas. Los recursos gráficos comprimidos están en arte.json, los recortes y los apoyos en atlas.json y elenco.json, los estados del visor en muestras.json. La carpeta tipografias contiene las fuentes integradas. El compilador genera Letra_muerta_v018.html.
 
 Para repetir las pruebas instalá Node.js y @napi-rs/canvas, creá el directorio work y ejecutá `node prueba9.cjs`, `node pruebaJefe.cjs`, `node muestra.cjs` y `node test.cjs`. Para regenerar las secuencias del visor usá `node muestras.cjs` y recompilá el HTML. Los videos requieren FFmpeg. Ejecutá `sh video.sh remates Duelos_y_remates_v09.mp4` y después `sh video.sh elenco Elenco_v09.mp4`. Ambos usan los mismos archivos temporales.
 
@@ -61,3 +61,9 @@ El locutor usa la voz sintética masculina em_santa de Kokoro 82M v1.0, con un g
 Para regenerar la locución en un entorno Python 3.12, instalá NumPy, SciPy, onnxruntime 1.32.0 y praat-parselmouth 0.4.7. Ejecutá `python3 locucion.py`. La primera ejecución requiere conexión para descargar el modelo, la voz y el vocabulario a `work/modelo`. El script controla las sumas SHA-256. Verificá los recortes de Arlt, Puig y Cruz si modificás esos textos.
 
 `node prueba17.cjs` prueba la decodificación, la asignación de voces, la duración, el volumen y el silencio. Para escuchar el resultado tal como se reproduce en el juego, usá `ffmpeg -f f32le -ar 24000 -ac 1 -i work/Elenco.f32 Elenco.wav`. El archivo `work/Muestra.f32` contiene una selección breve.
+
+## Versión 0.18
+
+La patada horizontal y la picada comparten sus fases de impacto con la pose del visor. Los pivotes de la cadera, la rodilla y el talón están en `voladoras.js`. Las dos comparaciones usan la trayectoria actual y sincronizan el momento de extensión de la versión previa.
+
+Después de modificar los tiempos de ataque, la gravedad o el salto de un personaje, ejecutá `node muestras18.cjs` para volver a registrar los 40 saltos en `saltos18.json` antes de compilar. Ejecutá `node prueba18.cjs` para probar las dos direcciones, la guardia, el alcance, los choques en el aire y el aterrizaje. Para reconstruir el video, compilá el HTML y ejecutá `sh video18.sh demo Patadas_voladoras_v018.mp4` con FFmpeg y @napi-rs/canvas disponibles.

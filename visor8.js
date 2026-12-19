@@ -1,3 +1,32 @@
+// La comparación usa la misma trayectoria en ambos paneles para aislar la pose.
+if(typeof series8!=='undefined'&&typeof saltos18!=='undefined'){
+ series8.splice(11,0,...saltos18.map((rutas,n)=>({
+  name:n?'Patada en picada':'Patada voladora',
+  caption:n?'W  ·  En el aire, S + I. El talón apunta hacia abajo.':'D + W  ·  En el aire, I. La pierna de atrás se recoge durante el vuelo.',
+  keys:n?'W   ·   S + I':'D + W   ·   I',size:.67,center:650,
+  vuelo:true,frames:rutas[0].map((_,t)=>({t})),rutas
+ })))
+}
+function muestraAerea18(item,frame,j){
+ const [x,y,vy,age,launch,land,move,walk,brake12]=item.rutas[j][frame]
+ const ataque=age>=0
+ return {...fighter(j,0),x,y,vy,age,launch,land,move,walk,brake12,
+   attack:ataque?'kick':'',vuelo18:ataque,dive12:ataque&&item===series8[12]}
+}
+function anterior18(a){
+ if(!enVuelo18(a))return drawActor(a)
+ const {first,last}=ventana18(a)
+ const age=Math.round(a.age<first?13*a.age/first:a.age<=last?13+5*(a.age-first)/(last-first):19+13*(a.age-last-1)/(26-last))
+ let prev={...a,vuelo18:false,dive12:false,age,sinSombra12:true}
+ glow(a.x,643,196-a.y*.3,22,'#03040a',.86-a.y*.0028)
+ g.save()
+ if(a.dive12){
+  let py=641-a.y-192
+  g.translate(a.x,py);g.rotate(.51*win(age,2,13,18,26));g.translate(-a.x,-py)
+ }
+ if(a.who)elenco9(prev);else drawSarmiento(prev)
+ g.restore()
+}
 // El visor usa estados del mismo motor registrados con entradas de teclado.
 let lab={who:0,k:0,frame:0,rate:1,playing:true,back:null,source:null,phase:0}
 function openLab(){
@@ -5,7 +34,7 @@ function openLab(){
   lab.back=decor(places[13]);lab.source=cursor;goTo('estudio')
   changeClip(0);lab.playing=true;lab.rate=1
 }
-function count9(){return lab.who?11:12}
+function count9(){return series8.length-(lab.who?1:0)}
 function changeClip(n){
  lab.k=(n+count9())%count9()
  lab.phase=0;lab.frame=0
@@ -29,7 +58,7 @@ function labDraw(record=false){
  const {k,frame,rate,playing}=lab,item=series8[k],v=item.frames[frame],n=item.frames.length
  const prev=[tick,p1,p2,sigils,missiles]
  tick=v.t;p1=0;p2=1;sigils=v.s||[];missiles=v.p||[]
- const a={...v.a,who:lab.who}
+ const a=item.vuelo?muestraAerea18(item,frame,lab.who):{...v.a,who:lab.who}
  rect(0,0,W,H,'#0d0e16')
  let q=String(k+1).padStart(2,'0')+'   /   '+count9()
  textAt('PERSONAJE    '+String(lab.who+1).padStart(2,'0')+'  /  20',90,33,16,gold,'left',false,2)
@@ -50,11 +79,11 @@ function labDraw(record=false){
  g.drawImage(lab.back,0,0)
  rect(0,0,W,H,'#0b0d1b',.29)
  if(item.fx){apparition()}
- if(z)drawActor(a);else if(!a.who)drawSarmiento(a,true);else drawLegacy(a)
+ if(z)drawActor(a);else if(item.vuelo)anterior18(a);else if(!a.who)drawSarmiento(a,true);else drawLegacy(a)
  if(item.fx)for(let p of missiles)inkWave(p)
  })
  rect(left,92,640,47,'#0c0d16',.8)
- textAt(z?'0.9    /    NUEVA SECUENCIA':'0.8    /    ANTERIOR',x,123,19,col,'center',false,2)
+ textAt(item.vuelo?(z?'0.18    /    EN VUELO':'0.17    /    POSE ANTERIOR'):z?'0.9    /    NUEVA SECUENCIA':'0.8    /    ANTERIOR',x,123,19,col,'center',false,2)
  line([left+15,557,left+625,557],1,col,.37)
  }
  line([640,92,640,586],2,'#090a10')

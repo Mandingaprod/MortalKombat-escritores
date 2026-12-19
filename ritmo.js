@@ -12,6 +12,7 @@ function step12(a){
 }
 function evading12(a){return a.ret12>=4&&a.ret12<=12}
 function specialAir12(a,m){
+ a.vuelo18=m==='kick'&&a.y>0
  a.dive12=(a.y>43&&m==='kick'&&a.alt)
  a.drop12=(a.y>43&&m==='jab'&&a.alt)
  if(a.dive12||a.drop12){
@@ -20,7 +21,7 @@ function specialAir12(a,m){
  }
 }
 function age12(a){
- if(a.dive12&&a.age<13)return 2
+ if(enVuelo18(a))return 1
  if(a.drop12&&a.age<6)return 2
  return 1
 }
@@ -38,13 +39,14 @@ function pose12(a){
   if(!step.who)drawSarmiento(step);else if(!elenco9(step))drawLegacy(step)
   return true
  }
- if(active12(a)&&a.y>0){
+ if(enVuelo18(a)&&a.y>0)return dibujarVuelo18(a)
+ if(a.drop12&&active12(a)&&a.y>0){
   // Se conserva la pose entera y se inclina desde la cadera al entrar en picada.
-  let v=a.dive12?win(a.age,2,13,18,26):win(a.age,1,6,10,17)
+  let v=win(a.age,1,6,10,17)
   glow(a.x,643,196-a.y*.3,22,'#03040a',.86-a.y*.0028)
   a={...a,sinSombra12:true}
   let px=a.x,py=641-a.y-192
-  g.save();g.translate(px,py);g.rotate(a.d*v*(a.dive12?.51:.34));g.translate(-px,-py)
+  g.save();g.translate(px,py);g.rotate(a.d*v*.34);g.translate(-px,-py)
   if(!a.who)drawSarmiento(a);else if(!elenco9(a))drawLegacy(a)
   g.restore();return true
  }
