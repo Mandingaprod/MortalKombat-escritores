@@ -1,6 +1,6 @@
-# Fuentes de Letra muerta 0.30
+# Fuentes de Letra muerta 0.31
 
-Para reconstruir el HTML en la carpeta descomprimida, ejecutá `python3 preparar.py`. No requiere conexión ni bibliotecas de Python externas. Los recursos gráficos comprimidos están en arte.json, los recortes y los apoyos en atlas.json y elenco.json, los estados del visor en muestras.json. La carpeta tipografias contiene las fuentes integradas. El compilador genera Letra_muerta_v028.html.
+Para reconstruir el HTML en la carpeta descomprimida, ejecutá `python3 preparar.py`. No requiere conexión ni bibliotecas de Python externas. Los recursos gráficos comprimidos están en arte.json, los recortes y los apoyos en atlas.json y elenco.json, los estados del visor en muestras.json. La carpeta tipografias contiene las fuentes integradas. El compilador genera Letra_muerta_v031.html.
 
 Para repetir las pruebas instalá Node.js y @napi-rs/canvas, creá el directorio work y ejecutá `node prueba9.cjs`, `node pruebaJefe.cjs`, `node muestra.cjs` y `node test.cjs`. Para regenerar las secuencias del visor usá `node muestras.cjs` y recompilá el HTML. Los videos requieren FFmpeg. Ejecutá `sh video.sh remates Duelos_y_remates_v09.mp4` y después `sh video.sh elenco Elenco_v09.mp4`. Ambos usan los mismos archivos temporales.
 
@@ -142,3 +142,9 @@ La curva de Arcade y los consejos por rival están en `rival21.js`. El controlad
 - Ejecutá `node prueba30.cjs` para verificar entradas simultáneas de ambos jugadores, el menú de frases con un sintetizador simulado, las partituras y los sonidos de combate. `node prueba17.cjs` comprueba las grabaciones integradas.
 - `node musica30.cjs` genera los 20 MP3 y Musica_v030.zip con FFmpeg y Python. `node video30.cjs` requiere el HTML compilado, la carpeta work, FFmpeg y @napi-rs/canvas.
 - movimiento30.js contiene las poses y efectos. voces30.js gestiona la síntesis local y partitura30.js define la música del combate y el visor de escenarios.
+
+## Versión 0.31
+
+En el repositorio, ejecutá `python3 recursos.py recuperar` antes de `python3 preparar.py`. La distribución sin conexión incluye arte.json. Desde el ZIP podés recuperar los WebP con `python3 recursos.py importar`. Para generar el sitio ejecutá `python3 web.py`.
+
+`piglia31.js` define los anclajes de las seis expresiones en 48 poses y conserva las manos en primer plano. La web carga la lámina de expresiones junto al resto de los gráficos de Piglia. La composición se hace antes del duelo. `node prueba31.cjs` comprueba la carga web y las dos orientaciones de Plata quemada. Para reproducir la muestra, creá la carpeta work y ejecutá `node video31.cjs` con el HTML sin conexión compilado, @napi-rs/canvas y FFmpeg.

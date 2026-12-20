@@ -17,7 +17,7 @@ function drawActor(a){
  if(a.who===2&&a.attack==='power'&&a.alt)return tiro13(a)
  if(drawGrip10(a)||apoyo26(a)||transicion25(a)||salto25(a)||ataque24(a)||pasos23(a)||continuidad22(a)||pose12(a)||reaccion19(a))return
  if(a.glare9&&a.bind){drawActor({...a,glare9:0,bind:0,stun:14,shock8:21,hurt:'head'});return}
- if(a.who===18&&a.attack==='power'&&a.alt){let t=a.age;let p={...a,attack:'jab',age:t<10?2:t<38?5+(t-10)%9:Math.min(19,10+t-38)};if(elenco9(p))return}
+ if(a.who===18&&a.attack==='power'&&a.alt&&!a.stun&&!a.bind&&!a.cage&&!a.down)return billetes31(a)
  if(a.who===8&&a.attack==='power'&&!a.alt&&!a.arrow&&!a.bind){drawVictoria9(a);return}
  if(!a.who&&!a.cage&&!a.bind)drawSarmiento(a)
  else if(!elenco9(a))drawLegacy(a)}

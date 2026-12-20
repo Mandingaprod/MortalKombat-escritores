@@ -53,9 +53,9 @@ buttons.push([x-w/2,y-h/2,w,h,fn])}
 function figure(i,x,y,h,dir=1,a=1){
 let im=images['ficha'+roster[i][4]],w=h*im.width/im.height
 g.save();g.translate(x,y);g.scale(dir,1);g.globalAlpha=a;g.drawImage(im,-w/2,-h,w,h);g.restore()}
-const headX=[0,.45,.445,.329,.51,.447,.445,.452,.435,.47,.43,.44,.49,.46,.455,.464,.471,.466,.49,.458,.49]
+const headX=[0,.45,.445,.329,.51,.447,.445,.452,.435,.47,.43,.44,.427,.46,.455,.464,.471,.466,.49,.458,.49]
 // Encuadres de las fotos a escala uniforme.
-const encuadre30={3:.284,4:.222,7:.224,8:.228,9:.23,11:.218,13:.234,14:.239,15:.231,20:.23}
+const encuadre30={3:.284,4:.222,7:.224,8:.228,9:.23,11:.218,12:.241,13:.234,14:.239,15:.231,20:.23}
 function face(i,x,y,w,h){
 let n=roster[i][4],im=images['ficha'+n],srcH=im.height*(encuadre30[n]??.25),srcW=srcH*w/h
 g.drawImage(im,im.width*headX[n]-srcW/2,0,srcW,srcH,x,y,w,h)}

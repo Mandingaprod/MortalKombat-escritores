@@ -4,7 +4,7 @@ const laminas20=[
  '01 01b S0 facundo Maestras','14 poeta','mov20 sueter D','mov10 movola jaula','mov11',
  'mov04 roc','mov05 mov07 mov06 enciclopedia montonero aleph finlibrary','mov07','mov08 devuelve mirada','mov15',
  'mov06','mov09 Azulejo','mov17 tunnel','mov19','fin03 jinete0 jinete1 jinete2',
- 'fina16','fin18 pozo','arte17 cruz','arte18 cash','arte19 galgos'
+ 'fina16','fin18 pozo','arte17 cruz','arte18 cash piglia31','arte19 galgos'
 ]
 function recursosActor20(i){
  let res=['ficha'+roster[i][4],'caida'+i,'golpe'+i,'paso'+i,...laminas20[i].split(' ')]
@@ -42,6 +42,7 @@ function recortar20(k,im){
  images[k]=im
  if(k.startsWith('s8_'))cleanSheets8(k)
  else if(atlas9[k])clean9(k)
+ if(Object.hasOwn(poses31,k))images[k]=montar31(k,images[k],images.piglia31)
  if(/^paso\d+$/.test(k)&&Number(k.slice(4))>=5)images['andar'+k.slice(4)]=images[k]
 }
 async function leerArte20(k){
@@ -52,6 +53,7 @@ async function leerArte20(k){
   if(!Array.isArray(voces)||voces.length!==24)throw Error('Voces incompletas')
   voz9.push(...voces);return
  }
+ if(Object.hasOwn(poses31,k))await cargarLote20(['piglia31'])
  const im=new Image(),url=assets[k]
  if(!url)throw Error('Recurso ausente '+k)
  if('naturalWidth' in im&&'addEventListener' in im){
