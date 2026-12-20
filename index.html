@@ -5,7 +5,7 @@
 @font-face{font-family:Edicion;font-weight:700;src:url(./serif.ttf) format("truetype")}
 
 *{box-sizing:border-box}body{background:#090c12;color:#f8ebd4;margin:0;min-height:100vh;font:17px/1.5 Cartel;display:grid;place-items:center}main{width:min(98vw,1440px,calc((100vh - 66px)*1.77778));min-width:min(96vw,660px)}canvas{display:block;width:100%;height:auto;outline:1px solid #826842;box-shadow:0 8px 65px #000;touch-action:manipulation}footer{display:flex;flex-wrap:wrap;justify-content:space-between;padding:12px 0;gap:10px;color:#cbbda9;font-size:16px}button{border:0;color:#efd19a;background:none;cursor:pointer;font:inherit}canvas:fullscreen{object-fit:contain;background:#07080c}button:hover{text-decoration:underline}b{color:#e9ce9b}
-</style></head><body><main><div id="load">Preparando la biblioteca…</div><canvas width="1280" height="720" id="game" aria-label="Letra muerta. Elegí un modo con las flechas y pulsá Enter. C para ver los controles." tabindex="0"></canvas><footer><span><b>LETRA MUERTA</b> &nbsp; / &nbsp; 0.28 · Título provisional &nbsp; · &nbsp; Teclado + mando</span><div><button id="help">Controles [C]</button> · <button id="sound">Sonido [M]</button> · <button id="music">Música [N]</button> · <button id="full">Pantalla completa</button></div></footer></main>
+</style></head><body><main><div id="load">Preparando la biblioteca…</div><canvas width="1280" height="720" id="game" aria-label="Letra muerta. Elegí un modo con las flechas y pulsá Enter. C para ver los controles." tabindex="0"></canvas><footer><span><b>LETRA MUERTA</b> &nbsp; / &nbsp; 0.29 · Título provisional &nbsp; · &nbsp; Teclado + mando</span><div><button id="help">Controles [C]</button> · <button id="sound">Sonido [M]</button> · <button id="music">Música [N]</button> · <button id="full">Pantalla completa</button></div></footer></main>
 <script>
 const el=i=>document.getElementById(i),c=el('game'),createCanvas=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h})
 let g=c.getContext('2d')
@@ -133,7 +133,7 @@ let im=images['ficha'+roster[i][4]],w=h*im.width/im.height
 g.save();g.translate(x,y);g.scale(dir,1);g.globalAlpha=a;g.drawImage(im,-w/2,-h,w,h);g.restore()}
 const headX=[0,.45,.445,.329,.51,.447,.445,.452,.435,.47,.43,.44,.49,.46,.455,.464,.471,.466,.49,.458,.49]
 function face(i,x,y,w,h){
-let n=roster[i][4],im=images['ficha'+n],srcH=im.height*(n===3?.39:.262),srcW=srcH*w/h
+let n=roster[i][4],im=images['ficha'+n],srcH=im.height*(n===3?.305:n===9||n===11||n===20?.23:.25),srcW=srcH*w/h
 g.drawImage(im,im.width*headX[n]-srcW/2,0,srcW,srcH,x,y,w,h)}
 function title(small=false){
 if(!small)return portada28()
@@ -168,6 +168,7 @@ cambio28(screenName,name)
 screenName=name;if(name==='resultado')unlockBoss();if(name==='inicio'||name==='seleccion')lesson=-1;screenTicks=0;held.clear();sources9.clear();cursor=0;buttons=[];for(const a of actors)a.queue=[]}
 function closeHelp(){goTo(lastScreen);cursor=saveCursor}
 function openHelp(){
+if(leyendo29())return
 if(screenName==='controles'){closeHelp();return}
 if(screenName==='remate'||screenName==='archivo')return
 saveCursor=screenName==='duelo'?0:cursor;lastScreen=screenName==='duelo'?'pausa':screenName;goTo('controles')}
@@ -176,13 +177,14 @@ function startTour(){
 tour=[p2,...[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19].filter(x=>x!==6&&x!==p1&&x!==p2)];leg=0
 for(let j=tour.length-1;j>1;j--){let h=1+Math.floor(Math.random()*j);[tour[h],tour[j]]=[tour[j],tour[h]]}
 tour=tour.slice(0,4).concat(6);arranque27({edicion27});newDuel()}
-function champion(){return mode===2&&!secreto27&&!roundOnly&&winIndex===0&&leg===tour.length-1}
+function champion(){return mode===2&&!secreto27&&!roundOnly&&winIndex===0&&tour.length===5&&leg===4&&p2===6&&tour[4]===6&&score[0]===2}
 function resultAction(){
 
 if(mode===2&&partida20&&(secreto27||winIndex===0)&&!champion()){reanudar20();return}
 if(mode===2&&winIndex===0){if(champion()){edicion27=0;pick=0;goTo('seleccion');cursor=p1;return}p2=tour[++leg]}
 newDuel()}
 function enter(){
+if(leyendo29()){cerrar29();return}
 tone(434,.12)
 if(screenName==='inicio'){
 if(cursor===4){openHelp();return}
@@ -206,7 +208,7 @@ else if(screenName==='controles')closeHelp()}
 function toggleSound(){sound=!sound;if(!sound)for(const src of fuentes26)try{src.stop()}catch{};el('sound').textContent=(sound?'Silenciar':'Activar sonido')+' [M]';tone(530)}
 function press(code){
 if(typeof carga20!=="undefined"&&carga20){entradaCarga20(code);return}
-if(teclas27(code))return
+if(teclas29(code)||teclas27(code))return
 if(screenName==='galeria'&&code!=='KeyM'&&code!=='KeyN'){galleryInput11(code);return}
 if(screenName==='inicio'&&code==='KeyG'){galleryOpen11();return}
 if(screenName==='duelo'&&mode===3&&lesson<0&&!finish9&&['PageUp','PageDown'].includes(code)){
@@ -322,6 +324,7 @@ function announce(text){
  if(!buf){
   const bytes=atob(voz9[i])
   buf=Float32Array.from(bytes,c=>{let q=c.charCodeAt(0);if(q>127)q-=256;return Math.sign(q)*(Math.pow(128,abs(q)/127)-1)/127})
+  buf=claridad29(buf,i)
   pcmCache.set(name,buf)
  }
  if(announcer9)try{announcer9.stop()}catch{}
@@ -1089,6 +1092,10 @@ function elenco23(n,t){
   g.clearRect(0,0,W,H)
   for(let a of lista)drawActor(a)
   g.save();g.globalCompositeOperation='source-atop'
+  for(const a of lista)if(a.attack==='power'&&!a.stun){
+   const luz=win(a.age,2,14,18,36)
+   if(luz)glow(a.x+128*a.d,389,206,231,tintas26[a.who],.31*luz)
+  }
   const flash=tormenta23(n,t)
   glow(x,y,761,544,color,.115+.025*sin(t*.04))
   if(flash)glow(637,123,890,520,'#cbe3ff',.37*flash)
@@ -1442,7 +1449,7 @@ function apoyo26(a){
 // Apertura sin interrumpir la cuenta del motor. El encuadre vuelve al plano de juego antes del primer golpe.
 function apertura26(){
  if(intro>151&&mode===2&&p2===6)return umbral27()
- const largo=mode===2&&round===1?151:75,t=largo-intro
+ const largo=round===1?151:75,t=largo-intro
  const q=1-S(intro,0,19),v=1-q
  const duelo=mode===2&&round===1
  if(intro>18){
@@ -1477,6 +1484,7 @@ function apertura26(){
    textAt(variante27(a)?ediciones27[a.who].toUpperCase():i?mode===1?'JUGADOR  2':'COMPUTADORA':'JUGADOR  1',x,513,17,color,'center',false,3)
    textAt(shortName(a.who).toUpperCase(),x,576,49,cream,'center',true,1,552)
    line([x-101,603,x+101,603],1,color,.85);diamond(x,603,4,color)
+   if(round===1)textAt(replica29(a.who,actors[1-i].who,i),x,636,23,cream,"center",true,0,568)
   }
   g.save();g.translate(640,339);g.rotate(pi/4)
   rect(-47,-47,94,94,'#0d101b');border(-47,-47,94,94,gold,2);border(-42,-42,84,84,'#826749');g.restore()
@@ -2763,12 +2771,12 @@ function fighter(who,side){
 return{who,side,flex22:0,enlace22:false,run11:0,turn:0,trail:100,notice:0,parry:0,rest:0,air:0,x:side?949:331,d:side?-1:1,y:0,vy:0,vx:0,move:0,walk:0,land:0,hp:100,cd:0,
 guard:'',stun:0,down:0,hurt:'',guardHit:0,attack:'',age:0,landed:false,queue:[],combo:0,total:0,show:0,bind:0,invulnerable:0,origin:0,delay:0,launch:0,low:0}}
 function begin(same=false,repeticion=false){
-ondas23=[];beat=musicSteps=0
+epilogo29=false;ondas23=[];beat=musicSteps=0
 if(!same)escenaTick=0;clinch=null;completed=0;finish9=null;roundOnly=false
 extras=[];recordings=[[],[]];gates=[];foams=[];ties=[];
 goTo('duelo');actors=[fighter(p1,0),fighter(p2,1)]
 if(!same||place<0)place=otroFondo20()
-if(!same||!ground)ground=decor(places[place]);missiles=[];sigils=[];sparks=[];intro=mode===3?0:mode===2&&round===1&&!same?151:75;roundTime=3600;winIndex=-1;freeze=0;shake=0;tick=0;ai={};ending=0;finishReady=false;finalTick=0;antes27(repeticion);guardar20();tone(160,.38,.13)}
+if(!same||!ground)ground=decor(places[place]);missiles=[];sigils=[];sparks=[];intro=mode===3?0:round===1&&!same?151:75;roundTime=3600;winIndex=-1;freeze=0;shake=0;tick=0;ai={};ending=0;finishReady=false;finalTick=0;antes27(repeticion);guardar20();tone(160,.38,.13)}
 function queueInput(a,key,alt=false,arrow=false){
 if(clinch||a.down>8||ending||key==='power'&&a.cd)return
 limpiarCola20(a)
@@ -2973,6 +2981,7 @@ if(lesson>=0&&a.side===0&&!blocked){
 if(b.hp<=amount)decisive=a.split?'split':m;b.hp=mode===3?Math.max(1,b.hp-amount):Math.max(0,b.hp-amount)
 freeze=Math.max(freeze,firma?9:precise?6:blocked?2:down?7:m==='kick'?5:3)
 shake=Math.max(shake,blocked?1.5:down?7:m==='kick'?5:3)
+if(!blocked&&b.hp>0&&b.hp<=50&&!a.reto29&&mode!==3)a.reto29=tick+132
 sparks.push({x,y,t:0,m,autor:a.who,firma,precise,type:blocked?'guard':down?'heavy':'hit',dir})}
 function simulate(){
 if(screenName==='remate'){
@@ -3068,6 +3077,9 @@ if(finishReady){
 ending=finishReady?16:roundOnly?97:51;missiles=[];sigils=[];tone(170,.61,.09,'triangle',84)}}
 
 function drawActor(a){
+ if(a.attack==='power'&&!a.stun&&!a.down&&!a.bind&&!a.cage&&!a.y&&!a.split&&!clinch&&!a.pose29){
+  if(impulso29(a))return
+ }
  if(!a.previo26&&!a.previo22&&a.attack==='sweep'&&!a.down&&!a.stun&&!a.y&&!a.bind&&!clinch){
   const t=a.age,vuelo=win(t,5,14,20,33)
   const baja=win(t,4,8,10,14)-win(t,20,23,25,31)
@@ -3206,7 +3218,7 @@ let msg=a.lana&&a.bind?'SUÉTER   ·   '+(a.bind/60).toFixed(1).replace('.',',')
 if(msg){let y=mode===3&&lesson<0?207:134;rect(x-8*d,y,296*d,43,'#090c17',.84);textAt(msg,x+5*d,y+28,20,col,align,false,1,270)}}
 reloj28()
 rect(0,663,W,57,'#080a12',.83)
-textAt(lesson>=0?'ESPACIO   Repetir      ·      Q   Práctica libre':mode===3?'Q  Guía     T  '+training[drill]+'     6  Combo     Espacio  Reiniciar     1 / 2  Ver     5  Remate'+(p1===6?'     3   El Sur     4   Doble':''):places[place][0].toUpperCase(),640,698,16,gold,'center',false,1.5,933)
+textAt(lesson>=0?'ESPACIO   Repetir      ·      Q   Práctica libre':mode===3?'Q  Guía     T  '+training[drill]+'     6  Combo     Espacio  Reiniciar     1 / 2  Ver     5  Remate'+(p1===6?'     3   El Sur     4   Doble':''):reto29()||places[place][0].toUpperCase(),640,698,18,gold,'center',false,1.5,933)
 textAt('C   CONTROLES',42,698,14,cream,'left',false,1);textAt('ESC   PAUSA',1238,698,14,cream,'right',false,1)}
 function fight(){
 if(enMapa27())return recorrido27()
@@ -3229,7 +3241,7 @@ for(let p of missiles)p.kind?drawShot(p):p.wave?drawWave(p):inkWave(p)
 for(let p of foams)drawWave(p,true)
 drawTies();drawExtra();setPieces(true);otherPieces(true);verseDraw(true);packDraw9(true);ray9()
 for(let s of sparks){
-if(s.m){contacto20(s);if(s.m==='power'&&s.type!=='guard')estallido26(s);continue}
+if(s.m){contacto20(s);if(s.m==='power'&&s.type!=='guard'){estallido26(s);fragmentos29(s)}continue}
 if(s.type==='suelo19'){continue}
 if(s.type==='dust'){sand(s.x,s.y,s.t,30);continue}
 let heavy=s.type==='heavy',block=s.type==='guard',col=block?'#afe8ff':heavy?'#ff9752':'#ffce78'
@@ -3262,6 +3274,10 @@ ribbon(266)
 let opts=[!result?'Seguir jugando':champion()?'Nuevo Arcade':mode===2&&(secreto27||winIndex===0)?'Siguiente rival':'Revancha','Elegir personajes','Volver al inicio']
 for(let i=0;i<3;i++)btn(640,327+78*i,372,opts[i],cursor===i,()=>{cursor=i;enter()})
 if(mode===2&&!result)textAt(consejos21[p2],640,615,20,cream,'center',false,0,630)
+if(result&&w&&!roundOnly){
+ rect(310,592,660,59,ink,.91)
+ textAt(historias29[w.who][4],640,631,24,cream,'center',true,0,620)
+}
 if(result&&champion())textAt((nuevo27?'RÉCORD   ·   ':'')+(run27?.puntos||0)+' PUNTOS    /    '+(run27?.derrotas||0)+' DERROTAS',640,541,19,blue)
 if(mode===2&&partida20)textAt(local20?'Progreso guardado en este navegador':'Sin almacenamiento · El progreso se pierde al cerrar la pestaña',640,548,17,local20?blue:gold,'center',false,0,585)
 if(result&&w&&!roundOnly){g.restore();for(let b of buttons)b[0]+=191}}
@@ -4289,6 +4305,7 @@ function physical9(code){
 }
 function padCode9(btn,side){
  if(enMapa27())return side?undefined:({0:'Enter',1:'Escape',9:'Enter',12:'ArrowUp',13:'ArrowDown',14:'ArrowLeft',15:'ArrowRight'})[btn]
+ if(screenName==='inicio'&&btn===10)return 'KeyH'
  if(screenName==='inicio'&&btn===6)return 'KeyB'
  if(screenName==='inicio'&&btn===5)return 'KeyR'
  if(screenName==='seleccion'&&btn===2&&mode===2&&!pick&&disponible27(cursor))return 'Space'
@@ -4925,9 +4942,10 @@ let openBoss=false,permanent=false
 try{openBoss=localStorage.getItem(bossSave)==='1';permanent=openBoss}catch{}
 function unlockBoss(){
  if(!champion()||p2!==6)return
+ registrar29(p1)
  openBoss=true
  try{localStorage.setItem(bossSave,'1');permanent=localStorage.getItem(bossSave)==='1'}catch{}}
-function bossLock(i){return i===6&&mode!==3&&(!openBoss||mode===2&&pick)}
+function bossLock(i){return i===6&&(!openBoss||mode===2&&!!pick)}
 function ally(a,n){
  if(a.who!==6||a.friendCD||ending||intro||a.hp<=0)return
  const b=actors[1-a.side],d=a.x<b.x?1:-1
@@ -5076,7 +5094,7 @@ function guardar20(fin=false){
  const v={version:1,p1,tour:tour.slice(),place,leg,score:score.slice(),difficulty}
  if(fin&&!roundOnly){
   cerrar27(v)
-  if(champion()){unlockBoss();escribir20(null);return}
+  if(champion()){epilogo29=true;unlockBoss();escribir20(null);return}
  }else{
   if(secreto27)v.secreto27=secreto27
   if(oferta27&&!fin)v.oferta27=oferta27
@@ -5667,7 +5685,7 @@ async function cargarLote20(lista,avance=()=>{},paralelo=6){
  await Promise.all(Array.from({length:Math.min(total,paralelo)},hilo))
 }
 function pendientes20(){
- if(screenName==='seleccion')return roster.map(r=>'ficha'+r[4])
+ if(screenName==='seleccion'||screenName==='finales')return roster.map(r=>'ficha'+r[4])
  if(screenName==='archivo')return [partida20.p1,partida20.secreto27||partida20.tour[partida20.leg]].map(i=>'ficha'+roster[i][4])
  if(screenName==='galeria')return recursosFondo20(gallery11.n)
  if(screenName==='estudio')return recursosDuelo20(lab.who,lab.who,13)
@@ -6031,13 +6049,13 @@ function portada28(){
  const pad=pads9.some(Boolean)
  textAt(pad?'MANDO CONECTADO    ·    CRUCETA   ELEGIR    ·    A   CONFIRMAR':padWarning||'FLECHAS    ELEGIR      /      ENTER    CONFIRMAR',640,613,14,cream,'center',false,2)
  line([69,632,1211,632],1,bronce28,.73)
- const enlaces=[['Q','Guía',start10],['V','Movimientos',openLab],['Z','Especiales',list9],['B','Remates',indexToggle9],['G','Escenarios',galleryOpen11],['R','Récords',()=>press('KeyR')]]
+ const enlaces=[['Q','Guía',start10],['V','Movimientos',openLab],['Z','Especiales',list9],['B','Remates',indexToggle9],['G','Escenarios',galleryOpen11],['R','Récords',()=>press('KeyR')],['H','Finales',abrir29]]
  enlaces.forEach(([k,n,fn],i)=>{
-  const x=77+192*i
+  const x=62+168*i
   rect(x,648,36,28,'#231e22');border(x,648,36,28,bronce28)
-  textAt(pad?['RT','Y','LB','LT','X','RB'][i]:k,x+18,669,17,gold)
-  textAt(n,x+45,669,18,papel28,'left',false,.5,132)
-  buttons.push([x-5,639,180,46,fn])
+  textAt(pad?['RT','Y','LB','LT','X','RB','L3'][i]:k,x+18,669,17,gold)
+  textAt(n,x+45,669,18,papel28,'left',false,.4,115)
+  buttons.push([x-5,639,166,46,fn])
  })
 }
 function selector28(){
@@ -6062,7 +6080,7 @@ function selector28(){
  textAt(n[1],248,510,48,papel28,'center',true,0,415)
  const p=perfiles[cursor]
  textAt(activo?p[0].toUpperCase():'JEFE FINAL',248,549,17,co,'center',false,1.9)
- textAt(activo?p[1]:'Vencé a Borges en Arcade para desbloquearlo.',248,577,17,cream,'center',false,0,423)
+ textAt(activo?p[1]:openBoss?'Borges te espera en el quinto duelo.':'Ganá Arcade para desbloquear a Borges.',248,577,17,cream,'center',false,0,423)
  if(activo)for(let j=0;j<3;j++){
   const x=54+j*137,v=[(p[2]-4.6)/2.4,(p[3]-3.5)/3.2,(p[4]-13.35)/2.15][j]
   textAt(['AVANCE','RETROCESO','SALTO'][j],x,606,13,cream,'left',false,1)
@@ -6157,9 +6175,234 @@ function transicion28(){
  }
 }
 
+// Ficciones del juego. La apertura de Arlt proviene de la planilla del proyecto.
+// Título, desenlace, entrada, provocación y victoria. Orden del plantel.
+const historias29=[
+ ['La primera falta','Sarmiento le alcanzó la tiza a la sombra de Facundo. La sombra escribió su nombre de un tirón y se sentó en el último banco. Al tomar lista, el maestro tuvo que darse vuelta. Desde el pizarrón, alguien acababa de contestar por él.','A ver qué aprendiste.','Mañana te tomo de nuevo.','Que pase el siguiente al pizarrón.'],
+ ['El margen','Al caer Borges, una palabra quedó suspendida sobre la sala. Alejandra le acercó una silla. Esperaron juntas a que se fueran los curiosos. De madrugada, la palabra bajó, se sentó y le preguntó en voz muy baja cómo se escribía su nombre.','Traje una palabra sola.','¿Te asusta el silencio?','Hoy la noche duerme afuera.'],
+ ['Un cuadrito más','Borges le devolvió la piedrita. Julio la tiró más allá del Cielo. En la vereda de enfrente una nena dibujó con tiza un casillero nuevo, se paró en un solo pie y le hizo señas. La calle que los separaba era el Atlántico.','¿De qué lado vas a caer?','Te salteaste un casillero.','Ahora te toca tirar la piedra.'],
+ ['La bañista','Alfonsina salió del agua, sacudió la arena del diario y leyó la crónica de su última pelea. Con el lápiz rojo tachó el último párrafo. Después pidió dos cafés. El otro era para la muchacha que acababa de empezar a escribir la crónica.','Hoy el mar viene conmigo.','Se te está mojando el guion.','El final lo escribo yo.'],
+ ['Trabajo práctico','Viñas borró del pizarrón los nombres de los dos contendientes. Dibujó las butacas, marcó cuánto costaba cada entrada y preguntó de quién era el teatro. A las once de la noche seguían discutiendo. Nadie se había ido al recreo.','¿Y a vos quién te banca?','No me corras con el prólogo.','Ahora discutamos quién puso el ring.'],
+ ['Patente en trámite','Arlt vendió la rosa de cobre para pagar el alquiler del taller. A la mañana siguiente, por una falla en la soldadura, habían brotado otras seis. El dueño de la pensión, que llegó temprano a cobrar, le pidió un gajo.','Rajá, turrito, rajá','¡Y todavía no enchufé nada!','Por fin un invento que da plata.'],
+ ['La errata','El vencedor y el vencido se inclinaron a recoger el mismo bastón. En la página que consignaba el resultado, una mano había cambiado una sola letra. Los dos se pusieron los anteojos para leerla. A uno de ellos le sirvieron.','Ya nos hemos visto.','Conozco ese desenlace.','El otro también se creía el original.'],
+ ['La copia','Silvina reveló la foto del último golpe. En el fondo, una nena de espaldas hacía algo con una tijerita. Al ampliar la copia vio que la nena recortaba la silueta del fotógrafo. Guardó la tijerita en un cajón y cerró con llave.','Quedate así, por favor.','Saliste con los ojos cerrados.','La foto salió antes que vos.'],
+ ['Fe de erratas','Victoria reservó una página de Sur para que Borges impugnara el fallo. El texto llegó puntual, impecable, firmado por un tal H. Bustos Domecq. Le mandó dos cheques por la mitad del importe y dio el número por cerrado.','Tengo un minuto antes del cierre.','Esto pide una buena poda.','¡A imprenta! Que salga así.'],
+ ['Continuará','En Pringles ya vendían la novela de la pelea. Aira compró un ejemplar en la terminal. Le quedaban tres páginas cuando el colectivero frenó en medio del campo para dejar subir a Borges, que traía bajo el brazo el segundo tomo.','Se me acaba de ocurrir algo.','Ya cambié de argumento.','Me sobraron dos páginas.'],
+ ['Una semana perfecta','Bioy apagó la máquina. La isla quedó a oscuras y cesaron los aplausos. Cuando encendió un fósforo, Borges seguía allí, tanteando el mantel en busca del pan. Por las dudas, Bioy puso un tercer cubierto.','Hagamos una prueba.','Eso ya lo tengo grabado.','El domingo que viene ganamos de nuevo.'],
+ ['El inquilino','El hombrecito azul volvió al azulejo con el bastón de Borges. Manucho quiso devolvérselo, pero la casa se negó a mostrarle el baño. Desde entonces se oye un taconeo de lo más distinguido detrás de la pared del comedor.','Cuidado con la porcelana.','La casa ya te tomó ojeriza.','El bastón queda precioso en el hall.'],
+ ['Venta directa','Fogwill preguntó cuánto pagaban por la victoria. Le ofrecieron un porcentaje de la recaudación. Bajó al subsuelo, habló con los que habían cavado el túnel y a la salida del público ya estaban cobrando peaje.','¿Cuánto apostaste en contra?','Te vendieron mal la pelea.','La revancha te va a salir más cara.'],
+ ['La vuelta','Wenceslao vio caer un limón. Mucho después, mientras cruzaba el río, le pareció estar viendo todavía el temblor de la rama. De la pelea que en la otra orilla daban por terminada no había llegado hasta la isla ni siquiera el ruido.','Mirá bien la rama.','Todavía está cayendo.','Y eso que recién amanecía.'],
+ ['La sobremesa','Mansilla pidió que detuvieran el reloj. Quería contarles a los presentes, antes de irse, una anécdota brevísima sobre el adversario. Al devolverle la cuerda al reloj habían pasado tres ministros y un siglo.','Le robo apenas un minuto.','No me interrumpa lo mejor.','Ahora sí, ¿dónde estaba?'],
+ ['Función de trasnoche','En el cine de Villegas se cortó la luz justo antes del golpe. Una voz de mujer siguió contando la película desde la última fila. Cuando volvió la luz, Puig subió a la cabina y le pidió al operador que la cortara otra vez.','Sentate que ya empieza.','¡Qué papelón, con la sala llena!','A mí me gustó más el libro.'],
+ ['El octavo piso','En la última puerta de Cacodelphia, Adán encontró un ascensorista dormido. Apretó el botón de la planta baja. Salió a la calle Gurruchaga, compró media docena de medialunas y bajó de nuevo para convidarle tres.','Hoy bajamos por la escalera.','Te queda un círculo más.','De acá me vuelvo a pie a Saavedra.'],
+ ['La vuelta de Cruz','Al callarse la guitarra, Fierro oyó una tos del otro lado de la frontera. Dio vuelta el papel donde había anotado los consejos para sus hijos. Con un carbón dibujó el camino de regreso y se lo pasó a Cruz por debajo del alambrado.','A ver si aguantás la vuelta.','Te está faltando una cuerda.','El último verso es de mi compañero.'],
+ ['El testigo','Renzi encontró en su diario, bajo la fecha de mañana, una descripción minuciosa de la derrota de Borges. La letra era suya. Esa noche dejó la lapicera sin tinta y se quedó despierto para ver a quién se le ocurría venir a pedirle otra.','Tengo otra versión del asunto.','Te olvidaste del testigo.','La segunda historia sigue en pie.'],
+ ['Campo abierto','Los galgos se quedaron quietos junto al alambre. Nefer abrió la tranquera y esperó. Por primera vez en todo enero, nadie le preguntó adónde iba. Los perros, que conocían de sobra el camino a la estancia, tomaron el otro.','Silbá bajito, que oyen todo.','¿Oís cómo viene el campo?','Vamos, que ya abrió la tranquera.']
+]
+// Cada línea pertenece a su personaje, independientemente del lado del teclado.
+const cruces29=[
+ [0,17,'Le corregí la ortografía, Hernández.','Y yo le devolví la voz, maestro.'],
+ [0,14,'¿Cuánto le llevó cruzar la frontera?','Mucho menos que contárselo.'],
+ [1,2,'Julio, se me cayó una palabra al río.','Esperá, que del otro lado la atajo.'],
+ [1,3,'¿Hasta dónde llega la noche?','Hasta donde yo plante la sombrilla.'],
+ [2,6,'¿Le dibujo la salida, Borges?','Prefiero el placer de perderme.'],
+ [4,11,'¿Y quién le limpia el palacio, Manucho?','Hoy le toca al fantasma de guardia.'],
+ [4,6,'¿Desde qué vereda mira la historia?','Desde las dos, si me permite.'],
+ [5,6,'¿Le molesta el ruido del taller?','Me intriga qué estará fabricando.'],
+ [5,18,'Che, ¿de dónde sacaste ese manuscrito?','Me lo vendió un tal Kostia.'],
+ [6,10,'¿Cenamos después, Bioy?','Si gana usted, paga Bustos Domecq.'],
+ [6,7,'Silvina, ¿quién se esconde en la foto?','Usted, pero todavía no llegó.'],
+ [6,8,'¿Me guarda un lugar en Sur?','Si entrega el lunes, le guardo dos.'],
+ [7,8,'Victoria, ¿me prestás tus anteojos?','La última vez volvieron con ojos.'],
+ [9,13,'Ya escribí tres novelas esta mañana.','Yo sigo mirando la misma mañana.'],
+ [10,7,'¿Me dejás probar la máquina?','Si me dejás elegir a quién se repite.'],
+ [12,15,'¿Cuánto dura esta película, Puig?','Con vos de galán, diez minutos.'],
+ [16,6,'¿Lo llevo a conocer mi infierno?','¿Pasa por Palermo?'],
+ [19,17,'¿Me ayudás a abrir la tranquera?','Abran paso, que vienen los galgos.'],
+ [6,6,'¿Usted también soñó este duelo?','Sí, pero yo me desperté primero.']
+]
+function replica29(i,j,lado=0){
+ const par=cruces29.find(([x,y])=>x===i&&y===j||x===j&&y===i)
+ return par?par[2+(i===j?lado:+(par[0]!==i))]:historias29[i][2]
+}
+function reto29(){
+ if(ending||intro||finish9)return ''
+ const a=actors.find(a=>a.reto29>tick)
+ return a?shortName(a.who)+'   ·   '+historias29[a.who][3]:''
+}
+const clave29='letramuerta.arcade.finales.v1'
+let frases29=false,epilogo29=false,local29=true
+function leer29(){
+ const ganadores=new Set()
+ try{
+  const ids=JSON.parse(localStorage.getItem(clave29)||'[]')
+  if(Array.isArray(ids))for(const i of ids)if(Number.isInteger(i)&&roster[i])ganadores.add(i)
+  // Las ediciones anteriores sólo registraban al autor del récord de cada nivel.
+  const prev=JSON.parse(localStorage.getItem(clave27)||'null')
+  if(Array.isArray(prev))for(const r of prev)if(cuenta27(r?.coronas)&&cuenta27(r.puntos)&&Number.isInteger(r.autor)&&roster[r.autor])ganadores.add(r.autor)
+ }catch{}
+ return ganadores
+}
+const ganados29=leer29()
+function registrar29(i){
+ ganados29.add(i)
+ try{
+  for(const j of leer29())ganados29.add(j)
+  localStorage.setItem(clave29,JSON.stringify([...ganados29]))
+  local29=true
+ }catch{local29=false}
+}
+function leyendo29(){return screenName==='finales'||screenName==='resultado'&&epilogo29&&champion()}
+function abrir29(){
+ frases29=false;goTo('finales')
+ cursor=ganados29.values().next().value??0
+}
+function cerrar29(){
+ if(screenName==='finales')goTo('inicio')
+ else{epilogo29=false;screenTicks=0;buttons=[];cursor=0}
+}
+function cambiar29(){frases29=!frases29;buttons=[]}
+function pasar29(d){
+ cursor=(cursor+20+d)%20
+ screenTicks=0;tone(350+.5*cursor,.065)
+}
+function teclas29(k){
+ if(screenName==='inicio'&&k==='KeyH'){abrir29();return true}
+ if(!leyendo29()||k==='KeyM'||k==='KeyN')return false
+ if(screenName==='finales'&&['Enter','Space','NumpadEnter'].includes(k))cambiar29()
+ else if(['Escape','Enter','NumpadEnter','Space','KeyH'].includes(k))cerrar29()
+ else if(screenName==='finales'){
+  if(['ArrowRight','ArrowDown','KeyD','KeyS'].includes(k))pasar29(1)
+  if(['ArrowLeft','ArrowUp','KeyA','KeyW'].includes(k))pasar29(-1)
+ }
+ return true
+}
+function renglones29(prosa){
+ const lineas=[]
+ g.save();g.font='700 25px Edicion, Georgia, serif'
+ for(const s of prosa.split(' ')){
+  const l=lineas.at(-1)
+  if(!l||g.measureText(l+' '+s).width>663)lineas.push(s)
+  else lineas[lineas.length-1]+=' '+s
+ }
+ g.restore()
+ return lineas
+}
+function pagina29(){
+ const gal=screenName==='finales',i=gal?cursor:p1,abierto=ganados29.has(i)&&!(gal&&frases29),pad=pads9.some(Boolean)
+ const [titulo,prosa,...voz]=historias29[i],co=abierto?gold:blue
+ const n=String(i+1).padStart(2,'0')
+ g.drawImage(home,0,0);rect(0,0,W,H,'#060b15',.93)
+ glow(220,295,428,491,abierto?'#a14522':'#234169',.79)
+ sello28(243,339,215,co)
+ g.save();g.beginPath();g.rect(0,92,475,478);g.clip()
+ figure(i,240,938,825);g.restore()
+ rect(0,343,479,230,grad(g.createLinearGradient(0,343,0,566),['#080b1400','#080b14e8','#080b14']))
+ rect(472,94,761,477,'#110f17',.94);border(472,94,761,477,'#755335')
+ pluma28(79,57,.68,co)
+ textAt(gal?'GALERÍA DE FINALES':'ARCADE   /   EPÍLOGO',114,65,23,co,'left',false,3)
+ textAt(!local29?'SOLO EN ESTA SESIÓN':ganados29.size+' DE 20   ·   FINALES DESBLOQUEADOS',1220,63,16,cream,'right',false,2,560)
+ textAt(roster[i][0].toUpperCase(),241,490,19,co,'center',false,3)
+ textAt(roster[i][1],241,541,46,cream,'center',true,0,414)
+ textAt('N.º '+n+'     /     '+(abierto?'FINAL DE ARCADE':frases29?'VOCES DEL JUEGO':'FINAL BLOQUEADO'),516,142,17,co,'left',false,2)
+ textAt(abierto?titulo:frases29?'En el ring':'Una historia por ganar',514,203,44,cream,'left',true,0,675)
+ line([516,229,1189,229],1,bronce28)
+ const parrafo=abierto?prosa:frases29?'Estos parlamentos son ficción. En algunos duelos, los rivales se contestan antes de pelear.':i===6&&!openBoss?'Primero vencé a Borges en Arcade. Después elegilo y ganá otra vez para descubrir su final.':'Completá Arcade con '+shortName(i)+' para leer este final.'
+ const lineas=renglones29(parrafo)
+ lineas.forEach((s,k)=>textAt(s,516,274+k*Math.min(36,168/Math.max(1,lineas.length-1)),25,cream,'left',true,0,663))
+ if(!abierto)for(const [k,t] of voz.entries()){
+  textAt(['ENTRADA','DESAFÍO','VICTORIA'][k],516,403+49*k,15,co,'left',false,2)
+  textAt(t,645,403+49*k,22,cream,'left',true,0,553)
+ }
+ else{
+  ribbon(477,847,269)
+  textAt('«'+voz[2]+'»',847,527,24,co,'center',true,0,657)
+ }
+ if(gal){
+  for(let k=0;k<20;k++){
+   const x=165+k*50
+   if(i===k){rect(x-20,592,40,35,co);border(x-22,590,44,39,co)}
+   textAt(String(k+1).padStart(2,'0'),x,616,18,i===k?ink:ganados29.has(k)?gold:'#aaaab5')
+   if(ganados29.has(k))diamond(x,634,3,gold)
+   buttons.push([x-24,582,48,58,()=>{cursor=k;screenTicks=0}])
+  }
+  btn(255,674,248,'Anterior',false,()=>pasar29(-1),44)
+  btn(503,674,210,pad?'B    Volver':'Esc    Volver',false,cerrar29,44)
+  btn(750,674,238,(pad?'A':'Enter')+(frases29?'    Final':'    Frases'),true,cambiar29,44)
+  btn(1025,674,248,'Siguiente',false,()=>pasar29(1),44)
+ }else{
+  textAt('Podés releer este final desde la portada con '+(pad?'L3':'H')+'.',640,616,20,gold)
+  btn(640,671,369,(pad?'A':'Enter')+'    Continuar',true,cerrar29)
+ }
+}
+
+// Entrada y salida del especial con las articulaciones y los apoyos del plantel.
+// El desplazamiento visual nunca altera el alcance ni el reloj del motor.
+function impulso29(a){
+ const t=a.age,j=a.who
+ // Respetar tiros, desapariciones y movimientos con utilería sincronizada.
+ if([0,2,8,9,18].includes(j)||j===1&&!a.alt||a.previo22||a.previo25)return false
+ if(t<6||t>=48){
+  const carga=t<6?S(t,0,6):1-S(t,47,54),p=marcha26(a,0)
+  const peso=t<6?-1:1
+  p.dx+=peso*5*carga;p.dy+=5.4*carga;p.ang+=peso*.057*carga
+  return figura26(a,p)
+ }
+ const impulso=win(t,6,16,20,34),retorno=win(t,20,32,33,47)
+ const ang=(.023*impulso-.012*retorno)*a.d
+ g.save();g.translate(a.x,641);g.rotate(ang);g.translate(-a.x,-641)
+ drawActor({...a,pose29:true})
+ g.restore();return true
+}
+// El contacto deja restos del material de la técnica. Cada trayectoria se
+// reconstruye por tiempo para que una pausa congele también las partículas.
+function fragmentos29(s){
+ const j=s.autor
+ if(reduce28||![1,3,5,6,8,11,13,18].includes(j))return
+ const t=s.t/18,c=tintas26[j]
+ g.save();g.translate(s.x,s.y);g.scale(s.dir,1);g.globalAlpha=1-S(t,.52,1)
+ for(let i=0;i<9;i++){
+  const b=rand(i*2+j+71),u=rand(i*3+j+118)
+  const x=(17+190*t)*(u*1.6-.35),y=-(12+238*t)*b+163*t*t
+  g.save();g.translate(x,y);g.rotate((i%2?1:-1)*(b+t*5))
+  if(j===13||j===3){
+   oval(0,0,3+5*b,2+9*b,c,.93);oval(-1,-3,1.4,3,cream)
+  }else if(j===5||j===11||j===8){
+   forma28([-8,-12,9,-6,6,8,-3,12],c,cream,1)
+   line([-7,-6,4,4],2,j===11?'#184493':'#85461c')
+  }else if(j===1){
+   textAt('SOLEDADES'[i],0,0,21+10*u,c,'center',true)
+  }else{
+   rect(-10,-6,20,12,j===18?'#ffba62':cream)
+   for(let q=-3;q<5;q+=3)line([-7,q,6-b*8,q],1,'#462b21')
+   if(j===18)glow(8,4,23,15,'#ff4c1b',.86)
+  }
+  g.restore()
+ }
+ g.restore()
+}
+// Tiempos del núcleo tónico en las pistas españolas a 24 kHz. Se atenúa
+// parte de la reverberación ya impresa, sin transponer la voz ni el seseo.
+const tonica29=[.865,.74,.749,.77,.57,.598,.617,1.208,1.25,.645,.64,.629,.619,.741,.73,.629,.884,.723,.583,.837]
+function claridad29(x,i){
+ const y=new Float32Array(x.length)
+ let low=0,voz=0
+ for(let n=0;n<x.length;n++){
+  let s=x[n]
+  for(const [retardo,g] of ecos29)if(n>=retardo)s-=x[n-retardo]*g*(i===23?.57:1)
+  low+=.14*(s-low);voz+=.69*(s-voz)
+  const t=n/hz,acento=i<20?.115*Math.exp(-(((t-tonica29[i])/.093)**2)):0
+  const nivel=i<20?.82+.18*S(t,.38,.52)+acento:1
+  const v=nivel*(s+.35*(voz-low)-.08*low)
+  y[n]=v/(1+.18*Math.abs(v))
+ }
+ return y
+}
+const ecos29=[[1010,.055],[1480,.064],[2820,.108],[5380,.06],[8100,.025]]
+
 function draw(){
 buttons=[]
-if(screenName==='records')palmares27();else if(screenName==='archivo')menuArcade20();else if(screenName==='galeria')galleryDraw11();else if(screenName==='tecnicas')techDraw9()
+if(leyendo29())pagina29();else if(screenName==='records')palmares27();else if(screenName==='archivo')menuArcade20();else if(screenName==='galeria')galleryDraw11();else if(screenName==='tecnicas')techDraw9()
 else if(screenName==='indice')indexDraw9()
 else if(screenName==='estudio')labDraw()
 else if(screenName==='inicio')title()
@@ -6174,8 +6417,8 @@ if(esperar20()){prevTime=time;elapsed=0;requestAnimationFrame(step);return}
 let delta=Math.min(.1,Math.max(0,(time-prevTime)/1000));prevTime=time;elapsed+=delta
 while(elapsed>=1/60){screenTicks++;clockMusic();if(screenName==='galeria'){if(!gallery11.paused)sonidoEscena11(gallery11.n,++gallery11.t)}else if(screenName==='estudio')labTick();else simulate();elapsed-=1/60}
 if(esperar20()){elapsed=0;requestAnimationFrame(step);return}
-let key=[screenName,book9.actor,book9.d,index9.page,index9.reverse,index9.device,pads9.filter(Boolean).length,pick,mode,cursor,p1,p2,place,series,difficulty,invalid].join('-')
-if(screenName==='resultado'&&screenTicks<127||screenName==='galeria'||screenName==='estudio'||screenName==='inicio'||pasar28||key!==previousMenu||screenName==='duelo'||screenName==='remate')draw()
+let key=[frases29,epilogo29,screenName,book9.actor,book9.d,index9.page,index9.reverse,index9.device,pads9.filter(Boolean).length,pick,mode,cursor,p1,p2,place,series,difficulty,invalid].join('-')
+if(leyendo29()&&screenTicks<60||screenName==='resultado'&&screenTicks<127||screenName==='galeria'||screenName==='estudio'||screenName==='inicio'||pasar28||key!==previousMenu||screenName==='duelo'||screenName==='remate')draw()
 previousMenu=key
 requestAnimationFrame(step)}
 async function init(){
