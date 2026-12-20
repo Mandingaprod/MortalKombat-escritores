@@ -22,7 +22,7 @@ function contacto20(s){
   g.save();g.globalAlpha=luz*.83;g.strokeStyle='#ffdea0';g.lineWidth=4*luz
   g.beginPath();g.ellipse(0,0,radio*.64,radio,-.35,-2.1,1.6);g.stroke();g.restore()
  }
- glow(0,0,61*fuerza,49*fuerza,color,luz*.65)
+ glow(0,0,48*fuerza,39*fuerza,color,luz*.54)
  if(amparo){
   g.strokeStyle=s.precise?'#edffff':color
   for(let i=0;i<2;i++){
@@ -31,7 +31,7 @@ function contacto20(s){
   }
  }
  for(let i=0;i<(amparo?7:12);i++){
-  const angle=(amparo?pi:s.m==='upper'?-1.01:s.m==='shin'?.44:0)+(rand(i+73)-.5)*(bajo?1.65:3.35)-(bajo?.81:.18)
+  const angle=(amparo?pi:s.m==='upper'?-1.01:s.m==='shin'?.44:s.m==='kick'?-.49:s.m==='body'?.18:0)+(rand(i+73)-.5)*(bajo?1.65:3.35)-(bajo?.81:.18)
   const largo=fuerza*(12+rand(i+47)*24)*(1-q)
   const distancia=(1-(1-q)**3)*fuerza*(37+90*rand(i+30))+6
   const u=cos(angle),v=sin(angle),py=Math.min(639-y,distancia*v+t*t*.143)
@@ -39,7 +39,7 @@ function contacto20(s){
  }
  if(!amparo&&t<5){
   const a=1-t/5
-  glow(0,0,32*a,16*a,'#fffbdf',.95)
+  glow(0,0,24*a,13*a,'#fffbdf',.95)
   line([-38*a,7*a,15*a,-3*a],3,'#fffbdd',a)
  }
  g.restore()

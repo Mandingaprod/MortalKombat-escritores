@@ -163,6 +163,7 @@ if(!blocked&&b.stun&&a.combo===2&&a.cadenaSuelo28&&normal28(a,m))
  amount=Math.min(amount,Math.max(1,34-a.total))
 let x=b.x-dir*(q.level==='low'?58:41),y=641-z
 if(enVuelo18(a)){y=641-Math.min(z,b.y+tall9[b.who]-22);x=b.x-dir*19}
+if(Object.hasOwn(puntas33,m)) [x,y]=altura33(a,b,m,dir,z,blocked)
 let down=!blocked&&(letras?amount>=b.hp||specialType==='soledad16':clase||pie?amount>=b.hp||specialType==="libro14"||specialType==="caida14":specialType==="lana"?amount>=b.hp: specialType==='houndsEnd'||specialType==='cosmosEnd'||specialType!=='cash'&&specialType!=='hound'&&specialType!=='cosmos'&&specialType!=='glare'&&(a.combo>=2&&b.stun>0||m==='sweep'||m==='upper'||m==='grab'||m==='power'&&specialType!=='flash'&&![4,7,19].includes(a.who)&&dmg!==9&&dmg!==7&&dmg!==6&&(a.who!==6||echo)||b.y>33||amount>=b.hp))
 const precise=blocked&&b.parry>0&&m!=='power'
 const punish=!blocked&&m!=='grab'&&m!=='power'&&b.attack&&b.age>ventana18(b).last&&!b.landed
@@ -175,6 +176,7 @@ if(blocked){
   if(lesson===3&&b.side===0)pass10()
  }
 bloqueo11(a,b,m,precise)
+if(b.lectura33&&m!=="power")b.lectura33.replica={desde:tick+(precise?3:8),hasta:tick+20,turno:a.turn}
 }else{
 parar27(b);cortar21(a,b)
 b.ret12=0;b.inercia20=0;soltar18(b);b.parry=0;b.history9=[];b.air=0

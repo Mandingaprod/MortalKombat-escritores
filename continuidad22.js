@@ -42,6 +42,7 @@ function caida22(a){
    const i=phase8(t,[[3,0],[6,1],[9,2],[12,3],[15,4],[99,5]])
    return fig('caida',i,.83,8-13*S(t,0,12),-.06*sin(pi*r(t,0,15)))
   }
+  if(t<3&&h?.m==='sweep')return fig('B',0,.89,-10*t,.04-.048*t)
   if(t<3)return fig('B',6,.972,-5,.06-.06*t)
   if(t<6)return fig('B',8,.874,-10,.045-.046*(t-3))
   if(t<9)return fig('caida',3,.695,-6,.062-.057*(t-6))
@@ -51,7 +52,8 @@ function caida22(a){
  }
  const edad=n-piso,inicio=Math.max(25,piso+3)
  if(n<inicio||a.hp===0){
-  const amplitud=a.previo30?(piso>=21?1.25:.8):.69+.63*S(piso,10,31)
+  const energia=h?.m==='upper'?1.25:h?.m==='sweep'?.76:1
+  const amplitud=a.previo30?(piso>=21?1.25:.8):energia*(.69+.63*S(piso,10,31))
   const rebote=a.previo26?sin(pi*r(edad,0,6))*amplitud:
    amplitud*(1.63*sin(pi*r(edad,0,7))*(1-.39*r(edad,0,7))+.26*sin(pi*r(edad,7,11)))
   return j?fig('caida',4,1.107,0,.018*rebote,-4*rebote):fig('caida',5,.83,-5,.018*rebote,-4*rebote)
@@ -74,10 +76,10 @@ function caida22(a){
 function impacto22(a){
  const h=a.hit19,t=h.duracion-a.stun,body=a.hurt==='body'
  const fuerte=h.m==='kick'||h.m==='power'||h.m==='cross'
- const pico=body?6:fuerte?5:3
+ const pico=body?6:h.m==='kick'?7:fuerte?5:3
  const q=(1-(1-clamp(t/pico))**2)*(1-S(t,pico+1,h.duracion-1))
- const dx=(body?9:fuerte?-17:-9)*q
- const ang=(body?.075:fuerte?-.105:-.067)*q
+ const dx=(body?-7:h.m==='kick'?-24:fuerte?-16:-8)*q*(-h.dir*a.d)
+ const ang=(body?.111:h.m==='kick'?-.142:fuerte?-.105:-.067)*q*(-h.dir*a.d)
  const fig=(...args)=>pose22(a,...args)
  if(!a.who){
   const i=(body?3:0)+(q<.18?0:q<.76?1:2)

@@ -60,6 +60,8 @@ function drawGrip10(a){
 }
 function intel10(a,b){
  memoria25(a,b)
+ const lectura=lectura33(a,b,abs(a.x-b.x))
+ if(lectura)return lectura
  const speed=Math.round(valor21(a,24,14,8)),dx=abs(a.x-b.x)
  if(a.ret12||a.down||a.stun||a.bind||a.land||a.guardHit||a.launch){ai={next:tick+1};return ai}
  // El bastón protege arriba durante la separación. Una barrida rompe la defensa.
@@ -85,7 +87,6 @@ function intel10(a,b){
  const danger=missiles.some(p=>p.side!==a.side&&abs(p.x-a.x)<280)||extras.some(p=>p.side!==a.side&&p.kind==='roc'&&p.t>=10&&p.t<=30)
  ai={move:0,next:tick+speed+Math.floor(Math.random()*6)}
  const hit=(m,alt=false)=>{queueInput(a,m,alt);return ai}
- if(esquivaCPU12(a,b,dx,u))return ai
 
  if(a.who===6&&!jefe21(a)&&a.call12&&!a.y){ai.next=tick+6;return ai}
  if(jefe21(a)&&!a.y){
@@ -113,11 +114,11 @@ function intel10(a,b){
  if(b.bind>0&&dx<366&&v<valor21(a,.48,.86,.97)){if(dx<215)return hit('jab');ai.move=a.d;ai.next=tick+5;return ai}
  if(b.down>12){ai.move=dx>221?a.d:dx<184?-a.d:0;return ai}
  if(respuesta25(a,b,dx,Math.random()))return ai
- if(b.attack&&dx<292&&b.age>=Math.round(valor21(a,8,5,3))&&u<odds){
-  if(b.age>ventana18(b).last&&dx<226)return hit(dx<191&&v<.43?'upper':'jab')
-  if(b.attack==='grab'&&dx<194)return hit('grab')
-  ai.guard=attacks[b.attack].level==='high'?'high':'low';ai.next+=7;return ai
+ if(b.attack&&b.attack!=='power'&&b.age>=4&&b.age<=ventana18(b).last&&!b.landed){
+  ai.next=tick+4;return ai
  }
+ const iniciativa=iniciativa33(a,b,dx,u,v,hit)
+ if(iniciativa)return iniciativa
  
  const plan=plan25(a,b,dx,u,v,hit)
  if(plan)return plan

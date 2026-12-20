@@ -2,13 +2,20 @@
 
 ## [▶ Jugar en el navegador](https://mandingaprod.github.io/MortalKombat-escritores/)
 
-**Versión 0.32** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
+**Versión 0.33** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
 
-Juego de combate en español para teclado o mando. El título es provisional. La versión 0.32 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Los modos de dos jugadores comparten una computadora.
+Juego de combate en español para teclado o mando. El título es provisional. La versión 0.33 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Los modos de dos jugadores comparten una computadora.
 
 ## Cómo jugar
 
 En la portada pulsá **Q** para entrenar o **V** para ver los movimientos. Usá **A** y **D** para desplazarte, **W** para saltar, **S** para agacharte y **U**, **I**, **J** y **K** para atacar. Para la voladora pulsá **I** en el aire. Para bajar en picada, usá **S + I** cerca del punto más alto del salto.
+
+## Impactos y rivales · 0.33
+
+- En **Práctica** probá **U** al rostro, **J** al cuerpo, **K** a la pierna e **I** para la patada alta. En el suelo, **S + U** hace el gancho y **S + I** el barrido. Prestá atención al punto de contacto, al apoyo de los pies y al tiempo que tarda el rival en enderezarse.
+- En un duelo contra la computadora, Arlt busca acortar distancia. Piglia puede esperar una patada para bloquear y responder. Aira alterna saltos cortos, esquivas y entradas bajas. Fogwill puede quedarse quieto para provocarte. Si te anticipás, podés interrumpirlo.
+- Cada escritor tiene preferencias de distancia, defensa y respuesta. La CPU observa ataques visibles y puede equivocarse. Su memoria de movimientos se reinicia al comenzar cada asalto. La partida guardada, los controles, el daño y las reglas para desbloquear a Borges se conservan.
+- La maqueta musical se escucha por separado. La biblioteca abre con un motivo de cuatro notas. A los 18 segundos entra la imprenta con percusión de teclas. En la segunda mitad de cada fragmento se suman instrumentos.
 
 ## Retratos y movimientos · 0.32
 
@@ -120,7 +127,7 @@ En **Contra la computadora** y **Arcade**, usá las flechas horizontales de la p
 
 La velocidad de desplazamiento conserva los valores de cada ficha. El alcance de los ataques de pie y la fuerza del gancho, la patada baja y la barrida dependen del escritor. Las diferencias rigen para ambos lados. En el visor **V**, las muestras **12** y **13** comparan el vuelo y la recogida de la pierna en las dos últimas versiones.
 
-[Ver los 20 combos y sus controles](Guia_v032.md#las-veinte-combinaciones)
+[Ver los 20 combos y sus controles](Guia_v033.md#las-veinte-combinaciones)
 
 ## Cuatro botones de ataque · 0.24
 
@@ -185,7 +192,7 @@ node prueba26.cjs
 
 El sitio estático se genera en `dist/`. Se sirve por HTTP con esa carpeta como raíz. La rama `gh-pages` contiene la distribución pública. La compilación web no requiere claves ni consultas a Drive.
 
-Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v032.html`. Consultá `Guia_v032.md` para los controles y `LEEME.md` para los guiones de prueba y video.
+Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v033.html`. Consultá `Guia_v033.md` para los controles y `LEEME.md` para los guiones de prueba y video.
 
 ## Cómo actualizar
 

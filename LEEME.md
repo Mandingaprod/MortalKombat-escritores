@@ -1,6 +1,6 @@
-# Fuentes de Letra muerta 0.32
+# Fuentes de Letra muerta 0.33
 
-Para reconstruir el HTML en la carpeta descomprimida, ejecutá `python3 preparar.py`. No requiere conexión ni bibliotecas de Python externas. Los recursos gráficos comprimidos están en arte.json, los recortes y los apoyos en atlas.json y elenco.json, los estados del visor en muestras.json. La carpeta tipografias contiene las fuentes integradas. El compilador genera Letra_muerta_v032.html.
+Para reconstruir el HTML en la carpeta descomprimida, ejecutá `python3 preparar.py`. No requiere conexión ni bibliotecas de Python externas. Los recursos gráficos comprimidos están en arte.json, los recortes y los apoyos en atlas.json y elenco.json, los estados del visor en muestras.json. La carpeta tipografias contiene las fuentes integradas. El compilador genera Letra_muerta_v033.html.
 
 Para repetir las pruebas instalá Node.js y @napi-rs/canvas, creá el directorio work y ejecutá `node prueba9.cjs`, `node pruebaJefe.cjs`, `node muestra.cjs` y `node test.cjs`. Para regenerar las secuencias del visor usá `node muestras.cjs` y recompilá el HTML. Los videos requieren FFmpeg. Ejecutá `sh video.sh remates Duelos_y_remates_v09.mp4` y después `sh video.sh elenco Elenco_v09.mp4`. Ambos usan los mismos archivos temporales.
 
@@ -154,3 +154,11 @@ En el repositorio, ejecutá `python3 recursos.py recuperar` antes de `python3 pr
 Las tres láminas de expresiones se cargan según los personajes visibles. Cada ficha y cada plancha de combate se compone una sola vez al cargar. Los ajustes por autor y postura están en `retratos32.js`. Los cambios de apoyo y la transición al salto están en `movimiento32.js`, con las articulaciones de la patada aérea en `voladoras.js`.
 
 Después de compilar con `python3 web.py`, ejecutá `node prueba32.cjs` para comprobar las caras y las patadas en ambas direcciones. El ensayo se divide en grupos de cuatro para acotar la memoria. Para recrear la muestra de cinco duelos, generá el HTML portátil, creá la carpeta `work` y ejecutá `node video32.cjs` con FFmpeg disponible.
+
+## Versión 0.33
+
+`contacto33.js` usa las puntas de las poses, medidas en píxeles de arena. `ataques24.js` articula la patada alta sobre la cadera y mantiene el apoyo de la otra pierna. En poses con ropa larga se solapan las máscaras de la tela. `rival33.js` distingue entre iniciativa y respuesta. La latencia, la oportunidad y el alcance se evalúan en el reloj del combate.
+
+Con Node, ejecutá `node prueba33.cjs` para verificar contactos y decisiones. `node medir21.cjs . 12` hace 3420 simulaciones repartidas entre las tres dificultades y las cinco etapas. Compara cada CPU con un rival de referencia en Normal. Las tasas no representan probabilidades de victoria de una persona.
+
+`node video33.cjs` recrea seis impactos a media velocidad y cuatro respuestas de la CPU con semillas fijas. Requiere el HTML portátil, la carpeta work, @napi-rs/canvas y FFmpeg. `node musica33.cjs` genera una maqueta estéreo independiente con FFmpeg. El juego conserva su banda sonora.
