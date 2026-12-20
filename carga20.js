@@ -30,12 +30,12 @@ function recortar20(k,im){
   const frame=m.getImageData(0,0,1536,1024),px=frame.data
   // Estas planchas ya traen una máscara parcial. Conservar su silueta incluso
   // cuando el fondo sea gris o el vestuario tenga zonas blancas.
-  const corte={caida5:105,caida8:226,golpe9:184,golpe16:207,paso13:216,paso12:217}[k]
+  const corte={enciclopedia:108,caida5:105,caida8:226,golpe9:184,golpe16:207,paso13:216,paso12:217}[k]
   for(let i=3;i<px.length;i+=4){
    if(corte){px[i]=255*clamp((px[i]-corte)/(251-corte));continue}
    const l=Math.min(px[i-3],px[i-2],px[i-1])
    if(k==='p')px[i]*=clamp((244-l)/38)
-   else px[i]=k==='enciclopedia'?255*clamp((px[i-1]-202)/50):matte.includes(k)?px[i]*clamp((201-l)/54):255*clamp((255-l)/22)
+   else px[i]=matte.includes(k)?px[i]*clamp((201-l)/54):255*clamp((255-l)/22)
   }
   m.putImageData(frame,0,0);im=cv
  }
@@ -77,9 +77,10 @@ async function cargarLote20(lista,avance=()=>{},paralelo=6){
 }
 function pendientes20(){
  if(screenName==='seleccion')return roster.map(r=>'ficha'+r[4])
- if(screenName==='archivo')return [partida20.p1,partida20.tour[partida20.leg]].map(i=>'ficha'+roster[i][4])
+ if(screenName==='archivo')return [partida20.p1,partida20.secreto27||partida20.tour[partida20.leg]].map(i=>'ficha'+roster[i][4])
  if(screenName==='galeria')return recursosFondo20(gallery11.n)
  if(screenName==='estudio')return recursosDuelo20(lab.who,lab.who,13)
+ if(enMapa27())return [...recursosDuelo20(p1,p2,place),...tour.map(i=>'ficha'+roster[i][4])]
  if(['duelo','pausa','remate','resultado'].includes(screenName))return recursosDuelo20(p1,p2,place)
  return []
 }

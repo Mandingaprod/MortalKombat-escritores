@@ -30,12 +30,12 @@ function cortar21(a,b){
  note10(a,'INVOCACIÓN INTERRUMPIDA',65)
 }
 function ocupado21(a){
- return extras.some(e=>e.side===a.side&&(e.kind==='friend'||e.kind==='aleph'))||
+ return extras.some(e=>e.side===a.side&&(e.kind==='friend'||e.kind==='aleph'||e.kind==='film'))||
   missiles.some(p=>p.side===a.side&&p.kind==='book')
 }
 function pausaJefe21(a,b){
  return a.down||a.bind||a.stun||a.launch||a.y||b.down||b.bind||clinch||
-  (a.hp<=35&&(!a.split||a.split.clock<48||a.split.wind))||ocupado21(a)
+  (a.hp<=35&&(!a.split||a.split.clock<84||a.split.wind))||ocupado21(a)
 }
 
 const consejos21=[
@@ -76,6 +76,9 @@ function entrada21(){
 function alerta21(a){
  const m=a.split
  if(a.call12)return ['CONVOCA A '+(a.next12===7?'SILVINA':'BIOY')+'   ·   ATACÁ',1-a.call12/a.wait12]
+ if(m?.pinza&&m.wind<=m.pinza.duracion)return ['LIBRO + FACÓN  ·  SALTÁ O CUBRITE',m.wind/m.pinza.duracion]
+ const visita=extras.find(e=>e.side===a.side&&e.kind==='friend'&&e.t<25)
+ if(visita)return [visita.who===7?'FLASH  ·  SALÍ DEL MARCO':'MOREL  ·  EVITÁ LA PROYECCIÓN',visita.t/25]
  if(m&&m.wind&&m.wind<23)return ['FACÓN   ·   SALTÁ O CUBRITE',m.wind/23]
  if(m&&m.clock<28)return ['DOS BORGES   ·   MIRÁ AMBOS LADOS',m.clock/28]
  if(a.attack==='power'&&a.age<17&&(a.alt||m))return [(a.alt?'EL ALEPH':'LIBRO')+'   ·   CUBRITE',a.age/17]

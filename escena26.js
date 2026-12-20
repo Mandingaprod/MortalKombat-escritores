@@ -1,5 +1,6 @@
 // Apertura sin interrumpir la cuenta del motor. El encuadre vuelve al plano de juego antes del primer golpe.
 function apertura26(){
+ if(intro>151&&mode===2&&p2===6)return umbral27()
  const largo=mode===2&&round===1?151:75,t=largo-intro
  const q=1-S(intro,0,19),v=1-q
  const duelo=mode===2&&round===1
@@ -26,13 +27,13 @@ function apertura26(){
   rect(0,0,W,92,'#080b13',.97)
   line([38,90,1242,90],1,gold,.6)
   textAt(places[place][0].toUpperCase(),640,59,31,cream,'center',true,2,890)
-  textAt(duelo?leg===4?'JEFE FINAL':'DUELO 0'+(leg+1)+' / 05':'ASALTO 0'+round,48,55,17,gold,'left',false,2)
+  textAt(duelo?secreto27?'DUELO SECRETO':leg===4?'JEFE FINAL':'DUELO 0'+(leg+1)+' / 05':'ASALTO 0'+round,48,55,17,gold,'left',false,2)
   textAt(mode===1?'DOS JUGADORES':levels[difficulty].toUpperCase(),1232,55,17,blue,'right',false,2)
   rect(0,380,W,270,grad(g.createLinearGradient(0,380,0,650),['#07091200','#070912dc','#070912']))
   rect(0,647,W,73,'#070912')
   for(const a of actors){
    const i=a.side,x=i?950:330,color=i?blue:gold
-   textAt(i?mode===1?'JUGADOR  2':'COMPUTADORA':'JUGADOR  1',x,513,17,color,'center',false,3)
+   textAt(variante27(a)?ediciones27[a.who].toUpperCase():i?mode===1?'JUGADOR  2':'COMPUTADORA':'JUGADOR  1',x,513,17,color,'center',false,3)
    textAt(shortName(a.who).toUpperCase(),x,576,49,cream,'center',true,1,552)
    line([x-101,603,x+101,603],1,color,.85);diamond(x,603,4,color)
   }

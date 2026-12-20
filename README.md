@@ -2,13 +2,35 @@
 
 ## [▶ Jugar en el navegador](https://mandingaprod.github.io/MortalKombat-escritores/)
 
-**Versión 0.26** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
+**Versión 0.27** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
 
-Juego de combate en español para teclado o mando. El título es provisional. La versión 0.26 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Los modos de dos jugadores comparten una computadora.
+Juego de combate en español para teclado o mando. El título es provisional. La versión 0.27 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Los modos de dos jugadores comparten una computadora.
 
 ## Cómo jugar
 
 En la portada pulsá **Q** para entrenar o **V** para ver los movimientos. Usá **A** y **D** para desplazarte, **W** para saltar, **S** para agacharte y **U**, **I**, **J** y **K** para atacar. Para la voladora pulsá **I** en el aire. Para bajar en picada, usá **S + I** cerca del punto más alto del salto.
+
+## Arcade y Borges · 0.27
+
+Elegí tu personaje y tu primer rival. En la pantalla de la ruta se ven los cinco duelos, con el siguiente rival marcado en celeste. Confirmá con **Enter** o **A** del mando. Con **Esc** o **B** volvés a la portada. Cada duelo se juega al mejor de tres asaltos. La revancha entre asaltos sigue siendo automática.
+
+### Dos desafíos secretos
+
+| Condición | Duelo opcional | Premio si ganás |
+|---|---|---|
+| Ganá 2 a 0 el segundo duelo | Silvina Ocampo | **La fotógrafa** prolonga la inmovilización de Instantánea de 1,2 a 1,6 segundos. |
+| Ganá 2 a 0 el cuarto duelo | Adolfo Bioy Casares | **El inventor** reduce en 0,75 segundos la recarga de La máquina de Morel por cada impacto sin bloqueo de la proyección. |
+
+Usá **← →** para aceptar o seguir la ruta y confirmá con **Enter** o **A**. Podés perder el desafío o saltearlo sin retroceder. El juego guarda también los asaltos de un desafío en curso. Al volver a elegir personaje en Arcade, buscá el rombo dorado. **Espacio** o **X** del mando eligen la variante y **Enter** o **A** eligen al personaje habitual. Las variantes mantienen los comandos de la versión original.
+
+En la portada, **R** o **RB** abre los récords por dificultad. Cada duelo principal ganado suma 1000 puntos y la vida que conservaste en el último asalto. El 2 a 0 suma 250 más. Un desafío ganado vale 500. Perder un duelo principal resta hasta 200 puntos. El récord se registra al derrotar a Borges. Podés retomar las partidas anteriores. Los puntos se cuentan desde la actualización. Cada navegador y dirección web conserva sus propios datos.
+
+### Cómo pelear contra Borges
+
+- Cuando se anuncie la convocatoria, conectá un golpe antes de que se llene la barra. Si aparece Silvina, salí del marco antes del flash. Si aparece Bioy, mirá la línea dorada del piso para anticipar dónde golpeará tu proyección.
+- Con 35 puntos de vida o menos, Borges se desdobla. El enciclopédico se cubre arriba con el bastón mientras el montonero busca tu espalda. Una barrida puede abrir la defensa. Los dos comparten la vida.
+- Cuando veas **LIBRO + FACÓN**, mantené **O** o **LT**, saltá o golpeá al más cercano antes de que se cierre la pinza. La defensa cubre los dos lados. Si te alcanzan ambos, recibís un solo impacto de 19 puntos de base. Si te alcanza uno, son 11.
+- Al ganar el quinto duelo, desbloqueás a Borges. En Práctica ya está disponible desde el comienzo.
 
 ## Movimiento y sonido · 0.26
 
@@ -40,7 +62,7 @@ En **Contra la computadora** y **Arcade**, usá las flechas horizontales de la p
 
 La velocidad de desplazamiento conserva los valores de cada ficha. El alcance de los ataques de pie y la fuerza del gancho, la patada baja y la barrida dependen del escritor. Las diferencias rigen para ambos lados. En el visor **V**, las muestras **12** y **13** comparan el vuelo y la recogida de la pierna en las dos últimas versiones.
 
-[Ver los 20 combos y sus controles](Guia_v026.md#las-veinte-combinaciones)
+[Ver los 20 combos y sus controles](Guia_v027.md#las-veinte-combinaciones)
 
 ## Cuatro botones de ataque · 0.24
 
@@ -105,7 +127,7 @@ node prueba26.cjs
 
 El sitio estático se genera en `dist/`. Se sirve por HTTP con esa carpeta como raíz. La rama `gh-pages` contiene la distribución pública. La compilación web no requiere claves ni consultas a Drive.
 
-Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v026.html`. Consultá `Guia_v026.md` para los controles y `LEEME.md` para los guiones de prueba y video.
+Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v027.html`. Consultá `Guia_v027.md` para los controles y `LEEME.md` para los guiones de prueba y video.
 
 ## Cómo actualizar
 

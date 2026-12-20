@@ -1,6 +1,6 @@
-# Fuentes de Letra muerta 0.26
+# Fuentes de Letra muerta 0.27
 
-Para reconstruir el HTML en la carpeta descomprimida, ejecutá `python3 preparar.py`. No requiere conexión ni bibliotecas de Python externas. Los recursos gráficos comprimidos están en arte.json, los recortes y los apoyos en atlas.json y elenco.json, los estados del visor en muestras.json. La carpeta tipografias contiene las fuentes integradas. El compilador genera Letra_muerta_v026.html.
+Para reconstruir el HTML en la carpeta descomprimida, ejecutá `python3 preparar.py`. No requiere conexión ni bibliotecas de Python externas. Los recursos gráficos comprimidos están en arte.json, los recortes y los apoyos en atlas.json y elenco.json, los estados del visor en muestras.json. La carpeta tipografias contiene las fuentes integradas. El compilador genera Letra_muerta_v027.html.
 
 Para repetir las pruebas instalá Node.js y @napi-rs/canvas, creá el directorio work y ejecutá `node prueba9.cjs`, `node pruebaJefe.cjs`, `node muestra.cjs` y `node test.cjs`. Para regenerar las secuencias del visor usá `node muestras.cjs` y recompilá el HTML. Los videos requieren FFmpeg. Ejecutá `sh video.sh remates Duelos_y_remates_v09.mp4` y después `sh video.sh elenco Elenco_v09.mp4`. Ambos usan los mismos archivos temporales.
 
@@ -116,3 +116,10 @@ La curva de Arcade y los consejos por rival están en `rival21.js`. El controlad
 - Ejecutá `python3 web.py` para generar dist y `python3 preparar.py` para generar el HTML sin conexión.
 - Con Node, `node prueba26.cjs` verifica apoyos, escenas, música y efectos. Las pruebas 18 a 25 comprueban las mecánicas. `node pruebaCarga20.cjs` comprueba las dependencias de las imágenes.
 - Después de crear work y generar el HTML, `node video26.cjs` graba la demostración con @napi-rs/canvas y FFmpeg.
+
+## Versión 0.27
+
+- El recorrido, las variantes y el historial están en torneo27.js. arcade20.js mantiene el formato v1 y agrega campos opcionales. La partida se guarda al concluir cada asalto. Los récords se conservan por separado.
+- doble27.js controla la llegada del jefe y la pinza. La comprobación final del impacto está en combate.js. La plancha enciclopedia se recorta por su canal alfa en carga20.js.
+- Ejecutá `node prueba27.cjs` para simular tres recorridos y probar el ataque desde ambos lados, con y sin defensa. Las pruebas 20 a 26 y pruebaCarga20.cjs cubren las funciones previas.
+- Para generar Combate_v027.mp4 compilá el HTML, instalá @napi-rs/canvas y FFmpeg, creá la carpeta work y ejecutá `node video27.cjs`. Las situaciones se preparan por separado para mostrar las respuestas del jefe.

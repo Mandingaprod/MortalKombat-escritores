@@ -37,7 +37,7 @@ if(e.kind==='film'&&e.hits.includes(t)){
 let gap=(b.x-filmX(e,t))*d
 if(gap>=-38&&gap<306&&abs(b.y-e.tape[t].y)<126){
 let last=t===e.hits[e.hits.length-1]
-hits.push([a,b,'power',d,284,last?17-3*(e.hits.length-1):6])}}
+hits.push([a,b,'power',d,284,last?17-3*(e.hits.length-1):6,false,'morel'])}}
 if(e.kind==='door'&&t===17&&abs(b.x-e.target)<151&&b.y<112)strike(270,16,-d)
 if(e.kind==='bird'&&abs(e.x-b.x)<68&&b.y<110)strike(307,7)
 if(e.kind==='tunnel'&&t>=28&&t<42&&abs(e.now-b.x)<115&&b.y<44)strike(52,18)
@@ -48,6 +48,7 @@ if(e.kind==='fruit'&&t>=24&&abs(e.now-b.x)<91&&b.y<47){
 }
 function drawFilm(e){
 let n=Math.max(0,Math.min(179,e.t)),a=actors[1-e.side],x=filmX(e,n),v=e.tape[n],d=e.d
+if(jefe21(actors[e.side]))proyeccion27(e)
 let amt=win(e.t,0,9,174,197)
 if(!amt)return
 let h=e.hits.find(t=>n>=t-5&&n<t+7),p=h!==undefined?(v.m==='kick'?4:v.m==='sweep'?5:v.m==='body'?1:0):2

@@ -1,6 +1,6 @@
 function draw(){
 buttons=[]
-if(screenName==='archivo')menuArcade20();else if(screenName==='galeria')galleryDraw11();else if(screenName==='tecnicas')techDraw9()
+if(screenName==='records')palmares27();else if(screenName==='archivo')menuArcade20();else if(screenName==='galeria')galleryDraw11();else if(screenName==='tecnicas')techDraw9()
 else if(screenName==='indice')indexDraw9()
 else if(screenName==='estudio')labDraw()
 else if(screenName==='inicio')title()
@@ -40,7 +40,7 @@ if(!keys.flat().includes(e.code)&&!['PageUp','PageDown','KeyZ','KeyB','KeyX','Ke
 e.preventDefault();if(e.repeat)return;unlock();press9('kbd'+e.code,physical9(e.code))})
 window.addEventListener('keyup',e=>releaseKey9('kbd'+e.code))
 window.addEventListener('focus',()=>focus9=true)
-window.addEventListener('blur',()=>{focus9=false;sources9.clear();held.clear();if(screenName==='duelo')goTo('pausa')})
+window.addEventListener('blur',()=>{focus9=false;sources9.clear();held.clear();if(screenName==='duelo'&&!enMapa27())goTo('pausa')})
 c.onclick=e=>{unlock();let r=c.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height
 if(!carga20&&screenName==='estudio'&&x>=60&&x<=1220&&y>=626&&y<=654){lab.playing=false;lab.frame=Math.round(clamp((x-64)/1152)*(series8[lab.k].frames.length-1));return}for(let [a,b,w,h,fn] of buttons)if(x>=a&&x<a+w&&y>=b&&y<b+h){fn();break}c.focus()}
 c.onmousemove=e=>{let r=c.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;c.style.cursor=buttons.some(([a,b,w,h])=>x>=a&&x<a+w&&y>=b&&y<b+h)?'pointer':'default'}

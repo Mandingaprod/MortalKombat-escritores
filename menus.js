@@ -73,8 +73,9 @@ for(let j=5;j>=1;j--)textAt(s,640,y+j,z,'#752825','center',true,2)
 textAt(s,640,y,z,grad(g.createLinearGradient(0,y-80,0,y),['#fff4d7','#f4d298','#d6974a']),'center',true,2)}
 ribbon(289,640,390)
 for(let i=0;i<options.length;i++)btn(640,333+i*52,396,i===2&&partida20?"Arcade   ·   Continuar":options[i],cursor===i,()=>{cursor=i;enter()},44)
+btn(1056,574,283,'Récords   ·   R / RB',false,()=>press('KeyR'),42)
 let l=cursor===0||cursor===2
-textAt(cursor===2&&partida20?shortName(partida20.p1)+'   ·   Duelo '+(partida20.leg+1)+' de 5   ·   '+levels[partida20.difficulty]:l?'‹   Nivel   ·   '+levels[difficulty]+'   ›':cursor===1?'Dos personas en un teclado':cursor===3?'Sin reloj y con vida recargable':'Guía de movimientos',640,595,21,gold)
+textAt(cursor===2&&partida20?shortName(partida20.p1)+(partida20.secreto27?'   ·   Duelo secreto':'   ·   Duelo '+(partida20.leg+1)+' de 5')+'   ·   '+levels[partida20.difficulty]:l?'‹   Nivel   ·   '+levels[difficulty]+'   ›':cursor===1?'Dos personas en un teclado':cursor===3?'Sin reloj y con vida recargable':'Guía de movimientos',640,595,21,gold)
 if(l&&!(cursor===2&&partida20))for(let d of [-1,1])buttons.push([640+(d<0?-145:0),567,145,39,()=>{difficulty=(difficulty+3+d)%3}])
 textAt('Q    /    PRÁCTICA GUIADA     ·     SARMIENTO Y HERNÁNDEZ',640,626,16,blue,'center',false,1);buttons.push([353,608,574,29,start10])
 textAt(pads9.some(Boolean)?'MANDO CONECTADO     ·     CRUCETA   ELEGIR     ·     A   CONFIRMAR':padWarning||'FLECHAS   ELEGIR     ·     ENTER   CONFIRMAR',640,660,15,cream,'center',false,1)
@@ -93,6 +94,7 @@ glow(270,359,280,307,active?'#6a3624':'#293544',.9)
 figure(cursor,270,520,399,1)
 textAt((n[0]+' '+n[1]).trim(),270,557,37,cream,'center',true,0,446)
 ficha11(cursor,active)
+if(mode===2&&!pick&&disponible27(cursor))btn(270,481,408,ediciones27[cursor]+'   ·   Espacio / X',true,()=>press('Space'),43)
 line([503,130,503,642],1,gold,.46)
 textAt('DISPONIBLES',545,137,16,co,'left',false,2)
 textAt(bossLock(6)?'19   /   20':'20   /   20',1200,137,16,co,'right',false,2)
@@ -106,6 +108,7 @@ rect(x,y+86,w,25,focus?co:'#151621')
 let surname=i===7?'S. Ocampo':i===8?'V. Ocampo':roster[i][1]
 textAt(surname,x+w/2,y+105,18,focus?ink:cream,'center',false,0,96)
 border(x,y,w,h,focus?co:'#b08d64',focus?3:1)
+if(!pick&&mode===2&&disponible27(i))diamond(x+106,y+15,7,gold)
 if(i===p1&&pick){rect(x,y,32,23,gold);textAt('J1',x+16,y+18,17,ink)}
 buttons.push([x,y,w,h,()=>{cursor=i;enter()}])}
 
@@ -145,37 +148,38 @@ function newDuel(){score=[0,0];round=1;roundOnly=false;begin()}
 function startTour(){
 tour=[p2,...[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19].filter(x=>x!==6&&x!==p1&&x!==p2)];leg=0
 for(let j=tour.length-1;j>1;j--){let h=1+Math.floor(Math.random()*j);[tour[h],tour[j]]=[tour[j],tour[h]]}
-tour=tour.slice(0,4).concat(6);newDuel()}
-function champion(){return mode===2&&!roundOnly&&winIndex===0&&leg===tour.length-1}
+tour=tour.slice(0,4).concat(6);arranque27({edicion27});newDuel()}
+function champion(){return mode===2&&!secreto27&&!roundOnly&&winIndex===0&&leg===tour.length-1}
 function resultAction(){
 
-if(mode===2&&partida20&&winIndex===0&&!champion()){reanudar20();return}
-if(mode===2&&winIndex===0){if(champion()){pick=0;goTo('seleccion');cursor=p1;return}p2=tour[++leg]}
+if(mode===2&&partida20&&(secreto27||winIndex===0)&&!champion()){reanudar20();return}
+if(mode===2&&winIndex===0){if(champion()){edicion27=0;pick=0;goTo('seleccion');cursor=p1;return}p2=tour[++leg]}
 newDuel()}
 function enter(){
 tone(434,.12)
 if(screenName==='inicio'){
 if(cursor===4){openHelp();return}
-mode=cursor;pick=0;drill=0;goTo(mode===2&&partida20?'archivo':'seleccion')}
+edicion27=0;mode=cursor;pick=0;drill=0;goTo(mode===2&&partida20?'archivo':'seleccion')}
 else if(screenName==='archivo'){
  if(cursor===0)reanudar20()
- else if(cursor===1){pick=0;goTo('seleccion')}
+ else if(cursor===1){edicion27=0;pick=0;goTo('seleccion')}
  else {goTo('inicio');cursor=2}
 }
 else if(screenName==='seleccion'){
 if(bossLock(cursor)||cursor>=20||pick&&mode===2&&cursor===p1){tone(97,.24);invalid=34;return}
-if(!pick){p1=cursor;pick=1;
+if(!pick){if(edicion27!==cursor)edicion27=0;p1=cursor;pick=1;
  if(typeof web20!=='undefined'&&web20)cargarLote20(recursosActor20(p1),()=>{},2).catch(()=>{})
  cursor=(p1+1)%20;if(bossLock(cursor))cursor++}
 else{p2=cursor;if(mode===2)startTour();else newDuel()}}
 else if(screenName==='pausa'||screenName==='resultado'){
 if(cursor===0){if(screenName==='pausa')goTo('duelo');else resultAction()}
-else if(cursor===1){pick=0;if(mode===2&&partida20){goTo('archivo');cursor=1}else{goTo('seleccion');cursor=p1}}
+else if(cursor===1){edicion27=0;pick=0;if(mode===2&&partida20){goTo('archivo');cursor=1}else{goTo('seleccion');cursor=p1}}
 else goTo('inicio')}
 else if(screenName==='controles')closeHelp()}
 function toggleSound(){sound=!sound;if(!sound)for(const src of fuentes26)try{src.stop()}catch{};el('sound').textContent=(sound?'Silenciar':'Activar sonido')+' [M]';tone(530)}
 function press(code){
 if(typeof carga20!=="undefined"&&carga20){entradaCarga20(code);return}
+if(teclas27(code))return
 if(screenName==='galeria'&&code!=='KeyM'&&code!=='KeyN'){galleryInput11(code);return}
 if(screenName==='inicio'&&code==='KeyG'){galleryOpen11();return}
 if(screenName==='duelo'&&mode===3&&lesson<0&&!finish9&&['PageUp','PageDown'].includes(code)){
@@ -195,7 +199,7 @@ if(screenName==='archivo'){goTo('inicio');cursor=2}
 else if(screenName==='duelo')goTo('pausa')
 else if(screenName==='pausa')goTo('duelo')
 else if(screenName==='controles')closeHelp()
-else if(screenName==='seleccion'&&pick){pick=0;cursor=p1}
+else if(screenName==='seleccion'&&pick){edicion27=0;pick=0;cursor=p1}
 else if(screenName!=='remate')goTo('inicio')
 return}
 if(screenName==='remate'&&['Enter','NumpadEnter'].includes(code)){finalTick=finLength()*2;if(mode===3)begin(true);else goTo('resultado');return}

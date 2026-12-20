@@ -62,6 +62,15 @@ function intel10(a,b){
  memoria25(a,b)
  const speed=Math.round(valor21(a,24,14,8)),dx=abs(a.x-b.x)
  if(a.ret12||a.down||a.stun||a.bind||a.land||a.guardHit||a.launch){ai={next:tick+1};return ai}
+ // El bastón protege arriba durante la separación. Una barrida rompe la defensa.
+ if(jefe21(a)&&a.split&&a.split.clock<65&&!a.attack&&!a.y&&!a.split.wind){
+  ai={next:tick+1}
+  return {guard:'high'}
+ }
+ if(jefe21(a)&&a.split?.pinza){
+  const m=a.split
+  return m.wind>m.pinza.duracion&&m.wind<=m.pinza.duracion+8?{guard:'high'}:{}
+ }
  if(a.attack){
   if(continuar25(a,b))return {}
   if(a.attack==='kick'&&a.landed&&a.path12==='PK'&&a.combo===2&&a.age===15&&Math.random()<valor21(a,.07,.38,.70))queueInput(a,'cross')
@@ -85,7 +94,7 @@ function intel10(a,b){
   if(!a.split&&!a.cd&&dx>405&&dx<880&&!b.down&&!b.bind&&
      a.friendCD>80&&!ocupado21(a)&&v<valor21(a,.09,.26,.43))return hit('power',true)
  }
- if(a.split&&dx>275&&!a.cd&&a.split.clock>=28)return hit('power')
+ if(a.split&&dx>275&&!a.cd&&a.split.clock>=28&&(!jefe21(a)||!ocupado21(a)))return hit('power')
  if(extras.some(e=>e.kind==='lluvia'&&e.side!==a.side&&e.t>9&&e.t<84&&abs(e.x-a.x)<102)&&u<odds&&!a.y){ai.guard='high';ai.move=0;ai.next=tick+17;return ai}
  if(danger&&a.who===8&&!a.cd&&u<.68)return hit('power',true)
  if(danger&&v<odds&&!a.y){

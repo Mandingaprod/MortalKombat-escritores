@@ -14,11 +14,12 @@ function ally(a,n){
  let x=Math.min(1122,Math.max(158,b.x-322*d))
  if(abs(x-a.x)<145)x=Math.min(1122,Math.max(158,b.x+241*d))
  let nd=x<b.x?1:-1
- extras.push({kind:'friend',who:n,d:nd,side:a.side,x,life:66,t:0})
+ extras.push({kind:'friend',objetivo:b.x,who:n,d:nd,side:a.side,x,life:66,t:0})
  tone(n===7?784:523,.55,.135,'sine',1047)
 }
 function splitBoss(a){
  if(a.who!==6||a.split||!a.hp)return
+ if(jefe21(a)){a.call12=0;a.queue=[]}
  a.split={x:a.x,clock:0,wind:0,stun:0,next:64,d:a.d}
  a.cd=0;effect('invoke',6);tone(218,.84,.14,'sine',83)
 }
@@ -39,14 +40,16 @@ function bossTick(a,b,hits){
  let m=a.split
  if(!m)return
  m.clock++
+ if(m.stun||a.down||a.stun||a.bind||clinch)parar27(a)
  if(m.stun){m.stun--;return}
- if(a.down||a.stun||a.bind){m.wind=0;return}
+ if(a.down||a.stun||a.bind||clinch){m.wind=0;m.pinza=null;return}
+ if(m.pinza){pasoDoble27(a,b,m,hits);return}
  let dir=a.x<b.x?1:-1,goal=Math.min(1185,Math.max(95,b.x+dir*214))
  if(m.clock<=28){m.x+=(goal-m.x)/(29-m.clock);m.d=-dir;return}
  if(!m.wind){
  if(m.recover>0){m.recover--;return}
  m.x+=Math.max(-6,Math.min(6,goal-m.x));m.d=m.x>b.x?-1:1
- if(m.clock>=m.next&&abs(m.x-b.x)<302&&(!jefe21(a)||(!a.call12&&!b.down&&!b.bind&&a.attack!=='power'&&!ocupado21(a)))){m.wind=1;m.next=m.clock+(cpuMatch()&&a.side===1?[183,145,123][difficulty]:139);effect('air',6,.62)}
+ if(m.clock>=m.next&&abs(m.x-b.x)<302&&(!jefe21(a)||(!a.call12&&!b.down&&!b.bind&&a.attack!=='power'&&!ocupado21(a)))){m.wind=1;flancos27(a,b,m);m.next=m.clock+(cpuMatch()&&a.side===1?[183,145,123][difficulty]:139);effect('air',6,.62)}
  }else if(++m.wind===23){
  let dx=(b.x-m.x)*m.d
  if(dx>-18&&dx<296&&!b.down&&!b.invulnerable&&b.y<105)hits.push([a,b,'power',m.d,243,11,true])
@@ -59,7 +62,7 @@ function bossStep(e,hits){
  if(e.who===7&&e.t===25){
  tone(1319,.12,.11)
  extras.push({kind:'flash',x:e.x+e.d*92,d:e.d,t:0,life:13})
- if(abs(b.x-e.x)<515&&!b.down&&!b.invulnerable&&b.y<115)hits.push([a,b,'power',e.d,293,8,false,'flash'])}}
+ if((!jefe21(a)||abs(b.x-e.objetivo)<=112)&&abs(b.x-e.x)<515&&!b.down&&!b.invulnerable&&b.y<115)hits.push([a,b,'power',e.d,293,8,false,'flash'])}}
 function flyingBook(x,y,d,t,k=1){
  g.save();g.translate(x,y);g.scale(k*d,k);g.rotate(-.35+t*.2)
  rect(-41,-54,82,108,'#2b0d1a');rect(-39,-50,81,99,'#f6cf8e');rect(-39,-54,79,99,'#762333');rect(-35,-54,5,99,'#3b1421')
@@ -70,6 +73,10 @@ function drawBoss(){
  let m=a.split
  if(!m||!a.hp)continue
  let x=m.x,d=m.d,t=m.clock,w=m.wind
+ if(m.pinza){
+  dibujoDoble27(m)
+  w=m.wind<m.pinza.duracion?Math.floor(1+21*m.wind/m.pinza.duracion):23+m.wind-m.pinza.duracion
+ }
  if(t<46){
  let k=win(t,0,6,28,46)
  rect(0,0,1280,720,'#0b0614',.51*k)
@@ -79,13 +86,14 @@ function drawBoss(){
  textAt('EL ENCICLOPÉDICO    /    EL MONTONERO',640,195,25,gold,'center',true,2)}
  glow(x,442,175,249,'#db531a',w>0?.67:.19)
  person('montonero',m.stun?2:w===0?(Math.floor(t/17)%2):w<18?3:w<29?4:5,x,d,.825,m.stun?.51:S(t,0,12),641)
- if(w>0&&w<23){glow(x,200,100,48,"#e94c19",.92);rect(x-55,181,110,31,"#481a1c",.93);textAt("FACÓN",x,204,19,cream,"center",false,2);line([x-54,214,x-54+108*w/22,214],4,"#ffbd79")}
+ if(!m.pinza&&w>0&&w<23){glow(x,200,100,48,"#e94c19",.92);rect(x-55,181,110,31,"#481a1c",.93);textAt("FACÓN",x,204,19,cream,"center",false,2);line([x-54,214,x-54+108*w/22,214],4,"#ffbd79")}
  if(w>=20&&w<=29){let u=r(w,20,29);line([x+d*88,337+151*u,x+d*258,271+122*u],5,'#ffcb7a',1-u)}
  }
  for(let e of extras)if(e.kind==='friend'){
  let {t,x,d,who}=e,k=win(t,0,9,49,66),p=t<11?0:t<17?1:t<24?2:t<36?3:t<46?4:5
  glow(x,438,218,252,who===7?'#8cdcf4':'#ffb042',k*.8)
  person(who===7?'mov07':'mov06',p,x,d,.79,k,641)
+ if(jefe21(actors[e.side]))ayuda27(e)
  if(k>.65)textAt(who===7?'SILVINA  /  INSTANTÁNEA':'BIOY  /  LA MÁQUINA DE MOREL',Math.max(167,Math.min(1113,x)),198,17,cream,'center',false,1)}
 }
 function sur(){
