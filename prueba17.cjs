@@ -1,12 +1,12 @@
 // Pasa por el decodificador y el mezclador del juego. Guarda las muestras que se oyen.
 const fs=require('node:fs'), assert=require('node:assert/strict')
 const voces=JSON.parse(fs.readFileSync('voz.json'))
-const src=fs.readFileSync('sonido.js','utf8')
+const src=['dibujo','voces30','detalle29','sonido'].map(k=>fs.readFileSync(k+'.js','utf8')).join('\n')
 const clips=[]
 assert.equal(voces.length,24)
 new Function('voz9','assert','clips',`
 let winIndex=1,actors=[{who:4},{who:6}],sound=true,ac=null
-const abs=Math.abs
+
 ${src}
 captureSound=(buf,gain)=>clips.push(Float32Array.from(buf,x=>x*gain))
 for(let i=0;i<20;i++){

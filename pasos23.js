@@ -64,7 +64,8 @@ function pasos23(a){
  if((!a.move||p?.freno===6)&&!a.y&&!a.launch&&!a.land&&!p?.caida&&!(p?.freno&&p.freno<6))return false
  const j=a.who,m=modelo23[j],{k,cx,base,id}=m
  const [sx,sy,w,h]=(j?atlas9.A1:atlas8.guardia).cells[0]
- const {pies,dy,dx,ang}=postura23(a)
+ const {pies,dy,dx,ang:angulo}=postura23(a)
+ const ang=angulo+(a.previo30?0:.018*sin((p?.dist||0)*pi/64)+(a.y?.018*sin(pi*clamp(a.y/177)):0))
  if(!a.sinSombra12)glow(a.x,643,178-.24*a.y,20,'#03040a',.81-.003*a.y)
  g.save();g.translate(a.x,a.y?641-a.y:641);g.scale(k*a.d,k);g.translate(-cx,-base)
  function pieza(pts,[u,v],[x,y],giro=0,escala=1){

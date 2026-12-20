@@ -1,8 +1,8 @@
 // 0, 1 y 2 son los perfiles originales de Versus. Cada fila recorre cinco duelos.
 const curva21=[
- [.19,.32,.44,.59,1.03],
- [.51,.68,.85,1.03,1.60],
- [.94,1.13,1.34,1.52,1.97]
+ [.19,.31,.49,.555,1.03],
+ [.51,.705,.85,.99,1.60],
+ [.94,1.125,1.26,1.52,1.97]
 ]
 function rival21(a){return mode===2&&a.side===1}
 function jefe21(a){return rival21(a)&&a.who===6}

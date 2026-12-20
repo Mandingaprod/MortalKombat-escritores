@@ -145,14 +145,15 @@ textAt('C   CONTROLES',42,698,14,cream,'left',false,1);textAt('ESC   PAUSA',1238
 function fight(){
 if(enMapa27())return recorrido27()
 g.save();rect(0,0,W,H,ink);const impulso=sparks.find(s=>s.m&&s.t<4)
-const vibracion=Math.min(shake,7)
+const vibracion=reduce28?0:Math.min(shake,7)
 g.translate(impulso?impulso.dir*vibracion*(freeze?1:-.45):vibracion*sin(tick*7),vibracion*cos((tick+freeze)*4)*.36)
 if(screenName==='remate')g.drawImage(ground,-7,-5,W+14,H+10);else fondo23(place,escenaTick,ground)
 if(intro>=32&&screenName==='duelo'){g.restore();apertura26();return}
 if(finish9&&screenName==='duelo'){finishDraw9();g.restore();return}
 if(screenName==='remate'){
 playFinish();g.restore();return}
-const escala=plano25()
+const pulso30=sparks.find(s=>s.m&&s.t<10&&(s.firma||s.type==='heavy'||s.m==='kick'&&s.type!=='guard'))
+const escala=plano25()+(reduce28||!pulso30?0:.022*(1-S(pulso30.t,0,10)))
 g.translate(640,641);g.scale(escala,escala);g.translate(-640,-641)
 lluvia16(false);visitas14(false);packDraw9(false);verseDraw(false);drawBoss();otherPieces(false);setPieces(false);apparition();for(let gate of gates)drawGate(gate)
 elenco23(place,escenaTick)

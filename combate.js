@@ -27,7 +27,7 @@ limpiarCola20(a)
 if(key==='power')a.queue=[]
 if(a.queue.length>=2)return
 const enlace20=!!prefijo25(a,key)||anticipar20(a,key)
-a.queue.push({key,alt,arrow,enlace20,aerea18:key==='kick'&&(a.y>0||!!a.launch),expires:tick+(enlace20?42:a.attack?16:10)})}
+a.queue.push({key,alt,arrow,enlace20,aerea18:(key==='kick'||key==='jab')&&!!(a.y||a.launch||a.queue[0]?.key==='jump'),expires:tick+(enlace20?42:a.attack?16:Math.max(10,Math.min(13,a.land)))})}
 function command(a,b){
 if(a.side&&cpuMatch())return intel10(a,b)
 if(a.side&&mode===3){
@@ -55,8 +55,10 @@ let m=a.queue[0]?.key,chain=a.landed&&['jab','cross','body'].includes(a.attack)&
 if(m&&enlace25(a,b,m))chain=true
 if(a.attack==='kick'&&a.path12==='PK'&&a.combo===2&&a.landed&&a.age>=18&&a.age<=25&&m==='cross'&&b.stun)chain=true
 if(!a.stun&&!a.attack&&!a.launch)a.d=(b.split&&b.split.clock>28&&abs(b.split.x-a.x)<abs(b.x-a.x)&&m!=='power'?a.x<b.split.x:a.x<b.x)?1:-1
-if(m&&!a.launch&&(!a.attack||chain&&m!=='jump')&&!(a.y>0&&['jump','power','body','sweep','shin','upper'].includes(m))&&!(m==='power'&&a.cd)){
-if(m==='jump'&&inpt.move&&!a.move)a.move=inpt.move
+// Una picada anticipada espera la altura mínima.
+const cargando=m&&a.queue[0].aerea18&&a.queue[0].alt&&a.y<=43&&a.vy>0
+if(m&&!a.launch&&!cargando&&(!a.attack||chain&&m!=='jump')&&!(a.y>0&&['jump','power','body','sweep','shin','upper'].includes(m))&&!(m==='power'&&a.cd)){
+if(m==='jump')a.move=inpt.move||a.queue[0].direccion30||a.move
 a.arrow=!!a.queue[0].arrow;a.alt=!!a.queue.shift().alt;startMove(a,m)}
 if(a.launch){
 if(--a.launch===0){a.vy=perfiles[a.who][4];effect('air',a.who,.47)}
@@ -114,6 +116,8 @@ if(a.down)a.down--
 if(!a.down&&!a.stun)a.hit19=null
 let inp=command(a,b)
 if(a.ret12)step12(a);else if(!a.bind&&!a.down&&!a.stun&&!a.guardHit&&!a.land)action(a,b,inp)
+// El gesto no inmoviliza al jugador.
+if(a.gesto30===null&&a.reto29>tick+20&&!a.attack&&!a.down&&!a.stun&&!a.bind&&!a.move&&!a.guard&&!a.y&&!a.launch&&!a.land)a.gesto30=tick-9
 if(a.release9)a.release9--
 a.flex22=flexion22(a,a.flex22||0)
 a.cover8=a.guard==="high"?(a.cover8||0)+1:0
@@ -127,7 +131,7 @@ a.y+=a.vy;a.vy-=.665
 if(a.y<=0){if(a.vy<-3&&!a.down){a.land=perfiles[a.who][6];a.brake12=a.land+4;
  aterrizar18(a)
  pulso23(a.x,.65)
- paso26(a,true)}a.y=0;a.vy=0}
+ paso26(a,true)}a.y=0;a.vy=0;if(!a.launch&&a.queue.length&&a.queue[0].key!=='jump')a.queue=a.queue.filter(o=>!o.aerea18)}
 if(a.hit19)suelo19(a);else if(a.down===32){effect('drop',a.who);shake=Math.max(shake,4);sparks.push({x:a.x,y:633,t:0,type:'dust'})}
 a.x+=a.vx;a.vx*=a.down?.89:.73;a.x=Math.max(126,Math.min(1154,a.x))}
 function separate(a,b){
@@ -225,7 +229,16 @@ if(lesson>=0&&a.side===0&&!blocked){
 if(b.hp<=amount)decisive=a.split?'split':m;b.hp=mode===3?Math.max(1,b.hp-amount):Math.max(0,b.hp-amount)
 freeze=Math.max(freeze,firma?9:precise?6:blocked?2:down?7:m==='kick'?5:3)
 shake=Math.max(shake,blocked?1.5:down?7:m==='kick'?5:3)
-if(!blocked&&b.hp>0&&b.hp<=50&&!a.reto29&&mode!==3)a.reto29=tick+132
+if(!blocked)golpe30(a,b,down||firma)
+if(!blocked&&b.hp>0&&b.hp<=50&&!a.reto29&&mode!==3){
+ a.reto29=tick+132;a.gesto30=null
+ if(!hablando30)frase30(a.who,3)
+}
+if(!blocked&&enVuelo18(a)){
+ a.contacto30=a.age
+ freeze=Math.max(freeze,a.dive12?8:7)
+ shake=Math.max(shake,5.5)
+}
 sparks.push({x,y,t:0,m,autor:a.who,firma,precise,type:blocked?'guard':down?'heavy':'hit',dir})}
 function simulate(){
 if(screenName==='remate'){
@@ -236,7 +249,7 @@ return}
 if(screenName!=='duelo')return
 if(finish9){finishTick9();return}
 if(enMapa27())return
-if(intro){sonidoEscena11(place,++escenaTick);if(--intro===17){tone(612,.27);announce('¡A pelear!')};return}
+if(intro){microfono30();sonidoEscena11(place,++escenaTick);if(--intro===17){tone(612,.27);announce('¡A pelear!')};return}
 if(freeze>0){freeze--;return}
 tick++;if(lesson>=0&&completed&&!--completed){lesson++;if(lesson>3){lesson=-1;drill=0;begin(true);note10(actors[0],'PRÁCTICA COMPLETA',120)}else reset10();return}if(!ending)sonidoEscena11(place,++escenaTick);gates=gates.filter(o=>++o.t<45);foams=foams.filter(o=>++o.t<22);ties=ties.filter(o=>++o.t<18);shake*=.59;sparks=sparks.filter(j=>++j.t<19);sigils=sigils.filter(p=>++p.t<51)
 let [a,b]=actors

@@ -10,7 +10,7 @@ function anticipar20(a,key){
  return a.combo===1&&(a.path12==='P'&&a.attack==='kick'&&key==='cross'||a.path12==='B'&&a.attack==='cross'&&key==='sweep')
 }
 function limpiarCola20(a){
- a.queue=a.queue.filter(o=>o.expires>=tick&&(!o.aerea18||a.y>0||a.launch)&&(!o.enlace20||a.attack))
+ a.queue=a.queue.filter(o=>o.expires>=tick&&(!o.aerea18||a.y>0||a.launch||a.queue[0]?.key==='jump')&&(!o.enlace20||a.attack))
 }
 function contacto20(s){
  const {dir:d,t,x,y}=s,amparo=s.type==='guard',bajo=s.m==='sweep'

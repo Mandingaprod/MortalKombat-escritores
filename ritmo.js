@@ -12,6 +12,7 @@ function step12(a){
 }
 function evading12(a){return a.ret12>=4&&a.ret12<=12}
 function specialAir12(a,m){
+ a.contacto30=null
  a.vuelo18=m==='kick'&&a.y>0
  a.dive12=(a.y>43&&m==='kick'&&a.alt)
  a.drop12=(a.y>43&&m==='jab'&&a.alt)

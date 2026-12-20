@@ -50,12 +50,13 @@ function caida22(a){
  }
  const edad=n-piso,inicio=Math.max(25,piso+3)
  if(n<inicio||a.hp===0){
-  const amplitud=piso>=21?1.25:.8
+  const amplitud=a.previo30?(piso>=21?1.25:.8):.69+.63*S(piso,10,31)
   const rebote=a.previo26?sin(pi*r(edad,0,6))*amplitud:
    amplitud*(1.46*sin(pi*r(edad,0,7))+.33*sin(pi*r(edad,7,11)))
   return j?fig('caida',4,1.107,0,.018*rebote,-4*rebote):fig('caida',5,.83,-5,.018*rebote,-4*rebote)
  }
- const fr=(n-inicio)/(48-inicio),t=23*(a.previo26?fr:.66*fr+.34*ease(fr))
+ const fr=(n-inicio)/(48-inicio),t=23*(a.previo26?fr:.66*fr+.34*ease(fr))+
+  (a.previo30?0:sin(pi*fr)*(maneras30[j][4]-18)*.23)
  if(!j){
   const i=phase8(t,[[4,0],[8,1],[12,2],[16,3],[20,4],[23,5]])
   return fig('levantar',i,.83,[-4,0,-14,-6,0,3][i],.044*sin(pi*t/11.5))

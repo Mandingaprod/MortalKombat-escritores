@@ -1,4 +1,4 @@
-# Fuentes de Letra muerta 0.29
+# Fuentes de Letra muerta 0.30
 
 Para reconstruir el HTML en la carpeta descomprimida, ejecutá `python3 preparar.py`. No requiere conexión ni bibliotecas de Python externas. Los recursos gráficos comprimidos están en arte.json, los recortes y los apoyos en atlas.json y elenco.json, los estados del visor en muestras.json. La carpeta tipografias contiene las fuentes integradas. El compilador genera Letra_muerta_v028.html.
 
@@ -136,3 +136,9 @@ La curva de Arcade y los consejos por rival están en `rival21.js`. El controlad
 - `detalle29.js` ajusta los apoyos, la iluminación de los especiales y las pistas en español de voz.json durante la reproducción.
 - `node prueba29.cjs` prueba la selección, la persistencia y la campaña de cada autor. `node prueba27.cjs` prueba las tres dificultades y las rutas secretas.
 - Para generar la muestra, compilá el HTML, creá la carpeta work y ejecutá `node video29.cjs` con @napi-rs/canvas y FFmpeg. La pelea final se prepara con un asalto a favor y el reloj abreviado.
+
+## Versión 0.30
+
+- Ejecutá `node prueba30.cjs` para verificar entradas simultáneas de ambos jugadores, el menú de frases con un sintetizador simulado, las partituras y los sonidos de combate. `node prueba17.cjs` comprueba las grabaciones integradas.
+- `node musica30.cjs` genera los 20 MP3 y Musica_v030.zip con FFmpeg y Python. `node video30.cjs` requiere el HTML compilado, la carpeta work, FFmpeg y @napi-rs/canvas.
+- movimiento30.js contiene las poses y efectos. voces30.js gestiona la síntesis local y partitura30.js define la música del combate y el visor de escenarios.

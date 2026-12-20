@@ -33,9 +33,9 @@ function marcha26(a,dist){
   return [x*paso/32*peso/k,-alza*z*peso/k,z*peso*(frente?-.12:.14)]
  })
  const vuelo=sin(pi*(abs(d)-32)/64)**2
- return {pies,dx:(1-va)*amp*.61*doble+va*(d>0?3:-2),
+ return caracter30(a,{pies,dx:(1-va)*amp*.61*doble+va*(d>0?3:-2),
   dy:(1-va)*amp*(1.08+.82*onda+.16*doble)+va*(6-4*vuelo),
-  ang:sesgo+.012*onda+va*((d>0?.038:-.037)+.017*sin(pi*d/64))}
+  ang:sesgo+.012*onda+va*((d>0?.038:-.037)+.017*sin(pi*d/64))},va)
 }
 function figura26(a,pose){
  const j=a.who,[u,v,rx,ry,tx,fx,fy,ax]=anatomia26[j]

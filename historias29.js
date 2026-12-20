@@ -84,15 +84,17 @@ function cerrar29(){
  if(screenName==='finales')goTo('inicio')
  else{epilogo29=false;screenTicks=0;buttons=[];cursor=0}
 }
-function cambiar29(){frases29=!frases29;buttons=[]}
+function cambiar29(){callar30();frases29=!frases29;buttons=[]}
 function pasar29(d){
+ callar30()
  cursor=(cursor+20+d)%20
  screenTicks=0;tone(350+.5*cursor,.065)
 }
 function teclas29(k){
  if(screenName==='inicio'&&k==='KeyH'){abrir29();return true}
  if(!leyendo29()||k==='KeyM'||k==='KeyN')return false
- if(screenName==='finales'&&['Enter','Space','NumpadEnter'].includes(k))cambiar29()
+ if(screenName==='finales'&&frases29&&/^(Digit|Numpad)[123]$/.test(k))leerFrase30(+k.at(-1)-1)
+ else if(screenName==='finales'&&['Enter','Space','NumpadEnter'].includes(k))cambiar29()
  else if(['Escape','Enter','NumpadEnter','Space','KeyH'].includes(k))cerrar29()
  else if(screenName==='finales'){
   if(['ArrowRight','ArrowDown','KeyD','KeyS'].includes(k))pasar29(1)
@@ -130,11 +132,12 @@ function pagina29(){
  textAt('N.º '+n+'     /     '+(abierto?'FINAL DE ARCADE':frases29?'VOCES DEL JUEGO':'FINAL BLOQUEADO'),516,142,17,co,'left',false,2)
  textAt(abierto?titulo:frases29?'En el ring':'Una historia por ganar',514,203,44,cream,'left',true,0,675)
  line([516,229,1189,229],1,bronce28)
- const parrafo=abierto?prosa:frases29?'Estos parlamentos son ficción. En algunos duelos, los rivales se contestan antes de pelear.':i===6&&!openBoss?'Primero vencé a Borges en Arcade. Después elegilo y ganá otra vez para descubrir su final.':'Completá Arcade con '+shortName(i)+' para leer este final.'
+ const parrafo=abierto?prosa:frases29?(!activarVoces30?'Activá las voces con F2.':voces30.length?'Pulsá 1, 2 o 3 para escuchar cada frase. También podés hacer clic en el texto.':'Este navegador no ofrece voces locales en español. Pulsá 1, 2 o 3 para oír sonidos de combate.'):i===6&&!openBoss?'Primero vencé a Borges en Arcade. Después elegilo y ganá otra vez para descubrir su final.':'Completá Arcade con '+shortName(i)+' para leer este final.'
  const lineas=renglones29(parrafo)
  lineas.forEach((s,k)=>textAt(s,516,274+k*Math.min(36,168/Math.max(1,lineas.length-1)),25,cream,'left',true,0,663))
  if(!abierto)for(const [k,t] of voz.entries()){
-  textAt(['ENTRADA','DESAFÍO','VICTORIA'][k],516,403+49*k,15,co,'left',false,2)
+  if(frases29)buttons.push([505,372+k*49,700,45,()=>leerFrase30(k)])
+  textAt((frases29?k+1+'   ':'')+['ENTRADA','DESAFÍO','VICTORIA'][k],516,403+49*k,15,co,'left',false,2)
   textAt(t,645,403+49*k,22,cream,'left',true,0,553)
  }
  else{
@@ -147,7 +150,7 @@ function pagina29(){
    if(i===k){rect(x-20,592,40,35,co);border(x-22,590,44,39,co)}
    textAt(String(k+1).padStart(2,'0'),x,616,18,i===k?ink:ganados29.has(k)?gold:'#aaaab5')
    if(ganados29.has(k))diamond(x,634,3,gold)
-   buttons.push([x-24,582,48,58,()=>{cursor=k;screenTicks=0}])
+   buttons.push([x-24,582,48,58,()=>{callar30();cursor=k;screenTicks=0}])
   }
   btn(255,674,248,'Anterior',false,()=>pasar29(-1),44)
   btn(503,674,210,pad?'B    Volver':'Esc    Volver',false,cerrar29,44)

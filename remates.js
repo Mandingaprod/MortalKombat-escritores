@@ -13,7 +13,7 @@ function startFinish9(){
  const w=actors[winIndex],v=actors[1-winIndex]
  held.clear();sources9.clear();missiles=[];sigils=[];extras=[];gates=[];foams=[];ties=[];sparks=[]
  for(const a of actors){
-  Object.assign(a,fighter(a.who,a.side),{x:a.x,hp:a.hp,split:null,web:0,heat:0,cage:0,answer:0,friendCD:0,shock8:0,release9:0})
+  Object.assign(a,fighter(a.who,a.side),{x:a.x,hp:a.hp,hit19:null,gesto30:undefined,split:null,web:0,heat:0,cage:0,answer:0,friendCD:0,shock8:0,release9:0})
  }
  w.d=w.x<=v.x?1:-1;v.d=-w.d
  if(abs(w.x-v.x)<168){
@@ -57,7 +57,8 @@ function finishTick9(){
  const z=finish9,w=actors[winIndex],v=actors[1-winIndex]
  tick++
  if(z.fall){
-  if(z.fall++===16)effect('drop',v.who)
+  const [,,,dur,cae]=maneras30[v.who]
+  if(z.fall++===cae+11+dur%5){effect('drop',v.who);textura26(luces23[place][4],.48)}
   v.down=Math.max(24,48-z.fall)
   if(z.fall>=62){finish9=null;if(mode===3)begin(true);else{goTo('resultado');announce('Gana '+shortName(w.who))}}
   return
@@ -87,7 +88,7 @@ function finishTick9(){
 function finishDraw9(){
  const z=finish9,w=actors[winIndex],v=actors[1-winIndex]
  rect(0,0,W,H,'#060912',.24)
- if(z.fall)drawActor(v)
+ if(z.fall)derrota30(v,z.fall)
  else{
   const h=(z.t+24)%82
   let part=h<10?0:h<23?1:h<32?2:h<40?1:h<51?0:h<65?1:h<73?2:1

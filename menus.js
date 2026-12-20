@@ -54,8 +54,10 @@ function figure(i,x,y,h,dir=1,a=1){
 let im=images['ficha'+roster[i][4]],w=h*im.width/im.height
 g.save();g.translate(x,y);g.scale(dir,1);g.globalAlpha=a;g.drawImage(im,-w/2,-h,w,h);g.restore()}
 const headX=[0,.45,.445,.329,.51,.447,.445,.452,.435,.47,.43,.44,.49,.46,.455,.464,.471,.466,.49,.458,.49]
+// Encuadres de las fotos a escala uniforme.
+const encuadre30={3:.284,4:.222,7:.224,8:.228,9:.23,11:.218,13:.234,14:.239,15:.231,20:.23}
 function face(i,x,y,w,h){
-let n=roster[i][4],im=images['ficha'+n],srcH=im.height*(n===3?.305:n===9||n===11||n===20?.23:.25),srcW=srcH*w/h
+let n=roster[i][4],im=images['ficha'+n],srcH=im.height*(encuadre30[n]??.25),srcW=srcH*w/h
 g.drawImage(im,im.width*headX[n]-srcW/2,0,srcW,srcH,x,y,w,h)}
 function title(small=false){
 if(!small)return portada28()
@@ -86,6 +88,7 @@ textAt('Combos     U, I, J     /     J, J, S + I        ·        Q   Práctica 
 textAt('En el aire, usá J o K para atacar en picada. En Práctica, pulsá 5 o RT para ensayar el remate.',640,589,18,cream)
 btn(448,644,307,'Remates   ·   B',false,indexToggle9);btn(818,644,276,'Volver  ·  Esc',true,()=>closeHelp())}
 function goTo(name){
+if(screenName!==name)callar30()
 cambio28(screenName,name)
 screenName=name;if(name==='resultado')unlockBoss();if(name==='inicio'||name==='seleccion')lesson=-1;screenTicks=0;held.clear();sources9.clear();cursor=0;buttons=[];for(const a of actors)a.queue=[]}
 function closeHelp(){goTo(lastScreen);cursor=saveCursor}
@@ -127,8 +130,9 @@ if(cursor===0){if(screenName==='pausa')goTo('duelo');else resultAction()}
 else if(cursor===1){edicion27=0;pick=0;if(mode===2&&partida20){goTo('archivo');cursor=1}else{goTo('seleccion');cursor=p1}}
 else goTo('inicio')}
 else if(screenName==='controles')closeHelp()}
-function toggleSound(){sound=!sound;if(!sound)for(const src of fuentes26)try{src.stop()}catch{};el('sound').textContent=(sound?'Silenciar':'Activar sonido')+' [M]';tone(530)}
+function toggleSound(){callar30();sound=!sound;if(!sound)for(const src of fuentes26)try{src.stop()}catch{};el('sound').textContent=(sound?'Silenciar':'Activar sonido')+' [M]';tone(530)}
 function press(code){
+if(code==='F2'){cambiarVoces30();return}
 if(typeof carga20!=="undefined"&&carga20){entradaCarga20(code);return}
 if(teclas29(code)||teclas27(code))return
 if(screenName==='galeria'&&code!=='KeyM'&&code!=='KeyN'){galleryInput11(code);return}
@@ -169,7 +173,7 @@ if(mode===3&&['Digit1','Digit2','Numpad1','Numpad2'].includes(code)){
 winIndex=0;decisive=code.endsWith('2')?'power':'kick'
 finalTick=0;shake=0;selectEnd();goTo('remate');return}
 if(mode===3&&code==='KeyT'){drill=(drill+1)%training.length;tone(681);return}
-if(intro>10||ending)return
+if(intro>17||ending)return
 if(code==='KeyE'||code==='KeyY'&&mode===1){grabKey10(code==='KeyY'?1:0);return}
 if(clinch)return
 keys.forEach((row,i)=>{

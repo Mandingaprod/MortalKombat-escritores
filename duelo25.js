@@ -90,17 +90,22 @@ function salto25(a){
  if(!a.y){
   const queda=p?.caida??a.land
   if(!a.launch&&!queda)return false
+  if(!a.previo30&&!a.launch&&queda<=4){
+   const p=marcha26(a,0),q=S(queda,0,5)
+   p.dy+=q*12;p.dx+=3*q;p.ang+=.065*q
+   return figura26(a,p)
+  }
   const flex=a.launch?[0,.41,1,.54][a.launch]:win(queda,0,4,6,perfiles[a.who][6]+6)
   if(flex>.72)return pose22(a,'B',0,.885,6,.048*flex)
   return pose22(a,'paso',3,.985-.09*flex,5*flex,.057*flex)
  }
  const v=abs(a.vy),avance=Math.max(-1,Math.min(1,(a.air||0)*a.d/6))
  const carga=S(a.y,12,146),tuck=1-S(v,1,6)
- const largo=1-.04*carga-.053*tuck
+ const largo=1-.04*carga-.053*tuck-(a.previo30?0:.024*sin(pi*carga))
  const alto=v<4?.718:v<8?.836:.97
  const y=h*(alto-largo)
  // Evitar que la pose de aterrizaje baje del piso.
- const dy=Math.min(a.y,y),dx=avance*9
+ const dy=Math.min(a.y,y),dx=avance*(a.previo30?9:9+5*tuck)
  const ficha=v<4?['B',5]:v<8?['paso',4]:['B',4]
  render9(a,ficha[0]+a.who,ficha[1],h*alto,0,dx,dy)
  return true

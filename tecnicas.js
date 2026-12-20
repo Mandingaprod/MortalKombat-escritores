@@ -25,7 +25,14 @@ function register9(i,j){
  // La guardia explícita descarta golpes pendientes. No corta el ataque en curso.
  if(j===7){a.queue=a.queue.filter(o=>o.key==='jump');return}
  if(a.ret12&&a.ret12<16)return
- if(j===2){a.history9=[];queueInput(a,'jump');return}
+ if(j===2){
+  a.history9=[]
+  if(a.y||a.launch||a.queue.some(o=>o.key==='jump'))return
+  queueInput(a,'jump')
+  const salto=a.queue.at(-1)
+  if(salto?.key==='jump')salto.direccion30=Number(held.has(row[1]))-Number(held.has(row[0]))
+  return
+ }
  const k=[d>0?'<':'>',d>0?'>':'<','','v','P','K','E','','L'][j]
  a.history9=(a.history9||[]).filter(m=>tick-m.t<=39)
  if(a.history9.length&&tick-a.history9[a.history9.length-1].t>16)a.history9=[]
@@ -45,7 +52,8 @@ function register9(i,j){
  a.match9=''
  const low=held.has(keys[i][3])
  // En vuelo, los botones inferiores piden la variante descendente.
- if(a.y>0||a.launch){
+ // Recibir salto y ataque dentro del mismo paso de simulación.
+ if(a.y>0||a.launch||a.queue[0]?.key==='jump'){
   queueInput(a,j===5||j===8?'kick':'jab',low||j===6||j===8)
   return
  }

@@ -4,6 +4,7 @@ let captureSound=null
 function renderSound(kind,who=0){
 let key=kind+'-'+who;if(pcmCache.has(key))return pcmCache.get(key)
 let len={cierre:.41,step:.12,air:.21,hit:.29,heavy:.37,guard:.25,drop:.45,boom:.63,voice:.23,hurt:.28,invoke:.73}[kind]
+if(kind==='voice'||kind==='hurt')len/=reparto30[who][1]
 let out=new Float32Array(Math.ceil(len*hz)),seed=297+who,low=0,mid=0,prev=0,phase=0
 let formants=kind==='voice'?[765,1300,2650]:[570,1030,2430]
 let filters=formants.map((j,i)=>{let freq=j*([1,1.16,.98,1.22,.95,1.02,.91,1.19,1.11,.99,.98,1.04,.89,.97,.96,1.08,.94,.87,1.01,1.17][who]),d=Math.exp(-pi*(78+38*i)/hz);return {a:2*d*cos(tau*freq/hz),b:-d*d,x:0,y:0,m:[.6,.46,.21][i]}})
@@ -13,11 +14,12 @@ let value=0
 switch(kind){
 case 'voice':case 'hurt':{
 let attack=kind==='voice',fund=([131,235,149,249,120,157,111,222,194,137,129,146,104,122,117,164,135,102,143,214][who])*(attack?1.33-.51*u:.92+.38*sin(pi*u*1.5))
-phase+=fund/hz
+const [tono,ritmo,gesto]=reparto30[who]
+phase+=fund*(.89+.13*tono+.07*sin(pi*u*(gesto+1)))/hz
 let a=phase%1,buzz=sin(tau*a)+.6*sin(2*tau*a)+.25*sin(3*tau*a)
-let input=(a<.13?.8:-.12)+.145*n+.042*buzz
+let input=(a<.13?.8:-.12)+(.087+.021*gesto)*n+.042*buzz
 for(let h of filters){let z=input+h.a*h.x+h.b*h.y;h.y=h.x;h.x=z;value+=h.m*z*.024}
-value=(value+.056*mid)*Math.min(1,u*12)*(1-S(u,.32,.97))*(1-u*.3)
+value=(value+.056*mid)*(.77+.23*cos(tau*u*(gesto+1)))*Math.min(1,u*12)*(1-S(u,.32,.97))*(1-u*.3)
 break}
 case 'air':value=(.56*low+.13*mid)*Math.pow(sin(pi*u),2.3);break
 case 'cierre':{
@@ -51,6 +53,8 @@ function announce(text){
  if(!sound)return
  let i=text==='Cruz'?23:text==='¡A pelear!'?20:text==='¡Remate!'?21:text==='Empate'?22:actors[winIndex]?.who
  if(i===undefined)return
+ callar30()
+ if(announcer9)try{announcer9.stop()}catch{}
  let name='locutor'+i,buf=pcmCache.get(name)
  if(!buf){
   const bytes=atob(voz9[i])
@@ -58,6 +62,6 @@ function announce(text){
   buf=claridad29(buf,i)
   pcmCache.set(name,buf)
  }
- if(announcer9)try{announcer9.stop()}catch{}
- announcer9=emit(buf,.83,name)
+ const pista=()=>{announcer9=emit(buf,.83,name)}
+ if(i===23||!decir30(i,text,true,pista))pista()
 }

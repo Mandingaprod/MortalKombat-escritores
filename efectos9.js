@@ -50,6 +50,7 @@ function lemon9(e){
  }
  let a=t-e.hit
  if(!e.blocked&&a<18){
+  if(!reduce28)gajos30(x,a,d)
   const z=1-exp(-a*.16)
   oval(x,633,22+z*170,10+19*z,'#ffce34',(1-a/18)*.94,5-4*z)
   glow(x,578,147+z*64,171,'#ffb836',.73*(1-a/18)**2)
@@ -227,6 +228,7 @@ function universe9(e){
  let u=t-e.open,k=win(u,0,6,52,65),y=382
  rect(0,132,W,526,'#030516',.37*k)
  glow(x,y,217,230,'#4049c1',.84*k);oval(x,y,139*k,164*k,'#090617',.89)
+ remolino30(e,u,k)
  for(let i=0;i<77;i++){
   let a=2*pi*rand(i)+u*.018,b=20+((rand(i+733)*215+u*3)%210)
   oval(x+cos(a)*b,y+sin(a)*b,1+i%3,1+i%3,i%2?'#f7d999':'#76dcff',k*.9)

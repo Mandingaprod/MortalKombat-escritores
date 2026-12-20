@@ -2,13 +2,25 @@
 
 ## [▶ Jugar en el navegador](https://mandingaprod.github.io/MortalKombat-escritores/)
 
-**Versión 0.29** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
+**Versión 0.30** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
 
-Juego de combate en español para teclado o mando. El título es provisional. La versión 0.29 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Los modos de dos jugadores comparten una computadora.
+Juego de combate en español para teclado o mando. El título es provisional. La versión 0.30 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Los modos de dos jugadores comparten una computadora.
 
 ## Cómo jugar
 
 En la portada pulsá **Q** para entrenar o **V** para ver los movimientos. Usá **A** y **D** para desplazarte, **W** para saltar, **S** para agacharte y **U**, **I**, **J** y **K** para atacar. Para la voladora pulsá **I** en el aire. Para bajar en picada, usá **S + I** cerca del punto más alto del salto.
+
+## Combate, personajes y música · 0.30
+
+- Para saltar hacia la derecha presioná **D + W**. Usá **I** para la patada voladora y **K** para la picada. Podés pulsar el salto y el ataque en el mismo instante. Para acertar desde más lejos, esperá a estar cerca del punto más alto. Los ataques aéreos pendientes se descartan al tocar el piso.
+- Pulsá **V** para comparar las animaciones. Buscá las muestras 02, 03, 11, 12 y 13. Usá **S** para bajar la velocidad, **Espacio** para pausar y la coma o el punto para ir cuadro por cuadro.
+- Los 20 personajes tienen distintas posturas de guardia, gestos de desafío y tiempos de caída si nadie ejecuta el remate. Se ajustó el encuadre de los retratos existentes. Probá también los gajos de El limonero real y las órbitas de El Aleph.
+- En la portada, **G** abre los escenarios con su música. Cambiá de escenario con **A** y **D**. Con **N** podés escuchar solamente el ambiente. **M** silencia todo el juego.
+- **H** abre la galería. Elegí al personaje y pulsá **Enter** para mostrar sus frases. Probá con **1**, **2** y **3** o haciendo clic en el texto. **F2** activa o desactiva los parlamentos.
+- El juego usa las voces locales que el navegador ofrece en español. Si encuentra una argentina, también la usa para los anuncios. En otros casos conserva el locutor integrado. Si el dispositivo carece de voces locales en español, quedan el texto, las exclamaciones y los anuncios integrados. Los timbres son sintéticos. En cada encuentro se lee una intervención de apertura y se muestran las dos por escrito.
+- El progreso de Arcade y los finales se conservan en el mismo navegador y la misma dirección. Borges sigue bloqueado en todos los modos hasta que ganes Arcade.
+
+[Resultados de las pruebas y comparación con la versión 0.29](Balance_v030.md)
 
 ## Finales y diálogos · 0.29
 
@@ -93,7 +105,7 @@ En **Contra la computadora** y **Arcade**, usá las flechas horizontales de la p
 
 La velocidad de desplazamiento conserva los valores de cada ficha. El alcance de los ataques de pie y la fuerza del gancho, la patada baja y la barrida dependen del escritor. Las diferencias rigen para ambos lados. En el visor **V**, las muestras **12** y **13** comparan el vuelo y la recogida de la pierna en las dos últimas versiones.
 
-[Ver los 20 combos y sus controles](Guia_v029.md#las-veinte-combinaciones)
+[Ver los 20 combos y sus controles](Guia_v030.md#las-veinte-combinaciones)
 
 ## Cuatro botones de ataque · 0.24
 
@@ -158,7 +170,7 @@ node prueba26.cjs
 
 El sitio estático se genera en `dist/`. Se sirve por HTTP con esa carpeta como raíz. La rama `gh-pages` contiene la distribución pública. La compilación web no requiere claves ni consultas a Drive.
 
-Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v029.html`. Consultá `Guia_v029.md` para los controles y `LEEME.md` para los guiones de prueba y video.
+Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v030.html`. Consultá `Guia_v030.md` para los controles y `LEEME.md` para los guiones de prueba y video.
 
 ## Cómo actualizar
 

@@ -15,6 +15,7 @@ const paisajes11=[
 function galleryOpen11(){gallery11.returnTo=cursor;goTo('galeria');gallery11.clean=false;gallery11.paused=false;gallerySet11(0)}
 function gallerySet11(step){
  const o=gallery11
+ beat=musicSteps=0
  o.n=(o.n+step+places.length)%places.length;o.t=0;o.golpe=-100;o.bg=decor(places[o.n])
 }
 function galleryInput11(k){
@@ -43,10 +44,11 @@ function galleryDraw11(){
   line([x-6*d,337,x+8*d,353,x-6*d,369],3,gold)
   buttons.push([x-42,298,84,116,()=>gallerySet11(d)])
  }
+ textAt('MÚSICA    /    '+obras30[n][0].toUpperCase()+'    ·    N',640,514,17,gold,'center',false,2,940)
  textAt(places[n][0],640,577,51,cream,'center',true,0,1100)
  textAt(paisajes11[n],640,612,20,cream,'center',false,.5)
  for(let j=0;j<20;j++){let x=640+(j-9.5)*32;diamond(x,644,j===n?4:2.3,j===n?gold:'#827870');buttons.push([x-13,632,26,24,()=>gallerySet11(j-n)])}
- for(const [x,txt,tecla] of [[215,'←  →   RECORRER','ArrowRight'],[407,'C   CINE','KeyC'],[570,'I   IMPACTO','KeyI'],[816,paused?'ESPACIO   REANUDAR':'ESPACIO   PAUSAR','Space'],[1070,'ENTER   OCULTAR TEXTO','Enter']]){
+ for(const [x,txt,tecla] of [[215,'A  D   RECORRER','ArrowRight'],[407,'C   CINE','KeyC'],[570,'I   IMPACTO','KeyI'],[816,paused?'ESPACIO   REANUDAR':'ESPACIO   PAUSAR','Space'],[1070,'ENTER   OCULTAR TEXTO','Enter']]){
   textAt(txt,x,686,16,tecla==='KeyI'?gold:blue,'center',false,1.2)
   const ancho=tecla==='Enter'||tecla==='Space'?240:148
   buttons.push([x-ancho/2,659,ancho,56,()=>galleryInput11(tecla)])

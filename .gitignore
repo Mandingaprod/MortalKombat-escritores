@@ -10,5 +10,4 @@
 /capitulos.txt
 node_modules/
 __pycache__/
-/.openai/
-/.sites-checkout/
+/Musica_v*.zip

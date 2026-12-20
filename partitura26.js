@@ -1,15 +1,5 @@
-// Un compás de 16 pulsos. Los cambios de intensidad se deciden al
-// principio de cada pulso para sostener la frase que ya se está oyendo.
-const pistas26=[
- // tónica, pulsos, bajos, ritmo del acompañamiento, motivo y timbre.
- [38,9,[0,0,-5,-5,3,0,-5,0],[0,3,6,10,12],[0,7,12,10,7,3,5,7],1],
- [40,8,[0,-2,-4,-5,0,3,-5,0],[0,3,6,8,11,14],[12,11,7,3,2,3,7,11],2],
- [36,11,[0,5,3,-2,0,5,-5,0],[0,5,8,13],[7,10,14,15,14,10,7,5],2],
- [38,10,[0,-5,3,0,-2,-4,-5,0],[0,4,7,11,14],[3,2,0,7,8,7,3,2],1],
- [35,8,[0,1,0,-2,5,3,1,0],[0,2,6,8,10,13],[0,1,7,8,7,1,0,-5],0]
-]
-const temas26=[0,1,2,3,2,3,2,0,2,1,1,0,1,3,3,1,4,4,0,3]
-function tema26(){return mode===2&&leg===4?4:temas26[place]??0}
+const pistas26=obras30
+function tema26(){return place}
 function tension26(){return mode!==3&&!ending&&!finish9&&actors.some(a=>a.hp>0&&a.hp<=25)}
 function musica26(){
  if(screenName==='resultado'&&winIndex>=0){
@@ -27,31 +17,7 @@ function musica26(){
  }
  if(screenName!=='duelo')return false
  if(ending||finish9)return true
- const [root,paso,bases,ritmo,mel,voz]=pistas26[tema26()]
- if(intro){
-  if(intro===71||intro===149||intro===45){
-   note(root,.088,.69,0);note(root+19,.05,.72,2)
-  }
-  return true
- }
- if(musicSteps-->0)return true
- const alerta=tension26(),j=beat%16,b=Math.floor(beat/16)%8
- musicSteps=paso-(alerta?3:1)
- const base=root+bases[b],idx=ritmo.indexOf(j),oscuro=tema26()===4
- const amp=tick<42?.52:1
- if(idx>=0){
-  note(base+(idx%3===2?7:0),.074*amp,.36,0)
-  if(idx%2||oscuro)note(base+19,.031*amp,.28,1)
- }
- if([0,5,8,14].includes(j)){
-  const m=mel[(2*b+[0,5,8,14].indexOf(j))%8]
-  note(root+24+m,.043*amp,.52,voz)
-  if(alerta)note(root+12+m,.05,.27,1)
- }
- if(j%8===0||alerta&&j%4===0)effect('drop',0,alerta?.17:.098)
- if(alerta&&(j%4===2||j===15))effect('guard',0,.095)
- if(alerta&&j%2===1)note(base+12,.042,.115,0)
- beat=(beat+1)%128
+ tocar30(tema26(),false)
  return true
 }
 // Ruidos breves de apoyo y de roce. Se crean una sola vez por material.
