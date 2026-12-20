@@ -1,4 +1,4 @@
-# Fuentes de Letra muerta 0.28
+# Fuentes de Letra muerta 0.29
 
 Para reconstruir el HTML en la carpeta descomprimida, ejecutá `python3 preparar.py`. No requiere conexión ni bibliotecas de Python externas. Los recursos gráficos comprimidos están en arte.json, los recortes y los apoyos en atlas.json y elenco.json, los estados del visor en muestras.json. La carpeta tipografias contiene las fuentes integradas. El compilador genera Letra_muerta_v028.html.
 
@@ -129,3 +129,10 @@ La curva de Arcade y los consejos por rival están en `rival21.js`. El controlad
 - visual28.js contiene la portada, la selección, los retratos de combate, el reloj, las barras y la transición. Se reutilizan las fotos de los personajes. La pantalla de inicio carga únicamente tres imágenes.
 - Ejecutá `node prueba28.cjs` para probar los mandos simulados y las entradas mixtas. Balance_v028.md explica cómo comparar dos versiones. Las cifras exactas están en balance_v028.json.
 - Para generar Combate_v028.mp4 usá `node video28.cjs` con el HTML compilado, @napi-rs/canvas, FFmpeg y la carpeta work.
+
+## Versión 0.29
+
+- `historias29.js` contiene los textos originales y la galería. El guardado de finales es independiente del recorrido y del premio de Borges.
+- `detalle29.js` ajusta los apoyos, la iluminación de los especiales y las pistas en español de voz.json durante la reproducción.
+- `node prueba29.cjs` prueba la selección, la persistencia y la campaña de cada autor. `node prueba27.cjs` prueba las tres dificultades y las rutas secretas.
+- Para generar la muestra, compilá el HTML, creá la carpeta work y ejecutá `node video29.cjs` con @napi-rs/canvas y FFmpeg. La pelea final se prepara con un asalto a favor y el reloj abreviado.

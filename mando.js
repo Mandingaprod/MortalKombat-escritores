@@ -21,6 +21,7 @@ function physical9(code){
 }
 function padCode9(btn,side){
  if(enMapa27())return side?undefined:({0:'Enter',1:'Escape',9:'Enter',12:'ArrowUp',13:'ArrowDown',14:'ArrowLeft',15:'ArrowRight'})[btn]
+ if(screenName==='inicio'&&btn===10)return 'KeyH'
  if(screenName==='inicio'&&btn===6)return 'KeyB'
  if(screenName==='inicio'&&btn===5)return 'KeyR'
  if(screenName==='seleccion'&&btn===2&&mode===2&&!pick&&disponible27(cursor))return 'Space'

@@ -76,6 +76,10 @@ function elenco23(n,t){
   g.clearRect(0,0,W,H)
   for(let a of lista)drawActor(a)
   g.save();g.globalCompositeOperation='source-atop'
+  for(const a of lista)if(a.attack==='power'&&!a.stun){
+   const luz=win(a.age,2,14,18,36)
+   if(luz)glow(a.x+128*a.d,389,206,231,tintas26[a.who],.31*luz)
+  }
   const flash=tormenta23(n,t)
   glow(x,y,761,544,color,.115+.025*sin(t*.04))
   if(flash)glow(637,123,890,520,'#cbe3ff',.37*flash)

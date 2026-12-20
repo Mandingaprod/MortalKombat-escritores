@@ -1,6 +1,6 @@
 function draw(){
 buttons=[]
-if(screenName==='records')palmares27();else if(screenName==='archivo')menuArcade20();else if(screenName==='galeria')galleryDraw11();else if(screenName==='tecnicas')techDraw9()
+if(leyendo29())pagina29();else if(screenName==='records')palmares27();else if(screenName==='archivo')menuArcade20();else if(screenName==='galeria')galleryDraw11();else if(screenName==='tecnicas')techDraw9()
 else if(screenName==='indice')indexDraw9()
 else if(screenName==='estudio')labDraw()
 else if(screenName==='inicio')title()
@@ -15,8 +15,8 @@ if(esperar20()){prevTime=time;elapsed=0;requestAnimationFrame(step);return}
 let delta=Math.min(.1,Math.max(0,(time-prevTime)/1000));prevTime=time;elapsed+=delta
 while(elapsed>=1/60){screenTicks++;clockMusic();if(screenName==='galeria'){if(!gallery11.paused)sonidoEscena11(gallery11.n,++gallery11.t)}else if(screenName==='estudio')labTick();else simulate();elapsed-=1/60}
 if(esperar20()){elapsed=0;requestAnimationFrame(step);return}
-let key=[screenName,book9.actor,book9.d,index9.page,index9.reverse,index9.device,pads9.filter(Boolean).length,pick,mode,cursor,p1,p2,place,series,difficulty,invalid].join('-')
-if(screenName==='resultado'&&screenTicks<127||screenName==='galeria'||screenName==='estudio'||screenName==='inicio'||pasar28||key!==previousMenu||screenName==='duelo'||screenName==='remate')draw()
+let key=[frases29,epilogo29,screenName,book9.actor,book9.d,index9.page,index9.reverse,index9.device,pads9.filter(Boolean).length,pick,mode,cursor,p1,p2,place,series,difficulty,invalid].join('-')
+if(leyendo29()&&screenTicks<60||screenName==='resultado'&&screenTicks<127||screenName==='galeria'||screenName==='estudio'||screenName==='inicio'||pasar28||key!==previousMenu||screenName==='duelo'||screenName==='remate')draw()
 previousMenu=key
 requestAnimationFrame(step)}
 async function init(){

@@ -30,7 +30,7 @@ function guardar20(fin=false){
  const v={version:1,p1,tour:tour.slice(),place,leg,score:score.slice(),difficulty}
  if(fin&&!roundOnly){
   cerrar27(v)
-  if(champion()){unlockBoss();escribir20(null);return}
+  if(champion()){epilogo29=true;unlockBoss();escribir20(null);return}
  }else{
   if(secreto27)v.secreto27=secreto27
   if(oferta27&&!fin)v.oferta27=oferta27

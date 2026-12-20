@@ -55,6 +55,7 @@ function announce(text){
  if(!buf){
   const bytes=atob(voz9[i])
   buf=Float32Array.from(bytes,c=>{let q=c.charCodeAt(0);if(q>127)q-=256;return Math.sign(q)*(Math.pow(128,abs(q)/127)-1)/127})
+  buf=claridad29(buf,i)
   pcmCache.set(name,buf)
  }
  if(announcer9)try{announcer9.stop()}catch{}

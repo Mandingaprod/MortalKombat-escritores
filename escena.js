@@ -1,4 +1,7 @@
 function drawActor(a){
+ if(a.attack==='power'&&!a.stun&&!a.down&&!a.bind&&!a.cage&&!a.y&&!a.split&&!clinch&&!a.pose29){
+  if(impulso29(a))return
+ }
  if(!a.previo26&&!a.previo22&&a.attack==='sweep'&&!a.down&&!a.stun&&!a.y&&!a.bind&&!clinch){
   const t=a.age,vuelo=win(t,5,14,20,33)
   const baja=win(t,4,8,10,14)-win(t,20,23,25,31)
@@ -137,7 +140,7 @@ let msg=a.lana&&a.bind?'SUÉTER   ·   '+(a.bind/60).toFixed(1).replace('.',',')
 if(msg){let y=mode===3&&lesson<0?207:134;rect(x-8*d,y,296*d,43,'#090c17',.84);textAt(msg,x+5*d,y+28,20,col,align,false,1,270)}}
 reloj28()
 rect(0,663,W,57,'#080a12',.83)
-textAt(lesson>=0?'ESPACIO   Repetir      ·      Q   Práctica libre':mode===3?'Q  Guía     T  '+training[drill]+'     6  Combo     Espacio  Reiniciar     1 / 2  Ver     5  Remate'+(p1===6?'     3   El Sur     4   Doble':''):places[place][0].toUpperCase(),640,698,16,gold,'center',false,1.5,933)
+textAt(lesson>=0?'ESPACIO   Repetir      ·      Q   Práctica libre':mode===3?'Q  Guía     T  '+training[drill]+'     6  Combo     Espacio  Reiniciar     1 / 2  Ver     5  Remate'+(p1===6?'     3   El Sur     4   Doble':''):reto29()||places[place][0].toUpperCase(),640,698,18,gold,'center',false,1.5,933)
 textAt('C   CONTROLES',42,698,14,cream,'left',false,1);textAt('ESC   PAUSA',1238,698,14,cream,'right',false,1)}
 function fight(){
 if(enMapa27())return recorrido27()
@@ -160,7 +163,7 @@ for(let p of missiles)p.kind?drawShot(p):p.wave?drawWave(p):inkWave(p)
 for(let p of foams)drawWave(p,true)
 drawTies();drawExtra();setPieces(true);otherPieces(true);verseDraw(true);packDraw9(true);ray9()
 for(let s of sparks){
-if(s.m){contacto20(s);if(s.m==='power'&&s.type!=='guard')estallido26(s);continue}
+if(s.m){contacto20(s);if(s.m==='power'&&s.type!=='guard'){estallido26(s);fragmentos29(s)}continue}
 if(s.type==='suelo19'){continue}
 if(s.type==='dust'){sand(s.x,s.y,s.t,30);continue}
 let heavy=s.type==='heavy',block=s.type==='guard',col=block?'#afe8ff':heavy?'#ff9752':'#ffce78'
@@ -193,6 +196,10 @@ ribbon(266)
 let opts=[!result?'Seguir jugando':champion()?'Nuevo Arcade':mode===2&&(secreto27||winIndex===0)?'Siguiente rival':'Revancha','Elegir personajes','Volver al inicio']
 for(let i=0;i<3;i++)btn(640,327+78*i,372,opts[i],cursor===i,()=>{cursor=i;enter()})
 if(mode===2&&!result)textAt(consejos21[p2],640,615,20,cream,'center',false,0,630)
+if(result&&w&&!roundOnly){
+ rect(310,592,660,59,ink,.91)
+ textAt(historias29[w.who][4],640,631,24,cream,'center',true,0,620)
+}
 if(result&&champion())textAt((nuevo27?'RÉCORD   ·   ':'')+(run27?.puntos||0)+' PUNTOS    /    '+(run27?.derrotas||0)+' DERROTAS',640,541,19,blue)
 if(mode===2&&partida20)textAt(local20?'Progreso guardado en este navegador':'Sin almacenamiento · El progreso se pierde al cerrar la pestaña',640,548,17,local20?blue:gold,'center',false,0,585)
 if(result&&w&&!roundOnly){g.restore();for(let b of buttons)b[0]+=191}}

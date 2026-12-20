@@ -15,12 +15,12 @@ function fighter(who,side){
 return{who,side,flex22:0,enlace22:false,run11:0,turn:0,trail:100,notice:0,parry:0,rest:0,air:0,x:side?949:331,d:side?-1:1,y:0,vy:0,vx:0,move:0,walk:0,land:0,hp:100,cd:0,
 guard:'',stun:0,down:0,hurt:'',guardHit:0,attack:'',age:0,landed:false,queue:[],combo:0,total:0,show:0,bind:0,invulnerable:0,origin:0,delay:0,launch:0,low:0}}
 function begin(same=false,repeticion=false){
-ondas23=[];beat=musicSteps=0
+epilogo29=false;ondas23=[];beat=musicSteps=0
 if(!same)escenaTick=0;clinch=null;completed=0;finish9=null;roundOnly=false
 extras=[];recordings=[[],[]];gates=[];foams=[];ties=[];
 goTo('duelo');actors=[fighter(p1,0),fighter(p2,1)]
 if(!same||place<0)place=otroFondo20()
-if(!same||!ground)ground=decor(places[place]);missiles=[];sigils=[];sparks=[];intro=mode===3?0:mode===2&&round===1&&!same?151:75;roundTime=3600;winIndex=-1;freeze=0;shake=0;tick=0;ai={};ending=0;finishReady=false;finalTick=0;antes27(repeticion);guardar20();tone(160,.38,.13)}
+if(!same||!ground)ground=decor(places[place]);missiles=[];sigils=[];sparks=[];intro=mode===3?0:round===1&&!same?151:75;roundTime=3600;winIndex=-1;freeze=0;shake=0;tick=0;ai={};ending=0;finishReady=false;finalTick=0;antes27(repeticion);guardar20();tone(160,.38,.13)}
 function queueInput(a,key,alt=false,arrow=false){
 if(clinch||a.down>8||ending||key==='power'&&a.cd)return
 limpiarCola20(a)
@@ -225,6 +225,7 @@ if(lesson>=0&&a.side===0&&!blocked){
 if(b.hp<=amount)decisive=a.split?'split':m;b.hp=mode===3?Math.max(1,b.hp-amount):Math.max(0,b.hp-amount)
 freeze=Math.max(freeze,firma?9:precise?6:blocked?2:down?7:m==='kick'?5:3)
 shake=Math.max(shake,blocked?1.5:down?7:m==='kick'?5:3)
+if(!blocked&&b.hp>0&&b.hp<=50&&!a.reto29&&mode!==3)a.reto29=tick+132
 sparks.push({x,y,t:0,m,autor:a.who,firma,precise,type:blocked?'guard':down?'heavy':'hit',dir})}
 function simulate(){
 if(screenName==='remate'){

@@ -2,13 +2,27 @@
 
 ## [▶ Jugar en el navegador](https://mandingaprod.github.io/MortalKombat-escritores/)
 
-**Versión 0.28** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
+**Versión 0.29** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
 
-Juego de combate en español para teclado o mando. El título es provisional. La versión 0.28 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Los modos de dos jugadores comparten una computadora.
+Juego de combate en español para teclado o mando. El título es provisional. La versión 0.29 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Los modos de dos jugadores comparten una computadora.
 
 ## Cómo jugar
 
 En la portada pulsá **Q** para entrenar o **V** para ver los movimientos. Usá **A** y **D** para desplazarte, **W** para saltar, **S** para agacharte y **U**, **I**, **J** y **K** para atacar. Para la voladora pulsá **I** en el aire. Para bajar en picada, usá **S + I** cerca del punto más alto del salto.
+
+## Finales y diálogos · 0.29
+
+**Borges empieza bloqueado en todos los modos, incluida Práctica.** Aparece como jefe en el quinto duelo de Arcade. Vencelo en dos asaltos para habilitarlo. El remate es opcional. Si ya lo desbloqueaste en este navegador, conservás el premio. Aunque ya esté habilitado, en Arcade se reserva para el último duelo y no podés elegirlo como primer rival.
+
+Al terminar Arcade aparece una historia del personaje con el que ganaste. Pulsá **Enter** o **A** en el mando para pasar al resultado. Hay 20 finales. Para leer el de Borges, una vez habilitado, completá Arcade con él y enfrentá a su doble.
+
+Desde la portada, abrí **Finales** con **H**, **L3** o un clic. Usá las flechas, la cruceta o los números para elegir una ficha. El rombo marca los finales obtenidos. Alterná entre el final y las frases con **Enter** o **A**. Volvé con **Esc** o **B**.
+
+El progreso se guarda por navegador y dirección del juego. Las versiones anteriores guardaban el autor del mejor puntaje por dificultad. Cuando el récord acredita la victoria, la galería recupera ese final. Si el navegador impide guardar, los premios nuevos duran hasta que cierres o recargues la pestaña.
+
+Las historias y los diálogos son ficciones del juego. La entrada de Arlt retoma la frase de la planilla del proyecto. Cada personaje tiene una entrada, una provocación y una frase de victoria. Hay 19 diálogos de apertura para parejas concretas. Probá con las hermanas Ocampo, Sarmiento y Hernández o Arlt y Piglia. En combate, cuando un golpe deja al rival con la mitad de la vida o menos, la provocación aparece al pie del escenario una vez por asalto y por personaje.
+
+Se ajustaron los encuadres de los retratos, el apoyo al lanzar y recuperar varios especiales, la iluminación y los restos que deja el impacto. Se conserva la voz en español, con menos eco y un ajuste de intensidad por apellido. El daño y el alcance se mantienen.
 
 ## Nueva presentación y equilibrio · 0.28
 
@@ -47,7 +61,7 @@ En la portada, **R** o **RB** abre los récords por dificultad. Cada duelo princ
 - Cuando se anuncie la convocatoria, conectá un golpe antes de que se llene la barra. Si aparece Silvina, salí del marco antes del flash. Si aparece Bioy, mirá la línea dorada del piso para anticipar dónde golpeará tu proyección.
 - Con 35 puntos de vida o menos, Borges se desdobla. El enciclopédico se cubre arriba con el bastón mientras el montonero busca tu espalda. Una barrida puede abrir la defensa. Los dos comparten la vida.
 - Cuando veas **LIBRO + FACÓN**, mantené **O** o **LT**, saltá o golpeá al más cercano antes de que se cierre la pinza. La defensa cubre los dos lados. Si te alcanzan ambos, recibís un solo impacto de 19 puntos de base. Si te alcanza uno, son 11.
-- Al ganar el quinto duelo, desbloqueás a Borges. En Práctica ya está disponible desde el comienzo.
+- Al ganar el quinto duelo, desbloqueás a Borges. El premio se aplica también a Práctica.
 
 ## Movimiento y sonido · 0.26
 
@@ -79,7 +93,7 @@ En **Contra la computadora** y **Arcade**, usá las flechas horizontales de la p
 
 La velocidad de desplazamiento conserva los valores de cada ficha. El alcance de los ataques de pie y la fuerza del gancho, la patada baja y la barrida dependen del escritor. Las diferencias rigen para ambos lados. En el visor **V**, las muestras **12** y **13** comparan el vuelo y la recogida de la pierna en las dos últimas versiones.
 
-[Ver los 20 combos y sus controles](Guia_v028.md#las-veinte-combinaciones)
+[Ver los 20 combos y sus controles](Guia_v029.md#las-veinte-combinaciones)
 
 ## Cuatro botones de ataque · 0.24
 
@@ -144,7 +158,7 @@ node prueba26.cjs
 
 El sitio estático se genera en `dist/`. Se sirve por HTTP con esa carpeta como raíz. La rama `gh-pages` contiene la distribución pública. La compilación web no requiere claves ni consultas a Drive.
 
-Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v028.html`. Consultá `Guia_v028.md` para los controles y `LEEME.md` para los guiones de prueba y video.
+Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v029.html`. Consultá `Guia_v029.md` para los controles y `LEEME.md` para los guiones de prueba y video.
 
 ## Cómo actualizar
 

@@ -55,7 +55,7 @@ let im=images['ficha'+roster[i][4]],w=h*im.width/im.height
 g.save();g.translate(x,y);g.scale(dir,1);g.globalAlpha=a;g.drawImage(im,-w/2,-h,w,h);g.restore()}
 const headX=[0,.45,.445,.329,.51,.447,.445,.452,.435,.47,.43,.44,.49,.46,.455,.464,.471,.466,.49,.458,.49]
 function face(i,x,y,w,h){
-let n=roster[i][4],im=images['ficha'+n],srcH=im.height*(n===3?.39:.262),srcW=srcH*w/h
+let n=roster[i][4],im=images['ficha'+n],srcH=im.height*(n===3?.305:n===9||n===11||n===20?.23:.25),srcW=srcH*w/h
 g.drawImage(im,im.width*headX[n]-srcW/2,0,srcW,srcH,x,y,w,h)}
 function title(small=false){
 if(!small)return portada28()
@@ -90,6 +90,7 @@ cambio28(screenName,name)
 screenName=name;if(name==='resultado')unlockBoss();if(name==='inicio'||name==='seleccion')lesson=-1;screenTicks=0;held.clear();sources9.clear();cursor=0;buttons=[];for(const a of actors)a.queue=[]}
 function closeHelp(){goTo(lastScreen);cursor=saveCursor}
 function openHelp(){
+if(leyendo29())return
 if(screenName==='controles'){closeHelp();return}
 if(screenName==='remate'||screenName==='archivo')return
 saveCursor=screenName==='duelo'?0:cursor;lastScreen=screenName==='duelo'?'pausa':screenName;goTo('controles')}
@@ -98,13 +99,14 @@ function startTour(){
 tour=[p2,...[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19].filter(x=>x!==6&&x!==p1&&x!==p2)];leg=0
 for(let j=tour.length-1;j>1;j--){let h=1+Math.floor(Math.random()*j);[tour[h],tour[j]]=[tour[j],tour[h]]}
 tour=tour.slice(0,4).concat(6);arranque27({edicion27});newDuel()}
-function champion(){return mode===2&&!secreto27&&!roundOnly&&winIndex===0&&leg===tour.length-1}
+function champion(){return mode===2&&!secreto27&&!roundOnly&&winIndex===0&&tour.length===5&&leg===4&&p2===6&&tour[4]===6&&score[0]===2}
 function resultAction(){
 
 if(mode===2&&partida20&&(secreto27||winIndex===0)&&!champion()){reanudar20();return}
 if(mode===2&&winIndex===0){if(champion()){edicion27=0;pick=0;goTo('seleccion');cursor=p1;return}p2=tour[++leg]}
 newDuel()}
 function enter(){
+if(leyendo29()){cerrar29();return}
 tone(434,.12)
 if(screenName==='inicio'){
 if(cursor===4){openHelp();return}
@@ -128,7 +130,7 @@ else if(screenName==='controles')closeHelp()}
 function toggleSound(){sound=!sound;if(!sound)for(const src of fuentes26)try{src.stop()}catch{};el('sound').textContent=(sound?'Silenciar':'Activar sonido')+' [M]';tone(530)}
 function press(code){
 if(typeof carga20!=="undefined"&&carga20){entradaCarga20(code);return}
-if(teclas27(code))return
+if(teclas29(code)||teclas27(code))return
 if(screenName==='galeria'&&code!=='KeyM'&&code!=='KeyN'){galleryInput11(code);return}
 if(screenName==='inicio'&&code==='KeyG'){galleryOpen11();return}
 if(screenName==='duelo'&&mode===3&&lesson<0&&!finish9&&['PageUp','PageDown'].includes(code)){

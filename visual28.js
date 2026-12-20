@@ -90,13 +90,13 @@ function portada28(){
  const pad=pads9.some(Boolean)
  textAt(pad?'MANDO CONECTADO    ·    CRUCETA   ELEGIR    ·    A   CONFIRMAR':padWarning||'FLECHAS    ELEGIR      /      ENTER    CONFIRMAR',640,613,14,cream,'center',false,2)
  line([69,632,1211,632],1,bronce28,.73)
- const enlaces=[['Q','Guía',start10],['V','Movimientos',openLab],['Z','Especiales',list9],['B','Remates',indexToggle9],['G','Escenarios',galleryOpen11],['R','Récords',()=>press('KeyR')]]
+ const enlaces=[['Q','Guía',start10],['V','Movimientos',openLab],['Z','Especiales',list9],['B','Remates',indexToggle9],['G','Escenarios',galleryOpen11],['R','Récords',()=>press('KeyR')],['H','Finales',abrir29]]
  enlaces.forEach(([k,n,fn],i)=>{
-  const x=77+192*i
+  const x=62+168*i
   rect(x,648,36,28,'#231e22');border(x,648,36,28,bronce28)
-  textAt(pad?['RT','Y','LB','LT','X','RB'][i]:k,x+18,669,17,gold)
-  textAt(n,x+45,669,18,papel28,'left',false,.5,132)
-  buttons.push([x-5,639,180,46,fn])
+  textAt(pad?['RT','Y','LB','LT','X','RB','L3'][i]:k,x+18,669,17,gold)
+  textAt(n,x+45,669,18,papel28,'left',false,.4,115)
+  buttons.push([x-5,639,166,46,fn])
  })
 }
 function selector28(){
@@ -121,7 +121,7 @@ function selector28(){
  textAt(n[1],248,510,48,papel28,'center',true,0,415)
  const p=perfiles[cursor]
  textAt(activo?p[0].toUpperCase():'JEFE FINAL',248,549,17,co,'center',false,1.9)
- textAt(activo?p[1]:'Vencé a Borges en Arcade para desbloquearlo.',248,577,17,cream,'center',false,0,423)
+ textAt(activo?p[1]:openBoss?'Borges te espera en el quinto duelo.':'Ganá Arcade para desbloquear a Borges.',248,577,17,cream,'center',false,0,423)
  if(activo)for(let j=0;j<3;j++){
   const x=54+j*137,v=[(p[2]-4.6)/2.4,(p[3]-3.5)/3.2,(p[4]-13.35)/2.15][j]
   textAt(['AVANCE','RETROCESO','SALTO'][j],x,606,13,cream,'left',false,1)

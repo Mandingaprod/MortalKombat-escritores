@@ -3,9 +3,10 @@ let openBoss=false,permanent=false
 try{openBoss=localStorage.getItem(bossSave)==='1';permanent=openBoss}catch{}
 function unlockBoss(){
  if(!champion()||p2!==6)return
+ registrar29(p1)
  openBoss=true
  try{localStorage.setItem(bossSave,'1');permanent=localStorage.getItem(bossSave)==='1'}catch{}}
-function bossLock(i){return i===6&&mode!==3&&(!openBoss||mode===2&&pick)}
+function bossLock(i){return i===6&&(!openBoss||mode===2&&!!pick)}
 function ally(a,n){
  if(a.who!==6||a.friendCD||ending||intro||a.hp<=0)return
  const b=actors[1-a.side],d=a.x<b.x?1:-1
