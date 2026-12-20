@@ -54,9 +54,9 @@ function postura23(a,p=huellas23.get(a)){
   return {x:x*activo+salto*(frente?-20:47),h:h*activo*(j?24:18)+salto*(frente?(j?69:60):38),giro:h*activo*(frente?-.11:.14)+salto*(frente?.22:.35)}
  })
  const paso=va?sin(pi*(abs(dist)-32)/64)**2*activo:0
- return {pies,dy:flex*(j?32:29)+(va?inicio*(activo*7-paso*6):0)-salto*5,
+ return {pies,dy:flex*(j?32:29)+(va?inicio*(activo*7-paso*6):0)-salto*5+1.25*inicio*activo*sin(pi*dist/32-.65),
   dx:flex*5+(va?inicio*activo*(dist>0?6:-4):0)+salto*(a.air||0),
-  ang:.096*flex+(va?inicio*activo*((dist>0?.039:-.026)+.014*sin(pi*dist/64)):0)+salto*(sube?.062:.016)}
+  ang:.096*flex+(va?inicio*activo*((dist>0?.039:-.026)+.02*sin(pi*dist/64-.67)):0)+salto*(sube?.062:.016)}
 }
 function pasos23(a){
  if(a.who>1||a.previo23||a.sway9!==undefined||a.attack||a.bind||a.split||a.stun||a.down||a.ret12||a.cage||a.guard||a.guardHit||a.heat||clinch||a.low||a.flex22)return false
@@ -96,7 +96,7 @@ function pasos23(a){
  // El guante adelantado acompaña el cambio de peso desde el codo.
  const brazo=j?[127,96,132,55,192,55,192,110,153,126,140,122]:[261,132,263,65,337,64,337,172,275,172,262,154]
  const pivote=j?[143,111]:[277,146]
- const pulso=(a.y?.13:.07)*sin((a.y?1.36:(p?.dist??a.walk)*pi/64))*(1-S(p?.freno||0,0,6))
+ const pulso=(a.y?.16:.094)*sin((a.y?1.36-.061*a.vy:(p?.dist??a.walk)*pi/64))*(1-S(p?.freno||0,0,6))
  g.save();g.translate(...centro);g.rotate(ang);g.translate(-cintura[0],-cintura[1])
  const tronco=m.torso.slice()
  if(j)tronco.splice(2,2,130,0,130,98,147,114,193,115)

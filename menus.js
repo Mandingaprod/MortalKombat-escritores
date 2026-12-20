@@ -58,7 +58,7 @@ const headX=[0,.45,.445,.329,.51,.447,.445,.452,.435,.47,.43,.44,.427,.46,.455,.
 const encuadre30={3:.284,4:.222,7:.224,8:.228,9:.23,11:.218,12:.241,13:.234,14:.239,15:.231,20:.23}
 function face(i,x,y,w,h){
 let n=roster[i][4],im=images['ficha'+n],srcH=im.height*(encuadre30[n]??.25),srcW=srcH*w/h
-g.drawImage(im,im.width*headX[n]-srcW/2,0,srcW,srcH,x,y,w,h)}
+g.drawImage(im,im.width*headX[n]+(n===17?im.height*.049:0)-srcW/2,0,srcW,srcH,x,y,w,h)}
 function title(small=false){
 if(!small)return portada28()
 g.drawImage(home,0,0);rect(0,0,W,H,'#070911',.83)

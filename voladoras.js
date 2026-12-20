@@ -38,7 +38,7 @@ function dibujarVuelo18(a){
  const suelo=!a.previo25&&a.vy<0?S(a.y,0,58):1
  const nueva=!a.previo26&&!a.previo25
  const carga=win(t,0,first,last,nueva?23:25)*(.54+.46*suelo)
- const recoge=nueva?win(t,last-1,last+4,22,25):0
+ const recoge=nueva?win(t,last,last+4,21,25):0
  const prepara=nueva?win(t,1,first-3,first-2,first):0
  const etapa=t<2||t>=24||!a.previo25&&a.vy<0&&a.y<17&&t>last?-1:t<first-3||t>=last+4?0:t<first||t>last?1:2
  if(etapa<0){
@@ -58,7 +58,7 @@ function dibujarVuelo18(a){
  const objetivo=rival?Math.min(52,Math.max(0,a.y+suela18(a)-rival.y-tall9[rival.who]+22))*prox:0
  const ang=carga*(Math.asin(Math.max(-.8,Math.min(.8,(alto-suela18(a)+objetivo)/(Math.hypot(dx,dy)*u))))-Math.atan2(dy,dx))
  const vuelo=nueva&&!a.previo30
- const centro=641-a.y-alto-(vuelo?4*prepara-6*recoge:0)
+ const centro=641-a.y-alto-(vuelo?3*prepara-4*recoge+3*retro:0)
  const base=a.x+a.d*(8+20*carga-10*recoge-6*prepara-12*retro+(vuelo?7*win(t,first-3,first,first+1,last):0))
  glow(a.x,643,196-a.y*.3,22,'#03040a',.86-a.y*.0028)
  g.save();g.translate(base,centro);g.scale(u*a.d,u)
@@ -66,9 +66,10 @@ function dibujarVuelo18(a){
  // es independiente del tronco y del muslo, incluso durante la picada.
  const falda=j===3||j===7,abrigo=j===0||j===14
  const union=falda?133:abrigo?131:etapa===0?(j===13?134:117):j===2||j===17?115:106,rod=139
- const flex=win(t,1,first+1,last,25)*(.26+.74*suelo)
+ const flex=win(t,0,first,last,25)*(.26+.74*suelo)
+ const retraso=vuelo?win(t,2,first+2,last+1,25)*suelo:0
  const muslo=-.21-(a.previo25?.71:.39)*flex-.13*recoge-.09*prepara-(vuelo?.095*sin(pi*flex)+.06*retro:0)
- const canilla=.36+(a.previo25?.69:.48)*flex+(a.previo25?0:.1*sin(pi*flex))+.16*recoge+(vuelo?.14*win(t,2,first+2,last-1,23):0)+.12*prepara
+ const canilla=.36+(a.previo25?.69:.48)*flex+(a.previo25?0:.1*sin(pi*flex))+.19*recoge+.26*(retraso-flex)+(vuelo?.14*win(t,2,first+2,last-1,23):0)+.12*prepara
  const pintar=()=>g.drawImage(images[id],sx,sy,an,al,-hip,-92,w,194)
  // Se usa la misma pierna de atrás durante toda la rotación. Las máscaras
  // redondeadas se superponen en la rodilla para evitar huecos y esquinas.

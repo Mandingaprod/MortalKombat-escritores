@@ -36,7 +36,8 @@ function caida22(a){
   // ya no mantiene al personaje tendido en el aire durante el descenso.
   const resto=((a.vy||0)+.3325+Math.sqrt(((a.vy||0)+.3325)**2+1.33*a.y))/.665
   const fase=n/Math.max(16,n+resto)
-  const t=fase*16+(h?.m==='sweep'?1:0)+(a.previo26?0:sin(pi*fase)*(h?.m==='sweep'?1.7:h?.m==='upper'?-1.8:-.66))
+  const giro=a.previo30?0:1.1*sin(pi*fase)*(fase-.45)
+  const t=giro+fase*16+(h?.m==='sweep'?1:0)+(a.previo26?0:sin(pi*fase)*(h?.m==='sweep'?1.7:h?.m==='upper'?-1.8:-.66))
   if(!j){
    const i=phase8(t,[[3,0],[6,1],[9,2],[12,3],[15,4],[99,5]])
    return fig('caida',i,.83,8-13*S(t,0,12),-.06*sin(pi*r(t,0,15)))
@@ -52,7 +53,7 @@ function caida22(a){
  if(n<inicio||a.hp===0){
   const amplitud=a.previo30?(piso>=21?1.25:.8):.69+.63*S(piso,10,31)
   const rebote=a.previo26?sin(pi*r(edad,0,6))*amplitud:
-   amplitud*(1.46*sin(pi*r(edad,0,7))+.33*sin(pi*r(edad,7,11)))
+   amplitud*(1.63*sin(pi*r(edad,0,7))*(1-.39*r(edad,0,7))+.26*sin(pi*r(edad,7,11)))
   return j?fig('caida',4,1.107,0,.018*rebote,-4*rebote):fig('caida',5,.83,-5,.018*rebote,-4*rebote)
  }
  const fr=(n-inicio)/(48-inicio),t=23*(a.previo26?fr:.66*fr+.34*ease(fr))+
@@ -62,9 +63,9 @@ function caida22(a){
   return fig('levantar',i,.83,[-4,0,-14,-6,0,3][i],.044*sin(pi*t/11.5))
  }
  // Codo, palma, rodilla, piernas y guardia. Los pies vuelven a abrirse al final.
- if(t<4)return fig('B',10,.409,-1,.078*S(t,0,4))
- if(t<8)return fig('B',9,.56,4,.125*S(t,4,8))
- if(t<11)return fig('caida',5,.686,-24+10*S(t,8,11),-.075+.075*S(t,8,11))
+ if(t<4)return fig('B',10,.409,-1+4*S(t,0,4),.087*S(t,0,4))
+ if(t<8)return fig('B',9,.56,4-18*S(t,4,8),.125*S(t,4,8))
+ if(t<11)return fig('caida',5,.686,-14-3*sin(pi*r(t,8,11)),-.075+.075*S(t,8,11))
  if(t<14)return fig('B',11,.729,-14+9*S(t,11,14),-.025*S(t,11,14))
  if(t<17)return fig('B',0,.817,-4,.032*(1-S(t,14,17)))
  if(t<20)return fig('paso',3,.916,0,.014)
@@ -129,7 +130,7 @@ function patada22(a){
   apoyo=extremo+Math.max(0,13-t)*1.65
   apoyo+=(-93-extremo)*Math.max(1-S(t,2,8),S(t,26,33))
  }
- const ang=-.05*win(t,0,5,7,13)+.034*win(t,18,24,26,34)
+ const ang=-.067*win(t,0,6,7,13)+.042*win(t,18,24,25,33)-.028*win(t,25,30,31,34)
  return pose22(a,'A',i,height/tall9[j],apoyo+(w-l-r)*height/(2*H),ang)
 }
 function mano22(a){

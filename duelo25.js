@@ -107,6 +107,7 @@ function salto25(a){
  // Evitar que la pose de aterrizaje baje del piso.
  const dy=Math.min(a.y,y),dx=avance*(a.previo30?9:9+5*tuck)
  const ficha=v<4?['B',5]:v<8?['paso',4]:['B',4]
+ if(!a.previo30)return arco32(a,ficha[0],ficha[1],h*alto,dx,dy,carga)
  render9(a,ficha[0]+a.who,ficha[1],h*alto,0,dx,dy)
  return true
 }

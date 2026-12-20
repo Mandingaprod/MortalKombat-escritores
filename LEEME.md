@@ -1,6 +1,6 @@
-# Fuentes de Letra muerta 0.31
+# Fuentes de Letra muerta 0.32
 
-Para reconstruir el HTML en la carpeta descomprimida, ejecutá `python3 preparar.py`. No requiere conexión ni bibliotecas de Python externas. Los recursos gráficos comprimidos están en arte.json, los recortes y los apoyos en atlas.json y elenco.json, los estados del visor en muestras.json. La carpeta tipografias contiene las fuentes integradas. El compilador genera Letra_muerta_v031.html.
+Para reconstruir el HTML en la carpeta descomprimida, ejecutá `python3 preparar.py`. No requiere conexión ni bibliotecas de Python externas. Los recursos gráficos comprimidos están en arte.json, los recortes y los apoyos en atlas.json y elenco.json, los estados del visor en muestras.json. La carpeta tipografias contiene las fuentes integradas. El compilador genera Letra_muerta_v032.html.
 
 Para repetir las pruebas instalá Node.js y @napi-rs/canvas, creá el directorio work y ejecutá `node prueba9.cjs`, `node pruebaJefe.cjs`, `node muestra.cjs` y `node test.cjs`. Para regenerar las secuencias del visor usá `node muestras.cjs` y recompilá el HTML. Los videos requieren FFmpeg. Ejecutá `sh video.sh remates Duelos_y_remates_v09.mp4` y después `sh video.sh elenco Elenco_v09.mp4`. Ambos usan los mismos archivos temporales.
 
@@ -148,3 +148,9 @@ La curva de Arcade y los consejos por rival están en `rival21.js`. El controlad
 En el repositorio, ejecutá `python3 recursos.py recuperar` antes de `python3 preparar.py`. La distribución sin conexión incluye arte.json. Desde el ZIP podés recuperar los WebP con `python3 recursos.py importar`. Para generar el sitio ejecutá `python3 web.py`.
 
 `piglia31.js` define los anclajes de las seis expresiones en 48 poses y conserva las manos en primer plano. La web carga la lámina de expresiones junto al resto de los gráficos de Piglia. La composición se hace antes del duelo. `node prueba31.cjs` comprueba la carga web y las dos orientaciones de Plata quemada. Para reproducir la muestra, creá la carpeta work y ejecutá `node video31.cjs` con el HTML sin conexión compilado, @napi-rs/canvas y FFmpeg.
+
+## Versión 0.32
+
+Las tres láminas de expresiones se cargan según los personajes visibles. Cada ficha y cada plancha de combate se compone una sola vez al cargar. Los ajustes por autor y postura están en `retratos32.js`. Los cambios de apoyo y la transición al salto están en `movimiento32.js`, con las articulaciones de la patada aérea en `voladoras.js`.
+
+Después de compilar con `python3 web.py`, ejecutá `node prueba32.cjs` para comprobar las caras y las patadas en ambas direcciones. El ensayo se divide en grupos de cuatro para acotar la memoria. Para recrear la muestra de cinco duelos, generá el HTML portátil, creá la carpeta `work` y ejecutá `node video32.cjs` con FFmpeg disponible.

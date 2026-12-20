@@ -8,6 +8,7 @@ const laminas20=[
 ]
 function recursosActor20(i){
  let res=['ficha'+roster[i][4],'caida'+i,'golpe'+i,'paso'+i,...laminas20[i].split(' ')]
+ if(elenco32.includes(i))res.push(plancha32('A'+i).recurso)
  if(i<5)res.push('andar'+i)
  if(i)res.push('A'+i,'B'+i)
  else res.push(...Object.keys(atlas8).map(k=>'s8_'+k))
@@ -42,6 +43,7 @@ function recortar20(k,im){
  images[k]=im
  if(k.startsWith('s8_'))cleanSheets8(k)
  else if(atlas9[k])clean9(k)
+ if(plancha32(k))images[k]=montar32(k,images[k])
  if(Object.hasOwn(poses31,k))images[k]=montar31(k,images[k],images.piglia31)
  if(/^paso\d+$/.test(k)&&Number(k.slice(4))>=5)images['andar'+k.slice(4)]=images[k]
 }
@@ -53,6 +55,8 @@ async function leerArte20(k){
   if(!Array.isArray(voces)||voces.length!==24)throw Error('Voces incompletas')
   voz9.push(...voces);return
  }
+ const retrato=plancha32(k)
+ if(retrato)await cargarLote20([retrato.recurso])
  if(Object.hasOwn(poses31,k))await cargarLote20(['piglia31'])
  const im=new Image(),url=assets[k]
  if(!url)throw Error('Recurso ausente '+k)
