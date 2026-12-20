@@ -2,13 +2,33 @@
 
 ## [▶ Jugar en el navegador](https://mandingaprod.github.io/MortalKombat-escritores/)
 
-**Versión 0.25** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
+**Versión 0.26** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
 
-Juego de combate en español para teclado o mando. El título es provisional. La versión 0.25 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Los modos de dos jugadores comparten una computadora.
+Juego de combate en español para teclado o mando. El título es provisional. La versión 0.26 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Los modos de dos jugadores comparten una computadora.
 
 ## Cómo jugar
 
 En la portada pulsá **Q** para entrenar o **V** para ver los movimientos. Usá **A** y **D** para desplazarte, **W** para saltar, **S** para agacharte y **U**, **I**, **J** y **K** para atacar. Para la voladora pulsá **I** en el aire. Para bajar en picada, usá **S + I** cerca del punto más alto del salto.
+
+## Movimiento y sonido · 0.26
+
+Para comparar la marcha pulsá **V** en la portada, esperá la carga y elegí **02** con **→**. Probá con Piglia o Cortázar. Las flechas verticales cambian de personaje. A la izquierda se ve la versión 0.25 y a la derecha la 0.26. **S** reduce la velocidad. **Espacio** pausa y la coma y el punto permiten revisar los cuadros de a uno.
+
+| Muestra | Qué mirar |
+|---|---|
+| 02 | La distancia que recorre cada pie mientras el otro sostiene el peso. |
+| 06 | El cambio de apoyo antes de extender la pierna en el barrido. |
+| 09 y 10 | El torso retrocede al recibir un golpe alto y se pliega al recibirlo en el abdomen. |
+| 11 | Las piernas ceden, el cuerpo rebota y el rival se incorpora. |
+| 12 y 13 | La rodilla se recoge al final de la voladora o la picada. |
+
+La guardia combina la inclinación del torso con un ritmo de respiración propio. Los 18 escritores que caminaban alternando poses completas ahora apoyan cada pie según el recorrido real. Sarmiento y Pizarnik conservan su marcha articulada. Los cuadros se calculan a partir de las láminas existentes. Las teclas, el daño, los tiempos de contacto y el guardado de Arcade se mantienen.
+
+La presentación de cada asalto reúne a los rivales y el escenario. En Arcade, leé la pista sobre el oponente. Al ganar el duelo aparece un emblema animado propio de cada personaje. La celebración permite elegir la revancha de inmediato.
+
+Cinco temas instrumentales se reparten entre los escenarios. En el duelo final de Arcade suena el tema más oscuro. Cuando a alguien le quedan **25 puntos de vida o menos**, entran más percusión y bajo. En Práctica, la música mantiene su ritmo. **N** alterna la música y **M** silencia todo el juego. Para distinguir las pisadas y los aterrizajes sobre madera, papel y agua, probá apagar solo la música.
+
+En *El libro de arena* las hojas se curvan, proyectan una sombra y suenan al girar. En *El limonero real* el primer impacto deja una onda amarilla a ras del piso. Los especiales tienen un destello de color y los remates llevan acentos sincronizados con sus momentos de impacto.
 
 ## Combos y rivales · 0.25
 
@@ -20,7 +40,7 @@ En **Contra la computadora** y **Arcade**, usá las flechas horizontales de la p
 
 La velocidad de desplazamiento conserva los valores de cada ficha. El alcance de los ataques de pie y la fuerza del gancho, la patada baja y la barrida dependen del escritor. Las diferencias rigen para ambos lados. En el visor **V**, las muestras **12** y **13** comparan el vuelo y la recogida de la pierna en las dos últimas versiones.
 
-[Ver los 20 combos y sus controles](Guia_v025.md#las-veinte-combinaciones)
+[Ver los 20 combos y sus controles](Guia_v026.md#las-veinte-combinaciones)
 
 ## Cuatro botones de ataque · 0.24
 
@@ -34,7 +54,7 @@ Con la mano derecha, usá **U** e **I** para el puño y la patada altos. Una fil
 
 ## Movimiento y escenarios · 0.23
 
-Desde la portada pulsá **V**. Elegí **02 · Paso y retroceso** o **03 · Salto**. Con las flechas verticales alternás entre los personajes. Para Sarmiento y Pizarnik, el panel izquierdo reproduce la 0.22 y el derecho muestra la 0.23. Pulsá **S** para bajar la velocidad o **Espacio** para pausar. La coma y el punto permiten revisar el apoyo de cada pie cuadro por cuadro.
+Desde la portada pulsá **V**. Elegí **02 · Paso y retroceso** o **03 · Salto**. Con las flechas verticales alternás entre los personajes. En la muestra 03 de Sarmiento y Pizarnik se compara la 0.22 con la 0.23. Pulsá **S** para bajar la velocidad o **Espacio** para pausar. La coma y el punto permiten revisar el apoyo de cada pie cuadro por cuadro.
 
 En esta prueba, los dos personajes flexionan las piernas al tomar impulso y amortiguan la caída al tocar el piso. Durante la marcha, una pierna sostiene el peso mientras la otra se adelanta. Desde la 0.25, los otros 18 también flexionan las piernas al despegar y al aterrizar.
 
@@ -42,7 +62,7 @@ Con **G** abrís la galería de los 20 escenarios. Elegí uno con las flechas y 
 
 ## Del golpe a la guardia · 0.22
 
-Desde la portada pulsá **V**. Elegí **11 · Caída y recuperación** con las flechas horizontales. A la izquierda se ve la secuencia de la 0.21 y a la derecha, la de la 0.22. Fijate en el momento en que el personaje se apoya en una mano, recoge las piernas y vuelve a ponerse de pie. Para comparar los mismos cuadros con otro personaje usá **↑** o **↓**.
+Desde la portada pulsá **V**. Elegí **11 · Caída y recuperación** con las flechas horizontales. La comparación de la caída ahora muestra las versiones 0.25 y 0.26. Fijate en el momento en que el personaje se apoya en una mano, recoge las piernas y vuelve a ponerse de pie. Para comparar los mismos cuadros con otro personaje usá **↑** o **↓**.
 
 Con **S** pasás a media velocidad y con otra pulsación, a un cuarto. Pulsá **Espacio** para pausar. La coma retrocede un cuadro y el punto avanza uno. Con **R** volvés al inicio de la secuencia.
 
@@ -80,11 +100,12 @@ node prueba22.cjs
 node prueba23.cjs
 node prueba24.cjs
 node prueba25.cjs
+node prueba26.cjs
 ```
 
 El sitio estático se genera en `dist/`. Se sirve por HTTP con esa carpeta como raíz. La rama `gh-pages` contiene la distribución pública. La compilación web no requiere claves ni consultas a Drive.
 
-Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v025.html`. Consultá `Guia_v025.md` para los controles y `LEEME.md` para los guiones de prueba y video.
+Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v026.html`. Consultá `Guia_v026.md` para los controles y `LEEME.md` para los guiones de prueba y video.
 
 ## Cómo actualizar
 

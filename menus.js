@@ -173,7 +173,7 @@ if(cursor===0){if(screenName==='pausa')goTo('duelo');else resultAction()}
 else if(cursor===1){pick=0;if(mode===2&&partida20){goTo('archivo');cursor=1}else{goTo('seleccion');cursor=p1}}
 else goTo('inicio')}
 else if(screenName==='controles')closeHelp()}
-function toggleSound(){sound=!sound;if(!sound&&announcer9)try{announcer9.stop()}catch{};el('sound').textContent=(sound?'Silenciar':'Activar sonido')+' [M]';tone(530)}
+function toggleSound(){sound=!sound;if(!sound)for(const src of fuentes26)try{src.stop()}catch{};el('sound').textContent=(sound?'Silenciar':'Activar sonido')+' [M]';tone(530)}
 function press(code){
 if(typeof carga20!=="undefined"&&carga20){entradaCarga20(code);return}
 if(screenName==='galeria'&&code!=='KeyM'&&code!=='KeyN'){galleryInput11(code);return}

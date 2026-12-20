@@ -7,7 +7,7 @@ function suelo19(a){
  if(!a.down||!h||h.suelo!==null||a.y||a.vy)return
  h.suelo=48-a.down
  const peso=h.suelo>=21?1.25:h.m==='sweep'?.92:1
- effect('drop',a.who,peso)
+ effect('drop',a.who,peso);textura26(luces23[place]?.[4],.39*peso)
  shake=Math.max(shake,5*peso)
  pulso23(Math.max(170,Math.min(1110,a.x+57*h.dir)),peso)
  sparks.push({type:'suelo19',x:Math.max(170,Math.min(1110,a.x+57*h.dir)),t:0,peso})

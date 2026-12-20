@@ -15,6 +15,7 @@ pcmCache.set(code,buf)}
 emit(pcmCache.get(code),vol,code)}
 function clockMusic(){
 if(screenName==='galeria'||!sound||!music||(!ac&&!captureSound)||screenName==='pausa'||screenName==='controles')return
+if(musica26())return
 if(musicSteps-->0)return
 musicSteps=8
 let j=beat%16,b=Math.floor(beat/16)%8

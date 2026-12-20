@@ -204,5 +204,5 @@ function sonidoEscena11(n,t){
   }
   pcmCache.set(key,a)
  }
- emit(pcmCache.get(key),screenName==='galeria'?.115:.047,key)
+ emit(pcmCache.get(key),screenName==='galeria'?.14:intro?.118:.082,key)
 }

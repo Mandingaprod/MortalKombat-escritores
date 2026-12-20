@@ -35,7 +35,8 @@ function caida22(a){
   // Repartir el giro entre el despegue y el impacto. Una caída larga
   // ya no mantiene al personaje tendido en el aire durante el descenso.
   const resto=((a.vy||0)+.3325+Math.sqrt(((a.vy||0)+.3325)**2+1.33*a.y))/.665
-  const t=n*16/Math.max(16,n+resto)+(h?.m==='sweep'?1:0)
+  const fase=n/Math.max(16,n+resto)
+  const t=fase*16+(h?.m==='sweep'?1:0)+(a.previo26?0:sin(pi*fase)*(h?.m==='sweep'?1.7:h?.m==='upper'?-1.8:-.66))
   if(!j){
    const i=phase8(t,[[3,0],[6,1],[9,2],[12,3],[15,4],[99,5]])
    return fig('caida',i,.83,8-13*S(t,0,12),-.06*sin(pi*r(t,0,15)))
@@ -49,10 +50,12 @@ function caida22(a){
  }
  const edad=n-piso,inicio=Math.max(25,piso+3)
  if(n<inicio||a.hp===0){
-  const rebote=sin(pi*r(edad,0,6))*(piso>=21?1.25:.8)
+  const amplitud=piso>=21?1.25:.8
+  const rebote=a.previo26?sin(pi*r(edad,0,6))*amplitud:
+   amplitud*(1.46*sin(pi*r(edad,0,7))+.33*sin(pi*r(edad,7,11)))
   return j?fig('caida',4,1.107,0,.018*rebote,-4*rebote):fig('caida',5,.83,-5,.018*rebote,-4*rebote)
  }
- const t=23*(n-inicio)/(48-inicio)
+ const fr=(n-inicio)/(48-inicio),t=23*(a.previo26?fr:.66*fr+.34*ease(fr))
  if(!j){
   const i=phase8(t,[[4,0],[8,1],[12,2],[16,3],[20,4],[23,5]])
   return fig('levantar',i,.83,[-4,0,-14,-6,0,3][i],.044*sin(pi*t/11.5))

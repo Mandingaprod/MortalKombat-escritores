@@ -55,7 +55,7 @@ function labDraw(record=false){
  const prev=[tick,p1,p2,sigils,missiles]
  tick=v.t;p1=0;p2=1;sigils=v.s||[];missiles=v.p||[]
  const a=item.pares?{...fighter(lab.who,0),x:640}:item.vuelo?muestraAerea18(item,frame,lab.who):{...v.a,who:lab.who}
- const nuevo23=k===1&&a.who<2||k===2
+ const nuevo23=k===1||k===2
  if(nuevo23){
   // Recalcular desde la muestra, incluso al mover el cursor hacia atrás.
   const base={...a}
@@ -102,12 +102,16 @@ function labDraw(record=false){
  if(item.pares){
   const m=item.pares[z],age=frame-23+attacks[m].first
   drawActor({...a,attack:age>0&&age<=finAtaque(a,m)?m:'',age:Math.max(0,age)})
- }else if(item.vuelo)drawActor(z?a:{...a,previo25:true})
+ }else if(item.vuelo||[1,5,8,9,10].includes(k)){
+  if(!z)a.previo26=true
+  drawActor(a);delete a.previo26
+  if(z&&a.hit19?.suelo!=null&&48-a.down-a.hit19.suelo<19)polvo19(a.x-57*a.d,48-a.down-a.hit19.suelo,.92)
+ }
  else if(nuevo23)drawActor(z?a:{...a,previo23:true,previo25:true});else if(comparacion){drawActor(z?a:{...a,previo22:true});if(z&&a.hit19?.suelo!=null&&48-a.down-a.hit19.suelo<19)polvo19(a.x-57*a.d,48-a.down-a.hit19.suelo,.92)}else if(z)drawActor(a);else if(!a.who)drawSarmiento(a,true);else drawLegacy(a)
  if(item.fx)for(let p of missiles)inkWave(p)
  })
  rect(left,92,640,47,'#0c0d16',.8)
- textAt(item.pares?item.titulos[z].toUpperCase()+'    /    '+item.keys.split('/')[z].trim():item.vuelo||k===2&&a.who>=2?(z?'0.25    /    ACTUAL':'0.24    /    ANTERIOR'):nuevo23?(z?'0.23    /    ACTUAL':'0.22    /    ANTERIOR'):comparacion?(z?'0.22    /    ACTUAL':'0.21    /    ANTERIOR'):z?'0.9    /    NUEVA SECUENCIA':'0.8    /    ANTERIOR',x,123,19,col,'center',false,2)
+ textAt(item.pares?item.titulos[z].toUpperCase()+'    /    '+item.keys.split('/')[z].trim():item.vuelo||[1,5,8,9,10].includes(k)?(z?'0.26    /    ACTUAL':'0.25    /    ANTERIOR'):k===2&&a.who>=2?(z?'0.25    /    ACTUAL':'0.24    /    ANTERIOR'):nuevo23?(z?'0.23    /    ACTUAL':'0.22    /    ANTERIOR'):comparacion?(z?'0.22    /    ACTUAL':'0.21    /    ANTERIOR'):z?'0.9    /    NUEVA SECUENCIA':'0.8    /    ANTERIOR',x,123,19,col,'center',false,2)
  line([left+15,557,left+625,557],1,col,.37)
  }
  line([640,92,640,586],2,'#090a10')

@@ -49,6 +49,16 @@ function lemon9(e){
   return
  }
  let a=t-e.hit
+ if(!e.blocked&&a<18){
+  const z=1-exp(-a*.16)
+  oval(x,633,22+z*170,10+19*z,'#ffce34',(1-a/18)*.94,5-4*z)
+  glow(x,578,147+z*64,171,'#ffb836',.73*(1-a/18)**2)
+  for(let i=0;i<17;i++){
+   const u=rand(i+470),v=rand(i+330)
+   const px=x+(u-.5)*z*310,py=606-z*(38+v*215)+a*a*.35
+   line([px,py,px+(u-.5)*16,py-(1-z)*39],2+v*2,'#ffec84',1-a/18)
+  }
+ }
  if(a<24)burst(x,592,a,43,'#ffed6b',1.1)
  for(let i=0;i<26;i++){
   let ax=x+(rand(7+i)-.5)*a*19,ay=601-(4+rand(i+48)*17)*a+a*a*.59
@@ -92,53 +102,70 @@ function ray9(){
  }
 }
 // El pliego se curva por el lomo. Se proyectan tiras de página en perspectiva.
+// Cuatro hojas impresas. El recto y el verso comparten el mismo borde
+// proyectado y pasan a ser la página quieta al terminar el giro.
 function pages9(t){
- let open=win(t,78,89,137,150)
- if(open<.002)return
- rect(-10,82,1300,600,'#040612',open*.79)
- g.save();g.translate(372+268*open,306+75*open);g.scale(.22+open*.78,.22+open*.78)
- glow(0,0,551,347,'#c88d43',.32)
- rect(-360,-211,720,435,'#48261d')
- border(-352,-204,704,418,'#d6a54b',3)
- for(let side of [-1,1]){
-  g.save();g.scale(side,1)
-  for(let i=10;i>=1;i--)rect(0,-185+i,333+i,378,'#b59768')
-  rect(0,-190,333,378,grad(g.createLinearGradient(0,0,332,0),['#967147','#ead4a7','#f3e5bc','#e5d09f']))
+ const apertura=win(t,78,87,139,150)
+ if(apertura<.001)return
+ rect(-10,82,1300,600,'#040612',apertura*.84)
+ g.save();g.translate(372+268*apertura,306+75*apertura);g.scale(.22+apertura*.78,.22+apertura*.78)
+ glow(0,0,569,349,'#d09c53',.43)
+ rect(-365,-217,730,440,'#381819')
+ border(-357,-209,714,423,'#cf9753',3)
+ border(-352,-204,704,413,'#9c7034')
+ for(const d of [-1,1]){
+  g.save();g.scale(d,1)
+  for(let i=13;i>0;i--)rect(0,-186+i,332+i,378,i%2?'#8e6e48':'#c19c66')
   g.restore()
  }
- let u=clamp((t-87)/51)*5,page=Math.floor(u),p=ease(u-page),z=sin(p*pi)
- let folio=(dx,idx)=>{
-  textAt(String([405,19,823,7,1784,48,251,328,11,541,84,1001,808,93][idx]||3),dx,164,21,'#67472a','center',true)
-  for(let n=0;n<24;n++){
-   let y=-143+11.5*n
-   for(let j=0;j<8;j++)rect(dx-124+j*31,y,17+12*rand(idx*20+n*11+j),2+rand(n+4),'#473122',.64)
+ const folios=[405,19,823,7,1784,48,251,328,11,541]
+ const u=4*clamp((t-87)/52),pag=Math.min(3,Math.floor(u)),p=.36*(u-pag)+.64*ease(u-pag)
+ const z=sin(pi*p)
+ function pagina(d,n){
+  const x=d*167
+  rect(x-167,-190,334,378,grad(g.createLinearGradient(0,0,d*334,0),['#a67d4d','#e3c692','#f7e9c1','#ebd9af']))
+  textAt('E L    L I B R O    D E    A R E N A',x,-159,11,'#694f32','center',true)
+  line([x-124,-151,x+124,-151],1,'#856035')
+  for(let j=0;j<23;j++){
+   for(let k=0;k<10;k++)rect(x-123+25*k,-135+j*12,12+11*rand(n*420+j*13+k),2+rand(j+5),'#422e21',.65)
+  }
+  textAt(String(folios[n]),x,166,20,'#654327','center',true)
+  if([0,3,6,9].includes(n)){
+   rect(x-95,-140,190,278,'#efe0b3');border(x-90,-136,180,270,'#7b5d3d')
+   clip(x-87,-133,174,264,()=>{
+    g.filter='sepia(1)';person(loserSheet(),n%3, x,-d,.46,.9,112,true)
+   })
   }
  }
- folio(-168,2*page);folio(168,2*page+3)
- if(page===0||page===3){
-  let x=page===0?168:-168
-  rect(x-82,-131,164,254,'#ede0b9');border(x-83,-132,166,256,'#836947',1)
-  g.save();g.filter='sepia(1)';person(loserSheet(),1,x,-1,.42,.9,103,true);g.restore()
+ pagina(-1,2*pag);pagina(1,2*pag+3)
+ const extremo=334*cos(pi*p)
+ const sombra=grad(g.createLinearGradient(extremo-108,0,extremo+108,0),['#30170600','#321805ab','#30170600'])
+ clip(-334,-190,668,378,()=>rect(extremo-108,-190,216,378,sombra,z))
+ // La hoja se acerca a la cámara. Las líneas de tinta se curvan junto a la fibra.
+ function punto(v){
+  const ang=pi*p-.49*z*sin(pi*v),h=sin(ang)*v
+  const esc=1/(1-.136*h)
+  return [334*v*cos(ang)*esc,(-1+z*(9*v-22*sin(pi*v)))*esc,189*esc]
  }
- if(t>=87&&t<138){
-  let at=q=>{
-   let angle=pi*p-.46*z*sin(pi*q)
-   let depth=311*q*sin(angle),persp=810/(810+depth)
-   return [331*q*cos(angle)*persp,33*z*q-28*z*sin(pi*q),188*persp]
+ let a=punto(0)
+ for(let i=1;i<=60;i++){
+  const b=punto(i/60),rev=b[0]<a[0],n=2*pag+(rev?2:1)
+  const lum=80+Math.round(10*z*cos(i*.075)-8*z+4*i/60)
+  g.fillStyle='hsl(42,56%,'+lum+'%)';g.strokeStyle=g.fillStyle;g.lineWidth=1.15
+  g.beginPath();g.moveTo(a[0],a[1]-a[2]);g.lineTo(b[0],b[1]-b[2]);g.lineTo(b[0],b[1]+b[2]);g.lineTo(a[0],a[1]+a[2]);g.closePath();g.fill();g.stroke()
+  if(i>7&&i<=52)for(let j=0;j<23;j++){
+   const y=(-134+j*12)/189
+   if(rand(n*31+j*71+i)>.14)line([a[0],a[1]+a[2]*y,b[0],b[1]+b[2]*y],2,'#553819',.65)
   }
-  let a=at(0)
-  for(let i=1;i<=54;i++){
-   let b=at(i/54),l=(i-1)/54,lum=Math.round(80+11*z*cos(l*4.8)-13*z)
-   g.beginPath();g.moveTo(a[0],a[1]-a[2]);g.lineTo(b[0],b[1]-b[2]);g.lineTo(b[0],b[1]+b[2]);g.lineTo(a[0],a[1]+a[2]);g.closePath()
-   g.fillStyle='hsl(41,57%,'+lum+'%)';g.fill();g.lineWidth=1;g.strokeStyle=g.fillStyle;g.stroke()
-   if(i>6&&i<49)for(let j=0;j<24;j++)if((j*17+i)%6!==0){
-    let h=-.76+.061*j
-    line([a[0],a[1]+a[2]*h,b[0],b[1]+b[2]*h],1.75,'#533921',.69)
-   }
-   a=b
-  }
-  line([a[0],a[1]-a[2],a[0],a[1]+a[2]],2,'#fff1c9')
+  a=b
  }
+ if(abs(cos(pi*p))>.44){
+  g.save();g.translate(...punto(.5).slice(0,2));g.scale(abs(cos(pi*p)),1)
+  textAt(String(folios[2*pag+(p<.5?1:2)]),0,167,20,'#634321','center',true)
+  textAt('E L    L I B R O    D E    A R E N A',0,-158,11,'#694f32','center',true);g.restore()
+ }
+ line([a[0],a[1]-a[2],a[0],a[1]+a[2]],2,'#fff9db')
+ rect(-17,-189,34,377,grad(g.createLinearGradient(-17,0,17,0),['#4b2b0700','#4723077a','#4b2b0700']))
  g.restore()
 }
 function sur9(x,y,w,h,tilt,bluePaper){

@@ -15,7 +15,7 @@ function fighter(who,side){
 return{who,side,flex22:0,enlace22:false,run11:0,turn:0,trail:100,notice:0,parry:0,rest:0,air:0,x:side?949:331,d:side?-1:1,y:0,vy:0,vx:0,move:0,walk:0,land:0,hp:100,cd:0,
 guard:'',stun:0,down:0,hurt:'',guardHit:0,attack:'',age:0,landed:false,queue:[],combo:0,total:0,show:0,bind:0,invulnerable:0,origin:0,delay:0,launch:0,low:0}}
 function begin(same=false){
-ondas23=[]
+ondas23=[];beat=musicSteps=0
 if(!same)escenaTick=0;clinch=null;completed=0;finish9=null;roundOnly=false
 extras=[];recordings=[[],[]];gates=[];foams=[];ties=[];
 goTo('duelo');actors=[fighter(p1,0),fighter(p2,1)]
@@ -69,7 +69,7 @@ if(a.move){
  let speed=marcha(a,a.move===a.d)
  if(moving!==a.move)speed*=moving?.52:.74
 a.x+=a.move*speed;a.walk+=a.move*a.d*speed
-if(!a.y&&abs(a.walk)%64<speed)effect('step',a.who,.32)}
+}
 else {
  a.walk=0
  if(a.brake12&&a.inercia20){a.x+=a.inercia20;a.inercia20*=.48}
@@ -121,7 +121,7 @@ a.y+=a.vy;a.vy-=.665
 if(a.y<=0){if(a.vy<-3&&!a.down){a.land=perfiles[a.who][6];a.brake12=a.land+4;
  aterrizar18(a)
  pulso23(a.x,.65)
- effect('step',a.who,.65)}a.y=0;a.vy=0}
+ paso26(a,true)}a.y=0;a.vy=0}
 if(a.hit19)suelo19(a);else if(a.down===32){effect('drop',a.who);shake=Math.max(shake,4);sparks.push({x:a.x,y:633,t:0,type:'dust'})}
 a.x+=a.vx;a.vx*=a.down?.89:.73;a.x=Math.max(126,Math.min(1154,a.x))}
 function separate(a,b){
@@ -147,6 +147,7 @@ if(!blocked){
 let bonus=blocked?0:premio11(a,b,m)
 if(bonus){amount+=bonus;note10(a,perfiles[a.who][0].toUpperCase()+'  +'+bonus)}
 let x=b.x-dir*(q.level==='low'?58:41),y=641-z
+if(enVuelo18(a)){y=641-Math.min(z,b.y+tall9[b.who]-22);x=b.x-dir*19}
 let down=!blocked&&(letras?amount>=b.hp||specialType==='soledad16':clase||pie?amount>=b.hp||specialType==="libro14"||specialType==="caida14":specialType==="lana"?amount>=b.hp: specialType==='houndsEnd'||specialType==='cosmosEnd'||specialType!=='cash'&&specialType!=='hound'&&specialType!=='cosmos'&&specialType!=='glare'&&(a.combo>=2&&b.stun>0||m==='sweep'||m==='upper'||m==='grab'||m==='power'&&specialType!=='flash'&&![4,7,19].includes(a.who)&&dmg!==9&&dmg!==7&&dmg!==6&&(a.who!==6||echo)||b.y>33||amount>=b.hp))
 const precise=blocked&&b.parry>0&&m!=='power'
 const punish=!blocked&&m!=='grab'&&m!=='power'&&b.attack&&b.age>ventana18(b).last&&!b.landed
@@ -192,7 +193,7 @@ if((pie||clase)&&!down){
 if(pie&&down){b.vy=5.6;b.vx=dir*9}
 if(specialType==='lana'&&!down)anudarLana(b)
 if(specialType==='glare'&&amount<b.hp){b.bind=b.glare9=86;b.photo=false;b.stun=b.down=b.vx=b.y=b.vy=0}
-if(specialType==='lemon'){b.vx=dir*17;b.vy=8.1;shake=10;freeze=9;effect('boom',13,.9)}
+if(specialType==='lemon'){b.vx=dir*17;b.vy=8.1;shake=10;freeze=9;effect('cierre',13,.66);textura26('agua',.58)}
 if(specialType==='cosmos'){b.stun=15;b.down=0;b.y=b.vy=0;b.vx=.8*dir;a.combo=(a.cosmos9||0)+1;a.cosmos9=a.combo;a.show=54;a.total=a.combo*3}
 if(specialType==='cosmosEnd'){a.combo=7;a.total=28;a.show=54;a.cosmos9=0}
 if(specialType==='hound'||specialType==='cash'){b.down=0;b.stun=18;b.vx=dir*2.1;b.hurt='body'}
@@ -200,6 +201,7 @@ if(specialType==='houndsEnd'||specialType==='cashEnd'){b.vy=6;b.vx=dir*13}
 impacto11(a,b,m,down)
 if(firma)golpeFinal25(a,b,dir,m)
 recibir19(b,m,dir)
+if(m==='power')acento26(a.who,m)
 effect(letras&&!down?'hit':m==='power'?'boom':down?'heavy':m==='kick'?'heavy':'hit',b.who)
 effect('hurt',b.who,down?.95:.58)}
 if(amount){b.trailWait=18;b.trail=b.trailWaitOld&&b.trail>b.hp?b.trail:b.hp;b.trailWaitOld=true}
@@ -210,11 +212,12 @@ if(lesson>=0&&a.side===0&&!blocked){
 if(b.hp<=amount)decisive=a.split?'split':m;b.hp=mode===3?Math.max(1,b.hp-amount):Math.max(0,b.hp-amount)
 freeze=Math.max(freeze,firma?9:precise?6:blocked?2:down?7:m==='kick'?5:3)
 shake=Math.max(shake,blocked?1.5:down?7:m==='kick'?5:3)
-sparks.push({x,y,t:0,m,firma,precise,type:blocked?'guard':down?'heavy':'hit',dir})}
+sparks.push({x,y,t:0,m,autor:a.who,firma,precise,type:blocked?'guard':down?'heavy':'hit',dir})}
 function simulate(){
 if(screenName==='remate'){
+if(finType===11&&[181,206,232,257].includes(finalTick))textura26('página',.31)
 if(++finalTick>=finLength()*2){if(mode===3){begin(true);return}goTo('resultado');announce('Gana '+shortName(actors[winIndex].who))}
-if(finalTick%2===0&&finishes[finType][3].includes(finalTick/2))effect(finalTick===178?'drop':'invoke',1)
+if(finalTick%2===0&&finishes[finType][3].includes(finalTick/2)){const ultimo=finishes[finType][3].at(-1)===finalTick/2;effect(ultimo?'cierre':'invoke',actors[winIndex].who,ultimo?.78:.61);acento26(actors[winIndex].who,'fin')}
 return}
 if(screenName!=='duelo')return
 if(finish9){finishTick9();return}

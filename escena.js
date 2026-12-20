@@ -1,7 +1,18 @@
 function drawActor(a){
+ if(!a.previo26&&!a.previo22&&a.attack==='sweep'&&!a.down&&!a.stun&&!a.y&&!a.bind&&!clinch){
+  const t=a.age,vuelo=win(t,5,14,20,33)
+  const baja=win(t,4,8,10,14)-win(t,20,23,25,31)
+  const carga=win(t,4,10,24,33)
+  // El apoyo entra primero. El talón recorre el último tramo antes del contacto.
+  const dx=vuelo*6-10*baja,ang=.038*baja
+  g.save();g.translate(a.x+dx*a.d,641);g.rotate(ang*a.d);g.translate(-a.x,-641)
+  drawActor({...a,previo26:true});g.restore()
+  if(carga&&t<26)glow(a.x+a.d*(98+141*vuelo),639,68,6,'#100c11',carga*.69)
+  return
+ }
  if(a.lana&&a.bind)return atrapado13(a)
  if(a.who===2&&a.attack==='power'&&a.alt)return tiro13(a)
- if(drawGrip10(a)||transicion25(a)||salto25(a)||ataque24(a)||pasos23(a)||continuidad22(a)||pose12(a)||reaccion19(a))return
+ if(drawGrip10(a)||apoyo26(a)||transicion25(a)||salto25(a)||ataque24(a)||pasos23(a)||continuidad22(a)||pose12(a)||reaccion19(a))return
  if(a.glare9&&a.bind){drawActor({...a,glare9:0,bind:0,stun:14,shock8:21,hurt:'head'});return}
  if(a.who===18&&a.attack==='power'&&a.alt){let t=a.age;let p={...a,attack:'jab',age:t<10?2:t<38?5+(t-10)%9:Math.min(19,10+t-38)};if(elenco9(p))return}
  if(a.who===8&&a.attack==='power'&&!a.alt&&!a.arrow&&!a.bind){drawVictoria9(a);return}
@@ -140,6 +151,7 @@ g.save();rect(0,0,W,H,ink);const impulso=sparks.find(s=>s.m&&s.t<4)
 const vibracion=Math.min(shake,7)
 g.translate(impulso?impulso.dir*vibracion*(freeze?1:-.45):vibracion*sin(tick*7),vibracion*cos((tick+freeze)*4)*.36)
 if(screenName==='remate')g.drawImage(ground,-7,-5,W+14,H+10);else fondo23(place,escenaTick,ground)
+if(intro>=32&&screenName==='duelo'){g.restore();apertura26();return}
 if(finish9&&screenName==='duelo'){finishDraw9();g.restore();return}
 if(screenName==='remate'){
 playFinish();g.restore();return}
@@ -154,7 +166,7 @@ for(let p of missiles)p.kind?drawShot(p):p.wave?drawWave(p):inkWave(p)
 for(let p of foams)drawWave(p,true)
 drawTies();drawExtra();setPieces(true);otherPieces(true);verseDraw(true);packDraw9(true);ray9()
 for(let s of sparks){
-if(s.m){contacto20(s);continue}
+if(s.m){contacto20(s);if(s.m==='power'&&s.type!=='guard')estallido26(s);continue}
 if(s.type==='suelo19'){continue}
 if(s.type==='dust'){sand(s.x,s.y,s.t,30);continue}
 let heavy=s.type==='heavy',block=s.type==='guard',col=block?'#afe8ff':heavy?'#ff9752':'#ffce78'
@@ -162,9 +174,8 @@ burst(s.x,s.y,s.t,heavy?54:23,col,heavy?.9:.56)
 if(block){oval(s.x,s.y,21+s.t*2,49+s.t*2,col,1-s.t/12,3)}
 else for(let d of [-1,1])line([s.x-28,s.y+28*d,s.x+28,s.y-28*d],4,'#ffecbe',.8-s.t/6)}
 lluvia16(true)
-g.restore();hud();avisoJefe12();if(mode===3&&screenName==='duelo')drill9();for(let e of extras)if(e.kind==='cruz')cruzCaption9(e)
-if(intro>18&&screenName==='duelo'&&mode===2&&round===1)entrada21()
-else if(intro&&screenName==='duelo'){rect(325,271,630,122,'#0b1018',.89);textAt(intro>18?(round===3?'DESEMPATE':mode===2&&leg===4&&round===1?'BORGES   /   JEFE FINAL':'ASALTO '+round):'¡A PELEAR!',640,351,50,gold,'center',true,2)}
+g.restore();if(!intro||intro<23){hud();avisoJefe12()}if(mode===3&&screenName==='duelo')drill9();for(let e of extras)if(e.kind==='cruz')cruzCaption9(e)
+if(intro&&screenName==='duelo')apertura26()
 if(roundOnly&&ending&&ending<83&&screenName==='duelo'){
  rect(285,253,710,152,'#0c0e17',.94);border(292,260,696,138,'#a78b5c',1)
  textAt(winIndex<0?'EMPATE':'GANA '+shortName(actors[winIndex].who).toUpperCase(),640,319,41,cream,'center',true,1,660)
@@ -176,11 +187,7 @@ if(screenName==='duelo')return
 let result=screenName==='resultado',w=actors[winIndex]
 if(result&&w&&!roundOnly){
 g.drawImage(ground,0,0);rect(0,0,W,H,'#0f0a17',.45)
-glow(247,392,289,391,'#864033',.72)
-let pos=w.who,anim=[0,0,5,0,5][pos]
-let atlas=['01','14','mov20','mov10','fin11'][pos]
-if(pos>=5)figure(pos,230,646,463);else person(atlas,anim,235,1,1,1,652)
-textAt(shortName(pos).toUpperCase(),247,684,24,gold,'center',false,2)
+celebrar26(w)
 g.save();g.translate(191,0)
 }
 if(!result||!w||roundOnly)rect(0,0,W,H,'#04060c',.63);rect(305,145,670,435,'#11141c',.95)

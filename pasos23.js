@@ -13,6 +13,10 @@ function avance23(a,antes){
  }else if(prev?.dist&&!a.y&&!a.attack&&!a.launch&&!a.land&&!a.stun&&!a.guard&&prev.freno<6){
   p.dist=prev.dist;p.freno=prev.freno+1
  }
+ if(p.dist&&!p.freno&&a.move&&screenName==='duelo'&&actors.includes(a)){
+  const paso=anatomia26[a.who][11]
+  if(Math.floor((p.dist+paso)/(paso*2))!==Math.floor(((prev?.dist||0)+paso)/(paso*2)))paso26(a)
+ }
  huellas23.set(a,p)
 }
 // El primer apoyo dura medio paso. A partir de ahí cada pie alterna 64 px
