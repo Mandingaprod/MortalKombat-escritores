@@ -58,62 +58,10 @@ function face(i,x,y,w,h){
 let n=roster[i][4],im=images['ficha'+n],srcH=im.height*(n===3?.39:.262),srcW=srcH*w/h
 g.drawImage(im,im.width*headX[n]-srcW/2,0,srcW,srcH,x,y,w,h)}
 function title(small=false){
-g.drawImage(home,0,0);rect(0,0,W,H,'#070911',small?.83:.53)
-if(small){textAt('LETRA  MUERTA',640,65,38,gold,'center',true,4);ribbon(84);frameEdge();return}
-glow(202,310,433,547,'#803926',.76);glow(1077,290,408,570,'#165166',.73)
-figure(2,155,902,807,1);figure(3,1146,895,771,-1)
-rect(0,0,W,H,grad(g.createLinearGradient(0,0,W,0),['#0d0b1555','#0d0b1500','#0b0a11ed','#0c0a11ff','#0c0a11fc','#0d0b1500','#0d0b1555']))
-rect(0,514,W,212,grad(g.createLinearGradient(0,515,0,726),['#0f0c1200','#0f0c1295','#0d0c12ff']))
-for(let i=0;i<45;i++){let x=(rand(i)*1278+screenTicks*.24)%1280,y=654-(rand(i+70)*594+screenTicks*.38)%604
-oval(x,y,1+rand(i)*1.5,1.1,'#ffdf8c',.39)}
-textAt('DUELO DE ESCRITORES ARGENTINOS',640,73,18,gold,'center',false,4)
-ribbon(94,640,368)
-for(let [s,y,z] of [['LETRA',179,107],['MUERTA',264,116]]){
-for(let j=5;j>=1;j--)textAt(s,640,y+j,z,'#752825','center',true,2)
-textAt(s,640,y,z,grad(g.createLinearGradient(0,y-80,0,y),['#fff4d7','#f4d298','#d6974a']),'center',true,2)}
-ribbon(289,640,390)
-for(let i=0;i<options.length;i++)btn(640,333+i*52,396,i===2&&partida20?"Arcade   ·   Continuar":options[i],cursor===i,()=>{cursor=i;enter()},44)
-btn(1056,574,283,'Récords   ·   R / RB',false,()=>press('KeyR'),42)
-let l=cursor===0||cursor===2
-textAt(cursor===2&&partida20?shortName(partida20.p1)+(partida20.secreto27?'   ·   Duelo secreto':'   ·   Duelo '+(partida20.leg+1)+' de 5')+'   ·   '+levels[partida20.difficulty]:l?'‹   Nivel   ·   '+levels[difficulty]+'   ›':cursor===1?'Dos personas en un teclado':cursor===3?'Sin reloj y con vida recargable':'Guía de movimientos',640,595,21,gold)
-if(l&&!(cursor===2&&partida20))for(let d of [-1,1])buttons.push([640+(d<0?-145:0),567,145,39,()=>{difficulty=(difficulty+3+d)%3}])
-textAt('Q    /    PRÁCTICA GUIADA     ·     SARMIENTO Y HERNÁNDEZ',640,626,16,blue,'center',false,1);buttons.push([353,608,574,29,start10])
-textAt(pads9.some(Boolean)?'MANDO CONECTADO     ·     CRUCETA   ELEGIR     ·     A   CONFIRMAR':padWarning||'FLECHAS   ELEGIR     ·     ENTER   CONFIRMAR',640,660,15,cream,'center',false,1)
-for(let [x,k,fn] of [[250,'V    /    MOVIMIENTOS',openLab],[516,'Z    /    ESPECIALES',list9],[770,'B    /    REMATES',indexToggle9],[1030,'G    /    ESCENARIOS',galleryOpen11]]){
- textAt(k,x,690,17,blue,'center',false,1);buttons.push([x-123,669,246,31,fn])
-}
-frameEdge()}
-function selection(){
-g.drawImage(home,0,0);rect(0,0,W,H,'#080b14',.87)
-let active=!bossLock(cursor),co=pick?blue:gold,n=roster[cursor]
-textAt(options[mode].toUpperCase(),66,66,19,gold,'left',false,2)
-textAt(pick?(mode===1?'Jugador 2, elegí tu personaje':'Elegí a tu rival'):'Elegí tu personaje',640,79,47,cream,'center',true)
-textAt(pick?'J1   ·   '+shortName(p1):'20 PERSONAJES',1214,66,19,blue,'right',false,1)
-ribbon(102,640,1148)
-glow(270,359,280,307,active?'#6a3624':'#293544',.9)
-figure(cursor,270,520,399,1)
-textAt((n[0]+' '+n[1]).trim(),270,557,37,cream,'center',true,0,446)
-ficha11(cursor,active)
-if(mode===2&&!pick&&disponible27(cursor))btn(270,481,408,ediciones27[cursor]+'   ·   Espacio / X',true,()=>press('Space'),43)
-line([503,130,503,642],1,gold,.46)
-textAt('DISPONIBLES',545,137,16,co,'left',false,2)
-textAt(bossLock(6)?'19   /   20':'20   /   20',1200,137,16,co,'right',false,2)
-for(let i=0;i<20;i++){
-let r=Math.floor(i/5),x=545+i%5*133,y=153+r*120,w=123,h=111,focus=cursor===i
-rect(x,y,w,h,focus?'#804637':'#38485a')
-face(i,x,y,w,92)
-if(bossLock(i)){rect(x,y,w,86,ink,.58);textAt('JEFE FINAL',x+w/2,y+52,17,gold,'center',false,1)}
-
-rect(x,y+86,w,25,focus?co:'#151621')
-let surname=i===7?'S. Ocampo':i===8?'V. Ocampo':roster[i][1]
-textAt(surname,x+w/2,y+105,18,focus?ink:cream,'center',false,0,96)
-border(x,y,w,h,focus?co:'#b08d64',focus?3:1)
-if(!pick&&mode===2&&disponible27(i))diamond(x+106,y+15,7,gold)
-if(i===p1&&pick){rect(x,y,32,23,gold);textAt('J1',x+16,y+18,17,ink)}
-buttons.push([x,y,w,h,()=>{cursor=i;enter()}])}
-
-textAt(pick&&mode===2&&cursor===p1?'Elegí otro escritor como primer rival.':'FLECHAS  MOVER     ·     Z  ESPECIALES     ·     ENTER  ELEGIR     ·     ESC  VOLVER',640,671,18,active?gold:cream,'center',false,1)
-frameEdge()}
+if(!small)return portada28()
+g.drawImage(home,0,0);rect(0,0,W,H,'#070911',.83)
+textAt('LETRA  MUERTA',640,65,38,gold,'center',true,4);ribbon(84);frameEdge()}
+function selection(){selector28()}
 function help(){
 title(true);textAt('Controles',640,134,41,cream,'center',true)
 let rows=[
@@ -138,6 +86,7 @@ textAt('Combos     U, I, J     /     J, J, S + I        ·        Q   Práctica 
 textAt('En el aire, usá J o K para atacar en picada. En Práctica, pulsá 5 o RT para ensayar el remate.',640,589,18,cream)
 btn(448,644,307,'Remates   ·   B',false,indexToggle9);btn(818,644,276,'Volver  ·  Esc',true,()=>closeHelp())}
 function goTo(name){
+cambio28(screenName,name)
 screenName=name;if(name==='resultado')unlockBoss();if(name==='inicio'||name==='seleccion')lesson=-1;screenTicks=0;held.clear();sources9.clear();cursor=0;buttons=[];for(const a of actors)a.queue=[]}
 function closeHelp(){goTo(lastScreen);cursor=saveCursor}
 function openHelp(){

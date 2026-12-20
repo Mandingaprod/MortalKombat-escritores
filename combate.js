@@ -36,9 +36,15 @@ if(drill===3&&tick%74===1)queueInput(a,'jump')
 return {move:0,guard:drill===1?'high':drill===2?'low':''}}
 let row=keys[a.side]
 return{move:Number(held.has(row[1]))-Number(held.has(row[0])),guard:held.has(row[3])?'low':held.has(row[7])?'high':''}}
+function recarga28(a){
+ if(mode===3)return 75
+ if(a.who===13)return 321
+ if(a.who===16||a.who===9||a.who===4)return 241
+ return 270
+}
 function startMove(a,m){
 preparar25(a,m);a.inercia20=0;prepararEstilo(a,m);if(m==="jump"){a.air=a.move*5.6*perfiles[a.who][5];a.launch=4;a.guard='';return}
-if(m==='power'){a.cd=mode===3?75:270;a.origin=a.x}
+if(m==='power'){a.cd=recarga28(a);a.origin=a.x}
 if(m==='jab'&&a.attack==='jab')m='cross'
 a.enlace22=!!a.attack&&a.landed
 specialAir12(a,m);a.evaded12=false;a.turn++;a.latest=m;a.parry=0
@@ -129,6 +135,7 @@ if(abs(a.y-b.y)>127||a.down||b.down)return
 let d=a.x<=b.x?1:-1,over=155-abs(a.x-b.x)
 if(over<=0)return
 let mid=Math.min(1076,Math.max(204,(a.x+b.x)/2));a.x=mid-d*77.5;b.x=mid+d*77.5}
+function normal28(a,m){return !a.y&&['jab','body','cross','kick','shin','sweep','upper'].includes(m)}
 function connect(a,b,m,dir,z,dmg=0,echo=false,specialType=""){
 let q=attacks[m]
 const pie=specialType==='pie14'||specialType==='caida14',clase=specialType==='regla14'||specialType==='libro14'
@@ -146,6 +153,10 @@ if(!blocked){
  }
 let bonus=blocked?0:premio11(a,b,m)
 if(bonus){amount+=bonus;note10(a,perfiles[a.who][0].toUpperCase()+'  +'+bonus)}
+// Tres golpes comunes sin una ventana defensiva comparten un techo.
+// Los proyectiles, el aire, los agarres y el primer contraataque conservan su daño.
+if(!blocked&&b.stun&&a.combo===2&&a.cadenaSuelo28&&normal28(a,m))
+ amount=Math.min(amount,Math.max(1,34-a.total))
 let x=b.x-dir*(q.level==='low'?58:41),y=641-z
 if(enVuelo18(a)){y=641-Math.min(z,b.y+tall9[b.who]-22);x=b.x-dir*19}
 let down=!blocked&&(letras?amount>=b.hp||specialType==='soledad16':clase||pie?amount>=b.hp||specialType==="libro14"||specialType==="caida14":specialType==="lana"?amount>=b.hp: specialType==='houndsEnd'||specialType==='cosmosEnd'||specialType!=='cash'&&specialType!=='hound'&&specialType!=='cosmos'&&specialType!=='glare'&&(a.combo>=2&&b.stun>0||m==='sweep'||m==='upper'||m==='grab'||m==='power'&&specialType!=='flash'&&![4,7,19].includes(a.who)&&dmg!==9&&dmg!==7&&dmg!==6&&(a.who!==6||echo)||b.y>33||amount>=b.hp))
@@ -167,6 +178,7 @@ if(variante27(a)&&a.who===10&&specialType==='morel')a.cd=Math.max(0,a.cd-45)
 if(punish){let n=a.who===18?6:3;amount+=n;note10(a,'CONTRAATAQUE  +'+(n+bonus))}
 b.queue=[];b.attack='';b.guard='';b.guardHit=0;b.launch=0;b.move=0;b.land=0
 let count=b.stun>0&&a.combo<(letras?4:3)?a.combo+1:1
+a.cadenaSuelo28=normal28(a,m)&&(count===1||a.cadenaSuelo28)
 a.total=(count>1?a.total:0)+amount;a.combo=count;a.show=48
 b.hurt=m==='body'||m==='sweep'||m==='shin'?'body':'head'
 b.shock8=q.stun;b.stun=down?0:q.stun;b.down=down?48:0;b.bind=0;b.cage=0;b.web=0;b.heat=0

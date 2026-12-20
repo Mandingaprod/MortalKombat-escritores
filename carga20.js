@@ -1,5 +1,5 @@
 // El HTML portátil conserva todos los recursos. La web carga cada conjunto antes de usarlo.
-const portada20=['K','ficha20','ficha10']
+const portada20=['K','ficha1','ficha14']
 const laminas20=[
  '01 01b S0 facundo Maestras','14 poeta','mov20 sueter D','mov10 movola jaula','mov11',
  'mov04 roc','mov05 mov07 mov06 enciclopedia montonero aleph finlibrary','mov07','mov08 devuelve mirada','mov15',

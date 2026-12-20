@@ -1,6 +1,6 @@
-# Fuentes de Letra muerta 0.27
+# Fuentes de Letra muerta 0.28
 
-Para reconstruir el HTML en la carpeta descomprimida, ejecutá `python3 preparar.py`. No requiere conexión ni bibliotecas de Python externas. Los recursos gráficos comprimidos están en arte.json, los recortes y los apoyos en atlas.json y elenco.json, los estados del visor en muestras.json. La carpeta tipografias contiene las fuentes integradas. El compilador genera Letra_muerta_v027.html.
+Para reconstruir el HTML en la carpeta descomprimida, ejecutá `python3 preparar.py`. No requiere conexión ni bibliotecas de Python externas. Los recursos gráficos comprimidos están en arte.json, los recortes y los apoyos en atlas.json y elenco.json, los estados del visor en muestras.json. La carpeta tipografias contiene las fuentes integradas. El compilador genera Letra_muerta_v028.html.
 
 Para repetir las pruebas instalá Node.js y @napi-rs/canvas, creá el directorio work y ejecutá `node prueba9.cjs`, `node pruebaJefe.cjs`, `node muestra.cjs` y `node test.cjs`. Para regenerar las secuencias del visor usá `node muestras.cjs` y recompilá el HTML. Los videos requieren FFmpeg. Ejecutá `sh video.sh remates Duelos_y_remates_v09.mp4` y después `sh video.sh elenco Elenco_v09.mp4`. Ambos usan los mismos archivos temporales.
 
@@ -123,3 +123,9 @@ La curva de Arcade y los consejos por rival están en `rival21.js`. El controlad
 - doble27.js controla la llegada del jefe y la pinza. La comprobación final del impacto está en combate.js. La plancha enciclopedia se recorta por su canal alfa en carga20.js.
 - Ejecutá `node prueba27.cjs` para simular tres recorridos y probar el ataque desde ambos lados, con y sin defensa. Las pruebas 20 a 26 y pruebaCarga20.cjs cubren las funciones previas.
 - Para generar Combate_v027.mp4 compilá el HTML, instalá @napi-rs/canvas y FFmpeg, creá la carpeta work y ejecutá `node video27.cjs`. Las situaciones se preparan por separado para mostrar las respuestas del jefe.
+
+## Versión 0.28
+
+- visual28.js contiene la portada, la selección, los retratos de combate, el reloj, las barras y la transición. Se reutilizan las fotos de los personajes. La pantalla de inicio carga únicamente tres imágenes.
+- Ejecutá `node prueba28.cjs` para probar los mandos simulados y las entradas mixtas. Balance_v028.md explica cómo comparar dos versiones. Las cifras exactas están en balance_v028.json.
+- Para generar Combate_v028.mp4 usá `node video28.cjs` con el HTML compilado, @napi-rs/canvas, FFmpeg y la carpeta work.

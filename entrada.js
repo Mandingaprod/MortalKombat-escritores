@@ -6,16 +6,17 @@ else if(screenName==='estudio')labDraw()
 else if(screenName==='inicio')title()
 else if(screenName==='seleccion')selection()
 else if(screenName==='controles')help()
-else fight()}
+else fight()
+transicion28()}
 let prevTime=0,previousMenu=''
 function step(time){
-if(listen9)poll9()
+if(listen9&&(pads9.some(Boolean)||screenTicks%10===0))poll9()
 if(esperar20()){prevTime=time;elapsed=0;requestAnimationFrame(step);return}
 let delta=Math.min(.1,Math.max(0,(time-prevTime)/1000));prevTime=time;elapsed+=delta
 while(elapsed>=1/60){screenTicks++;clockMusic();if(screenName==='galeria'){if(!gallery11.paused)sonidoEscena11(gallery11.n,++gallery11.t)}else if(screenName==='estudio')labTick();else simulate();elapsed-=1/60}
 if(esperar20()){elapsed=0;requestAnimationFrame(step);return}
 let key=[screenName,book9.actor,book9.d,index9.page,index9.reverse,index9.device,pads9.filter(Boolean).length,pick,mode,cursor,p1,p2,place,series,difficulty,invalid].join('-')
-if(screenName==='resultado'&&screenTicks<127||screenName==='galeria'||screenName==='estudio'||screenName==='inicio'||key!==previousMenu||screenName==='duelo'||screenName==='remate')draw()
+if(screenName==='resultado'&&screenTicks<127||screenName==='galeria'||screenName==='estudio'||screenName==='inicio'||pasar28||key!==previousMenu||screenName==='duelo'||screenName==='remate')draw()
 previousMenu=key
 requestAnimationFrame(step)}
 async function init(){
@@ -31,7 +32,8 @@ if(web20){
 }
 // En QtWebEngine 5 sin udev, registrar el evento puede cerrar el navegador integrado.
 if (typeof navigator==="undefined" || !/QtWebEngine\/5\./i.test(navigator.userAgent||"")) {
-window.addEventListener("gamepadconnected",()=>{listen9=true})
+listen9=typeof navigator!=='undefined'&&typeof navigator.getGamepads==='function'
+window.addEventListener("gamepadconnected" ,()=>{listen9=true;poll9()})
 window.addEventListener("gamepaddisconnected",()=>{if(listen9)poll9()})
 }
 window.addEventListener('keydown',e=>{

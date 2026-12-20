@@ -74,20 +74,8 @@ function impacto11(a,b,m,down){
  if(a.who===17&&m==='cross')a.riposte11=-1
  if(a.who===16&&m==='kick'&&!a.y&&!down)b.vx*=1.68
  if(down)return
- let extra=a.who===13&&m==='body'?8:a.who===15&&a.combo===2?6:0
+ let extra=a.who===13&&m==='body'?4:a.who===15&&a.combo===2?6:0
  b.stun+=extra;b.shock8+=extra
-}
-function ficha11(i,active){
- let p=perfiles[i]
- textAt(active?p[0].toUpperCase():'JEFE FINAL',270,582,18,active?gold:blue,'center',false,2)
- textAt(active?p[1]:'Vencé a Borges en Arcade para desbloquearlo.',270,607,17,cream,'center',false,0,444)
- if(active){
-  for(let j=0;j<3;j++){
-   let x=69+j*141,pts=[(p[2]-4.6)/2.4,(p[3]-3.5)/3.2,(p[4]-13.35)/2.15][j]
-   textAt(['AVANCE','RETROCESO','SALTO'][j],x,631,13,cream,'left',false,1)
-   rect(x,638,117,5,'#5d5151');rect(x,638,117*clamp(pts),5,j===2?gold:blue)
-  }
- }
 }
 function tactica11(a,b,dx,h){
  if(a.y||a.attack||b.down||b.attack||a.stun||a.bind)return ''

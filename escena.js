@@ -131,18 +131,11 @@ function hud(){
 rect(0,0,W,155,grad(g.createLinearGradient(0,0,0,155),['#060710ff','#080e19da','#070b1400']))
 for(let i=0;i<2;i++){
 let a=actors[i],x=i?1220:60,d=i?-1:1,col=i?blue:gold,align=i?'right':'left'
-textAt((i?(mode===1?'J2':mode===3?'PRÁCTICA':'CPU'):'J1')+'   /   '+shortName(a.who).toUpperCase()+(variante27(a)?'  ·  '+ediciones27[a.who]:''),x,48,22,cream,align,true,1,495)
-rect(x,61,498*d,20,'#431c1e');if(a.trailWaitOld&&a.trail>a.hp)rect(x,61,498*d*a.trail/100,20,'#d85b46');rect(x,61,498*d*a.hp/100,20,col)
-rect(x,61,498*d,3,'#fff9ed',.38)
-for(let n=1;n<10;n++)rect(x+49.8*n*d,61,1,20,'#110c14',.38)
-rect(x,88,498*d,5,'#34313b');rect(x,88,498*d*(1-a.cd/(mode===3?75:270)),5,a.cd?'#b2a396':cream)
-textAt(((a.alt&&a.attack==='power')&&secondMoves[a.who]||(a.split?'Enciclopédico · Libros':a.who===8&&(a.attack==='power'&&a.arrow)?'Flecha de Sur':roster[a.who][2]))+(a.cd?'   ·   '+Math.ceil(a.cd/60)+' s':'   ·   LISTO'),x,116,15,cream,align)
+barra28(a)
 if(a.who===6&&mode!==3)textAt((a.split?'MONTONERO    ·    ':'')+(a.friendCD?'ALIADOS   '+Math.ceil(a.friendCD/60)+' s':i?(mode===1?'Z   ESPECIALES':'BIOY    /    SILVINA'):'Z   ESPECIALES'),x,193,15,col,align,false,1)
 let msg=a.lana&&a.bind?'SUÉTER   ·   '+(a.bind/60).toFixed(1).replace('.',',')+' s':clinch&&clinch.b===a&&clinch.t<=10?(i&&mode!==1?'AGARRE':'ESCAPE   ·   '+(using9[i]?'R3':mode!==1?'P':i?'Y':'E')):a.notice?a.note:a.answer>0?'CONTRAPUNTO':a.heat>0?'PISO ARDIENTE':a.bind?'INMOVILIZADO':a.guardHit?'BLOQUEO':a.combo>1&&a.show>0?a.combo+' GOLPES  ·  '+a.total+' DE DAÑO':a.down>26?'DERRIBO':''
 if(msg){let y=mode===3&&lesson<0?207:134;rect(x-8*d,y,296*d,43,'#090c17',.84);textAt(msg,x+5*d,y+28,20,col,align,false,1,270)}}
-textAt(mode===3?'LIBRE':String(Math.ceil(roundTime/60)).padStart(2,'0'),640,84,mode===3?26:51,cream,'center',mode!==3)
-if(mode===2)textAt(secreto27?'SECRETO':leg===4?'JEFE FINAL':'DUELO '+(leg+1)+' / 5',640,34,16,gold)
-if(series===3&&mode!==3)textAt(score[0]+'    –    '+score[1],640,111,19,gold)
+reloj28()
 rect(0,663,W,57,'#080a12',.83)
 textAt(lesson>=0?'ESPACIO   Repetir      ·      Q   Práctica libre':mode===3?'Q  Guía     T  '+training[drill]+'     6  Combo     Espacio  Reiniciar     1 / 2  Ver     5  Remate'+(p1===6?'     3   El Sur     4   Doble':''):places[place][0].toUpperCase(),640,698,16,gold,'center',false,1.5,933)
 textAt('C   CONTROLES',42,698,14,cream,'left',false,1);textAt('ESC   PAUSA',1238,698,14,cream,'right',false,1)}

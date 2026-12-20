@@ -7,6 +7,8 @@ function press9(source,code,player=-1){
  if(player>=0)using9[player]=true
  else if(screenName==='duelo')for(let side of [0,1])if(keys[side].includes(code)||code===(side?'KeyY':'KeyE'))using9[side]=false
  sources9.set(source,code)
+ // Dos fuentes pueden mantener el mismo botón sin dispararlo dos veces.
+ if(held.has(code))return
  held.add(code);press(code)
 }
 function releaseKey9(source){
@@ -19,6 +21,7 @@ function physical9(code){
 }
 function padCode9(btn,side){
  if(enMapa27())return side?undefined:({0:'Enter',1:'Escape',9:'Enter',12:'ArrowUp',13:'ArrowDown',14:'ArrowLeft',15:'ArrowRight'})[btn]
+ if(screenName==='inicio'&&btn===6)return 'KeyB'
  if(screenName==='inicio'&&btn===5)return 'KeyR'
  if(screenName==='seleccion'&&btn===2&&mode===2&&!pick&&disponible27(cursor))return 'Space'
  const row=keys[side]
@@ -40,6 +43,21 @@ function padCode9(btn,side){
  if(screenName==='inicio'&&btn===3)return 'KeyV'
  return ({0:'Enter',1:'Escape',2:'KeyB',8:'KeyC',9:'Enter'})[btn]
 }
+// La cruceta tiene prioridad. Una diagonal voluntaria admite ambos ejes.
+// Al soltar se usa un umbral menor para que el temblor no repita pulsaciones.
+function botones28(p,prev){
+ const pulsado=b=>p.buttons[b]?.pressed||p.buttons[b]?.value>.57
+ const digital=[12,13,14,15].some(pulsado)
+ const x=p.axes?.[0]||0,y=p.axes?.[1]||0
+ const estado=new Set()
+ for(const b of [13,12,14,15]){
+  const vertical=b<14,eje=vertical?y:x,otro=vertical?x:y
+  if(digital?pulsado(b):eje*(b%2?1:-1)>Math.max(prev.has(b)?.30:.49,abs(otro)*.59))estado.add(b)
+ }
+ for(const par of [[12,13],[14,15]])if(par.every(b=>estado.has(b)))for(const b of par)estado.delete(b)
+ for(const b of [6,0,1,2,3,4,5,7,8,9,10,11])if(pulsado(b))estado.add(b)
+ return estado
+}
 function poll9(){
  if(!focus9||typeof navigator==='undefined'||!navigator.getGamepads)return
  let all
@@ -58,11 +76,7 @@ function poll9(){
    i=pads9.indexOf(null);if(i<0)continue
    pads9[i]={index:p.index,down:new Set()}
   }
-  let slot=pads9[i],down9=new Set()
-  for(let b of [12,13,14,15,3,6,0,1,2,4,5,7,8,9,10,11]){
-   let val=p.buttons[b],axis=b>=12?p.axes[b<14?1:0]||0:0
-   if(val&&(val.pressed||val.value>.57)||axis*(b%2?1:-1)>(slot.down.has(b)?.36:.56))down9.add(b)
-  }
+  const slot=pads9[i],down9=botones28(p,slot.down)
   for(let k of slot.down)if(!down9.has(k))releaseKey9('p'+i+'_'+k)
   let before=screenName
   for(let k of down9)if(!slot.down.has(k)){

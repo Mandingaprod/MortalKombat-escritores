@@ -1,0 +1,873 @@
+{
+  "lectura": "Porcentajes de asaltos ganados contra los otros 19 personajes, ambos lados. Columnas en orden total, fácil, normal y difícil. Cada personaje disputó 684 asaltos por versión. Los empates cuentan como asalto sin victoria.",
+  "cruces": {
+    "0.27": {
+      "Sarmiento": [
+        51.9,
+        42.54,
+        53.95,
+        59.21
+      ],
+      "Pizarnik": [
+        47.51,
+        46.05,
+        48.68,
+        47.81
+      ],
+      "Cortázar": [
+        44.01,
+        38.16,
+        43.86,
+        50.0
+      ],
+      "Storni": [
+        47.81,
+        51.75,
+        45.61,
+        46.05
+      ],
+      "Viñas": [
+        44.01,
+        50.0,
+        41.67,
+        40.35
+      ],
+      "Arlt": [
+        49.12,
+        49.56,
+        45.18,
+        52.63
+      ],
+      "Borges": [
+        63.74,
+        65.79,
+        59.65,
+        65.79
+      ],
+      "Silvina Ocampo": [
+        55.41,
+        68.86,
+        58.77,
+        38.6
+      ],
+      "Victoria Ocampo": [
+        48.83,
+        49.12,
+        47.81,
+        49.56
+      ],
+      "Aira": [
+        44.88,
+        40.35,
+        49.12,
+        45.18
+      ],
+      "Bioy Casares": [
+        55.26,
+        64.47,
+        54.39,
+        46.93
+      ],
+      "Mujica Láinez": [
+        45.18,
+        43.86,
+        44.3,
+        47.37
+      ],
+      "Fogwill": [
+        47.22,
+        51.75,
+        44.3,
+        45.61
+      ],
+      "Saer": [
+        57.89,
+        49.56,
+        59.21,
+        64.91
+      ],
+      "Mansilla": [
+        57.31,
+        53.95,
+        58.77,
+        59.21
+      ],
+      "Puig": [
+        47.22,
+        51.32,
+        45.18,
+        45.18
+      ],
+      "Marechal": [
+        42.25,
+        43.86,
+        40.79,
+        42.11
+      ],
+      "Hernández": [
+        49.71,
+        43.86,
+        55.26,
+        50.0
+      ],
+      "Piglia": [
+        46.78,
+        40.79,
+        52.19,
+        47.37
+      ],
+      "Gallardo": [
+        52.05,
+        53.07,
+        50.0,
+        53.07
+      ]
+    },
+    "0.28": {
+      "Sarmiento": [
+        48.68,
+        39.47,
+        46.93,
+        59.65
+      ],
+      "Pizarnik": [
+        44.3,
+        42.98,
+        43.86,
+        46.05
+      ],
+      "Cortázar": [
+        46.93,
+        44.74,
+        49.12,
+        46.93
+      ],
+      "Storni": [
+        49.27,
+        53.95,
+        46.93,
+        46.93
+      ],
+      "Viñas": [
+        50.0,
+        62.72,
+        44.3,
+        42.98
+      ],
+      "Arlt": [
+        47.95,
+        49.12,
+        43.86,
+        50.88
+      ],
+      "Borges": [
+        54.82,
+        52.63,
+        55.7,
+        56.14
+      ],
+      "Silvina Ocampo": [
+        50.44,
+        63.6,
+        49.12,
+        38.6
+      ],
+      "Victoria Ocampo": [
+        49.27,
+        48.25,
+        47.81,
+        51.75
+      ],
+      "Aira": [
+        49.56,
+        51.32,
+        53.51,
+        43.86
+      ],
+      "Bioy Casares": [
+        54.97,
+        64.47,
+        52.19,
+        48.25
+      ],
+      "Mujica Láinez": [
+        50.73,
+        51.75,
+        45.61,
+        54.82
+      ],
+      "Fogwill": [
+        48.54,
+        46.49,
+        51.75,
+        47.37
+      ],
+      "Saer": [
+        53.65,
+        46.93,
+        52.63,
+        61.4
+      ],
+      "Mansilla": [
+        54.39,
+        50.88,
+        55.7,
+        56.58
+      ],
+      "Puig": [
+        49.56,
+        46.93,
+        49.56,
+        52.19
+      ],
+      "Marechal": [
+        49.56,
+        50.44,
+        52.63,
+        45.61
+      ],
+      "Hernández": [
+        49.71,
+        42.54,
+        56.58,
+        50.0
+      ],
+      "Piglia": [
+        46.05,
+        39.04,
+        51.75,
+        47.37
+      ],
+      "Gallardo": [
+        49.27,
+        50.0,
+        47.37,
+        50.44
+      ]
+    }
+  },
+  "arcade": {
+    "0.27": [
+      [
+        {
+          "n": 342,
+          "gana": 23,
+          "porcentaje": 6.7,
+          "saldo": -55.5,
+          "segundos": 9.1,
+          "split": 0
+        },
+        {
+          "n": 342,
+          "gana": 49,
+          "porcentaje": 14.3,
+          "saldo": -40.8,
+          "segundos": 9.8,
+          "split": 0
+        },
+        {
+          "n": 342,
+          "gana": 80,
+          "porcentaje": 23.4,
+          "saldo": -30.4,
+          "segundos": 10,
+          "split": 0
+        },
+        {
+          "n": 342,
+          "gana": 110,
+          "porcentaje": 32.2,
+          "saldo": -18.9,
+          "segundos": 10.2,
+          "split": 0
+        },
+        {
+          "n": 342,
+          "gana": 142,
+          "porcentaje": 41.5,
+          "saldo": -15.4,
+          "segundos": 10.6,
+          "split": 259
+        }
+      ],
+      [
+        {
+          "n": 342,
+          "gana": 89,
+          "porcentaje": 26,
+          "saldo": -25.4,
+          "segundos": 10.2,
+          "split": 0
+        },
+        {
+          "n": 342,
+          "gana": 115,
+          "porcentaje": 33.6,
+          "saldo": -16.4,
+          "segundos": 10.3,
+          "split": 0
+        },
+        {
+          "n": 342,
+          "gana": 174,
+          "porcentaje": 50.9,
+          "saldo": 1.9,
+          "segundos": 10.9,
+          "split": 0
+        },
+        {
+          "n": 342,
+          "gana": 190,
+          "porcentaje": 55.6,
+          "saldo": 7.3,
+          "segundos": 10.5,
+          "split": 0
+        },
+        {
+          "n": 342,
+          "gana": 215,
+          "porcentaje": 62.9,
+          "saldo": 15,
+          "segundos": 10.5,
+          "split": 179
+        }
+      ],
+      [
+        {
+          "n": 342,
+          "gana": 185,
+          "porcentaje": 54.1,
+          "saldo": 4.1,
+          "segundos": 10.6,
+          "split": 0
+        },
+        {
+          "n": 342,
+          "gana": 203,
+          "porcentaje": 59.4,
+          "saldo": 10.5,
+          "segundos": 10.5,
+          "split": 0
+        },
+        {
+          "n": 342,
+          "gana": 228,
+          "porcentaje": 66.7,
+          "saldo": 18.5,
+          "segundos": 10.9,
+          "split": 0
+        },
+        {
+          "n": 342,
+          "gana": 251,
+          "porcentaje": 73.4,
+          "saldo": 26.8,
+          "segundos": 10.3,
+          "split": 0
+        },
+        {
+          "n": 342,
+          "gana": 264,
+          "porcentaje": 77.2,
+          "saldo": 34.3,
+          "segundos": 10.1,
+          "split": 124
+        }
+      ]
+    ],
+    "0.28": [
+      [
+        {
+          "n": 342,
+          "gana": 31,
+          "porcentaje": 9.1,
+          "saldo": -48.9,
+          "segundos": 9.5,
+          "split": 0
+        },
+        {
+          "n": 342,
+          "gana": 61,
+          "porcentaje": 17.8,
+          "saldo": -38.1,
+          "segundos": 9.8,
+          "split": 0
+        },
+        {
+          "n": 342,
+          "gana": 74,
+          "porcentaje": 21.6,
+          "saldo": -31.3,
+          "segundos": 10,
+          "split": 0
+        },
+        {
+          "n": 342,
+          "gana": 112,
+          "porcentaje": 32.7,
+          "saldo": -21.3,
+          "segundos": 10.1,
+          "split": 0
+        },
+        {
+          "n": 342,
+          "gana": 129,
+          "porcentaje": 37.7,
+          "saldo": -18.3,
+          "segundos": 10.5,
+          "split": 266
+        }
+      ],
+      [
+        {
+          "n": 342,
+          "gana": 96,
+          "porcentaje": 28.1,
+          "saldo": -24.7,
+          "segundos": 10.2,
+          "split": 0
+        },
+        {
+          "n": 342,
+          "gana": 116,
+          "porcentaje": 33.9,
+          "saldo": -16.9,
+          "segundos": 10.4,
+          "split": 0
+        },
+        {
+          "n": 342,
+          "gana": 152,
+          "porcentaje": 44.4,
+          "saldo": -6.1,
+          "segundos": 10.7,
+          "split": 0
+        },
+        {
+          "n": 342,
+          "gana": 182,
+          "porcentaje": 53.2,
+          "saldo": 5.1,
+          "segundos": 10.5,
+          "split": 0
+        },
+        {
+          "n": 342,
+          "gana": 204,
+          "porcentaje": 59.6,
+          "saldo": 10.4,
+          "segundos": 10.6,
+          "split": 194
+        }
+      ],
+      [
+        {
+          "n": 342,
+          "gana": 178,
+          "porcentaje": 52,
+          "saldo": 1.9,
+          "segundos": 10.8,
+          "split": 0
+        },
+        {
+          "n": 342,
+          "gana": 201,
+          "porcentaje": 58.8,
+          "saldo": 9.7,
+          "segundos": 10.6,
+          "split": 0
+        },
+        {
+          "n": 342,
+          "gana": 231,
+          "porcentaje": 67.5,
+          "saldo": 18.8,
+          "segundos": 10.8,
+          "split": 0
+        },
+        {
+          "n": 342,
+          "gana": 237,
+          "porcentaje": 69.3,
+          "saldo": 23.2,
+          "segundos": 10.6,
+          "split": 0
+        },
+        {
+          "n": 342,
+          "gana": 255,
+          "porcentaje": 74.6,
+          "saldo": 30.2,
+          "segundos": 10.2,
+          "split": 140
+        }
+      ]
+    ]
+  },
+  "series": {
+    "0.27": [
+      {
+        "nombre": "Sarmiento",
+        "mejor": 34,
+        "teclas": "UJI",
+        "casos": 768,
+        "propio": 34,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Pizarnik",
+        "mejor": 32,
+        "teclas": "UIJ",
+        "casos": 768,
+        "propio": 31,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Cortázar",
+        "mejor": 32,
+        "teclas": "UIJ",
+        "casos": 768,
+        "propio": 32,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Storni",
+        "mejor": 32,
+        "teclas": "UIJ",
+        "casos": 768,
+        "propio": 32,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Viñas",
+        "mejor": 34,
+        "teclas": "JKJ",
+        "casos": 768,
+        "propio": 34,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Arlt",
+        "mejor": 33,
+        "teclas": "UJU",
+        "casos": 768,
+        "propio": 33,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Borges",
+        "mejor": 34,
+        "teclas": "KJI",
+        "casos": 768,
+        "propio": 34,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Silvina Ocampo",
+        "mejor": 32,
+        "teclas": "UIJ",
+        "casos": 768,
+        "propio": 32,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Victoria Ocampo",
+        "mejor": 32,
+        "teclas": "UIJ",
+        "casos": 768,
+        "propio": 32,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Aira",
+        "mejor": 32,
+        "teclas": "UIJ",
+        "casos": 768,
+        "propio": 31,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Bioy Casares",
+        "mejor": 32,
+        "teclas": "UIJ",
+        "casos": 768,
+        "propio": 32,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Mujica Láinez",
+        "mejor": 37,
+        "teclas": "IUI",
+        "casos": 768,
+        "propio": 33,
+        "racha": 3,
+        "sinRespuesta": 8
+      },
+      {
+        "nombre": "Fogwill",
+        "mejor": 33,
+        "teclas": "KJU",
+        "casos": 768,
+        "propio": 33,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Saer",
+        "mejor": 33,
+        "teclas": "JIU",
+        "casos": 768,
+        "propio": 33,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Mansilla",
+        "mejor": 33,
+        "teclas": "UJK",
+        "casos": 768,
+        "propio": 33,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Puig",
+        "mejor": 32,
+        "teclas": "UIJ",
+        "casos": 768,
+        "propio": 32,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Marechal",
+        "mejor": 37,
+        "teclas": "KKI",
+        "casos": 768,
+        "propio": 37,
+        "racha": 3,
+        "sinRespuesta": 12
+      },
+      {
+        "nombre": "Hernández",
+        "mejor": 33,
+        "teclas": "JJK",
+        "casos": 768,
+        "propio": 33,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Piglia",
+        "mejor": 32,
+        "teclas": "UUK",
+        "casos": 768,
+        "propio": 32,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Gallardo",
+        "mejor": 32,
+        "teclas": "UIJ",
+        "casos": 768,
+        "propio": 32,
+        "racha": 3,
+        "sinRespuesta": 0
+      }
+    ],
+    "0.28": [
+      {
+        "nombre": "Sarmiento",
+        "mejor": 34,
+        "teclas": "UJI",
+        "casos": 768,
+        "propio": 34,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Pizarnik",
+        "mejor": 32,
+        "teclas": "UIJ",
+        "casos": 768,
+        "propio": 31,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Cortázar",
+        "mejor": 32,
+        "teclas": "UIJ",
+        "casos": 768,
+        "propio": 32,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Storni",
+        "mejor": 32,
+        "teclas": "UIJ",
+        "casos": 768,
+        "propio": 32,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Viñas",
+        "mejor": 34,
+        "teclas": "JKJ",
+        "casos": 768,
+        "propio": 34,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Arlt",
+        "mejor": 33,
+        "teclas": "UJU",
+        "casos": 768,
+        "propio": 33,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Borges",
+        "mejor": 34,
+        "teclas": "KJI",
+        "casos": 768,
+        "propio": 34,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Silvina Ocampo",
+        "mejor": 32,
+        "teclas": "UIJ",
+        "casos": 768,
+        "propio": 32,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Victoria Ocampo",
+        "mejor": 32,
+        "teclas": "UIJ",
+        "casos": 768,
+        "propio": 32,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Aira",
+        "mejor": 32,
+        "teclas": "UIJ",
+        "casos": 768,
+        "propio": 31,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Bioy Casares",
+        "mejor": 32,
+        "teclas": "UIJ",
+        "casos": 768,
+        "propio": 32,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Mujica Láinez",
+        "mejor": 34,
+        "teclas": "IUI",
+        "casos": 768,
+        "propio": 33,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Fogwill",
+        "mejor": 33,
+        "teclas": "KJU",
+        "casos": 768,
+        "propio": 33,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Saer",
+        "mejor": 33,
+        "teclas": "JIU",
+        "casos": 768,
+        "propio": 33,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Mansilla",
+        "mejor": 33,
+        "teclas": "UJK",
+        "casos": 768,
+        "propio": 33,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Puig",
+        "mejor": 32,
+        "teclas": "UIJ",
+        "casos": 768,
+        "propio": 32,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Marechal",
+        "mejor": 34,
+        "teclas": "KKI",
+        "casos": 768,
+        "propio": 34,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Hernández",
+        "mejor": 33,
+        "teclas": "JJK",
+        "casos": 768,
+        "propio": 33,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Piglia",
+        "mejor": 32,
+        "teclas": "UUK",
+        "casos": 768,
+        "propio": 32,
+        "racha": 3,
+        "sinRespuesta": 0
+      },
+      {
+        "nombre": "Gallardo",
+        "mejor": 32,
+        "teclas": "UIJ",
+        "casos": 768,
+        "propio": 32,
+        "racha": 3,
+        "sinRespuesta": 0
+      }
+    ]
+  }
+}

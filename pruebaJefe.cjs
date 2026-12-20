@@ -31,9 +31,9 @@ for(let side of [0,1]){
  begin();combo(b,3);sim(23);show('silvina'+side);sim(11);check('actors['+o+'].photo&&actors['+o+'].bind>0');combo(b,2);check('actors['+b+'].friend===7')
  begin();combo(b,2);sim(26);show('bioy'+side);check('extras.some(e=>e.kind==="film")');sim(22);check('actors['+o+'].hp<100')
  begin();run('actors['+b+'].hp=35');sim(32);check('actors['+b+'].split');show('dos'+side);combo(b);sim(25);show('libro'+side);check('missiles.some(m=>m.kind==="book")');sim(24);check('actors['+o+'].hp===85')
- begin();run('actors['+b+'].hp=33');sim(86);show('facon'+side);sim(7);check('actors['+o+'].hp===89')
+ begin();run('actors['+b+'].hp=33');sim(86);check('actors['+o+'].hp===100');sim(29);show('facon'+side);sim(7);check('actors['+o+'].hp===92')
  begin();run('actors['+b+'].hp=33');sim(44);key(F);sim(8);check('actors['+b+'].hp===26')
- begin();run('score=[1,1];actors['+b+'].hp=31;actors['+o+'].hp=5');sim(129);run('actors[winIndex].x=500;actors[1-winIndex].x=700;for(let k of finish9.list[2][1])stepInput9(codes9()[k])');check('screenName==="remate"&&finType===26')
+ begin();run('score=[1,1];actors['+b+'].hp=31;actors['+o+'].hp=5');sim(158);run('actors[winIndex].x=500;actors[1-winIndex].x=700;for(let k of finish9.list[2][1])stepInput9(codes9()[k])');check('screenName==="remate"&&finType===26')
  for(let i of [34,75,105,172,189]){run('finalTick='+i*2);show('sur'+side+'_'+i)}
  console.log('Jefe OK lado',b)
 }

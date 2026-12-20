@@ -87,6 +87,7 @@ function intel10(a,b){
  const hit=(m,alt=false)=>{queueInput(a,m,alt);return ai}
  if(esquivaCPU12(a,b,dx,u))return ai
 
+ if(a.who===6&&!jefe21(a)&&a.call12&&!a.y){ai.next=tick+6;return ai}
  if(jefe21(a)&&!a.y){
   if(a.call12||a.split&&(a.split.clock<28||a.split.wind)){
    ai.move=dx<205?-a.d:0;ai.next=tick+6;return ai
@@ -94,7 +95,10 @@ function intel10(a,b){
   if(!a.split&&!a.cd&&dx>405&&dx<880&&!b.down&&!b.bind&&
      a.friendCD>80&&!ocupado21(a)&&v<valor21(a,.09,.26,.43))return hit('power',true)
  }
- if(a.split&&dx>275&&!a.cd&&a.split.clock>=28&&(!jefe21(a)||!ocupado21(a)))return hit('power')
+ if(a.split&&(jefe21(a)||a.split.clock>=61)&&dx>275&&!a.cd&&a.split.clock>=28&&(!jefe21(a)||!ocupado21(a)))return hit('power')
+ if(extras.some(e=>e.kind==='fruit'&&e.side!==a.side&&!e.used&&abs(e.target-a.x)<133&&e.t>=5&&e.t<23)&&v<odds&&!a.y){
+  ai.move=-a.d;return hit('jump')
+ }
  if(extras.some(e=>e.kind==='lluvia'&&e.side!==a.side&&e.t>9&&e.t<84&&abs(e.x-a.x)<102)&&u<odds&&!a.y){ai.guard='high';ai.move=0;ai.next=tick+17;return ai}
  if(danger&&a.who===8&&!a.cd&&u<.68)return hit('power',true)
  if(danger&&v<odds&&!a.y){

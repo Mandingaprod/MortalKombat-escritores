@@ -71,7 +71,11 @@ function plan25(a,b,dx,h,v,hit){
  if(plan==='carrera'&&a.run11>=14&&dx<249)return hit('jab')
  if(plan==='réplica'&&a.copy11&&a.until11>=tick&&dx<attacks[a.copy11].reach&&v<.8)return hit(a.copy11)
  if(plan==='cerco'&&dx<(a.who===14?206:181)&&b.guard&&h<decision)return hit('grab')
- if(plan==='barrida'&&dx<275&&dx>202&&b.guard!=='low'&&v<.55)return hit('sweep')
+ if([1,2,11,12,15,16].includes(a.who)&&dx<222&&v<valor21(a,.09,.16,.2))return hit('jab')
+ if(a.who===16&&dx>214&&dx<=270&&b.guard!=='high'&&v<valor21(a,.3,.49,.56))return hit('kick')
+ if(a.who===4&&dx>185&&dx<252&&v<.21)return hit('cross')
+ if(a.who===9&&dx<=218&&v<.26)return hit('jab')
+ if(plan==='barrida'&&dx<275&&dx>202&&b.guard!=='low'&&v<valor21(a,.21,.38,.48))return hit('sweep')
  if(['salida','distancia','largo'].includes(plan)&&dx<dist-17&&fondo>98&&v<.48)return paso(-a.d,8)
  if(['muralla','pausa','réplica'].includes(plan)&&dx<275&&!b.stun&&v<.19){
   ai.guard=h<.35?'low':'high';ai.next=tick+9;return ai

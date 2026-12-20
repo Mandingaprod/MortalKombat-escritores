@@ -2,13 +2,30 @@
 
 ## [▶ Jugar en el navegador](https://mandingaprod.github.io/MortalKombat-escritores/)
 
-**Versión 0.27** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
+**Versión 0.28** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
 
-Juego de combate en español para teclado o mando. El título es provisional. La versión 0.27 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Los modos de dos jugadores comparten una computadora.
+Juego de combate en español para teclado o mando. El título es provisional. La versión 0.28 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Los modos de dos jugadores comparten una computadora.
 
 ## Cómo jugar
 
 En la portada pulsá **Q** para entrenar o **V** para ver los movimientos. Usá **A** y **D** para desplazarte, **W** para saltar, **S** para agacharte y **U**, **I**, **J** y **K** para atacar. Para la voladora pulsá **I** en el aire. Para bajar en picada, usá **S + I** cerca del punto más alto del salto.
+
+## Nueva presentación y equilibrio · 0.28
+
+Sarmiento y Pizarnik abren la portada. Con **↑ ↓** elegís el modo. En **Contra la computadora** y **Arcade**, usá **← →** para elegir la dificultad. La selección muestra un retrato ampliado del escritor, su habilidad y sus valores de avance, retroceso y salto. En Arcade, el rombo dorado de una ficha señala una variante desbloqueada.
+
+### Cómo leer el combate
+
+Cada rombo iluminado junto al nombre indica un asalto ganado. Con dos ganás el duelo. La barra de vida tiene diez divisiones y cambia de color al llegar a 25 puntos. La línea delgada muestra cuánto falta para recuperar el especial. El reloj se pone rojo en los últimos diez segundos. Las transiciones breves se omiten con la preferencia de movimiento reducido del sistema.
+
+### Qué cambia al jugar
+
+- Las series de tres golpes comunes de pie sin oportunidad de respuesta tienen un límite de 34 puntos. El límite deja afuera los ataques aéreos y los especiales.
+- En combate, el especial de Saer se recupera en 5,35 segundos. Viñas, Aira y Marechal tardan unos 4 segundos. La recarga de los demás es de 4,5 segundos, antes de aplicar bonificaciones. En Práctica se mantiene la recarga rápida.
+- En los duelos comunes, Borges tarda más en volver a convocar a sus aliados. El primer ataque del montonero se demora y su facón quita 8 puntos. Cuando Borges es el jefe de Arcade conserva su ataque de 11 puntos y la pinza de hasta 19.
+- La cruceta tiene prioridad sobre la palanca. Las pequeñas oscilaciones del eje ya no deberían repetir direcciones. Podés mantener un botón desde el teclado y el mando a la vez sin generar dos ataques. En la portada **LT** abre los remates y **RB** los récords.
+
+[Consultar las pruebas por personaje y dificultad](Balance_v028.md)
 
 ## Arcade y Borges · 0.27
 
@@ -62,7 +79,7 @@ En **Contra la computadora** y **Arcade**, usá las flechas horizontales de la p
 
 La velocidad de desplazamiento conserva los valores de cada ficha. El alcance de los ataques de pie y la fuerza del gancho, la patada baja y la barrida dependen del escritor. Las diferencias rigen para ambos lados. En el visor **V**, las muestras **12** y **13** comparan el vuelo y la recogida de la pierna en las dos últimas versiones.
 
-[Ver los 20 combos y sus controles](Guia_v027.md#las-veinte-combinaciones)
+[Ver los 20 combos y sus controles](Guia_v028.md#las-veinte-combinaciones)
 
 ## Cuatro botones de ataque · 0.24
 
@@ -127,7 +144,7 @@ node prueba26.cjs
 
 El sitio estático se genera en `dist/`. Se sirve por HTTP con esa carpeta como raíz. La rama `gh-pages` contiene la distribución pública. La compilación web no requiere claves ni consultas a Drive.
 
-Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v027.html`. Consultá `Guia_v027.md` para los controles y `LEEME.md` para los guiones de prueba y video.
+Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v028.html`. Consultá `Guia_v028.md` para los controles y `LEEME.md` para los guiones de prueba y video.
 
 ## Cómo actualizar
 
