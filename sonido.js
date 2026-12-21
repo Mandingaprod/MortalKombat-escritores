@@ -38,13 +38,21 @@ if(kind==='boom'||kind==='drop')value+=.58*low*exp(-5*t)
 out[i]=Math.tanh(value)*Math.min(1,(1-u)*19)}
 pcmCache.set(key,out);return out}
 const fuentes26=new Set()
-function emit(samples,volume,key){
+function emit(samples,volume,key,pan=0,delay=0,pista=false){
 if(!sound)return
-if(captureSound)captureSound(samples,volume)
+if(captureSound)captureSound(samples,volume,pan,delay)
 if(!ac)return
 let buf=audioCache.get(key)
 if(!buf){buf=ac.createBuffer(1,samples.length,hz);buf.getChannelData(0).set(samples);if(key)audioCache.set(key,buf)}
-let node=ac.createBufferSource(),gain=ac.createGain();node.buffer=buf;gain.gain.value=volume;node.connect(gain);gain.connect(ac.destination);fuentes26.add(node);node.onended=()=>fuentes26.delete(node);node.start();return node}
+let node=ac.createBufferSource(),gain=ac.createGain();node.buffer=buf;gain.gain.value=volume;node.connect(gain)
+if(pan&&ac.createStereoPanner){
+ const stereo=ac.createStereoPanner()
+ stereo.pan.value=pan;gain.connect(stereo);stereo.connect(ac.destination)
+}else gain.connect(ac.destination)
+fuentes26.add(node)
+if(pista)sonando34.set(node,gain)
+node.onended=()=>{fuentes26.delete(node);sonando34.delete(node)}
+node.start(delay?ac.currentTime+delay:0);return node}
 function effect(kind,who,amp=1){emit(renderSound(kind,who),amp*.74,kind+who)}
 function tone(freq=220,duration=.105,vol=.046,type='sine',end=0){
 let x=new Float32Array(Math.ceil(duration*hz));for(let i=0;i<x.length;i++){let t=i/hz;x[i]=sin(tau*(freq*t+((end||freq*.82)-freq)*t*t/(2*duration)))*exp(-5*t/duration)}emit(x,vol)}

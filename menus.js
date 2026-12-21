@@ -88,6 +88,7 @@ textAt('Combos     U, I, J     /     J, J, S + I        ·        Q   Práctica 
 textAt('En el aire, usá J o K para atacar en picada. En Práctica, pulsá 5 o RT para ensayar el remate.',640,589,18,cream)
 btn(448,644,307,'Remates   ·   B',false,indexToggle9);btn(818,644,276,'Volver  ·  Esc',true,()=>closeHelp())}
 function goTo(name){
+if(name!==screenName)cortar34()
 if(screenName!==name)callar30()
 cambio28(screenName,name)
 screenName=name;if(name==='resultado')unlockBoss();if(name==='inicio'||name==='seleccion')lesson=-1;screenTicks=0;held.clear();sources9.clear();cursor=0;buttons=[];for(const a of actors)a.queue=[]}
@@ -138,6 +139,7 @@ if(teclas29(code)||teclas27(code))return
 if(screenName==='galeria'&&code!=='KeyM'&&code!=='KeyN'){galleryInput11(code);return}
 if(screenName==='inicio'&&code==='KeyG'){galleryOpen11();return}
 if(screenName==='duelo'&&mode===3&&lesson<0&&!finish9&&['PageUp','PageDown'].includes(code)){
+ cortar34();beat=musicSteps=0
  place=(place+places.length+(code==='PageUp'?-1:1))%places.length
  ground=decor(places[place]);escenaTick=0;ondas23=[];note10(actors[0],places[place][0],80);return
 }

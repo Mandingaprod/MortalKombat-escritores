@@ -1,6 +1,6 @@
 // Animación puramente visual. No consume el generador de azar usado por la CPU y los sorteos.
 let escenaTick=0
-const gallery11={n:0,t:0,bg:null,paused:false,clean:false}
+const gallery11={n:0,t:0,nivel:-1,bg:null,paused:false,clean:false}
 const paisajes11=[
  'Una tormenta se acerca por el campo.','Las luces del edificio y las balizas se encienden sobre los techos.',
  'Las hojas del otoño caen sobre el río.','Un proyector antiguo se enciende frente a la ventana.',
@@ -15,18 +15,19 @@ const paisajes11=[
 function galleryOpen11(){gallery11.returnTo=cursor;goTo('galeria');gallery11.clean=false;gallery11.paused=false;gallerySet11(0)}
 function gallerySet11(step){
  const o=gallery11
- beat=musicSteps=0
+ cortar34();beat=musicSteps=0;o.nivel=-1
  o.n=(o.n+step+places.length)%places.length;o.t=0;o.golpe=-100;o.bg=decor(places[o.n])
 }
 function galleryInput11(k){
  let o=gallery11
  if(k==='Escape'||k==='KeyG'){o.bg=null;goTo('inicio');cursor=o.returnTo;return}
+ if(k==='KeyT'){o.nivel=(o.nivel+2)%4-1;return}
  if(k==='KeyI'){o.golpe=o.t;o.altura= o.clean?641:506;o.paused=false;return}
  if(k==='KeyC'){gallerySet11(15-o.n);return}
  if(k==='ArrowLeft'||k==='KeyA')gallerySet11(-1)
  if(k==='ArrowRight'||k==='KeyD')gallerySet11(1)
  if(k==='Enter'||k==='NumpadEnter')o.clean=!o.clean
- if(k==='Space')o.paused=!o.paused
+ if(k==='Space'){o.paused=!o.paused;if(o.paused)cortar34()}
 }
 function galleryDraw11(){
  const {n,t,bg,paused,clean}=gallery11
@@ -44,7 +45,9 @@ function galleryDraw11(){
   line([x-6*d,337,x+8*d,353,x-6*d,369],3,gold)
   buttons.push([x-42,298,84,116,()=>gallerySet11(d)])
  }
- textAt('MÚSICA    /    '+obras30[n][0].toUpperCase()+'    ·    N',640,514,17,gold,'center',false,2,940)
+ const nivel=gallery11.nivel<0?'AUTO · '+['INICIO','TENSIÓN','LÍMITE'][Math.floor(beat/128)]:['INICIO','TENSIÓN','LÍMITE'][gallery11.nivel]
+ textAt(obras30[n][0].toUpperCase()+'    /    N   '+(music?'APAGAR':'ACTIVAR')+' MÚSICA    /    T   '+nivel,640,514,17,gold,'center',false,1.6,1020)
+ buttons.push([470,484,267,45,()=>toggleMusic()],[737,484,375,45,()=>galleryInput11('KeyT')])
  textAt(places[n][0],640,577,51,cream,'center',true,0,1100)
  textAt(paisajes11[n],640,612,20,cream,'center',false,.5)
  for(let j=0;j<20;j++){let x=640+(j-9.5)*32;diamond(x,644,j===n?4:2.3,j===n?gold:'#827870');buttons.push([x-13,632,26,24,()=>gallerySet11(j-n)])}

@@ -22,33 +22,6 @@ const obras30=[
  ['Islas de barro',43,10,[0,5,7,5,0,-3,2,0],[0,3,6,10,13],[2,7,9,12,7,4,2,-3],4,[0,3,6,11]],
  ['Punto y seguido',38,9,[0,0,5,7,0,3,5,7],[0,4,8,12],[0,3,5,7,12,7,5,2],3,[0,4,8,12]]
 ]
-function tocar30(n,gal){
- const [,root,paso,bajos,ritmo,melodia,voz,notas]=obras30[n]
- const jefe=!gal&&mode===2&&leg===4
- if(!gal&&intro){
-  if([71,149,45].includes(intro)){note(root,.08,.68,0);note(root+19,.036,.72,voz)}
-  return
- }
- if(musicSteps-->0)return
- const tenso=!gal&&tension26(),j=beat%16,b=Math.floor(beat/16)%8
- musicSteps=paso-(tenso?3:1)
- const amp=gal?.94:tick<52?.41:1,base=root+bajos[b],k=ritmo.indexOf(j)
- if(k>=0){
-  note(base+(k%3===2?7:0),.082*amp,.37,0)
-  if(k%2)note(base+19,.028*amp,.27,3)
- }
- const idx=notas.indexOf(j)
- if(idx>=0){
-  const m=melodia[(idx+b*3)%8]
-  note(root+24+m,.055*amp,voz===4?.72:.46,voz)
-  if(tenso||b===7)note(root+12+m,.033*amp,.31,1)
- }
- if(jefe&&j%4===0)note(root+[0,1,7,-5][j/4],.057,.47,2)
- if(j%8===0||tenso&&j%4===0)effect('drop',0,tenso?.15:.076)
- if(tenso&&(j%4===2||j===15))effect('guard',0,.067)
- if(tenso&&j%2)note(base+12,.038,.12,0)
- beat=(beat+1)%128
-}
 function tribuna30(grande){
  if(!sound||mode===3||(!ac&&!captureSound))return
  const clave='tribuna30'+grande,n=grande?1.48:.74

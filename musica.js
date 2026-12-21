@@ -1,7 +1,8 @@
 // Ocho compases originales para teclado, bajo y percusión, a 100 bpm.
 let music=true,beat=0,musicSteps=0
-function toggleMusic(){music=!music;el('music').textContent=(music?'Música activa':'Música apagada')+' [N]'}
-function note(midi,vol,len,voice){
+function toggleMusic(){music=!music;if(!music)cortar34();el('music').textContent=(music?'Música activa':'Música apagada')+' [N]'}
+function note(midi,vol,len,voice,pan=0,delay=0){
+if(typeof voice==='string')return timbre34(midi,vol,len,voice,pan,delay)
 let code='n'+midi+'_'+voice+'_'+len
 if(!pcmCache.has(code)){
 let q=440*2**((midi-69)/12),buf=new Float32Array(Math.round(hz*len))
@@ -14,10 +15,10 @@ voice===1?sin(p)+.32*sin(2.002*p)+.16*sin(3*p)+.1*sin(5.013*p)+.073*sin(6*p):
 sin(p)*.61+.3*sin(p*2.01)+.19*sin(p*3.02)+.1*sin(p*4.026)
 buf[i]=v*Math.min(1,t*(voice===4?11:voice===2?23:190))*(1-S(t,len*.77,len))*exp(-t*(voice===0?6:voice===1?3.6:2.5))}
 pcmCache.set(code,buf)}
-emit(pcmCache.get(code),vol,code)}
+emit(pcmCache.get(code),vol,code,0,0,true)}
 function clockMusic(){
 if(!sound||!music||(!ac&&!captureSound)||screenName==='pausa'||screenName==='controles')return
-if(screenName==='galeria'){if(!gallery11.paused)tocar30(gallery11.n,true);return}
+if(screenName==='galeria'){if(!gallery11.paused)tocar34(gallery11.n,true);return}
 if(musica26())return
 if(musicSteps-->0)return
 musicSteps=8

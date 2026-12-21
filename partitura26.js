@@ -17,7 +17,7 @@ function musica26(){
  }
  if(screenName!=='duelo')return false
  if(ending||finish9)return true
- tocar30(tema26(),false)
+ tocar34(tema26(),false)
  return true
 }
 // Ruidos breves de apoyo y de roce. Se crean una sola vez por material.
