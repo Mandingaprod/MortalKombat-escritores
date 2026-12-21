@@ -135,11 +135,12 @@ rect(0,0,W,155,grad(g.createLinearGradient(0,0,0,155),['#060710ff','#080e19da','
 for(let i=0;i<2;i++){
 let a=actors[i],x=i?1220:60,d=i?-1:1,col=i?blue:gold,align=i?'right':'left'
 barra28(a)
-if(a.who===6&&mode!==3)textAt((a.split?'MONTONERO    ·    ':'')+(a.friendCD?'ALIADOS   '+Math.ceil(a.friendCD/60)+' s':i?(mode===1?'Z   ESPECIALES':'BIOY    /    SILVINA'):'Z   ESPECIALES'),x,193,15,col,align,false,1)
-let msg=a.lana&&a.bind?'SUÉTER   ·   '+(a.bind/60).toFixed(1).replace('.',',')+' s':clinch&&clinch.b===a&&clinch.t<=10?(i&&mode!==1?'AGARRE':'ESCAPE   ·   '+(using9[i]?'R3':mode!==1?'P':i?'Y':'E')):a.notice?a.note:a.answer>0?'CONTRAPUNTO':a.heat>0?'PISO ARDIENTE':a.bind?'INMOVILIZADO':a.guardHit?'BLOQUEO':a.combo>1&&a.show>0?a.combo+' GOLPES  ·  '+a.total+' DE DAÑO':a.down>26?'DERRIBO':''
+if(a.who===6&&mode!==3)textAt((a.split?'MONTONERO    ·    ':'')+(a.friendCD?'ALIADOS   '+Math.ceil(a.friendCD/60)+' s':red40?'ALIADOS LISTOS':i?(mode===1?'Z   ESPECIALES':'BIOY    /    SILVINA'):'Z   ESPECIALES'),x,193,15,col,align,false,1)
+let msg=a.lana&&a.bind?'SUÉTER   ·   '+(a.bind/60).toFixed(1).replace('.',',')+' s':clinch&&clinch.b===a&&clinch.t<=10?(i&&mode!==1?'AGARRE':'ESCAPE   ·   '+(red40?(red40.lado===i?tecla39(red40.mando?3:0,9):'RIVAL'):using9[i]?'R3':mode!==1?'P':i?'Y':'E')):a.notice?a.note:a.answer>0?'CONTRAPUNTO':a.heat>0?'PISO ARDIENTE':a.bind?'INMOVILIZADO':a.guardHit?'BLOQUEO':a.combo>1&&a.show>0?a.combo+' GOLPES  ·  '+a.total+' DE DAÑO':a.down>26?'DERRIBO':''
 if(msg){let y=mode===3&&lesson<0?207:134;rect(x-8*d,y,296*d,43,'#090c17',.84);textAt(msg,x+5*d,y+28,20,col,align,false,1,270)}}
 reloj28()
 rect(0,663,W,57,'#080a12',.83)
+if(red40)return
 textAt(lesson>=0?'ESPACIO   Repetir      ·      Q   Práctica libre':mode===3?'Q  Guía     T  '+training[drill]+'     6  Combo     Espacio  Reiniciar     1 / 2  Ver     5  Remate'+(p1===6?'     3   El Sur     4   Doble':''):reto29()||places[place][0].toUpperCase(),640,698,18,gold,'center',false,1.5,933)
 textAt('C   CONTROLES',42,698,14,cream,'left',false,1);textAt('ESC   PAUSA',1238,698,14,cream,'right',false,1)}
 function fight(){
