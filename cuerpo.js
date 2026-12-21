@@ -107,6 +107,11 @@ function intel10(a,b){
   ai.move=a.d;return hit('jump')
  }
  if(a.y){
+  // Storni puede esperar el descenso sin desperdiciar un turno de decisión.
+  if(a.who===3&&a.vy<4&&a.y>80&&dx<342){
+   if(dx>254){ai.move=a.d;ai.next=tick+3;return ai}
+   return hit('kick',dx>218||b.guard==='low')
+  }
   if(dx<310&&a.vy<3&&a.y>66&&v<valor21(a,.18,.49,.74))return hit(u<.33?'jab':'kick',true)
   if(dx<257&&a.vy<0)return hit('kick')
   ai.move=a.d;return ai
@@ -133,7 +138,7 @@ function intel10(a,b){
  if(a.who===8&&dx>335&&dx<777&&!a.cd&&v<.62)return hit('power')
  if(!a.cd&&!(jefe21(a)&&ocupado21(a))&&dx<(a.split?1120:a.who===14?554:a.who===12?685:a.who===4||a.who===6||a.who===7?465:960)&&u>valor21(a,.88,.76,.62))
   return hit('power',!!secondMoves[a.who]&&(a.who===8?danger:v<(a.who===6?valor21(a,.17,.33,.53):.45)))
- if(dx>277&&dx<440&&v<(a.who===3?.44:.16)){ai.move=a.d;return hit('jump')}
+ if(dx>277&&dx<440&&v<(a.who===3?valor21(a,.39,.23,.16):.16)){ai.move=a.d;return hit('jump')}
  if(dx<269&&v>valor21(a,.48,.26,.11))return hit(dx>226?u<.32?'sweep':'kick':u<.12?'body':u<.26?'sweep':u<.44?'cross':u<.58?'kick':'jab')
  ai.move=dx>205?a.d:dx<183&&v<.16?-a.d:0
  return ai

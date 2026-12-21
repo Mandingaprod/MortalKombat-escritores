@@ -30,7 +30,7 @@ function altura33(a,b,m,dir,z,defensa){
   // En la simulación sin gráficos se prescinde de las coordenadas de textura.
   const arco=typeof atlas9==='undefined'||typeof atlas8==='undefined'?null:giro33(j,a.age)
   y=arco?.alto??z;x=punta-5
- }else if(aire)y=z+(a.dive12?5:(alto-246)*.55)
+ }else if(aire)y=z+(a.dive12?3:(alto-246)*.24)
  else if(m==='upper')y=alto+Math.min(32,(a.age-10)*9)
  else if(m==='jab'&&a.y)y=z
  const bajo=b.guard==='low'||b.attack==='body'||b.attack==='sweep'

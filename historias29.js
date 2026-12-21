@@ -94,6 +94,7 @@ function teclas29(k){
  if(screenName==='inicio'&&k==='KeyH'){abrir29();return true}
  if(!leyendo29()||k==='KeyM'||k==='KeyN')return false
  if(screenName==='finales'&&frases29&&/^(Digit|Numpad)[123]$/.test(k))leerFrase30(+k.at(-1)-1)
+ else if(screenName==='finales'&&frases29&&/^(Digit|Numpad)[56]$/.test(k))announce(k.endsWith('5')?'¡A pelear!':'¡Remate!')
  else if(screenName==='finales'&&frases29&&['Digit4','Numpad4'].includes(k))escucharGanador38(cursor)
  else if(screenName==='finales'&&['Enter','Space','NumpadEnter'].includes(k))cambiar29()
  else if(['Escape','Enter','NumpadEnter','Space','KeyH'].includes(k))cerrar29()

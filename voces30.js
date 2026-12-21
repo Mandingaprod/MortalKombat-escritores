@@ -21,36 +21,79 @@ function registrar38(indice,cortes,b64){
    pistas38.set(id,{canal,rate:wav.sampleRate,ini,fin,nivel})
    if(frase)textos38.set(autor+'|'+frase,id)
   }
+  if(indice===3){pcmCache.delete('voz38/5_0');audioCache.delete('voz38/5_0')}
   cargarVoces30()
   if(typeof previousMenu!=='undefined')previousMenu=''
  }
  const p=decodificar().catch(()=>{}).finally(()=>pendientes38.delete(p))
  pendientes38.add(p)
 }
+// Restaurar el final de «Remate» en la toma compartida con «Empate».
+// El empalme de Arlt usa una erre de la toma argentina de «la rama».
+function arlt41(canal,ini,rate){
+ const r=pistas38.get('13_0')
+ if(!r)return null
+ const out=[]
+ function unir(datos,t,duracion,vel,nivel){
+  const n=Math.floor(duracion*hz/vel),cr=out.length?160:0,base=out.length-cr
+  for(let i=0;i<n;i++){
+   const x=(datos.ini+t+i*vel/hz)*datos.rate,j=Math.floor(x)
+   const s=datos.canal[j]+(datos.canal[j+1]-datos.canal[j])*(x-j)
+   const a=i<cr?i/cr:1
+   out[base+i]=(out[base+i]||0)*(1-a)+a*s*nivel
+  }
+ }
+ const frase={canal,ini,rate}
+ unir(r,.44,.094,1.01,.97)
+ unir(frase,.099,.66,.975,1)
+ out.push(...new Float32Array(2600))
+ unir(r,.446,.088,.945,.92)
+ unir(frase,.099,.18,.85,.99)
+ return Float32Array.from(out)
+}
+const voces41={
+ // Velocidad, cuerpo y realce de consonantes para las seis voces de apoyo.
+ 0:[.964,.14,.13],2:[1.024,.06,.16],4:[.972,.10,.15],
+ 5:[1.018,.06,.17],6:[.932,.11,.095],9:[1.05,.04,.13]
+}
 function preparar38(id){
  const cache='voz38/'+id
  if(pcmCache.has(cache))return pcmCache.get(cache)
- const {canal,rate,ini,fin,nivel}=pistas38.get(id)
+ let {canal,rate,ini,fin,nivel}=pistas38.get(id)
  const anuncio=id[0]==='a'&&id!=='a23',autor=Number(id.split('_')[0])
- // Diferencias moderadas entre los personajes que comparten intérprete.
- const timbre=anuncio?.96:([1,1.035,1,1.012,1,1,1,.986,.95,1,1.02,1.04,.93,.97,.965,1.06,.99,.944,1.01,.974][autor]||1)
- const velocidad=anuncio||id==='a23'?timbre:Math.max(timbre,(fin-ini)/2.14)
- const n=Math.round((fin-ini)*hz/velocidad),salida=new Float32Array(n+(anuncio?3600:0))
- let bajo=0
+ if(id==='a21')fin=25.918
+ if(id==='a22')ini=25.942
+ if(id==='5_0'){
+  const linea=arlt41(canal,ini,rate)
+  if(linea){canal=linea;rate=hz;ini=0;fin=linea.length/hz}
+ }
+ const perfil=voces41[autor]
+ const tono=anuncio?(id==='a20'?.948:id==='a21'?.887:.914):perfil?.[0]||([1,1.035,1,1.012,1,1,1,.986,.95,1,1.02,1.04,.93,.97,.965,1.06,.99,.944,1.01,.974][autor]||1)
+ const velocidad=anuncio||id==='a23'?tono:Math.max(tono,(fin-ini)/2.14)
+ const n=Math.round((fin-ini)*hz/velocidad),salida=new Float32Array(n+(anuncio?5300:0))
+ const ecos=[[433,.082],[773,.061],[1253,-.042],[1949,.039],[3011,.025],[4583,.015]]
+ let bajo=0,medio=0,rumor=0,env=0,pico=0
+ const cuerpo=anuncio?.32:perfil?.[1]||0,presencia=anuncio?.23:perfil?.[2]||0
  for(let j=0;j<n;j++){
   const x=(ini+j*velocidad/hz)*rate,k=Math.floor(x)
   if(k+1>=canal.length)break
-  const bruto=(canal[k]+(canal[k+1]-canal[k])*(x-k))*nivel
-  bajo+=.062*(bruto-bajo)
-  const voz=anuncio?bruto+.29*bajo:bruto
-  const v=Math.tanh(voz*1.15)*Math.min(1,j/135,(n-1-j)/310)
+  let bruto=(canal[k]+(canal[k+1]-canal[k])*(x-k))*nivel
+  if(anuncio||perfil){
+   rumor+=.014*(bruto-rumor);bruto-=rumor
+   bajo+=.063*(bruto-bajo);medio+=.39*(bruto-medio)
+   bruto+=cuerpo*bajo+presencia*(bruto-medio)
+   env+=(Math.abs(bruto)-env)*(Math.abs(bruto)>env?.018:.0008)
+   bruto*=Math.min(1.34,Math.sqrt(.235/(env+.031)))
+  }
+  const v=Math.tanh(bruto*1.15)*Math.min(1,j/135,(n-1-j)/310)
   salida[j]+=v
   if(anuncio){
-   salida[j+1104]+=.085*v
-   salida[j+1992]+=.055*v
-   salida[j+3336]+=.03*v
+   // Reflexiones breves de sala. La voz directa sigue al frente.
+   for(let e=0;e<ecos.length;e++)salida[j+ecos[e][0]]+=v*ecos[e][1]
   }
+  pico=Math.max(pico,Math.abs(salida[j]))
  }
+ if(pico>.94)for(let j=0;j<salida.length;j++)salida[j]*=.94/pico
  pcmCache.set(cache,salida)
  return salida
 }
@@ -82,7 +125,7 @@ function guia38(i){
  if(!textos38.has(i+'|'+historias29[i][2])&&!voces30.length){
   return pendientes38.size?'Cargando las voces…':'Voz no disponible. Con 4 escuchás al locutor.'
  }
- return 'Pulsá 1, 2 o 3 para oír cada frase, o hacé clic en el texto. Con 4 escuchás al locutor anunciar la victoria.'
+ return '1, 2 y 3 para oír las frases. 4 para la victoria, 5 para «¡A pelear!» y 6 para «¡Remate!».'
 }
 let activarVoces30=true,voces30=[],hablando30=null
 try{activarVoces30=localStorage.getItem('letramuerta.voces.v1')!=='0'}catch{}

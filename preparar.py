@@ -6,4 +6,4 @@ s=P('base.html').read_text()
 for f,name in [('serif','Edicion'),('palo','Cartel')]:
  enc=base64.b64encode(P('tipografias/'+f+'.ttf').read_bytes()).decode()
  s=s.replace('<style>','<style>\n@font-face{font-family:'+name+';font-weight:700;src:url(data:font/ttf;base64,'+enc+') format("truetype")}\n')
-P('Letra_muerta_v040.html').write_text(s.replace('/*JUEGO*/',js))
+P('Letra_muerta_v041.html').write_text(s.replace('/*JUEGO*/',js))

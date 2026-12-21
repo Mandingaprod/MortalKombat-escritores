@@ -4,7 +4,7 @@ function ventana18(a){
  if(!enVuelo18(a))return alcance25(a,a.attack)
  const dive=a.dive12
  return {...attacks.kick,first:dive?6:8,last:dive?14:17,end:26,
-   reach:dive?252:274,h:31,z:suela18(a)}
+   reach:Math.min(dive?252:274,puntas33.air[a.who][0]+31),h:31,z:suela18(a)}
 }
 function suela18(a){
  // El talón va bajando junto con el centro de gravedad.

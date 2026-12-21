@@ -43,8 +43,9 @@ let row=keys[a.side]
 return{move:Number(held.has(row[1]))-Number(held.has(row[0])),guard:held.has(row[3])?'low':held.has(row[7])?'high':''}}
 function recarga28(a){
  if(mode===3)return 75
- if(a.who===13)return 321
- if(a.who===16||a.who===9||a.who===4)return 241
+ if(a.who===13)return 345
+ if([3,5,12,16,19].includes(a.who))return 246
+ if(a.who===9||a.who===4)return 241
  return 270
 }
 function startMove(a,m){
@@ -138,7 +139,12 @@ if((a.y||a.vy>0||a.launch)&&!a.down&&!a.stun){
  if(enVuelo18(a)&&a.contacto30!=null){
  // El apoyo sobre la guardia devuelve parte del impulso, incluso si se sigue avanzando.
  a.air*=.87
-}else if(active12(a)){a.air*=.967}else if(inp.move){let f=a.who===9?.74:.48;a.air=a.air*(1-f)+inp.move*5.71*f*perfiles[a.who][5]}
+ if(a.vy<0)a.vy=Math.max(-15,a.vy-.11)
+}else if(active12(a)){a.air*=.967}else if(inp.move){
+ // Un giro en vuelo debe frenar el avance antes de invertirlo.
+ const giro=a.air*inp.move<0,limite=a.who===9?2.15:1.32
+ const objetivo=inp.move*5.71*perfiles[a.who][5]
+ a.air+=Math.sign(objetivo-a.air)*Math.min(Math.abs(objetivo-a.air)*(a.who===9?.74:.48),giro?limite:limite*1.4)}
  else a.air*=.968
  if(!a.launch)a.x+=a.air
 }else a.air=0
@@ -208,7 +214,7 @@ if(specialType==='flash'&&!down){b.photo=true;b.bind=66;b.stun=0;b.y=0;b.vy=0}
 if(m==='power'&&dmg===9&&!down){b.web=85;b.bind=85;b.stun=0;b.y=0;b.vy=0;b.photo=false}
 if(m==='power'&&dmg===7&&!down){b.cage=80;b.bind=80;b.stun=0;b.y=0;b.vy=0;b.photo=false}
 if(m==='power'&&[4,7].includes(a.who)&&!down){b.photo=a.who===7;b.bind=b.photo?(variante27(a)?96:72):91;b.stun=0;b.y=0;b.vy=0}
-b.vx=b.bind?0:dir*(down?12:m==='kick'?14:m==='body'?6:3.5)
+b.vx=b.bind?0:dir*(down?12:m==='kick'?(enVuelo18(a)?a.dive12?8:11:14):m==='body'?6:3.5)
 if(m==='power'&&a.who===19&&!down&&!specialType){b.heat=40;b.stun=40;b.vy=6.2;b.vx=0}
 if(m==='kick'&&a.path12==='PK'&&!down)b.vx=dir*3.2
 if(down)b.vy=Math.max(0,b.vy)*.33+4
@@ -261,9 +267,10 @@ if(enVuelo18(a)&&m==='kick'){
  a.contacto30=a.age
  a.air=dir*(blocked?(precise?-6.6:-4.6):Math.min(1.6,Math.max(0,a.air*dir)*.22))
  if(blocked)a.vy=Math.min(1.5,a.vy)
+ else if(a.dive12)a.vy=Math.max(-7.5,a.vy*.74)
 }
 if(!blocked&&enVuelo18(a)&&m==='kick'){
- freeze=Math.max(freeze,a.dive12?8:7)
+ freeze=Math.max(freeze,a.dive12?6:5)
  shake=Math.max(shake,5.5)
 }
 sparks.push({x,y,t:0,m,autor:a.who,firma,precise,aire35:m==='kick'&&enVuelo18(a),

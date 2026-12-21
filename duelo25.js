@@ -4,23 +4,23 @@ const estilos25=[
  ['La pluma y la espada','PEK',  2, 2,'muralla',204],
  ['Filo de la noche',    'PLP', -7,-1,'salida',184],
  ['Salto de casillero',  'EPK', 14, 0,'largo',248],
- ['Resaca',              'LPK', -4, 0,'aire',218],
+ ['Resaca',              'LPK',  0, 0,'aire',218],
  ['Duelo de cuerpos',     'ELE',  1, 2,'cerco',164],
  ['El juguete rabioso',  'PEP',  2, 1,'presión',179],
  ['El jardín bifurcado', 'LEK',  0, 2,'réplica',201],
  ['La furia',            'EPL', -5, 0,'barrida',216],
  ['Punto de fuga',       'PLK',  5, 0,'distancia',258],
- ['Fin de capítulo',     'LPE', -2,-1,'aire',190],
+ ['Fin de capítulo',     'LPE',  0, 0,'aire',190],
  ['Doble exposición',    'ELP',  3, 0,'réplica',210],
  ['Misteriosa Buenos Aires','KPL',8, 1,'distancia',267],
- ['Último asalto',       'LEP',  0, 1,'presión',175],
+ ['Último asalto',       'LEP',  6, 1,'presión',175],
  ['El río sin orillas', 'EKP',  2, 1,'pausa',209],
- ['Excursión',           'PEL',  9, 1,'cerco',189],
+ ['Excursión',           'PEL',  5, 1,'cerco',189],
  ['Corte y montaje',     'EKE', -2, 0,'salida',186],
  ['Descenso a Cacodelphia',     'LLK',  5, 2,'largo',253],
- ['Ida y vuelta',        'EEL',  8, 1,'muralla',206],
+ ['Ida y vuelta',        'EEL',  3, 1,'muralla',206],
  ['Doble lectura',       'PPL',  4, 0,'réplica',217],
- ['A campo abierto',     'LLP',  1, 0,'carrera',180]
+ ['A campo abierto',     'LLP',  6, 1,'carrera',180]
 ].map(([nombre,serie,alcance,fuerza,plan,dist])=>({nombre,serie,alcance,fuerza,plan,dist}))
 const tecla25={jab:'P',body:'E',kick:'K',shin:'L'}
 const golpe25={P:'jab',E:'body',K:'kick',L:'shin'}

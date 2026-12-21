@@ -35,13 +35,16 @@ function prepararEstilo(a,m){
  if(m==='grab')a.step11=a.who===14
 }
 function pasoAtaque(a,m){
- if(m==='grab'&&a.step11)return 3
+ if(m==='grab'&&a.step11)return 2.4
  if(m==='cross')return a.who===2?7.3:3
  if(m==='jab')return a.sprint11?6:1.65
  return m==='kick'?1.65:0
 }
 function finAtaque(a,m){
  if(a.who===1&&m==='jab')return 14
+ if(a.who===16&&m==='kick'&&!a.y)return 31
+ if(a.who===12&&m==='shin')return 21
+ if(a.who===19&&a.sprint11&&m==='jab')return 16
  if(a.who===7&&m==='sweep')return 29
  return attacks[m].end
 }
@@ -74,7 +77,7 @@ function impacto11(a,b,m,down){
  if(a.who===17&&m==='cross')a.riposte11=-1
  if(a.who===16&&m==='kick'&&!a.y&&!down)b.vx*=1.68
  if(down)return
- let extra=a.who===13&&m==='body'?4:a.who===15&&a.combo===2?6:0
+ let extra=a.who===13&&m==='body'?2:a.who===15&&a.combo===2?6:0
  b.stun+=extra;b.shock8+=extra
 }
 function tactica11(a,b,dx,h){
