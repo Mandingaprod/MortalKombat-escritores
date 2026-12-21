@@ -121,6 +121,7 @@ let listen9=false
 // su pulsación hasta que se suelta, sin anular entradas de otro dispositivo.
 let sources9=new Map(),pads9=[null,null],using9=[false,false],padWarning='',focus9=true
 function press9(source,code,player=-1){
+ if(red40){boton40(source,code,player);return}
  if(!code||sources9.has(source))return
  if(player>=0)using9[player]=true
  else if(screenName==='duelo')for(let side of [0,1])if(keys[side].includes(code)||code===(side?'KeyY':'KeyE'))using9[side]=false
@@ -130,6 +131,7 @@ function press9(source,code,player=-1){
  held.add(code);press(code)
 }
 function releaseKey9(source){
+ if(red40){soltar40(source);return}
  const code=sources9.get(source);sources9.delete(source)
  if(![...sources9.values()].includes(code))held.delete(code)
 }
@@ -184,7 +186,7 @@ function poll9(){
   const v=pads9[i]
   if(!v||all.some(p=>p.index===v.index))continue
   for(let k of v.down)releaseKey9('p'+i+'_'+k)
-  if(screenName==='duelo'&&(!i||mode===1))goTo('pausa')
+  if(!red40&&screenName==='duelo'&&(!i||mode===1))goTo('pausa')
   pads9[i]=null;using9[i]=false
  }
  for(let p of all){
@@ -206,6 +208,6 @@ function poll9(){
  }
 }
 function hint9(symbol){
- const d=using9[winIndex]&&pads9[winIndex]?3+winIndex:mode===1?1+winIndex:0
+ const d=red40?(red40.mando?3:0):using9[winIndex]&&pads9[winIndex]?3+winIndex:mode===1?1+winIndex:0
  return tecla39(d,internos39[winIndex].indexOf(codes9()[symbol]))
 }

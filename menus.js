@@ -23,7 +23,7 @@ const roster=[
 ['Sara','Gallardo','Jauría de galgos','Lanzá una jauría. También podés usar Enero.',13]]
 const shortName=i=>i===7?'Silvina Ocampo':i===8?'Victoria Ocampo':roster[i][1]
 const keys=[['KeyA','KeyD','KeyW','KeyS','KeyF','KeyG','KeyH','KeyR','KeyV'],['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyJ','KeyK','KeyL','KeyU','KeyI']]
-const options=['Contra la computadora','Dos jugadores','Arcade','Práctica','Controles']
+const options=['Contra la computadora','Dos jugadores · Local','Arcade','Práctica','Controles','Duelo online']
 const levels=['Fácil','Normal','Difícil'],training=['Libre','Guardia alta','Guardia baja','Salto']
 let mode=0,screenName='inicio',lastScreen='inicio',cursor=0,pick=0,p1=0,p2=1,ground,home,place=-1,ready=false
 let held=new Set(),buttons=[],actors=[],sparks=[],tick=0,roundTime=3600,freeze=0,shake=0,elapsed=0,winIndex=-1,ac=null,sound=true,ai={},intro=0,finalTick=0
@@ -109,9 +109,11 @@ if(mode===2&&partida20&&(secreto27||winIndex===0)&&!champion()){reanudar20();ret
 if(mode===2&&winIndex===0){if(champion()){edicion27=0;pick=0;goTo('seleccion');cursor=p1;return}p2=tour[++leg]}
 newDuel()}
 function enter(){
+if(red40){tecla40("Enter");return}
 if(leyendo29()){cerrar29();return}
 tone(434,.12)
 if(screenName==='inicio'){
+if(cursor===5){abrir40();return}
 if(cursor===4){openHelp();return}
 edicion27=0;mode=cursor;pick=0;drill=0;goTo(mode===2&&partida20?'archivo':'seleccion')}
 else if(screenName==='archivo'){
@@ -132,6 +134,7 @@ else goTo('inicio')}
 else if(screenName==='controles')closeHelp()}
 function toggleSound(){callar30();sound=!sound;if(!sound)for(const src of fuentes26)try{src.stop()}catch{};el('sound').textContent=(sound?'Silenciar':'Activar sonido')+' [M]';tone(530)}
 function press(code){
+if(screenName==='inicio'&&code==='KeyO'){abrir40();return}
 if(screenName==='controles'&&(code==='KeyR'||code==='Enter'||code==='NumpadEnter')){iniciar39();return}
 if(code==='F2'){cambiarVoces30();return}
 if(typeof carga20!=="undefined"&&carga20){entradaCarga20(code);return}
@@ -192,5 +195,5 @@ let h=['ArrowLeft','ArrowRight','KeyA','KeyD'].includes(code)
 if(screenName==='archivo'&&h){if(cursor===1)difficulty=(difficulty+3+d)%3}
 else if(screenName==='seleccion'){cursor=h?cursor-cursor%5+(cursor%5+d+5)%5:(cursor+d*5+20)%20;invalid=0}
 else if(screenName==='inicio'&&h&&(cursor===0||cursor===2)){if(!cursor||!partida20)difficulty=(difficulty+3+d)%3}
-else {let n=screenName==='inicio'?5:3;cursor=(cursor+d+n)%n}
+else {let n=screenName==='inicio'?options.length:3;cursor=(cursor+d+n)%n}
 tone(310,.075)}

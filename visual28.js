@@ -70,8 +70,8 @@ function portada28(){
   let d=j%2?1:-1,x=640+d*(297+307*rand(j*8))+11*sin(t*.009+j),y=573-(rand(137+j)*517+t*(.12+rand(j)*.31))%531
   oval(x,y,1+rand(j+5),1+rand(j+5),d<0?gold:blue,.33+.21*sin(j+t*.04))
  }
- for(let i=0;i<5;i++){
-  const y=353+i*46,on=cursor===i
+ for(let i=0;i<options.length;i++){
+  const y=338+i*40,on=cursor===i
   const str=i===2&&partida20?'Arcade   ·   Continuar':options[i]
   if(on){
    glow(640,y,281,46,'#c23420',.5)
@@ -79,12 +79,12 @@ function portada28(){
    for(let d of [-1,1]){diamond(640+d*193,y,5,gold);diamond(640+d*193,y,2,'#892d1c')}
   }
   textAt(str,640,y+8,on?27:24,on?'#ffefce':'#ebd9bd','center',false,on?1.1:.4,353)
-  buttons.push([420,y-22,440,44,()=>{cursor=i;enter()}])
+  buttons.push([420,y-20,440,40,()=>{cursor=i;enter()}])
  }
  const cambio=(cursor===0||cursor===2)&&!(cursor===2&&partida20)
  const detalle=cambio?'‹    Dificultad    ·    '+levels[difficulty]+'    ›':cursor===2?
  shortName(partida20.p1)+(partida20.secreto27?'    ·    Duelo secreto':'    ·    Duelo '+(partida20.leg+1)+' de 5')+'    ·    '+levels[partida20.difficulty]:
- ['','Dos personas en un teclado','','Sin reloj y con vida recargable','Guía de movimientos'][cursor]
+ ['','Dos personas en un teclado','','Sin reloj y con vida recargable','Guía de movimientos','Sala privada    ·    Dos equipos    ·    O'][cursor]
  textAt(detalle,640,584,20,gold,'center',false,.65,640)
  if(cambio)for(let d of [-1,1])buttons.push([640+(d<0?-155:0),558,155,39,()=>{difficulty=(difficulty+3+d)%3}])
  const pad=pads9.some(Boolean)
@@ -110,9 +110,9 @@ function selector28(){
  rect(0,354,504,366,grad(g.createLinearGradient(0,354,0,648),['#0b0c1500','#0b0c15ed','#0b0c15']))
  rect(0,0,W,101,'#080a12',.96)
  pluma28(70,62,.66,co)
- textAt(options[mode].toUpperCase(),105,68,19,co,'left',false,2)
+ textAt(red40?'ONLINE    /    J'+(red40.lado+1):mode===1?'DOS JUGADORES':options[mode].toUpperCase(),105,68,19,co,'left',false,2)
  textAt(titulo,640,75,43,papel28,'center',true)
- textAt(pick?'J1   /   '+shortName(p1):bossLock(6)?'19 DISPONIBLES':'20 DISPONIBLES',1214,68,17,co,'right',false,1.5,240)
+ textAt(red40?estadoRival40():pick?'J1   /   '+shortName(p1):bossLock(6)?'19 DISPONIBLES':'20 DISPONIBLES',1214,68,17,co,'right',false,1.5,240)
  line([47,101,1233,101],1,bronce28)
  line([477,116,477,625],1,bronce28,.5)
  const variante=mode===2&&!pick&&disponible27(cursor)
@@ -139,10 +139,11 @@ function selector28(){
   if(on){border(x-3,y-3,w+6,h+6,co);for(const d of [0,1])diamond(x+d*w,y,4,co)}
   if(!pick&&mode===2&&disponible27(i))diamond(x+w-15,y+14,7,gold)
   if(i===p1&&pick){rect(x,y,32,23,gold);textAt('J1',x+16,y+18,17,ink)}
-  buttons.push([x,y,w,h,()=>{cursor=i;enter()}])
+  buttons.push([x,y,w,h,()=>{if(red40&&red40.yo!==null)return;cursor=i;enter()}])
  }
  line([48,640,1232,640],1,bronce28)
  const mismo=pick&&mode===2&&cursor===p1
+ if(red40){leyenda28(640,673,red40.yo!==null?'ELECCIÓN CONFIRMADA    /    ESPERANDO AL RIVAL    /    ESC   SALIR':bossLock(cursor)?'GANÁ ARCADE PARA DESBLOQUEAR A BORGES    /    ESC   SALIR':'FLECHAS   MOVER     /     ENTER   CONFIRMAR     /     ESC   SALIR',co);frameEdge();return}
  leyenda28(640,673,mismo?'Elegí otro escritor como primer rival.':pads9.some(Boolean)?'CRUCETA   MOVER     /     LB   ESPECIALES     /     A   ELEGIR     /     B   VOLVER':'FLECHAS   MOVER     /     Z   ESPECIALES     /     ENTER   ELEGIR     /     ESC   VOLVER',mismo?red:co)
  frameEdge()
 }

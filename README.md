@@ -2,13 +2,27 @@
 
 ## [▶ Jugar en el navegador](https://mandingaprod.github.io/MortalKombat-escritores/)
 
-**Versión 0.39** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
+**Versión 0.40** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
 
-Juego de combate en español para teclado o mando. El título es provisional. La versión 0.39 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Los modos de dos jugadores comparten una computadora.
+Juego de combate en español para teclado o mando. El título es provisional. La versión 0.40 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Para dos personas en el mismo equipo elegí **Dos jugadores · Local**.
+
+## Duelo online · Beta 0.40
+
+1. Entrá en [la edición web](https://mandingaprod.github.io/MortalKombat-escritores/?v=040) y pulsá **O** o elegí **Duelo online**.
+2. **Crear sala** te asigna J1. Copiá el enlace con **L** o el código de 12 caracteres con **C** y compartilo en privado. La invitación vence a los 10 minutos y admite a una sola persona.
+3. J2 puede abrir el enlace y confirmar con **Enter**, o ir a **Ingresar con código** y pegar la invitación con Ctrl + V. Ambos deben usar la misma versión.
+4. Cada persona elige su personaje y confirma con **Enter**. Se mantiene el desbloqueo individual de Borges. Gana quien se lleva dos asaltos. Para una revancha ambos deben confirmar con **Enter**. Pueden volver a elegir.
+5. En ambos equipos se usa el perfil Individual o Mando 1. **Esc** y después **Enter** abandona el combate. Si volvés a pulsar **Esc** seguís jugando. El menú de salida no pausa a tu rival.
+
+La barra inferior muestra tu lado y el tiempo de ida y vuelta en milisegundos. Conservá la pestaña visible. Si se demoran los datos, ambos motores esperan. Si se pierde la conexión, vuelvan a crear una sala. El duelo no afecta el progreso de Arcade.
+
+El juego se sirve desde GitHub Pages. Solo al crear o aceptar una sala se carga PeerJS 1.5.5 (MIT, ver Licencia_PeerJS.txt) y se contacta con su servicio público de señalización. Se usa WebRTC con los servidores ICE predeterminados de PeerJS. El otro equipo puede conocer tu IP. Compartí la invitación solo con alguien de confianza. No se usa cámara ni micrófono. Algunas redes restringidas pueden impedir la conexión. La edición portátil está pensada para jugar sin conexión.
+
+El protocolo intercambia acciones por cuadro mediante un canal ordenado. Usa un margen inicial calculado a partir de la latencia, verifica el estado cada dos segundos de simulación y detiene un duelo desincronizado. La prueba 40 simula dos motores, entregas tardías, pérdida de foco, asignaciones distintas, final anticipado del combate, revancha y salida. No requiere usar un servidor.
 
 ## Redefinir controles · 0.39
 
-Pulsá **C** y después **R**, o elegí **Controles → Redefinir**. Hay cinco perfiles. Individual se usa contra la computadora, en Arcade y en Práctica. Local J1 y Local J2 comparten el teclado. Cada mando tiene su propio perfil.
+Pulsá **C** y después **R**, o elegí **Controles → Redefinir**. Hay cinco perfiles. Individual se usa contra la computadora, en Arcade, en Práctica y online. Local J1 y Local J2 comparten el teclado. Cada mando tiene su propio perfil.
 
 1. Elegí un perfil con **← →** y una acción con **↑ ↓**. También podés hacer clic en el perfil y en la acción.
 2. Pulsá **Enter** y presioná la tecla nueva. Si la tecla ya está en uso, las acciones se intercambian. En los mandos podés cambiar A, B, X, Y, LT y el clic derecho de la palanca (R3). El movimiento y los menús conservan sus controles.
@@ -264,11 +278,12 @@ node prueba26.cjs
 node prueba37.cjs
 node prueba38.cjs
 node prueba39.cjs
+node prueba40.cjs
 ```
 
 El sitio estático se genera en `dist/`. Se sirve por HTTP con esa carpeta como raíz. La rama `gh-pages` contiene la distribución pública. La compilación web no requiere claves ni consultas a Drive.
 
-Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v039.html`. Consultá `Guia_v035.md` para los controles y `LEEME.md` para los guiones de prueba y video.
+Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v040.html`. Consultá `Guia_v035.md` para los controles y `LEEME.md` para los guiones de prueba y video.
 
 ## Cómo actualizar
 
