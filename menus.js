@@ -65,28 +65,25 @@ g.drawImage(home,0,0);rect(0,0,W,H,'#070911',.83)
 textAt('LETRA  MUERTA',640,65,38,gold,'center',true,4);ribbon(84);frameEdge()}
 function selection(){selector28()}
 function help(){
-title(true);textAt('Controles',640,134,41,cream,'center',true)
-let rows=[
- ['Acción','Solo','J1  /  J2','Mando'],
- ['Movimiento','A    D','A D   /   Izq. Der.','Palanca o cruceta'],
- ['Salto  ·  Guardia baja','W    S','W S   /   Arr. Ab.','Arriba  ·  Abajo'],
- ['Puño alto   /   bajo','U   /   J','F H    /    J L','A   /   X'],
- ['Patada alta   /   baja','I   /   K','G V    /    K I','B   /   Y'],
- ['Bloqueo alto','O','R    /    U','LT'],
- ['Agarre y escape','P','E    /    Y','Palanca derecha (clic)'],
- ['Gancho ascendente','S + U','Abajo + F   /   ↓ + J','Abajo + A'],
- ['Barrida','S + I','Abajo + G   /   ↓ + K','Abajo + B'],
- ['Cruzado','Adelante + J','Adelante + H o L','Adelante + X'],
- ['Esquiva','Atrás + O','Atrás + R o U','Atrás + LT'],
- ['Especiales y combos   /   Remates','Z   /   B','Z    /    B','LB   /   RB']]
-rows.forEach((row,i)=>{
- let y=169+i*31
- rect(101,y-24,1078,29,i%2?'#111b2a':'#24232a',.94)
- row.forEach((s,k)=>textAt(s,[125,511,733,1013][k],y,19,i?cream:gold,k?'center':'left',false,0,k?257:340))
-})
-textAt('Combos     U, I, J     /     J, J, S + I        ·        Q   Práctica guiada        ·        Esc   Pausa',640,553,19,gold)
-textAt('En el aire, J o S + U dan el puño descendente y K o S + I la picada. En Práctica, 5 o RT ensayan el remate.',640,589,18,cream)
-btn(448,644,307,'Remates   ·   B',false,indexToggle9);btn(818,644,276,'Volver  ·  Esc',true,()=>closeHelp())}
+ if(editor39){panel39();return}
+ title(true);textAt('Controles',640,129,39,cream,'center',true)
+ const labels=['Movimiento','Saltar y agacharse','Puño alto y bajo','Patada alta y baja','Bloqueo alto','Agarre y escape','Gancho ascendente','Barrida','Cruzado','Esquiva','Especiales y remates']
+ const cols=[0,1,2,3,4].map(d=>{
+  const k=mapa39[d].map(nombre39)
+  return [k[0]+'  '+k[1],k[2]+'  '+k[3],k[4]+' / '+k[6],k[5]+' / '+k[8],k[7],k[9],k[3]+' + '+k[4],k[3]+' + '+k[5],'Adel. + '+k[6],'Atrás + '+k[7],d<3?'Z / B':'LB / RB']
+ })
+ for(let i=-1;i<labels.length;i++){
+  const y=166+(i+1)*30
+  rect(69,y-22,1142,28,i%2?'#111b2a':'#24232a',.96)
+  textAt(i<0?'Acción':labels[i],88,y,18,i<0?gold:cream,'left',false,0,233)
+  cols.forEach((a,d)=>textAt(i<0?grupo39[d]:a[i],413+175*d,y,18,i<0?gold:cream,'center',false,0,164))
+ }
+ textAt('Q   Práctica guiada     ·     Z   Especiales y combos     ·     Esc   Pausa',640,548,19,gold)
+ textAt(aviso39||'Elegí Redefinir para cambiar las teclas o los botones de ataque de cada jugador.',640,585,19,blue)
+ btn(279,644,294,'Remates   ·   B',false,indexToggle9)
+ btn(640,644,346,'Redefinir   ·   R',true,iniciar39)
+ btn(1001,644,294,'Volver   ·   Esc',false,closeHelp)
+}
 function goTo(name){
 if(name!==screenName)cortar34()
 if(screenName!==name)callar30()
@@ -94,6 +91,8 @@ cambio28(screenName,name)
 screenName=name;if(name==='resultado')unlockBoss();if(name==='inicio'||name==='seleccion')lesson=-1;screenTicks=0;held.clear();sources9.clear();cursor=0;buttons=[];for(const a of actors)a.queue=[]}
 function closeHelp(){goTo(lastScreen);cursor=saveCursor}
 function openHelp(){
+if(editor39){cerrar39(false);return}
+aviso39=''
 if(leyendo29())return
 if(screenName==='controles'){closeHelp();return}
 if(screenName==='remate'||screenName==='archivo')return
@@ -133,6 +132,7 @@ else goTo('inicio')}
 else if(screenName==='controles')closeHelp()}
 function toggleSound(){callar30();sound=!sound;if(!sound)for(const src of fuentes26)try{src.stop()}catch{};el('sound').textContent=(sound?'Silenciar':'Activar sonido')+' [M]';tone(530)}
 function press(code){
+if(screenName==='controles'&&(code==='KeyR'||code==='Enter'||code==='NumpadEnter')){iniciar39();return}
 if(code==='F2'){cambiarVoces30();return}
 if(typeof carga20!=="undefined"&&carga20){entradaCarga20(code);return}
 if(teclas29(code)||teclas27(code))return

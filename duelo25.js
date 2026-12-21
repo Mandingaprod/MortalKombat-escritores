@@ -66,7 +66,7 @@ function fila25(i){
  rect(77,467,1126,47,'#342b25')
  rect(77,467,4,47,gold)
  textAt(e.nombre,93,497,21,gold,'left',true,0,306)
- for(let dev=0;dev<4;dev++)textAt(txt9(e.serie,1,dev).split('  ').join('  ·  '),[491,671,872,1082][dev],497,21,cream)
+ for(let dev=0;dev<4;dev++)textAt(txt9(e.serie,1,dev).split('  ').join('  ·  '),[491,671,872,1082][dev],497,21,cream,'center',false,0,181)
  textAt('COMBO PROPIO     /     '+e.plan.toUpperCase()+'     ·     A CORTA DISTANCIA',92,456,15,gold,'left',false,1.6)
 }
 function practica25(a,dev){
@@ -78,7 +78,7 @@ function practica25(a,dev){
  for(let j=0;j<3;j++){
   const x=626+j*48
   rect(x-19,164,38,30,j<n?blue:'#393642')
-  textAt(txt9(e.serie[j],1,dev),x,186,19,j<n?ink:gold)
+  textAt(txt9(e.serie[j],1,dev),x,186,19,j<n?ink:gold,'center',false,0,34)
  }
 }
 

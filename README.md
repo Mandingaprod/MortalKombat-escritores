@@ -2,9 +2,19 @@
 
 ## [▶ Jugar en el navegador](https://mandingaprod.github.io/MortalKombat-escritores/)
 
-**Versión 0.38** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
+**Versión 0.39** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
 
-Juego de combate en español para teclado o mando. El título es provisional. La versión 0.38 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Los modos de dos jugadores comparten una computadora.
+Juego de combate en español para teclado o mando. El título es provisional. La versión 0.39 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Los modos de dos jugadores comparten una computadora.
+
+## Redefinir controles · 0.39
+
+Pulsá **C** y después **R**, o elegí **Controles → Redefinir**. Hay cinco perfiles. Individual se usa contra la computadora, en Arcade y en Práctica. Local J1 y Local J2 comparten el teclado. Cada mando tiene su propio perfil.
+
+1. Elegí un perfil con **← →** y una acción con **↑ ↓**. También podés hacer clic en el perfil y en la acción.
+2. Pulsá **Enter** y presioná la tecla nueva. Si la tecla ya está en uso, las acciones se intercambian. En los mandos podés cambiar A, B, X, Y, LT y el clic derecho de la palanca (R3). El movimiento y los menús conservan sus controles.
+3. **G** guarda todo en este navegador. **Esc** cancela una captura y, al volver a pulsarla, descarta la edición. **R** restablece el perfil actual, o ambos perfiles locales si editás el teclado compartido. Confirmá con **G**.
+
+En Práctica, si usás Espacio para combatir, **Retroceso** reinicia el ejercicio. Los atajos de menú se mantienen. Los ejemplos de esta guía usan las teclas originales. El juego refleja los cambios en Controles, Práctica, especiales y remates.
 
 ## Cómo jugar
 
@@ -253,11 +263,12 @@ node prueba25.cjs
 node prueba26.cjs
 node prueba37.cjs
 node prueba38.cjs
+node prueba39.cjs
 ```
 
 El sitio estático se genera en `dist/`. Se sirve por HTTP con esa carpeta como raíz. La rama `gh-pages` contiene la distribución pública. La compilación web no requiere claves ni consultas a Drive.
 
-Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v038.html`. Consultá `Guia_v035.md` para los controles y `LEEME.md` para los guiones de prueba y video.
+Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v039.html`. Consultá `Guia_v035.md` para los controles y `LEEME.md` para los guiones de prueba y video.
 
 ## Cómo actualizar
 

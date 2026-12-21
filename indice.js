@@ -33,7 +33,9 @@ function indexDraw9(){
   if(!s)textAt(who,col[0],cy,19,gold,'left',false,0,231)
   textAt(finishes[id][0],col[1],cy,20,cream,'left',true,0,314)
   for(let side of [0,1]){
-   const vals=index9.device===2||side&&index9.device===0?(side&&index9.device===2?['Izq','Der','Ab','A','B','X']:['Der','Izq','Ab','A','B','X']):!index9.device?['D','A','S','U','I','J']:side?['Izq','Der','Ab','J','K','L']:['D','A','S','F','G','H']
+   const dev=index9.device===2?3+side:index9.device===1?1+side:side?3:0
+   const vals=secuencia39(dev)
+   if(side&&index9.device!==0)[vals[0],vals[1]]=[vals[1],vals[0]]
    if(reverse)[vals[0],vals[1]]=[vals[1],vals[0]]
    textAt([...seq].map(k=>vals['><vPKE'.indexOf(k)]).join('   '),col[side+2],cy,18,side?blue:cream,'center',false,.4,180)
   }

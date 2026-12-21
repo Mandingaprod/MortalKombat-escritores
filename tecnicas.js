@@ -13,7 +13,7 @@ function moveNames9(i){
  return v
 }
 function txt9(s,dir=1,device=0){
- let a=[['D','A','S','U','I','J','K'],['D','A','S','F','G','H','V'],['Der','Izq','Ab','J','K','L','I'],['Der','Izq','Ab','A','B','X','Y']][device]
+ let a=secuencia39(device)
  if(dir<0)[a[0],a[1]]=[a[1],a[0]]
  return [...s].map(k=>a['><vPKEL'.indexOf(k)]).join('  ')
 }

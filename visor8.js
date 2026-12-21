@@ -50,6 +50,14 @@ function labTick(){
  if(!lab.playing)return
  if((lab.phase+=lab.rate)>=1){lab.phase--;lab.frame=(lab.frame+1)%series8[lab.k].frames.length}
 }
+function rotulo39(s,k){
+ if(!s)return ''
+ const j2=k>=8&&k<=10
+ return s.replace(/\b(ABAJO|[ADWSUIJKOPL])\b/g,t=>{
+  const i=(j2?{J:4,L:6,ABAJO:3,K:5}:{A:0,D:1,W:2,S:3,U:4,I:5,J:6,O:7,K:8,P:9})[t]
+  return i==null?t:tecla39(j2?2:0,i)
+ })
+}
 function labDraw(record=false){
  const {k,frame,rate,playing}=lab,item=series8[k],v=item.frames[frame],n=item.frames.length
  const prev=[tick,p1,p2,sigils,missiles]
@@ -113,18 +121,18 @@ function labDraw(record=false){
  if(item.fx)for(let p of missiles)inkWave(p)
  })
  rect(left,92,640,47,'#0c0d16',.8)
- textAt(item.pares?item.titulos[z].toUpperCase()+'    /    '+item.keys.split('/')[z].trim():item.vuelo||[1,2,10].includes(k)?(z?'0.30    /    ACTUAL':'0.29    /    ANTERIOR'):[5,8,9].includes(k)?(z?'0.26    /    ACTUAL':'0.25    /    ANTERIOR'):k===2&&a.who>=2?(z?'0.25    /    ACTUAL':'0.24    /    ANTERIOR'):nuevo23?(z?'0.23    /    ACTUAL':'0.22    /    ANTERIOR'):comparacion?(z?'0.22    /    ACTUAL':'0.21    /    ANTERIOR'):z?'0.9    /    NUEVA SECUENCIA':'0.8    /    ANTERIOR',x,123,19,col,'center',false,2)
+ textAt(item.pares?item.titulos[z].toUpperCase()+'    /    '+rotulo39(item.keys.split('/')[z].trim(),k):item.vuelo||[1,2,10].includes(k)?(z?'0.30    /    ACTUAL':'0.29    /    ANTERIOR'):[5,8,9].includes(k)?(z?'0.26    /    ACTUAL':'0.25    /    ANTERIOR'):k===2&&a.who>=2?(z?'0.25    /    ACTUAL':'0.24    /    ANTERIOR'):nuevo23?(z?'0.23    /    ACTUAL':'0.22    /    ANTERIOR'):comparacion?(z?'0.22    /    ACTUAL':'0.21    /    ANTERIOR'):z?'0.9    /    NUEVA SECUENCIA':'0.8    /    ANTERIOR',x,123,19,col,'center',false,2)
  line([left+15,557,left+625,557],1,col,.37)
  }
  line([640,92,640,586],2,'#090a10')
  for(let y of [91,586])line([0,y,W,y],1,gold,.75)
- textAt(k===9?'El cuerpo se repliega para proteger el abdomen.':k===5?'El peso pasa a la pierna de apoyo antes de extender la otra a ras del piso.':item.caption,640,618,21,cream,'center',false,.4,1060)
+ textAt(k===9?'El cuerpo se repliega para proteger el abdomen.':k===5?'El peso pasa a la pierna de apoyo antes de extender la otra a ras del piso.':rotulo39(item.caption,k),640,618,21,cream,'center',false,.4,1060)
  let xx=64+1152*frame/Math.max(1,n-1)
  rect(64,637,1152,3,'#49434a');rect(64,637,xx-64,3,gold);diamond(xx,638,6,gold)
  if(!record)buttons.push([60,626,1162,28,()=>{}])
  if(record){
    textAt('LETRA MUERTA      /      ESTUDIO DE MOVIMIENTO',48,686,17,gold,'left',false,2)
-   textAt(item.keys,1232,686,19,cream,'right',false,1)
+   textAt(rotulo39(item.keys,k),1232,686,19,cream,'right',false,1)
  }else{
  const action=(x,w,s,code)=>{rect(x-w/2,660,w,39,'#272531');border(x-w/2,660,w,39,'#71634e',1)
  textAt(s,x,686,17,cream,'center',false,.7);buttons.push([x-w/2,660,w,39,()=>labKey(code)])}
