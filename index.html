@@ -5,7 +5,7 @@
 @font-face{font-family:Edicion;font-weight:700;src:url(./serif.ttf) format("truetype")}
 
 *{box-sizing:border-box}body{background:#090c12;color:#f8ebd4;margin:0;min-height:100vh;font:17px/1.5 Cartel;display:grid;place-items:center}main{width:min(98vw,1440px,calc((100vh - 66px)*1.77778));min-width:min(96vw,660px)}canvas{display:block;width:100%;height:auto;outline:1px solid #826842;box-shadow:0 8px 65px #000;touch-action:manipulation}footer{display:flex;flex-wrap:wrap;justify-content:space-between;padding:12px 0;gap:10px;color:#cbbda9;font-size:16px}button{border:0;color:#efd19a;background:none;cursor:pointer;font:inherit}canvas:fullscreen{object-fit:contain;background:#07080c}button:hover{text-decoration:underline}b{color:#e9ce9b}
-</style></head><body><main><div id="load">Preparando la biblioteca…</div><canvas width="1280" height="720" id="game" aria-label="Letra muerta. Elegí un modo con las flechas y pulsá Enter. C para ver los controles." tabindex="0"></canvas><footer><span><b>LETRA MUERTA</b> &nbsp; / &nbsp; 0.39 · Teclado + mando</span><div><button id="help">Controles [C]</button> · <button id="sound">Sonido [M]</button> · <button id="music">Música [N]</button> · <button id="voces">Voces [F2]</button> · <button id="full">Pantalla completa</button></div></footer></main>
+</style></head><body><main><div id="load">Preparando la biblioteca…</div><canvas width="1280" height="720" id="game" aria-label="Letra muerta. Elegí un modo con las flechas y pulsá Enter. C para ver los controles. O para jugar online." tabindex="0"></canvas><footer><span><b>LETRA MUERTA</b> &nbsp; / &nbsp; 0.40 · Duelo online</span><div><button id="help">Controles [C]</button> · <button id="sound">Sonido [M]</button> · <button id="music">Música [N]</button> · <button id="voces">Voces [F2]</button> · <button id="full">Pantalla completa</button></div></footer></main>
 <script src="./pista38_0.js" defer></script>
 <script src="./pista38_1.js" defer></script>
 <script src="./pista38_2.js" defer></script>
@@ -106,7 +106,7 @@ const roster=[
 ['Sara','Gallardo','Jauría de galgos','Lanzá una jauría. También podés usar Enero.',13]]
 const shortName=i=>i===7?'Silvina Ocampo':i===8?'Victoria Ocampo':roster[i][1]
 const keys=[['KeyA','KeyD','KeyW','KeyS','KeyF','KeyG','KeyH','KeyR','KeyV'],['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyJ','KeyK','KeyL','KeyU','KeyI']]
-const options=['Contra la computadora','Dos jugadores','Arcade','Práctica','Controles']
+const options=['Contra la computadora','Dos jugadores · Local','Arcade','Práctica','Controles','Duelo online']
 const levels=['Fácil','Normal','Difícil'],training=['Libre','Guardia alta','Guardia baja','Salto']
 let mode=0,screenName='inicio',lastScreen='inicio',cursor=0,pick=0,p1=0,p2=1,ground,home,place=-1,ready=false
 let held=new Set(),buttons=[],actors=[],sparks=[],tick=0,roundTime=3600,freeze=0,shake=0,elapsed=0,winIndex=-1,ac=null,sound=true,ai={},intro=0,finalTick=0
@@ -192,9 +192,11 @@ if(mode===2&&partida20&&(secreto27||winIndex===0)&&!champion()){reanudar20();ret
 if(mode===2&&winIndex===0){if(champion()){edicion27=0;pick=0;goTo('seleccion');cursor=p1;return}p2=tour[++leg]}
 newDuel()}
 function enter(){
+if(red40){tecla40("Enter");return}
 if(leyendo29()){cerrar29();return}
 tone(434,.12)
 if(screenName==='inicio'){
+if(cursor===5){abrir40();return}
 if(cursor===4){openHelp();return}
 edicion27=0;mode=cursor;pick=0;drill=0;goTo(mode===2&&partida20?'archivo':'seleccion')}
 else if(screenName==='archivo'){
@@ -215,6 +217,7 @@ else goTo('inicio')}
 else if(screenName==='controles')closeHelp()}
 function toggleSound(){callar30();sound=!sound;if(!sound)for(const src of fuentes26)try{src.stop()}catch{};el('sound').textContent=(sound?'Silenciar':'Activar sonido')+' [M]';tone(530)}
 function press(code){
+if(screenName==='inicio'&&code==='KeyO'){abrir40();return}
 if(screenName==='controles'&&(code==='KeyR'||code==='Enter'||code==='NumpadEnter')){iniciar39();return}
 if(code==='F2'){cambiarVoces30();return}
 if(typeof carga20!=="undefined"&&carga20){entradaCarga20(code);return}
@@ -275,7 +278,7 @@ let h=['ArrowLeft','ArrowRight','KeyA','KeyD'].includes(code)
 if(screenName==='archivo'&&h){if(cursor===1)difficulty=(difficulty+3+d)%3}
 else if(screenName==='seleccion'){cursor=h?cursor-cursor%5+(cursor%5+d+5)%5:(cursor+d*5+20)%20;invalid=0}
 else if(screenName==='inicio'&&h&&(cursor===0||cursor===2)){if(!cursor||!partida20)difficulty=(difficulty+3+d)%3}
-else {let n=screenName==='inicio'?5:3;cursor=(cursor+d+n)%n}
+else {let n=screenName==='inicio'?options.length:3;cursor=(cursor+d+n)%n}
 tone(310,.075)}
 
 // Efectos de combate y voces grabadas. La síntesis queda como respaldo.
@@ -3201,7 +3204,7 @@ epilogo29=false;ondas23=[];beat=musicSteps=0
 if(!same)escenaTick=0;clinch=null;completed=0;finish9=null;roundOnly=false
 extras=[];recordings=[[],[]];gates=[];foams=[];ties=[];
 goTo('duelo');actors=[fighter(p1,0),fighter(p2,1)]
-if(!same||place<0)place=otroFondo20()
+if(!same||place<0)place=red40?.fondo??otroFondo20()
 if(!same||!ground)ground=decor(places[place]);missiles=[];sigils=[];sparks=[];intro=mode===3?0:round===1&&!same?151:75;roundTime=3600;winIndex=-1;freeze=0;shake=0;tick=0;ai={};ending=0;finishReady=false;finalTick=0;antes27(repeticion);guardar20();tone(160,.38,.13)}
 function queueInput(a,key,alt=false,arrow=false){
 if(freeze&&a.freno35===tick||clinch||a.down>8||ending||key==='power'&&a.cd)return
@@ -4876,6 +4879,7 @@ let listen9=false
 // su pulsación hasta que se suelta, sin anular entradas de otro dispositivo.
 let sources9=new Map(),pads9=[null,null],using9=[false,false],padWarning='',focus9=true
 function press9(source,code,player=-1){
+ if(red40){boton40(source,code,player);return}
  if(!code||sources9.has(source))return
  if(player>=0)using9[player]=true
  else if(screenName==='duelo')for(let side of [0,1])if(keys[side].includes(code)||code===(side?'KeyY':'KeyE'))using9[side]=false
@@ -4885,6 +4889,7 @@ function press9(source,code,player=-1){
  held.add(code);press(code)
 }
 function releaseKey9(source){
+ if(red40){soltar40(source);return}
  const code=sources9.get(source);sources9.delete(source)
  if(![...sources9.values()].includes(code))held.delete(code)
 }
@@ -4939,7 +4944,7 @@ function poll9(){
   const v=pads9[i]
   if(!v||all.some(p=>p.index===v.index))continue
   for(let k of v.down)releaseKey9('p'+i+'_'+k)
-  if(screenName==='duelo'&&(!i||mode===1))goTo('pausa')
+  if(!red40&&screenName==='duelo'&&(!i||mode===1))goTo('pausa')
   pads9[i]=null;using9[i]=false
  }
  for(let p of all){
@@ -4961,7 +4966,7 @@ function poll9(){
  }
 }
 function hint9(symbol){
- const d=using9[winIndex]&&pads9[winIndex]?3+winIndex:mode===1?1+winIndex:0
+ const d=red40?(red40.mando?3:0):using9[winIndex]&&pads9[winIndex]?3+winIndex:mode===1?1+winIndex:0
  return tecla39(d,internos39[winIndex].indexOf(codes9()[symbol]))
 }
 
@@ -6608,8 +6613,8 @@ function portada28(){
   let d=j%2?1:-1,x=640+d*(297+307*rand(j*8))+11*sin(t*.009+j),y=573-(rand(137+j)*517+t*(.12+rand(j)*.31))%531
   oval(x,y,1+rand(j+5),1+rand(j+5),d<0?gold:blue,.33+.21*sin(j+t*.04))
  }
- for(let i=0;i<5;i++){
-  const y=353+i*46,on=cursor===i
+ for(let i=0;i<options.length;i++){
+  const y=338+i*40,on=cursor===i
   const str=i===2&&partida20?'Arcade   ·   Continuar':options[i]
   if(on){
    glow(640,y,281,46,'#c23420',.5)
@@ -6617,12 +6622,12 @@ function portada28(){
    for(let d of [-1,1]){diamond(640+d*193,y,5,gold);diamond(640+d*193,y,2,'#892d1c')}
   }
   textAt(str,640,y+8,on?27:24,on?'#ffefce':'#ebd9bd','center',false,on?1.1:.4,353)
-  buttons.push([420,y-22,440,44,()=>{cursor=i;enter()}])
+  buttons.push([420,y-20,440,40,()=>{cursor=i;enter()}])
  }
  const cambio=(cursor===0||cursor===2)&&!(cursor===2&&partida20)
  const detalle=cambio?'‹    Dificultad    ·    '+levels[difficulty]+'    ›':cursor===2?
  shortName(partida20.p1)+(partida20.secreto27?'    ·    Duelo secreto':'    ·    Duelo '+(partida20.leg+1)+' de 5')+'    ·    '+levels[partida20.difficulty]:
- ['','Dos personas en un teclado','','Sin reloj y con vida recargable','Guía de movimientos'][cursor]
+ ['','Dos personas en un teclado','','Sin reloj y con vida recargable','Guía de movimientos','Sala privada    ·    Dos equipos    ·    O'][cursor]
  textAt(detalle,640,584,20,gold,'center',false,.65,640)
  if(cambio)for(let d of [-1,1])buttons.push([640+(d<0?-155:0),558,155,39,()=>{difficulty=(difficulty+3+d)%3}])
  const pad=pads9.some(Boolean)
@@ -6648,9 +6653,9 @@ function selector28(){
  rect(0,354,504,366,grad(g.createLinearGradient(0,354,0,648),['#0b0c1500','#0b0c15ed','#0b0c15']))
  rect(0,0,W,101,'#080a12',.96)
  pluma28(70,62,.66,co)
- textAt(options[mode].toUpperCase(),105,68,19,co,'left',false,2)
+ textAt(red40?'ONLINE    /    J'+(red40.lado+1):mode===1?'DOS JUGADORES':options[mode].toUpperCase(),105,68,19,co,'left',false,2)
  textAt(titulo,640,75,43,papel28,'center',true)
- textAt(pick?'J1   /   '+shortName(p1):bossLock(6)?'19 DISPONIBLES':'20 DISPONIBLES',1214,68,17,co,'right',false,1.5,240)
+ textAt(red40?estadoRival40():pick?'J1   /   '+shortName(p1):bossLock(6)?'19 DISPONIBLES':'20 DISPONIBLES',1214,68,17,co,'right',false,1.5,240)
  line([47,101,1233,101],1,bronce28)
  line([477,116,477,625],1,bronce28,.5)
  const variante=mode===2&&!pick&&disponible27(cursor)
@@ -6677,10 +6682,11 @@ function selector28(){
   if(on){border(x-3,y-3,w+6,h+6,co);for(const d of [0,1])diamond(x+d*w,y,4,co)}
   if(!pick&&mode===2&&disponible27(i))diamond(x+w-15,y+14,7,gold)
   if(i===p1&&pick){rect(x,y,32,23,gold);textAt('J1',x+16,y+18,17,ink)}
-  buttons.push([x,y,w,h,()=>{cursor=i;enter()}])
+  buttons.push([x,y,w,h,()=>{if(red40&&red40.yo!==null)return;cursor=i;enter()}])
  }
  line([48,640,1232,640],1,bronce28)
  const mismo=pick&&mode===2&&cursor===p1
+ if(red40){leyenda28(640,673,red40.yo!==null?'ELECCIÓN CONFIRMADA    /    ESPERANDO AL RIVAL    /    ESC   SALIR':bossLock(cursor)?'GANÁ ARCADE PARA DESBLOQUEAR A BORGES    /    ESC   SALIR':'FLECHAS   MOVER     /     ENTER   CONFIRMAR     /     ESC   SALIR',co);frameEdge();return}
  leyenda28(640,673,mismo?'Elegí otro escritor como primer rival.':pads9.some(Boolean)?'CRUCETA   MOVER     /     LB   ESPECIALES     /     A   ELEGIR     /     B   VOLVER':'FLECHAS   MOVER     /     Z   ESPECIALES     /     ENTER   ELEGIR     /     ESC   VOLVER',mismo?red:co)
  frameEdge()
 }
@@ -7847,8 +7853,371 @@ function hoja35(n,p){
  line([extremo,anterior[1]-anterior[2],extremo,anterior[1]+anterior[2]],1.6,'#fff2d1')
 }
 
+// Duelo online. PeerJS 1.5.5 se carga únicamente al crear o aceptar la invitación.
+let red40=null,biblioteca40=null
+const letras40='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+const int40=(v,n)=>Number.isInteger(v)&&v>=0&&v<n
+function azar40(n){return [...crypto.getRandomValues(new Uint8Array(n))].map(v=>letras40[v%32]).join('')}
+function codigo40(s){
+ const k=String(s).split('#sala=').pop().trim().toUpperCase().replace(/[ -]/g,'')
+ return k.length===12&&[...k].every(c=>letras40.includes(c))?k:''
+}
+function enlace40(){
+ const id=codigo40(window.location?.hash||'')
+ if(id){abrir40('codigo',id);try{history.replaceState(null,'',location.pathname+location.search)}catch{}}
+}
+function abrir40(fase='menu',id=''){
+ if(red40)cerrar40()
+ red40={fase,id,op:0,nota:'',lado:0,n:0,fuentes:new Map(),eventos:[],rtt:null,yo:null,rival:null}
+ lesson=-1;pick=0;mode=1;goTo('sala');el('help').disabled=true
+}
+function cerrar40(){
+ const r=red40;if(!r)return
+ red40=null
+ if(r.reloj)clearInterval(r.reloj)
+ try{if(r.c?.open)r.c.send(['salir'])}catch{}
+ try{r.c?.close()}catch{}
+ try{r.peer?.destroy()}catch{}
+ el('help').disabled=false
+ carga20=null;clave20='';finish9=null;pick=0;mode=0;held.clear();sources9.clear();buttons=[]
+}
+function salir40(){cerrar40();goTo('inicio');cursor=5}
+function falla40(m){
+ if(!red40)return
+ abrir40('error');red40.nota=m
+}
+function pegar40(t){
+ if(red40?.fase!=='codigo')return
+ const k=codigo40(t)
+ red40.nota=k?'':'Revisá el código. Tiene doce letras o números.'
+ if(k)red40.id=k
+}
+function copiar40(link){
+ const r=red40
+ const s=link?location.origin+location.pathname+'?v=040#sala='+r.id:r.id
+ r.nota='Copiá a mano el código que figura arriba.'
+ try{navigator.clipboard.writeText(s).then(()=>r.nota=link?'Enlace copiado. Enviáselo a tu rival.':'Código copiado. Enviáselo a tu rival.').catch(()=>{})}catch{}
+}
+function peer40(){
+ if(window.Peer)return Promise.resolve(window.Peer)
+ if(!biblioteca40)biblioteca40=new Promise((ok,no)=>{
+  const s=document.createElement('script')
+  s.src='./peerjs.min.js';s.onload=()=>window.Peer?ok(window.Peer):no();s.onerror=no
+  document.head.appendChild(s)
+ }).catch(()=>{biblioteca40=null;throw Error('PeerJS')})
+ return biblioteca40
+}
+async function conectar40(lado){
+ const r=red40
+ if(lado&&!codigo40(r.id)){r.nota='Ingresá los 12 caracteres del código.';return}
+ if(!web20||!window.RTCPeerConnection)return falla40('Abrí la edición web en un navegador con WebRTC.')
+ r.fase='conectar';r.lado=lado;r.nota='';r.desde=Date.now()
+ const err=msg=>{if(red40===r)falla40(msg)}
+ r.reloj=setInterval(()=>{
+  if(red40!==r)return
+  const t=Date.now()
+  if(r.activa){
+   if(r.fase==='conectar'&&t-r.desde>24000)return err('La invitación no se pudo confirmar. Creen otra sala.')
+   if(t-r.ultimo>25000)return err('Se perdió la conexión. Creen otra sala para volver a jugar.')
+   enviar40(['ping',t])
+  }else if(r.fase==='conectar'&&t-r.desde>24000)err('No se pudo conectar. Revisá el código o probá con otra red.')
+  else if(r.fase==='espera'&&t-r.desde>600000)err('La invitación venció. Creá una sala nueva.')
+ },1500)
+ try{
+  const Peer=await peer40()
+  if(red40!==r)return
+  if(!lado)r.id=azar40(12)
+  const destino='letramuerta40-'+r.id
+  const p=r.peer=new Peer(lado?'lector40-'+azar40(16):destino,{secure:true,debug:0})
+  p.on('error',e=>{
+   if(r.activa&&['network','socket-error','socket-closed','disconnected','peer-unavailable'].includes(e.type))return
+   err(e.type==='peer-unavailable'?'No encontramos esa sala. Verificá el código con quien la creó.':e.type==='unavailable-id'?'Ese código está ocupado. Probá de nuevo.':'No se pudo conectar con la sala. Revisá la red e intentá de nuevo.')
+  })
+  p.on('disconnected',()=>{if(!r.activa)err('El servicio de salas no responde. Probá de nuevo.')})
+  p.on('connection',c=>{
+   if(red40!==r||lado||r.c||c.label!=='duelo40'){c.close();return}
+   canal40(r,c)
+  })
+  p.on('open',()=>{
+   if(red40!==r)return
+   if(lado)canal40(r,p.connect(destino,{label:'duelo40',reliable:true,serialization:'json'}))
+   else if(!r.c){r.fase='espera';r.desde=Date.now()}
+  })
+ }catch{err('No se pudo cargar el servicio de salas. Recargá la página.')}
+}
+function canal40(r,c){
+ r.c=c;r.fase='conectar';r.desde=Date.now()
+ const fin=()=>{if(red40===r)falla40('Se cerró la conexión con tu rival. Pueden crear otra sala.')}
+ c.on('close',fin);c.on('error',fin)
+ c.on('data',d=>{if(red40===r)recibir40(d)})
+ const inicio=()=>{
+  if(red40!==r||r.activa)return
+  r.activa=true;r.ultimo=Date.now()
+  enviar40(['hola',40,r.lado]);enviar40(['ping',Date.now()])
+ }
+ c.on('open',inicio);if(c.open)inicio()
+}
+function enviar40(d){
+ if(!red40?.c?.open)return false
+ try{red40.c.send(d);return true}catch{falla40('Se interrumpió el envío al rival. Creen una sala nueva.');return false}
+}
+function recibir40(d){
+ const r=red40
+ if(!r?.activa||!Array.isArray(d)||d.length>6)return
+ r.ultimo=Date.now()
+ const [tipo,n,a,b]=d
+ if(tipo==='salir')return falla40('Tu rival salió de la sala.')
+ if(tipo==='ping'&&Number.isSafeInteger(n))return enviar40(['pong',n])
+ if(tipo==='pong'&&Number.isSafeInteger(n)){
+  const ms=Date.now()-n
+  if(ms>=0&&ms<30000)r.rtt=Math.round(r.rtt==null?ms:r.rtt*.65+ms*.35)
+  return
+ }
+ if(tipo==='hola'&&r.fase==='conectar'){
+  if(n!==40||a!==1-r.lado)return falla40('Necesitan la misma versión del juego.')
+  elegir40();return
+ }
+ if(n!==r.n)return
+ if(tipo==='eleccion'&&r.fase==='elegir'&&r.rival===null&&int40(a,roster.length)){
+  r.rival=a;preparar40()
+ }else if(tipo==='fondo'&&r.lado&&r.fase==='carga'&&r.fondo==null&&int40(a,places.length)&&int40(b,21)&&b>=3){
+  r.fondo=a;r.margen=b;cargar40()
+ }else if(tipo==='listo'&&r.fase==='carga'){
+  r.otroListo=true;comenzar40()
+ }else if(tipo==='cuadro'&&r.fase==='juego'){
+  if(a!==r.recibidos||a>r.frame+180||!Array.isArray(b)||b.length>48||!b.every(v=>int40(v,20)))
+   return falla40('Se interrumpió la secuencia de movimientos.')
+  r.otros.push(b);r.recibidos++
+ }else if(tipo==='control'&&(r.fase==='juego'||r.fase==='fin')&&int40(a,50000)&&typeof b==='string'&&b.length<350&&Math.abs(a-r.frame)<220){
+  verificar40(a,b)
+ }else if(tipo==='otra'&&(r.fase==='fin'||r.fase==='juego')){
+  r.aceptoRival=true;revancha40()
+ }
+}
+function elegir40(){
+ const r=red40
+ Object.assign(r,{fase:'elegir',n:r.n+1,yo:null,rival:null,fondo:null,listo:false,otroListo:false,acepto:false,aceptoRival:false,nota:'',salida:false})
+ r.fuentes.clear();r.eventos=[];mode=1;pick=0;edicion27=0;drill=0;lesson=-1
+ goTo('seleccion');cursor=r.lado
+}
+function estadoRival40(){const r=red40;return r.rival===null?'RIVAL ELIGIENDO':'RIVAL LISTO'}
+function confirmar40(){
+ const r=red40
+ if(r.yo!==null||bossLock(cursor)||carga20)return
+ r.yo=cursor
+ if(enviar40(['eleccion',r.n,cursor]))preparar40()
+}
+function preparar40(){
+ const r=red40
+ if(r.yo===null||r.rival===null)return
+ r.fase='carga';r.q=0;goTo('sala')
+ p1=r.lado?r.rival:r.yo;p2=r.lado?r.yo:r.rival
+ if(!r.lado){
+  r.fondo=otroFondo20()
+  r.margen=Math.max(3,Math.min(20,Math.ceil((r.rtt??90)*.03)+3))
+  if(enviar40(['fondo',r.n,r.fondo,r.margen]))cargar40()
+ }
+}
+async function cargar40(){
+ const r=red40
+ try{
+  if(web20)await cargarLote20(recursosDuelo20(p1,p2,r.fondo),q=>r.q=q)
+  if(red40!==r)return
+  r.listo=true;r.q=1
+  if(enviar40(['listo',r.n]))comenzar40()
+ }catch{if(red40===r)falla40('No se pudieron cargar los recursos del duelo. Recargá el juego.')}
+}
+function comenzar40(){
+ const r=red40
+ if(!r.listo||!r.otroListo||r.fase!=='carga')return
+ Object.assign(r,{fase:'juego',frame:0,enviados:0,recibidos:0,propios:[],otros:[],eventos:[],checks:new Map(),pausa:0,salida:false})
+ r.fuentes.clear();r.mando=false
+ newDuel();elapsed=0
+}
+function revancha40(){
+ const r=red40
+ if(r.fase==='fin'&&r.acepto&&r.aceptoRival)elegir40()
+}
+function verificar40(frame,estado){
+ const r=red40
+ if(!r.checks.has(frame)){r.checks.set(frame,estado);return}
+ if(r.checks.get(frame)!==estado)return falla40('La partida perdió sincronía. Creen otra sala para reiniciar.')
+ r.checks.delete(frame)
+}
+// Ambos motores consumen las mismas transiciones en orden J1, J2. Una pulsación
+// y su liberación en el mismo cuadro se conservan, incluso en un remate.
+function aplicar40(i,eventos){
+ for(const v of eventos){
+  const code=internos39[i][v%10]
+  if(v>=10){held.delete(code);continue}
+  if(held.has(code))continue
+  held.add(code)
+  if(screenName==='duelo')press(code)
+ }
+}
+function paso40(){
+ const r=red40
+ if(r.fase!=='juego')return
+ if(r.propios.length<r.margen+1){
+  const eventos=r.eventos.splice(0,48)
+  r.propios.push(eventos)
+  if(!enviar40(['cuadro',r.n,r.enviados++,eventos]))return
+ }
+ if(r.enviados<=r.margen||!r.otros.length){r.pausa++;return}
+ r.pausa=0
+ const x=r.propios.shift(),y=r.otros.shift()
+ aplicar40(0,r.lado?y:x);aplicar40(1,r.lado?x:y)
+ simulate();r.frame++
+ if(r.frame%120===0||screenName==='resultado'){
+  const estado=JSON.stringify([screenName,round,tick,roundTime,score,winIndex,actors.map(a=>[a.who,a.hp,Math.round(a.x),Math.round(a.y),a.attack,a.stun,a.down])])
+  if(!enviar40(['control',r.n,r.frame,estado]))return
+  verificar40(r.frame,estado)
+  if(r!==red40)return
+ }
+ if(screenName==='resultado'){r.fase='fin';r.fuentes.clear();r.salida=false;revancha40()}
+}
+
+function liberar40(){
+ for(const k of [...red40.fuentes.keys()])soltar40(k)
+}
+function soltar40(source){
+ const r=red40,k=r.fuentes.get(source)
+ r.fuentes.delete(source)
+ if(k!=null&&![...r.fuentes.values()].includes(k))r.eventos.push(k+10)
+}
+function boton40(source,code,player){
+ const r=red40
+ if(!code||player>0)return
+ if(r.fase==='juego'&&!r.salida){
+  const k=(player===0?internos39[0]:mapa39[0]).indexOf(code)
+  if(k!==-1){
+   if(screenName!=='duelo'||r.fuentes.has(source)||r.eventos.length>36)return
+   if(![...r.fuentes.values()].includes(k))r.eventos.push(k)
+   r.mando=player===0;r.fuentes.set(source,k);return
+  }
+ }
+ tecla40(code)
+}
+function tecla40(k){
+ const r=red40,ok=['Enter','NumpadEnter'].includes(k),esc=k==='Escape'
+ if(r.fase==='codigo'){
+  if(esc)return abrir40()
+  if(ok)return conectar40(1)
+  if(k==='Backspace'){r.id=r.id.slice(0,-1);r.nota='';return}
+  const t=k.replace(/^(Key|Digit|Numpad)/,'')
+  if(t.length===1&&letras40.includes(t)&&r.id.length<12){r.id+=t;r.nota=''}
+  return
+ }
+ if(k==='KeyM')return toggleSound()
+ if(k==='KeyN')return toggleMusic()
+ if(k==='F2')return cambiarVoces30()
+ if(carga20){
+  if(esc)return salir40()
+  if(ok&&carga20.error){carga20=null;clave20=''}
+  return
+ }
+ if(r.fase==='menu'){
+  if(esc)return salir40()
+  if(ok)return r.op?abrir40('codigo'):conectar40(0)
+  if(k.startsWith('Arrow'))r.op=1-r.op
+ }else if(r.fase==='error'){
+  if(esc)salir40();else if(ok)abrir40()
+ }else if(r.fase==='espera'){
+  if(k==='KeyC')copiar40(false)
+  if(k==='KeyL')copiar40(true)
+  if(esc)abrir40()
+ }else if(r.fase==='elegir'){
+  if(esc)return salir40()
+  if(ok)return confirmar40()
+  if(r.yo!==null)return
+  const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-5,ArrowDown:5,KeyA:-1,KeyD:1,KeyW:-5,KeyS:5}[k]
+  if(d)cursor=Math.abs(d)===5?(cursor+20+d)%20:cursor-cursor%5+(cursor%5+5+d)%5
+ }else if(r.fase==='fin'){
+  if(esc)return salir40()
+  if(ok&&!r.acepto){r.acepto=true;if(enviar40(['otra',r.n]))revancha40()}
+ }else if(r.fase==='juego'){
+  if(esc){liberar40();r.salida=!r.salida}
+  if(ok&&r.salida)salir40()
+ }else if(esc)abrir40()
+}
+function latencia40(){
+ const v=red40.rtt
+ return v==null?'CONECTANDO':v+' ms   ·   '+(v<90?'BUENA':v<165?'MEDIA':'ALTA')
+}
+function dibujar40(){
+ const r=red40,f=r.fase
+ if(f==='elegir'){selector28();return}
+ if(f==='juego'){
+  fight();buttons=[]
+  rect(468,675,344,30,ink,.92)
+  textAt('SOS J'+(1+r.lado)+'     /     '+latencia40()+'     /     ESC   SALIR',640,696,16,r.rtt>=165?red:cream)
+  if(r.pausa>18||r.salida){
+   rect(274,288,732,100,ink,.96);border(274,288,732,100)
+   textAt(r.salida?'¿Salir del duelo?':'Esperando al rival…',640,332,32,gold,'center',true)
+   textAt(r.salida?'Enter para salir   ·   Esc para seguir   ·   El duelo continúa':'El combate se reanuda al recibir los movimientos.',640,366,19,cream)
+  }
+  return
+ }
+ title(true)
+ textAt('DUELO ONLINE     /     SALA PRIVADA',640,135,18,blue,'center',false,3)
+ const titulo=(s,y=222)=>textAt(s,640,y,48,cream,'center',true,0,1090)
+ const nota=(s,y=525,col=cream)=>textAt(s,640,y,22,col,'center',false,.25,1100)
+ const pie=s=>{line([105,603,1175,603],1,bronce28);leyenda28(640,653,s)}
+ const codigo=()=>{
+  const id=r.id.padEnd(12,'·').match(/.{4}/g).join('  ')
+  rect(295,284,690,98,'#0d0d17');border(295,284,690,98,bronce28)
+  textAt(id,640,352,55,gold,'center',false,5)
+ }
+ if(f==='menu'){
+  titulo('Un duelo a distancia')
+  nota('Cada participante juega desde su equipo con sus controles individuales.',270)
+  btn(433,375,382,'Crear sala',r.op===0,()=>conectar40(0),68)
+  btn(847,375,382,'Ingresar con código',r.op===1,()=>abrir40('codigo'),68)
+  nota('Compartí la invitación solo con alguien de confianza.',490,gold)
+  nota('Conexión directa por WebRTC. Tu rival podría ver tu dirección IP.',530)
+  nota('PeerJS conecta la sala. El juego no usa cámara ni micrófono.',563)
+  pie('FLECHAS   ELEGIR      /      ENTER   CONFIRMAR      /      ESC   VOLVER')
+ }else if(f==='codigo'){
+  titulo('Ingresá el código')
+  nota('Escribí los doce caracteres o pegá la invitación con Ctrl + V.',264)
+  codigo();nota(r.nota||'Sos J2. En la conexión directa tu rival podría ver tu dirección IP.',428,r.nota?red:blue)
+  btn(640,514,395,'Unirme   ·   Enter',true,()=>conectar40(1),56)
+  pie('RETROCESO   BORRAR      /      ESC   VOLVER')
+ }else if(f==='espera'){
+  titulo('Esperando a tu rival')
+  nota('Sos J1. Enviá el enlace o compartí este código.',263)
+  codigo()
+  btn(446,457,354,'Copiar enlace   ·   L',true,()=>copiar40(true),54)
+  btn(834,457,354,'Copiar código   ·   C',false,()=>copiar40(false),54)
+  nota(r.nota||'La invitación vence en 10 minutos. Mantené abierta esta pestaña.',545,blue)
+  pie('ESC   CERRAR SALA')
+ }else if(f==='carga'){
+  titulo(shortName(p1)+'   vs.   '+shortName(p2),277)
+  nota(r.listo?'Esperando a que termine de cargar tu rival…':'Preparando el escenario…   '+Math.floor(r.q*100)+' %',361)
+  rect(354,400,572,5,'#493939');rect(354,400,r.q*572,5,gold)
+  nota('J'+(r.lado+1)+'     /     '+latencia40(),492,blue)
+  pie('ESC   SALIR')
+ }else if(f==='fin'){
+  titulo(winIndex<0?'Empate':'Gana '+shortName(actors[winIndex].who),239)
+  nota(shortName(p1)+'     '+score[0]+'   —   '+score[1]+'     '+shortName(p2),310,gold)
+  nota(r.acepto?'Esperando la respuesta de tu rival…':r.aceptoRival?'Tu rival quiere la revancha.':'¿Jugamos otro duelo?',380,blue)
+  btn(640,469,402,r.acepto?'Revancha solicitada':'Revancha   ·   Enter',!r.acepto,()=>tecla40('Enter'),58)
+  nota('En la revancha pueden volver a elegir personajes.',546)
+  pie('ESC   SALIR DE LA SALA')
+ }else if(f==='error'){
+  titulo('Sala cerrada',275);nota(r.nota,360)
+  btn(640,479,425,'Volver a online   ·   Enter',true,()=>abrir40(),56)
+  pie('ESC   MENÚ PRINCIPAL')
+ }else{
+  titulo(r.lado?'Buscando a tu rival…':'Conectando la sala…',305)
+  nota('La conexión puede tardar unos segundos.',395)
+  pie('ESC   CANCELAR')
+ }
+}
+
 function draw(){
 buttons=[]
+if(red40){dibujar40();return}
 if(leyendo29())pagina29();else if(screenName==='records')palmares27();else if(screenName==='archivo')menuArcade20();else if(screenName==='galeria')galleryDraw11();else if(screenName==='tecnicas')techDraw9()
 else if(screenName==='indice')indexDraw9()
 else if(screenName==='estudio')labDraw()
@@ -7864,10 +8233,10 @@ if(esperar20()){prevTime=time;elapsed=0;requestAnimationFrame(step);return}
 let delta=Math.min(.1,Math.max(0,(time-prevTime)/1000));prevTime=time;elapsed+=delta
 while(elapsed>=1/60){screenTicks++;clockMusic();
 if(screenName==='resultado'&&screenTicks===140&&winIndex>=0&&mode!==3&&!leyendo29()&&!hablando30)decir30(actors[winIndex].who,historias29[actors[winIndex].who][4])
-if(screenName==='galeria'){if(!gallery11.paused)sonidoEscena11(gallery11.n,++gallery11.t)}else if(screenName==='estudio')labTick();else simulate();elapsed-=1/60}
+if(screenName==='galeria'){if(!gallery11.paused)sonidoEscena11(gallery11.n,++gallery11.t)}else if(screenName==='estudio')labTick();else if(red40)paso40();else simulate();elapsed-=1/60}
 if(esperar20()){elapsed=0;requestAnimationFrame(step);return}
 let key=[sound,activarVoces30,pistas38.size,frases29,epilogo29,screenName,book9.actor,book9.d,index9.page,index9.reverse,index9.device,pads9.filter(Boolean).length,pick,mode,cursor,p1,p2,place,series,difficulty,invalid].join('-')
-if(editor39||leyendo29()&&screenTicks<60||screenName==='resultado'&&screenTicks<127||screenName==='galeria'||screenName==='estudio'||screenName==='inicio'||pasar28||key!==previousMenu||screenName==='duelo'||screenName==='remate')draw()
+if(red40||editor39||leyendo29()&&screenTicks<60||screenName==='resultado'&&screenTicks<127||screenName==='galeria'||screenName==='estudio'||screenName==='inicio'||pasar28||key!==previousMenu||screenName==='duelo'||screenName==='remate')draw()
 previousMenu=key
 requestAnimationFrame(step)}
 async function init(){
@@ -7880,7 +8249,7 @@ web20=!assets.K.startsWith('data:')
 const lista=web20?portada20:Object.keys(assets).filter(k=>k!=='matte')
 const tipografia=document.fonts?Promise.all([document.fonts.load('700 24px Cartel'),document.fonts.load('700 32px Edicion')]).catch(()=>{}):null
 await Promise.all([tipografia,cargarLote20(lista,q=>el('load').textContent='Preparando la biblioteca… '+Math.floor(q*100)+' %',4)])
-home=decor(places[19]);ready=true;el('load').hidden=true;draw();requestAnimationFrame(step)
+home=decor(places[19]);ready=true;enlace40();el('load').hidden=true;draw();requestAnimationFrame(step)
 if(web20){
  // Retratos a baja concurrencia para que entrar en práctica tenga prioridad.
  cargarLote20(['voz20',...roster.map(r=>'ficha'+r[4])],()=>{},2).catch(()=>{})
@@ -7893,6 +8262,7 @@ window.addEventListener("gamepaddisconnected",()=>{if(listen9)poll9()})
 }
 window.addEventListener('keydown',e=>{
 if(e.ctrlKey||e.metaKey||e.altKey||!ready)return
+if(red40){if(e.code==='Tab'||/^F(?!2$)\d+$/.test(e.code))return;e.preventDefault();if(!e.repeat){unlock();boton40('kbd'+e.code,e.code,-1)}return}
 if(editor39){e.preventDefault();if(!e.repeat)manejar39(e.code);return}
 const juega=screenName==='duelo'&&!enMapa27()
 const asignada=juega&&((mode===1?mapa39.slice(1,3):[mapa39[0]]).some(m=>m.includes(e.code))||mode===3&&e.code==='Backspace'&&mapa39[0].includes('Space'))
@@ -7900,11 +8270,13 @@ if(!asignada&&!keys.flat().includes(e.code)&&!['F2','PageUp','PageDown','KeyZ','
 e.preventDefault();if(e.repeat)return;unlock();press9('kbd'+e.code,physical9(e.code))})
 window.addEventListener('keyup',e=>releaseKey9('kbd'+e.code))
 window.addEventListener('focus',()=>focus9=true)
-window.addEventListener('blur',()=>{callar30();focus9=false;sources9.clear();held.clear();if(screenName==='duelo'&&!enMapa27())goTo('pausa')})
+window.addEventListener('pagehide',()=>{if(red40)salir40()})
+window.addEventListener('paste',e=>{if(red40?.fase==='codigo'){e.preventDefault();pegar40(e.clipboardData.getData('text'))}})
+window.addEventListener('blur',()=>{callar30();focus9=false;if(red40){liberar40();return}sources9.clear();held.clear();if(screenName==='duelo'&&!enMapa27())goTo('pausa')})
 c.onclick=e=>{unlock();let r=c.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height
 if(!carga20&&screenName==='estudio'&&x>=60&&x<=1220&&y>=626&&y<=654){lab.playing=false;lab.frame=Math.round(clamp((x-64)/1152)*(series8[lab.k].frames.length-1));return}for(let [a,b,w,h,fn] of buttons)if(x>=a&&x<a+w&&y>=b&&y<b+h){fn();break}c.focus()}
 c.onmousemove=e=>{let r=c.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;c.style.cursor=buttons.some(([a,b,w,h])=>x>=a&&x<a+w&&y>=b&&y<b+h)?'pointer':'default'}
-el('music').onclick=()=>{unlock();toggleMusic();c.focus()};el('help').onclick=()=>{if(carga20)return;unlock();if(screenName==='tecnicas'){list9();return}if(screenName==='indice'){indexToggle9();return}if(screenName==='estudio')labKey('Escape');openHelp();c.focus()};el('sound').onclick=()=>{unlock();toggleSound();c.focus()};el('sound').textContent='Silenciar [M]'
+el('music').onclick=()=>{unlock();toggleMusic();c.focus()};el('help').onclick=()=>{if(red40||carga20)return;unlock();if(screenName==='tecnicas'){list9();return}if(screenName==='indice'){indexToggle9();return}if(screenName==='estudio')labKey('Escape');openHelp();c.focus()};el('sound').onclick=()=>{unlock();toggleSound();c.focus()};el('sound').textContent='Silenciar [M]'
 el('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else c.requestFullscreen?.();c.focus()}}
 init().catch(err=>{console.error(err.name,err.message,err.stack);el('load').textContent='No se pudo cargar el juego. Recargá la página para reintentar.'})
 
