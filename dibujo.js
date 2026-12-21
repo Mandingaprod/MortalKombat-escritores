@@ -13,7 +13,7 @@ line([tx,ty,tx+cos(b)*v*.8,ty+sin(b)*v*.8+.4*t],1+rand(243+i)*3,i%3?col:'#fffddd
 }
 function choose(...pairs){for(let i=0;i<pairs.length;i+=2)if(f<pairs[i])return pairs[i+1]}
 function person(key,p,x,dir=1,k=1,a=1,ground=641,sil=false){
-if(a<=0||k<=0)return;let im=images[key==='film'&&p>=6?'filmb':key==='01'&&p>=6?'01b':key],yy=key==='01'?[499,499,499,503,503,504,499,500,500,502,503,503][p]:501
+if(a<=0||k<=0)return;let im=images[key==='film'&&p>=6?'filmb':key==='01'&&p>=6?'01b':key],yy=key==='14'?[483,480,480,494,495,495][p]:key==='01'?[499,499,499,503,503,504,499,500,500,502,503,503][p]:501
 g.save();g.globalAlpha=clamp(a);g.translate(x,ground);g.scale(k*dir,k)
 if(!sil){glow(0,0,244,24,'#020309',.89);glow(-132,-1,65,9,'#030308',.88);glow(121,-1,76,11,'#020306',.94)}
 if(key==="10"&&p===0){g.beginPath();g.rect(-256,-510,512,510);g.clip()}let crop=key==='15'&&p===5?7:0
@@ -47,14 +47,22 @@ let p=choose(17,0,43,1,72,2,105,3,143,4,190,5)
 if(f<76)person(loserSheet(),1,865,-1,1)
 else if(f<89)person(loserSheet(),5,864,-1,.96)
 else person(loserSheet(),4,873,-1,.91,1,654)
-person(id,p,x,1,1,1,641-9*sin(a*pi))
+// La plancha de Pizarnik tiene dos filas con diferentes líneas de apoyo.
+person(id,p,x,1,1,1,641)
 let k=win(f,61,74,133,145),u=win(f,97,113,127,138)
-let X=x+(p===2?194:p===3?155:68),Y=p===2?248:p===3?284:239
+let X=x+(p===2?231:p===3?148:43),Y=p===2?259:p===3?205:207
 if(k){
 let z=S(f,94,112)*(1-S(f,130,145))
 let xx=X+(697-X)*z,yy=Y+(319-Y)*z
 glow(xx,yy,139+130*z,133+101*z,accent,k*.58)
-oval(xx,yy,(22+110*z)*k,(16+83*z)*k,'#0e0c13')
-if(u)clip(xx-150,yy-128*u,300,256*u,()=>obj('p',4,xx,yy,.53))
+const rx=(15+108*z)*k,ry=(12+54*z)*k
+oval(xx,yy,rx,ry,'#0e0c13')
+if(u){
+ g.save();g.beginPath()
+ g.ellipse(xx,yy,rx,ry*u,0,0,tau);g.clip()
+ obj('p',4,xx,yy,.53)
+ g.restore()
+ oval(xx,yy,rx,ry*u,'#ecbe72',u*.68,1.6)
 }
-burst(749,247,f-63,31,accent,.48);sand(907,629,f-89,52)}
+}
+burst(783,259,f-63,31,accent,.48);sand(907,629,f-89,52)}

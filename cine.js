@@ -114,12 +114,14 @@ function copiaCine12(t){
   if(cut===2){
    // La boca del túnel tapa el convoy de derecha a izquierda.
    const x=778-608*S(f,32,142)
-   box(x,0,740,430,'#151413')
-   for(let i=0;i<19;i++){
-    const u=x-39-25*sin(i*1.7)
-    box(u,i*24,140,26,i%2?'#201f1c':'#1e1d1c')
-    rod(u,i*24,u+44,i*24+3,2,'#4a443c')
+   ctx.save();ctx.beginPath();ctx.moveTo(x+230,-5)
+   for(let i=0;i<=28;i++){
+    const y=16*i
+    ctx.lineTo(x+197*Math.max(0,1-y/212)**2+9*sin(i*.79)+3*cos(4*i),y)
    }
+   ctx.lineTo(751,443);ctx.lineTo(751,-5);ctx.closePath();ctx.clip()
+   ctx.drawImage(sky,0,220,490,651,x-22,-11,674,517)
+   box(x-20,-4,780,449,'#151313ad');ctx.restore()
    ctx.save();ctx.translate(x+12,bed+7);ctx.scale(.29,1)
    ctx.beginPath();ctx.arc(0,-45,58,Math.PI,2*Math.PI)
    ctx.lineTo(58,0);ctx.lineTo(-58,0);ctx.fillStyle='#050505';ctx.fill()
