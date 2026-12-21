@@ -5,7 +5,7 @@
 @font-face{font-family:Edicion;font-weight:700;src:url(./serif.ttf) format("truetype")}
 
 *{box-sizing:border-box}body{background:#090c12;color:#f8ebd4;margin:0;min-height:100vh;font:17px/1.5 Cartel;display:grid;place-items:center}main{width:min(98vw,1440px,calc((100vh - 66px)*1.77778));min-width:min(96vw,660px)}canvas{display:block;width:100%;height:auto;outline:1px solid #826842;box-shadow:0 8px 65px #000;touch-action:manipulation}footer{display:flex;flex-wrap:wrap;justify-content:space-between;padding:12px 0;gap:10px;color:#cbbda9;font-size:16px}button{border:0;color:#efd19a;background:none;cursor:pointer;font:inherit}canvas:fullscreen{object-fit:contain;background:#07080c}button:hover{text-decoration:underline}b{color:#e9ce9b}
-</style></head><body><main><div id="load">Preparando la biblioteca…</div><canvas width="1280" height="720" id="game" aria-label="Letra muerta. Elegí un modo con las flechas y pulsá Enter. C para ver los controles. O para jugar online." tabindex="0"></canvas><footer><span><b>LETRA MUERTA</b> &nbsp; / &nbsp; 0.40 · Duelo online</span><div><button id="help">Controles [C]</button> · <button id="sound">Sonido [M]</button> · <button id="music">Música [N]</button> · <button id="voces">Voces [F2]</button> · <button id="full">Pantalla completa</button></div></footer></main>
+</style></head><body><main><div id="load">Preparando la biblioteca…</div><canvas width="1280" height="720" id="game" aria-label="Letra muerta. Elegí un modo con las flechas y pulsá Enter. C para ver los controles. O para jugar online." tabindex="0"></canvas><footer><span><b>LETRA MUERTA</b> &nbsp; / &nbsp; 0.41 · Duelo online</span><div><button id="help">Controles [C]</button> · <button id="sound">Sonido [M]</button> · <button id="music">Música [N]</button> · <button id="voces">Voces [F2]</button> · <button id="full">Pantalla completa</button></div></footer></main>
 <script src="./pista38_0.js" defer></script>
 <script src="./pista38_1.js" defer></script>
 <script src="./pista38_2.js" defer></script>
@@ -541,13 +541,16 @@ function prepararEstilo(a,m){
  if(m==='grab')a.step11=a.who===14
 }
 function pasoAtaque(a,m){
- if(m==='grab'&&a.step11)return 3
+ if(m==='grab'&&a.step11)return 2.4
  if(m==='cross')return a.who===2?7.3:3
  if(m==='jab')return a.sprint11?6:1.65
  return m==='kick'?1.65:0
 }
 function finAtaque(a,m){
  if(a.who===1&&m==='jab')return 14
+ if(a.who===16&&m==='kick'&&!a.y)return 31
+ if(a.who===12&&m==='shin')return 21
+ if(a.who===19&&a.sprint11&&m==='jab')return 16
  if(a.who===7&&m==='sweep')return 29
  return attacks[m].end
 }
@@ -580,7 +583,7 @@ function impacto11(a,b,m,down){
  if(a.who===17&&m==='cross')a.riposte11=-1
  if(a.who===16&&m==='kick'&&!a.y&&!down)b.vx*=1.68
  if(down)return
- let extra=a.who===13&&m==='body'?4:a.who===15&&a.combo===2?6:0
+ let extra=a.who===13&&m==='body'?2:a.who===15&&a.combo===2?6:0
  b.stun+=extra;b.shock8+=extra
 }
 function tactica11(a,b,dx,h){
@@ -688,7 +691,7 @@ function ventana18(a){
  if(!enVuelo18(a))return alcance25(a,a.attack)
  const dive=a.dive12
  return {...attacks.kick,first:dive?6:8,last:dive?14:17,end:26,
-   reach:dive?252:274,h:31,z:suela18(a)}
+   reach:Math.min(dive?252:274,puntas33.air[a.who][0]+31),h:31,z:suela18(a)}
 }
 function suela18(a){
  // El talón va bajando junto con el centro de gravedad.
@@ -1388,23 +1391,23 @@ const estilos25=[
  ['La pluma y la espada','PEK',  2, 2,'muralla',204],
  ['Filo de la noche',    'PLP', -7,-1,'salida',184],
  ['Salto de casillero',  'EPK', 14, 0,'largo',248],
- ['Resaca',              'LPK', -4, 0,'aire',218],
+ ['Resaca',              'LPK',  0, 0,'aire',218],
  ['Duelo de cuerpos',     'ELE',  1, 2,'cerco',164],
  ['El juguete rabioso',  'PEP',  2, 1,'presión',179],
  ['El jardín bifurcado', 'LEK',  0, 2,'réplica',201],
  ['La furia',            'EPL', -5, 0,'barrida',216],
  ['Punto de fuga',       'PLK',  5, 0,'distancia',258],
- ['Fin de capítulo',     'LPE', -2,-1,'aire',190],
+ ['Fin de capítulo',     'LPE',  0, 0,'aire',190],
  ['Doble exposición',    'ELP',  3, 0,'réplica',210],
  ['Misteriosa Buenos Aires','KPL',8, 1,'distancia',267],
- ['Último asalto',       'LEP',  0, 1,'presión',175],
+ ['Último asalto',       'LEP',  6, 1,'presión',175],
  ['El río sin orillas', 'EKP',  2, 1,'pausa',209],
- ['Excursión',           'PEL',  9, 1,'cerco',189],
+ ['Excursión',           'PEL',  5, 1,'cerco',189],
  ['Corte y montaje',     'EKE', -2, 0,'salida',186],
  ['Descenso a Cacodelphia',     'LLK',  5, 2,'largo',253],
- ['Ida y vuelta',        'EEL',  8, 1,'muralla',206],
+ ['Ida y vuelta',        'EEL',  3, 1,'muralla',206],
  ['Doble lectura',       'PPL',  4, 0,'réplica',217],
- ['A campo abierto',     'LLP',  1, 0,'carrera',180]
+ ['A campo abierto',     'LLP',  6, 1,'carrera',180]
 ].map(([nombre,serie,alcance,fuerza,plan,dist])=>({nombre,serie,alcance,fuerza,plan,dist}))
 const tecla25={jab:'P',body:'E',kick:'K',shin:'L'}
 const golpe25={P:'jab',E:'body',K:'kick',L:'shin'}
@@ -2169,12 +2172,12 @@ function plan25(a,b,dx,h,v,hit){
   return hit('jab')
  }
  if(b.attack)return
- if(plan==='aire'&&dx>280&&dx<452&&v<.40){ai.move=a.d;return hit('jump')}
+ if(plan==='aire'&&dx>280&&dx<(a.who===3?378:452)&&v<(a.who===3?.21:.40)){ai.move=a.d;return hit('jump')}
  if(plan==='carrera'&&a.run11>=14&&dx<249)return hit('jab')
  if(plan==='réplica'&&a.copy11&&a.until11>=tick&&dx<attacks[a.copy11].reach&&v<.8)return hit(a.copy11)
  if(plan==='cerco'&&dx<(a.who===14?206:181)&&b.guard&&h<decision)return hit('grab')
  if([1,2,11,12,15,16].includes(a.who)&&dx<222&&v<valor21(a,.09,.16,.2))return hit('jab')
- if(a.who===16&&dx>214&&dx<=270&&b.guard!=='high'&&v<valor21(a,.3,.49,.56))return hit('kick')
+ if(a.who===16&&dx>236&&dx<=270&&b.guard!=='high'&&v<valor21(a,.3,.49,.56))return hit('kick')
  if(a.who===4&&dx>185&&dx<252&&v<.21)return hit('cross')
  if(a.who===9&&dx<=218&&v<.26)return hit('jab')
  if(plan==='barrida'&&dx<275&&dx>202&&b.guard!=='low'&&v<valor21(a,.21,.38,.48))return hit('sweep')
@@ -2994,6 +2997,11 @@ function intel10(a,b){
   ai.move=a.d;return hit('jump')
  }
  if(a.y){
+  // Storni puede esperar el descenso sin desperdiciar un turno de decisión.
+  if(a.who===3&&a.vy<4&&a.y>80&&dx<342){
+   if(dx>254){ai.move=a.d;ai.next=tick+3;return ai}
+   return hit('kick',dx>218||b.guard==='low')
+  }
   if(dx<310&&a.vy<3&&a.y>66&&v<valor21(a,.18,.49,.74))return hit(u<.33?'jab':'kick',true)
   if(dx<257&&a.vy<0)return hit('kick')
   ai.move=a.d;return ai
@@ -3020,7 +3028,7 @@ function intel10(a,b){
  if(a.who===8&&dx>335&&dx<777&&!a.cd&&v<.62)return hit('power')
  if(!a.cd&&!(jefe21(a)&&ocupado21(a))&&dx<(a.split?1120:a.who===14?554:a.who===12?685:a.who===4||a.who===6||a.who===7?465:960)&&u>valor21(a,.88,.76,.62))
   return hit('power',!!secondMoves[a.who]&&(a.who===8?danger:v<(a.who===6?valor21(a,.17,.33,.53):.45)))
- if(dx>277&&dx<440&&v<(a.who===3?.44:.16)){ai.move=a.d;return hit('jump')}
+ if(dx>277&&dx<440&&v<(a.who===3?valor21(a,.39,.23,.16):.16)){ai.move=a.d;return hit('jump')}
  if(dx<269&&v>valor21(a,.48,.26,.11))return hit(dx>226?u<.32?'sweep':'kick':u<.12?'body':u<.26?'sweep':u<.44?'cross':u<.58?'kick':'jab')
  ai.move=dx>205?a.d:dx<183&&v<.16?-a.d:0
  return ai
@@ -3228,8 +3236,9 @@ let row=keys[a.side]
 return{move:Number(held.has(row[1]))-Number(held.has(row[0])),guard:held.has(row[3])?'low':held.has(row[7])?'high':''}}
 function recarga28(a){
  if(mode===3)return 75
- if(a.who===13)return 321
- if(a.who===16||a.who===9||a.who===4)return 241
+ if(a.who===13)return 345
+ if([3,5,12,16,19].includes(a.who))return 246
+ if(a.who===9||a.who===4)return 241
  return 270
 }
 function startMove(a,m){
@@ -3323,7 +3332,12 @@ if((a.y||a.vy>0||a.launch)&&!a.down&&!a.stun){
  if(enVuelo18(a)&&a.contacto30!=null){
  // El apoyo sobre la guardia devuelve parte del impulso, incluso si se sigue avanzando.
  a.air*=.87
-}else if(active12(a)){a.air*=.967}else if(inp.move){let f=a.who===9?.74:.48;a.air=a.air*(1-f)+inp.move*5.71*f*perfiles[a.who][5]}
+ if(a.vy<0)a.vy=Math.max(-15,a.vy-.11)
+}else if(active12(a)){a.air*=.967}else if(inp.move){
+ // Un giro en vuelo debe frenar el avance antes de invertirlo.
+ const giro=a.air*inp.move<0,limite=a.who===9?2.15:1.32
+ const objetivo=inp.move*5.71*perfiles[a.who][5]
+ a.air+=Math.sign(objetivo-a.air)*Math.min(Math.abs(objetivo-a.air)*(a.who===9?.74:.48),giro?limite:limite*1.4)}
  else a.air*=.968
  if(!a.launch)a.x+=a.air
 }else a.air=0
@@ -3393,7 +3407,7 @@ if(specialType==='flash'&&!down){b.photo=true;b.bind=66;b.stun=0;b.y=0;b.vy=0}
 if(m==='power'&&dmg===9&&!down){b.web=85;b.bind=85;b.stun=0;b.y=0;b.vy=0;b.photo=false}
 if(m==='power'&&dmg===7&&!down){b.cage=80;b.bind=80;b.stun=0;b.y=0;b.vy=0;b.photo=false}
 if(m==='power'&&[4,7].includes(a.who)&&!down){b.photo=a.who===7;b.bind=b.photo?(variante27(a)?96:72):91;b.stun=0;b.y=0;b.vy=0}
-b.vx=b.bind?0:dir*(down?12:m==='kick'?14:m==='body'?6:3.5)
+b.vx=b.bind?0:dir*(down?12:m==='kick'?(enVuelo18(a)?a.dive12?8:11:14):m==='body'?6:3.5)
 if(m==='power'&&a.who===19&&!down&&!specialType){b.heat=40;b.stun=40;b.vy=6.2;b.vx=0}
 if(m==='kick'&&a.path12==='PK'&&!down)b.vx=dir*3.2
 if(down)b.vy=Math.max(0,b.vy)*.33+4
@@ -3446,9 +3460,10 @@ if(enVuelo18(a)&&m==='kick'){
  a.contacto30=a.age
  a.air=dir*(blocked?(precise?-6.6:-4.6):Math.min(1.6,Math.max(0,a.air*dir)*.22))
  if(blocked)a.vy=Math.min(1.5,a.vy)
+ else if(a.dive12)a.vy=Math.max(-7.5,a.vy*.74)
 }
 if(!blocked&&enVuelo18(a)&&m==='kick'){
- freeze=Math.max(freeze,a.dive12?8:7)
+ freeze=Math.max(freeze,a.dive12?6:5)
  shake=Math.max(shake,5.5)
 }
 sparks.push({x,y,t:0,m,autor:a.who,firma,precise,aire35:m==='kick'&&enVuelo18(a),
@@ -6857,6 +6872,7 @@ function teclas29(k){
  if(screenName==='inicio'&&k==='KeyH'){abrir29();return true}
  if(!leyendo29()||k==='KeyM'||k==='KeyN')return false
  if(screenName==='finales'&&frases29&&/^(Digit|Numpad)[123]$/.test(k))leerFrase30(+k.at(-1)-1)
+ else if(screenName==='finales'&&frases29&&/^(Digit|Numpad)[56]$/.test(k))announce(k.endsWith('5')?'¡A pelear!':'¡Remate!')
  else if(screenName==='finales'&&frases29&&['Digit4','Numpad4'].includes(k))escucharGanador38(cursor)
  else if(screenName==='finales'&&['Enter','Space','NumpadEnter'].includes(k))cambiar29()
  else if(['Escape','Enter','NumpadEnter','Space','KeyH'].includes(k))cerrar29()
@@ -7212,36 +7228,79 @@ function registrar38(indice,cortes,b64){
    pistas38.set(id,{canal,rate:wav.sampleRate,ini,fin,nivel})
    if(frase)textos38.set(autor+'|'+frase,id)
   }
+  if(indice===3){pcmCache.delete('voz38/5_0');audioCache.delete('voz38/5_0')}
   cargarVoces30()
   if(typeof previousMenu!=='undefined')previousMenu=''
  }
  const p=decodificar().catch(()=>{}).finally(()=>pendientes38.delete(p))
  pendientes38.add(p)
 }
+// Restaurar el final de «Remate» en la toma compartida con «Empate».
+// El empalme de Arlt usa una erre de la toma argentina de «la rama».
+function arlt41(canal,ini,rate){
+ const r=pistas38.get('13_0')
+ if(!r)return null
+ const out=[]
+ function unir(datos,t,duracion,vel,nivel){
+  const n=Math.floor(duracion*hz/vel),cr=out.length?160:0,base=out.length-cr
+  for(let i=0;i<n;i++){
+   const x=(datos.ini+t+i*vel/hz)*datos.rate,j=Math.floor(x)
+   const s=datos.canal[j]+(datos.canal[j+1]-datos.canal[j])*(x-j)
+   const a=i<cr?i/cr:1
+   out[base+i]=(out[base+i]||0)*(1-a)+a*s*nivel
+  }
+ }
+ const frase={canal,ini,rate}
+ unir(r,.44,.094,1.01,.97)
+ unir(frase,.099,.66,.975,1)
+ out.push(...new Float32Array(2600))
+ unir(r,.446,.088,.945,.92)
+ unir(frase,.099,.18,.85,.99)
+ return Float32Array.from(out)
+}
+const voces41={
+ // Velocidad, cuerpo y realce de consonantes para las seis voces de apoyo.
+ 0:[.964,.14,.13],2:[1.024,.06,.16],4:[.972,.10,.15],
+ 5:[1.018,.06,.17],6:[.932,.11,.095],9:[1.05,.04,.13]
+}
 function preparar38(id){
  const cache='voz38/'+id
  if(pcmCache.has(cache))return pcmCache.get(cache)
- const {canal,rate,ini,fin,nivel}=pistas38.get(id)
+ let {canal,rate,ini,fin,nivel}=pistas38.get(id)
  const anuncio=id[0]==='a'&&id!=='a23',autor=Number(id.split('_')[0])
- // Diferencias moderadas entre los personajes que comparten intérprete.
- const timbre=anuncio?.96:([1,1.035,1,1.012,1,1,1,.986,.95,1,1.02,1.04,.93,.97,.965,1.06,.99,.944,1.01,.974][autor]||1)
- const velocidad=anuncio||id==='a23'?timbre:Math.max(timbre,(fin-ini)/2.14)
- const n=Math.round((fin-ini)*hz/velocidad),salida=new Float32Array(n+(anuncio?3600:0))
- let bajo=0
+ if(id==='a21')fin=25.918
+ if(id==='a22')ini=25.942
+ if(id==='5_0'){
+  const linea=arlt41(canal,ini,rate)
+  if(linea){canal=linea;rate=hz;ini=0;fin=linea.length/hz}
+ }
+ const perfil=voces41[autor]
+ const tono=anuncio?(id==='a20'?.948:id==='a21'?.887:.914):perfil?.[0]||([1,1.035,1,1.012,1,1,1,.986,.95,1,1.02,1.04,.93,.97,.965,1.06,.99,.944,1.01,.974][autor]||1)
+ const velocidad=anuncio||id==='a23'?tono:Math.max(tono,(fin-ini)/2.14)
+ const n=Math.round((fin-ini)*hz/velocidad),salida=new Float32Array(n+(anuncio?5300:0))
+ const ecos=[[433,.082],[773,.061],[1253,-.042],[1949,.039],[3011,.025],[4583,.015]]
+ let bajo=0,medio=0,rumor=0,env=0,pico=0
+ const cuerpo=anuncio?.32:perfil?.[1]||0,presencia=anuncio?.23:perfil?.[2]||0
  for(let j=0;j<n;j++){
   const x=(ini+j*velocidad/hz)*rate,k=Math.floor(x)
   if(k+1>=canal.length)break
-  const bruto=(canal[k]+(canal[k+1]-canal[k])*(x-k))*nivel
-  bajo+=.062*(bruto-bajo)
-  const voz=anuncio?bruto+.29*bajo:bruto
-  const v=Math.tanh(voz*1.15)*Math.min(1,j/135,(n-1-j)/310)
+  let bruto=(canal[k]+(canal[k+1]-canal[k])*(x-k))*nivel
+  if(anuncio||perfil){
+   rumor+=.014*(bruto-rumor);bruto-=rumor
+   bajo+=.063*(bruto-bajo);medio+=.39*(bruto-medio)
+   bruto+=cuerpo*bajo+presencia*(bruto-medio)
+   env+=(Math.abs(bruto)-env)*(Math.abs(bruto)>env?.018:.0008)
+   bruto*=Math.min(1.34,Math.sqrt(.235/(env+.031)))
+  }
+  const v=Math.tanh(bruto*1.15)*Math.min(1,j/135,(n-1-j)/310)
   salida[j]+=v
   if(anuncio){
-   salida[j+1104]+=.085*v
-   salida[j+1992]+=.055*v
-   salida[j+3336]+=.03*v
+   // Reflexiones breves de sala. La voz directa sigue al frente.
+   for(let e=0;e<ecos.length;e++)salida[j+ecos[e][0]]+=v*ecos[e][1]
   }
+  pico=Math.max(pico,Math.abs(salida[j]))
  }
+ if(pico>.94)for(let j=0;j<salida.length;j++)salida[j]*=.94/pico
  pcmCache.set(cache,salida)
  return salida
 }
@@ -7273,7 +7332,7 @@ function guia38(i){
  if(!textos38.has(i+'|'+historias29[i][2])&&!voces30.length){
   return pendientes38.size?'Cargando las voces…':'Voz no disponible. Con 4 escuchás al locutor.'
  }
- return 'Pulsá 1, 2 o 3 para oír cada frase, o hacé clic en el texto. Con 4 escuchás al locutor anunciar la victoria.'
+ return '1, 2 y 3 para oír las frases. 4 para la victoria, 5 para «¡A pelear!» y 6 para «¡Remate!».'
 }
 let activarVoces30=true,voces30=[],hablando30=null
 try{activarVoces30=localStorage.getItem('letramuerta.voces.v1')!=='0'}catch{}
@@ -7340,7 +7399,6 @@ function leerFrase30(n){
  callar30()
  if(activarVoces30&&!decir30(cursor,historias29[cursor][2+n]))effect(n===2?'hurt':'voice',cursor,.58)
 }
-
 // Solo animación. Durante la pausa de impacto un mismo cuadro puede dibujarse varias veces.
 function reparto32(a,p,d,va){
  if(!va||a.previo30)return p
@@ -7478,20 +7536,23 @@ function montar32(k,base){
 // Distancia de iniciativa, guardia, paso atrás, réplica y golpe preferido.
 // Se usa el mismo reloj y la misma cola que con el teclado. Cada round crea luchadores nuevos.
 const temperamentos33=[
- [212,.80,.10,.73,'cross'],[199,.40,.51,.54,'jab'],[260,.44,.35,.58,'cross'],
- [274,.38,.34,.43,'kick'],[164,.48,.06,.69,'cross'],[175,.25,.09,.47,'jab'],
+ [212,.67,.10,.62,'cross'],[199,.40,.51,.54,'jab'],[253,.54,.31,.61,'cross'],
+ [260,.51,.34,.52,'kick'],[164,.48,.06,.69,'cross'],[180,.39,.09,.55,'jab'],
  [212,.77,.24,.82,'shin'],[225,.46,.26,.57,'sweep'],[259,.81,.17,.52,'kick'],
- [218,.33,.46,.44,'shin'],[209,.64,.26,.72,'body'],[265,.56,.39,.49,'kick'],
- [183,.32,.29,.62,'shin'],[208,.67,.19,.71,'body'],[182,.51,.14,.55,'grab'],
- [197,.42,.41,.59,'body'],[255,.58,.18,.61,'kick'],[214,.78,.11,.78,'cross'],
- [224,.68,.32,.96,'jab'],[170,.29,.21,.43,'shin']
+ [218,.44,.40,.51,'shin'],[209,.64,.26,.72,'body'],[265,.56,.39,.49,'kick'],
+ [195,.52,.25,.67,'shin'],[208,.54,.19,.56,'body'],[192,.42,.14,.49,'grab'],
+ [197,.42,.41,.59,'body'],[250,.64,.18,.66,'kick'],[214,.61,.11,.62,'cross'],
+ [224,.68,.32,.96,'jab'],[185,.49,.21,.57,'shin']
 ]
+const ajusteGuardia41={0:[.09,0,-.05],3:[0,.065,.1],4:[-.04,0,.06],5:[.035,.025,.07],7:[-.095,0,.12],10:[-.08,0,.04],13:[0,-.04,-.075],16:[.02,.08,.08],17:[.06,-.03,-.09],18:[.18,-.09,-.105]}
 function lectura33(a,b,dx){
  const h=a.lectura33??={visto:-1,espera:0,proximo:0,ciclo:0}
  if(a.down||a.stun||a.bind){h.replica=null;h.cebo=null}
  if(a.y||a.attack||a.stun||a.down||a.ret12||a.land||a.launch||a.bind||a.guardHit||
    a.queue.length||a.call12||a.split||clinch)return
- const [,bloq,paso,contra,arma]=temperamentos33[a.who]
+ const [,base,paso,contra,arma]=temperamentos33[a.who]
+ const ajuste=ajusteGuardia41[a.who]
+ const bloq=base+(ajuste?valor21(a,...ajuste):0)
  const m=b.attack,q=attacks[m]
  const disponible=m&&b.age>=3&&m!=='power'&&!b.landed
  // Una observación por ataque. Un fallo de lectura no genera otro sorteo
@@ -7551,12 +7612,13 @@ function iniciativa33(a,b,dx,u,v,hit){
  if(j===5||j===19||j===4||j===14){
   if(dx>dist+16)return paso(1,Math.min(j===19?19:13,Math.ceil((dx-dist)/marcha(a,true))))
   if((j===14||j===4)&&b.guard)return hit('grab')
+  if(j===19&&a.run11>=14)return hit('jab')
   return hit(b.guard==='high'?'body':j===5&&h.ciclo%3===0?'cross':arma)
  }
- if(j===12&&dx>197&&dx<355&&atras){
+ if(j===12&&dx>231&&dx<330&&atras&&h.ciclo%2===1){
   a.gesto30=tick-9
   h.cebo=tick+28
-  return paso(0,15)
+  return paso(0,10)
  }
  if(j===9){
   // Aira alterna entre cambio de distancia, salto corto y entrada baja.
@@ -7565,8 +7627,9 @@ function iniciativa33(a,b,dx,u,v,hit){
   if(opcion===1&&atras)return paso(-1,7)
   return dx<232?hit('shin'):paso(1,10)
  }
- if(j===3&&dx>269&&dx<451){ai.move=a.d;return hit('jump')}
- if(j===7&&dx>195&&dx<270&&b.guard!=='low')return hit('sweep')
+ if(j===3&&dx>289&&dx<386&&v<.57){ai.move=a.d;return hit('jump')}
+ if(j===3&&dx<219&&b.guard!=='low')return hit('shin')
+ if(j===7&&dx>195&&dx<270&&b.guard!=='low'&&v<valor21(a,.52,.77,.82))return hit('sweep')
  if([0,6,10,13,17,18].includes(j)&&dx<300){
   if(j===10&&a.copy11&&a.until11>=tick&&dx<=attacks[a.copy11].reach)return hit(a.copy11)
   if(j===18&&atras&&dx<205)return paso(-1,6)
@@ -7609,7 +7672,7 @@ function altura33(a,b,m,dir,z,defensa){
   // En la simulación sin gráficos se prescinde de las coordenadas de textura.
   const arco=typeof atlas9==='undefined'||typeof atlas8==='undefined'?null:giro33(j,a.age)
   y=arco?.alto??z;x=punta-5
- }else if(aire)y=z+(a.dive12?5:(alto-246)*.55)
+ }else if(aire)y=z+(a.dive12?3:(alto-246)*.24)
  else if(m==='upper')y=alto+Math.min(32,(a.age-10)*9)
  else if(m==='jab'&&a.y)y=z
  const bajo=b.guard==='low'||b.attack==='body'||b.attack==='sweep'
@@ -7895,7 +7958,7 @@ function pegar40(t){
 }
 function copiar40(link){
  const r=red40
- const s=link?location.origin+location.pathname+'?v=040#sala='+r.id:r.id
+ const s=link?location.origin+location.pathname+'?v=041#sala='+r.id:r.id
  r.nota='Copiá a mano el código que figura arriba.'
  try{navigator.clipboard.writeText(s).then(()=>r.nota=link?'Enlace copiado. Enviáselo a tu rival.':'Código copiado. Enviáselo a tu rival.').catch(()=>{})}catch{}
 }
@@ -7955,7 +8018,7 @@ function canal40(r,c){
  const inicio=()=>{
   if(red40!==r||r.activa)return
   r.activa=true;r.ultimo=Date.now()
-  enviar40(['hola',40,r.lado]);enviar40(['ping',Date.now()])
+  enviar40(['hola',41,r.lado]);enviar40(['ping',Date.now()])
  }
  c.on('open',inicio);if(c.open)inicio()
 }
@@ -7976,7 +8039,7 @@ function recibir40(d){
   return
  }
  if(tipo==='hola'&&r.fase==='conectar'){
-  if(n!==40||a!==1-r.lado)return falla40('Necesitan la misma versión del juego.')
+  if(n!==41||a!==1-r.lado)return falla40('Necesitan la misma versión del juego.')
   elegir40();return
  }
  if(n!==r.n)return
