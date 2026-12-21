@@ -35,7 +35,7 @@ line([tx,ty,tx+cos(b)*v*.8,ty+sin(b)*v*.8+.4*t],1+rand(243+i)*3,i%3?col:'#fffddd
 }
 function choose(...pairs){for(let i=0;i<pairs.length;i+=2)if(f<pairs[i])return pairs[i+1]}
 function person(key,p,x,dir=1,k=1,a=1,ground=641,sil=false){
-if(a<=0||k<=0)return;let im=images[key==='film'&&p>=6?'filmb':key==='01'&&p>=6?'01b':key],yy=key==='01'?[499,499,499,503,503,504,499,500,500,502,503,503][p]:501
+if(a<=0||k<=0)return;let im=images[key==='film'&&p>=6?'filmb':key==='01'&&p>=6?'01b':key],yy=key==='14'?[483,480,480,494,495,495][p]:key==='01'?[499,499,499,503,503,504,499,500,500,502,503,503][p]:501
 g.save();g.globalAlpha=clamp(a);g.translate(x,ground);g.scale(k*dir,k)
 if(!sil){glow(0,0,244,24,'#020309',.89);glow(-132,-1,65,9,'#030308',.88);glow(121,-1,76,11,'#020306',.94)}
 if(key==="10"&&p===0){g.beginPath();g.rect(-256,-510,512,510);g.clip()}let crop=key==='15'&&p===5?7:0
@@ -69,17 +69,25 @@ let p=choose(17,0,43,1,72,2,105,3,143,4,190,5)
 if(f<76)person(loserSheet(),1,865,-1,1)
 else if(f<89)person(loserSheet(),5,864,-1,.96)
 else person(loserSheet(),4,873,-1,.91,1,654)
-person(id,p,x,1,1,1,641-9*sin(a*pi))
+// La plancha de Pizarnik tiene dos filas con diferentes líneas de apoyo.
+person(id,p,x,1,1,1,641)
 let k=win(f,61,74,133,145),u=win(f,97,113,127,138)
-let X=x+(p===2?194:p===3?155:68),Y=p===2?248:p===3?284:239
+let X=x+(p===2?231:p===3?148:43),Y=p===2?259:p===3?205:207
 if(k){
 let z=S(f,94,112)*(1-S(f,130,145))
 let xx=X+(697-X)*z,yy=Y+(319-Y)*z
 glow(xx,yy,139+130*z,133+101*z,accent,k*.58)
-oval(xx,yy,(22+110*z)*k,(16+83*z)*k,'#0e0c13')
-if(u)clip(xx-150,yy-128*u,300,256*u,()=>obj('p',4,xx,yy,.53))
+const rx=(15+108*z)*k,ry=(12+54*z)*k
+oval(xx,yy,rx,ry,'#0e0c13')
+if(u){
+ g.save();g.beginPath()
+ g.ellipse(xx,yy,rx,ry*u,0,0,tau);g.clip()
+ obj('p',4,xx,yy,.53)
+ g.restore()
+ oval(xx,yy,rx,ry*u,'#ecbe72',u*.68,1.6)
 }
-burst(749,247,f-63,31,accent,.48);sand(907,629,f-89,52)}
+}
+burst(783,259,f-63,31,accent,.48);sand(907,629,f-89,52)}
 
 const secondMoves={1:"Pero hace tanta soledad…",0:"1420",11:"El hombrecito del azulejo",2:"No se culpe a nadie",5:"Rocambole",18:"Plata quemada",17:'Sargento Cruz',6:'El Aleph',14:'Malón ranquel',19:'Enero',3:'Hombre pequeñito',8:'Devolución de originales',9:'La novela interminable',12:'Los pichiciegos'}
 const cream='#fff0d2',gold='#efbd74',blue='#83e0ec',red='#f7856b',ink='#100e16'
@@ -2710,12 +2718,14 @@ function copiaCine12(t){
   if(cut===2){
    // La boca del túnel tapa el convoy de derecha a izquierda.
    const x=778-608*S(f,32,142)
-   box(x,0,740,430,'#151413')
-   for(let i=0;i<19;i++){
-    const u=x-39-25*sin(i*1.7)
-    box(u,i*24,140,26,i%2?'#201f1c':'#1e1d1c')
-    rod(u,i*24,u+44,i*24+3,2,'#4a443c')
+   ctx.save();ctx.beginPath();ctx.moveTo(x+230,-5)
+   for(let i=0;i<=28;i++){
+    const y=16*i
+    ctx.lineTo(x+197*Math.max(0,1-y/212)**2+9*sin(i*.79)+3*cos(4*i),y)
    }
+   ctx.lineTo(751,443);ctx.lineTo(751,-5);ctx.closePath();ctx.clip()
+   ctx.drawImage(sky,0,220,490,651,x-22,-11,674,517)
+   box(x-20,-4,780,449,'#151313ad');ctx.restore()
    ctx.save();ctx.translate(x+12,bed+7);ctx.scale(.29,1)
    ctx.beginPath();ctx.arc(0,-45,58,Math.PI,2*Math.PI)
    ctx.lineTo(58,0);ctx.lineTo(-58,0);ctx.fillStyle='#050505';ctx.fill()
@@ -8116,7 +8126,7 @@ function huella35(s){
 }
 // Último acento de cada remate en coordenadas locales (antes del espejo).
 const finales35=[
- ['papel',858,419],['sombra',704,327],['agua',875,414],['cristal',866,415],['tierra',803,564],
+ ['papel',858,419],['sombra',697,319],['agua',875,414],['cristal',866,415],['tierra',803,564],
  ['madera',433,631],['cobre',791,290],['cosmos',640,420],['hilo',854,579],['papel',847,596],
  ['papel',810,565],['papel',447,304],['flash',706,353],['letras',831,569],['pelicula',846,340],
  ['piedra',888,497],['letras',427,212],['fuego',578,430],['agua',870,590],['papel',916,389],
@@ -8171,7 +8181,7 @@ function blancos42(){
 }
 // Acentos intermedios. Cada lista está sincronizada con la acción del remate.
 const focos42=[
- [[866,348],[844,482]],[[762,331],[668,320]],[[878,604],[877,390],[865,386]],
+ [[866,348],[844,482]],[[783,259],[853,604]],[[878,604],[877,390],[865,386]],
  [[895,310],[877,437]],[[890,604],[861,561],[830,576]],[[985,407],[853,407],[721,407]],
  [[790,298],[800,341]],[[656,380],[640,414]],[[864,591],[861,505]],
  [[817,317],[832,436],[858,549]],[[756,255],[872,349],[891,590],[830,520]],
