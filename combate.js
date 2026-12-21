@@ -93,7 +93,7 @@ return}
 m=a.attack;let q=ventana18(a),prevAge=a.age;a.age+=age12(a)
 if(prevAge<q.first-4&&a.age>=q.first-4){
 effect(m==='power'?'invoke':'air',a.who,m==='jab'?.53:1)
-if(m==='power'||m==='kick'||m==='cross'||m==='sweep'||m==='upper')effect('voice',a.who,.78)}
+if(m==='power'||m==='kick'||m==='cross'||m==='sweep'||m==='upper')effect('voice',a.who,.78,a)}
 if(!a.y&&a.age<=q.first){
 a.x+=a.d*(pasoAtaque(a,m)+(a.serie25?.length>1?1.35:0))}
 if(m==='power'){
@@ -243,7 +243,7 @@ if(m==='power'&&b.hit19){
 }
 if(m==='power')acento26(a.who,m)
 effect(letras&&!down?'hit':m==='power'?'boom':down?'heavy':m==='kick'?'heavy':'hit',b.who)
-effect('hurt',b.who,down?.95:.58)}
+effect('hurt',b.who,down?.95:.58,b)}
 if(amount){b.trailWait=18;b.trail=b.trailWaitOld&&b.trail>b.hp?b.trail:b.hp;b.trailWaitOld=true}
 if(lesson>=0&&a.side===0&&!blocked){
  if(lesson===0&&a.combo===3&&m==='kick')pass10()

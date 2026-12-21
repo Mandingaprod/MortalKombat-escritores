@@ -2,13 +2,30 @@
 
 ## [▶ Jugar en el navegador](https://mandingaprod.github.io/MortalKombat-escritores/)
 
-**Versión 0.35** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
+**Versión 0.37** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
 
-Juego de combate en español para teclado o mando. El título es provisional. La versión 0.35 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Los modos de dos jugadores comparten una computadora.
+Juego de combate en español para teclado o mando. El título es provisional. La versión 0.37 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Los modos de dos jugadores comparten una computadora.
 
 ## Cómo jugar
 
 En la portada pulsá **Q** para entrenar o **V** para ver los movimientos. Usá **A** y **D** para desplazarte, **W** para saltar, **S** para agacharte y **U**, **I**, **J** y **K** para atacar. Para la voladora pulsá **I** en el aire. Para bajar en picada, usá **K** o **S + I** cerca del punto más alto del salto.
+
+## Voces y golpes · 0.37
+
+En **Práctica** pulsá **N** para silenciar la música y **6** para acercar a los dos personajes. Probá un golpe corto, una patada y un combo. El sonido del golpe se oye primero. La reacción llega una fracción de segundo después. En los combos, cada personaje hace una pausa entre exclamaciones. Los derribos tienen prioridad.
+
+La versión 0.36 incorporó los impactos, pasos, roces y cierres de libro de [Kenney](https://kenney.nl/assets/impact-sounds) y [RPG Audio](https://kenney.nl/assets/rpg-audio). La 0.37 suma 17 tomas de esfuerzo y dolor. Se ajustaron los silencios, el volumen y el tono según el personaje. Las frases habladas y el locutor siguen usando el sistema anterior.
+
+### Créditos de las grabaciones
+
+Las tomas provienen de bancos de sonido con licencia [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Son interpretaciones genéricas de combate.
+
+- Voice clips by Brandon Song · [Male Adventurer RPG](https://opengameart.org/content/voice-clip-pack-male-adventurer-rpg). Tomas 0, 2, 3, 4, 15 y 16.
+- [HaelDB](https://opengameart.org/content/male-gruntyelling-sounds) · Tomas 13, 14, 17 y 18.
+- [cicifyre](https://opengameart.org/content/female-rpg-voice-starter-pack) · Tomas 8 a 12.
+- [AuraVoice / Nocturnal_Vanguard](https://opengameart.org/content/female-hurt-grunts-groans) · Tomas 6 y 7.
+
+Se usaron [recortes de las grabaciones CC0](https://github.com/osdeving/borrow-fighters/blob/479c751941390ac5735c906e9a0cdfe13367fd9c/assets/audio/ATTRIBUTION.md) y [dos originales de HaelDB](https://github.com/transitive-bullshit/ai-safety-doom/tree/main/public/game/audio/sources). El archivo `gestos37.js` contiene las tomas editadas en mono a 16 kHz con compresión logarítmica de 8 bits. Se distribuye junto a `index.html` en la web y se incrusta en el archivo sin conexión. Si falta ese archivo en la web, se activa la síntesis de respaldo.
 
 ## Especiales, remates y combate · 0.35
 
@@ -217,11 +234,12 @@ node prueba23.cjs
 node prueba24.cjs
 node prueba25.cjs
 node prueba26.cjs
+node prueba37.cjs
 ```
 
 El sitio estático se genera en `dist/`. Se sirve por HTTP con esa carpeta como raíz. La rama `gh-pages` contiene la distribución pública. La compilación web no requiere claves ni consultas a Drive.
 
-Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v035.html`. Consultá `Guia_v035.md` para los controles y `LEEME.md` para los guiones de prueba y video.
+Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v037.html`. Consultá `Guia_v035.md` para los controles y `LEEME.md` para los guiones de prueba y video.
 
 ## Cómo actualizar
 

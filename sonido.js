@@ -1,4 +1,4 @@
-// Foley de combate y síntesis de respaldo; voces y efectos mágicos conservados.
+// Efectos de combate y voces grabadas. La síntesis queda como respaldo.
 const pcmCache=new Map(),audioCache=new Map(),hz=24000
 let captureSound=null
 function renderSound(kind,who=0){
@@ -98,9 +98,61 @@ function tomarFoley36(kind){
  turnosFoley36.set(kind,n+1)
  return clips[n%clips.length]
 }
-function effect(kind,who,amp=1){
+// Grabaciones CC0. La pausa entre gestos se cuenta por luchador, incluso en un duelo espejo.
+const perfiles37=[
+ [0,.94],[2,1.05],[1,.96],[2,1.02],[1,.91],
+ [0,1.04],[1,.94],[3,1.01],[3,.93],[0,1.08],
+ [0,.99],[0,1.02],[1,.90],[0,.93],[1,.98],
+ [0,1.06],[1,1.02],[1,.93],[0,.97],[2,.96]
+]
+// Esfuerzo, reacción breve, derribo.
+const tomas37=[
+ [[0,15,2,16],[3,4],[4,3]],
+ [[14,13],[17,18],[18,17]],
+ [[10,8,9],[11,12],[12,11]],
+ [[8,10,9],[7,11],[6,7]]
+]
+const pausas37=new WeakMap(),turnos37=new Map()
+function grabacion37(id,who){
+ const key='gesto37/'+who+'/'+id
+ let pcm=pcmCache.get(key)
+ if(!pcm){
+  const bytes=atob(banco37[id]),paso=16000*perfiles37[who][1]/hz
+  const x=Float32Array.from(bytes,c=>{
+   const v=(c.charCodeAt(0)<<24)>>24
+   return Math.sign(v)*(128**(abs(v)/127)-1)/127
+  })
+  pcm=new Float32Array(Math.floor((x.length-1)/paso))
+  for(let i=0;i<pcm.length;i++){
+   const p=i*paso,j=Math.floor(p)
+   pcm[i]=x[j]+(x[j+1]-x[j])*(p-j)
+  }
+  pcmCache.set(key,pcm)
+ }
+ return {pcm,key}
+}
+function gesto37(kind,who,amp,actor){
+ const golpe=kind==='hurt',fuerte=golpe&&amp>.8
+ const grupo=perfiles37[who][0],lista=tomas37[grupo][fuerte?2:golpe?1:0]
+ const clave=who+(golpe?'/dolor':'/ataque')
+ const anterior=turnos37.get(clave)
+ if(actor){
+  const antes=pausas37.get(actor)
+  if(antes&&tick>=antes.tick&&tick-antes.tick<antes.espera&&!fuerte)return
+ }
+ let n=anterior?anterior.n+1:who
+ if(lista[n%lista.length]===anterior?.id)n++
+ const id=lista[n%lista.length],{pcm,key}=grabacion37(id,who)
+ turnos37.set(clave,{id,n})
+ if(actor)pausas37.set(actor,{tick,espera:Math.max(golpe?20:26,Math.ceil(pcm.length*60/hz)+3)})
+ const pan=actor?Math.max(-.38,Math.min(.38,(actor.x-640)/1450)):0
+ // Dejar libre el inicio del impacto y quitar protagonismo a los gestos de ataque.
+ emit(pcm,amp*(golpe?.61:.39),key,pan,golpe?.048:0)
+}
+function effect(kind,who,amp=1,actor=null){
  if(!sound)return
  cargarFoley36()
+ if((kind==='voice'||kind==='hurt')&&typeof banco37!=='undefined'&&perfiles37[who])return gesto37(kind,who,amp,actor)
  const clip=tomarFoley36(kind)
  if(clip){
   const nivel={hit:.72,heavy:.82,guard:.65,drop:.8,step:.46,air:.55,cierre:.78}[kind]||.7
@@ -109,6 +161,7 @@ function effect(kind,who,amp=1){
  }
  emit(renderSound(kind,who),amp*.74,kind+who)
 }
+cargarFoley36()
 function tone(freq=220,duration=.105,vol=.046,type='sine',end=0){
 let x=new Float32Array(Math.ceil(duration*hz));for(let i=0;i<x.length;i++){let t=i/hz;x[i]=sin(tau*(freq*t+((end||freq*.82)-freq)*t*t/(2*duration)))*exp(-5*t/duration)}emit(x,vol)}
 let announcer9
