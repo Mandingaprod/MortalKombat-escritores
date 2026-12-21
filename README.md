@@ -2,13 +2,30 @@
 
 ## [▶ Jugar en el navegador](https://mandingaprod.github.io/MortalKombat-escritores/)
 
-**Versión 0.37** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
+**Versión 0.38** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
 
-Juego de combate en español para teclado o mando. El título es provisional. La versión 0.37 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Los modos de dos jugadores comparten una computadora.
+Juego de combate en español para teclado o mando. El título es provisional. La versión 0.38 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Los modos de dos jugadores comparten una computadora.
 
 ## Cómo jugar
 
 En la portada pulsá **Q** para entrenar o **V** para ver los movimientos. Usá **A** y **D** para desplazarte, **W** para saltar, **S** para agacharte y **U**, **I**, **J** y **K** para atacar. Para la voladora pulsá **I** en el aire. Para bajar en picada, usá **K** o **S + I** cerca del punto más alto del salto.
+
+## Locutor y parlamentos · 0.38
+
+Desde la portada pulsá **H**, elegí una ficha con las flechas y pulsá **Enter**. Con **1**, **2** y **3** escuchás la entrada, el desafío y la victoria. Con **4** el locutor anuncia que ganó el personaje elegido. Escuchar a Borges en la galería no lo desbloquea para jugar.
+
+Los veinte personajes tienen tres frases cada uno. Diecinueve cruces suman otras 38 réplicas. Durante la presentación se muestran las dos líneas y se oye una. **F2** activa o desactiva los parlamentos. **M** controla todo el sonido y **N** solo la música.
+
+### Créditos del doblaje
+
+Son voces sintéticas de personajes de ficción. No se clonaron las voces de los escritores. Cada archivo contiene audio Opus y los tiempos de cada frase. La web los carga junto con la portada. La versión portátil los incorpora al HTML.
+
+- `pista38_0.js` contiene 23 anuncios de Facundo, voz argentina de HeyGen Voice 1.
+- `pista38_1.js` contiene 24 parlamentos de Agustina, voz argentina de HeyGen Voice 1.
+- `pista38_2.js` contiene 36 parlamentos de Sarmiento, Cortázar, Viñas, Arlt, Borges y Aira. Se usó [Piper es_AR-daniela-high](https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_AR/daniela/high), de larcanio, con ajustes de ritmo, altura, fonemas y formantes. Datos de [OpenSLR 61, Google y colaboradores](https://www.openslr.org/61/). El audio de esta pista se comparte bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- `pista38_3.js` contiene otros 38 parlamentos y la intervención del sargento Cruz, con la voz de Facundo.
+
+Si falta una pista o el navegador no decodifica Opus, el juego usa el locutor anterior y las voces locales de español disponibles.
 
 ## Voces y golpes · 0.37
 
@@ -85,7 +102,7 @@ Los veinte personajes tienen ajustes de movimiento. Se mantienen los controles, 
 - Los 20 personajes tienen distintas posturas de guardia, gestos de desafío y tiempos de caída si nadie ejecuta el remate. Se ajustó el encuadre de los retratos existentes. Probá también los gajos de El limonero real y las órbitas de El Aleph.
 - En la portada, **G** abre los escenarios con su música. Cambiá de escenario con **A** y **D**. Con **N** podés escuchar solamente el ambiente. **M** silencia todo el juego.
 - **H** abre la galería. Elegí al personaje y pulsá **Enter** para mostrar sus frases. Probá con **1**, **2** y **3** o haciendo clic en el texto. **F2** activa o desactiva los parlamentos.
-- El juego usa las voces locales que el navegador ofrece en español. Si encuentra una argentina, también la usa para los anuncios. En otros casos conserva el locutor integrado. Si el dispositivo carece de voces locales en español, quedan el texto, las exclamaciones y los anuncios integrados. Los timbres son sintéticos. En cada encuentro se lee una intervención de apertura y se muestran las dos por escrito.
+- El juego incorpora los anuncios y parlamentos en español argentino. Las voces locales sirven de respaldo.
 - El progreso de Arcade y los finales se conservan en el mismo navegador y la misma dirección. Borges sigue bloqueado en todos los modos hasta que ganes Arcade.
 
 [Resultados de las pruebas y comparación con la versión 0.29](Balance_v030.md)
@@ -235,11 +252,12 @@ node prueba24.cjs
 node prueba25.cjs
 node prueba26.cjs
 node prueba37.cjs
+node prueba38.cjs
 ```
 
 El sitio estático se genera en `dist/`. Se sirve por HTTP con esa carpeta como raíz. La rama `gh-pages` contiene la distribución pública. La compilación web no requiere claves ni consultas a Drive.
 
-Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v037.html`. Consultá `Guia_v035.md` para los controles y `LEEME.md` para los guiones de prueba y video.
+Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v038.html`. Consultá `Guia_v035.md` para los controles y `LEEME.md` para los guiones de prueba y video.
 
 ## Cómo actualizar
 

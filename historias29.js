@@ -94,6 +94,7 @@ function teclas29(k){
  if(screenName==='inicio'&&k==='KeyH'){abrir29();return true}
  if(!leyendo29()||k==='KeyM'||k==='KeyN')return false
  if(screenName==='finales'&&frases29&&/^(Digit|Numpad)[123]$/.test(k))leerFrase30(+k.at(-1)-1)
+ else if(screenName==='finales'&&frases29&&['Digit4','Numpad4'].includes(k))escucharGanador38(cursor)
  else if(screenName==='finales'&&['Enter','Space','NumpadEnter'].includes(k))cambiar29()
  else if(['Escape','Enter','NumpadEnter','Space','KeyH'].includes(k))cerrar29()
  else if(screenName==='finales'){
@@ -132,7 +133,7 @@ function pagina29(){
  textAt('N.º '+n+'     /     '+(abierto?'FINAL DE ARCADE':frases29?'VOCES DEL JUEGO':'FINAL BLOQUEADO'),516,142,17,co,'left',false,2)
  textAt(abierto?titulo:frases29?'En el ring':'Una historia por ganar',514,203,44,cream,'left',true,0,675)
  line([516,229,1189,229],1,bronce28)
- const parrafo=abierto?prosa:frases29?(!activarVoces30?'Activá las voces con F2.':voces30.length?'Pulsá 1, 2 o 3 para escuchar cada frase. También podés hacer clic en el texto.':'Este navegador no ofrece voces locales en español. Pulsá 1, 2 o 3 para oír sonidos de combate.'):i===6&&!openBoss?'Primero vencé a Borges en Arcade. Después elegilo y ganá otra vez para descubrir su final.':'Completá Arcade con '+shortName(i)+' para leer este final.'
+ const parrafo=abierto?prosa:frases29?guia38(i):i===6&&!openBoss?'Primero vencé a Borges en Arcade. Después elegilo y ganá otra vez para descubrir su final.':'Completá Arcade con '+shortName(i)+' para leer este final.'
  const lineas=renglones29(parrafo)
  lineas.forEach((s,k)=>textAt(s,516,274+k*Math.min(36,168/Math.max(1,lineas.length-1)),25,cream,'left',true,0,663))
  if(!abierto)for(const [k,t] of voz.entries()){

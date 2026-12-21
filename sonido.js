@@ -171,6 +171,12 @@ function announce(text){
  if(i===undefined)return
  callar30()
  if(announcer9)try{announcer9.stop()}catch{}
+ if(reproducir38('a'+i,true))return
+ const pista=()=>anuncioBase38(i)
+ if(i===23||!decir30(i,text,true,pista))pista()
+}
+function anuncioBase38(i){
+ if(!voz9[i]||!sound)return
  let name='locutor'+i,buf=pcmCache.get(name)
  if(!buf){
   const bytes=atob(voz9[i])
@@ -178,6 +184,5 @@ function announce(text){
   buf=claridad29(buf,i)
   pcmCache.set(name,buf)
  }
- const pista=()=>{announcer9=emit(buf,.83,name)}
- if(i===23||!decir30(i,text,true,pista))pista()
+ announcer9=emit(buf,.83,name)
 }
