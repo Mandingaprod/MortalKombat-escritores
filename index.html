@@ -5,7 +5,11 @@
 @font-face{font-family:Edicion;font-weight:700;src:url(./serif.ttf) format("truetype")}
 
 *{box-sizing:border-box}body{background:#090c12;color:#f8ebd4;margin:0;min-height:100vh;font:17px/1.5 Cartel;display:grid;place-items:center}main{width:min(98vw,1440px,calc((100vh - 66px)*1.77778));min-width:min(96vw,660px)}canvas{display:block;width:100%;height:auto;outline:1px solid #826842;box-shadow:0 8px 65px #000;touch-action:manipulation}footer{display:flex;flex-wrap:wrap;justify-content:space-between;padding:12px 0;gap:10px;color:#cbbda9;font-size:16px}button{border:0;color:#efd19a;background:none;cursor:pointer;font:inherit}canvas:fullscreen{object-fit:contain;background:#07080c}button:hover{text-decoration:underline}b{color:#e9ce9b}
-</style></head><body><main><div id="load">Preparando la biblioteca…</div><canvas width="1280" height="720" id="game" aria-label="Letra muerta. Elegí un modo con las flechas y pulsá Enter. C para ver los controles." tabindex="0"></canvas><footer><span><b>LETRA MUERTA</b> &nbsp; / &nbsp; 0.37 · Teclado + mando</span><div><button id="help">Controles [C]</button> · <button id="sound">Sonido [M]</button> · <button id="music">Música [N]</button> · <button id="voces">Voces [F2]</button> · <button id="full">Pantalla completa</button></div></footer></main>
+</style></head><body><main><div id="load">Preparando la biblioteca…</div><canvas width="1280" height="720" id="game" aria-label="Letra muerta. Elegí un modo con las flechas y pulsá Enter. C para ver los controles." tabindex="0"></canvas><footer><span><b>LETRA MUERTA</b> &nbsp; / &nbsp; 0.38 · Teclado + mando</span><div><button id="help">Controles [C]</button> · <button id="sound">Sonido [M]</button> · <button id="music">Música [N]</button> · <button id="voces">Voces [F2]</button> · <button id="full">Pantalla completa</button></div></footer></main>
+<script src="./pista38_0.js" defer></script>
+<script src="./pista38_1.js" defer></script>
+<script src="./pista38_2.js" defer></script>
+<script src="./pista38_3.js" defer></script>
 <script src="./gestos37.js" defer></script>
 <script>
 const el=i=>document.getElementById(i),c=el('game'),createCanvas=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h})
@@ -447,6 +451,12 @@ function announce(text){
  if(i===undefined)return
  callar30()
  if(announcer9)try{announcer9.stop()}catch{}
+ if(reproducir38('a'+i,true))return
+ const pista=()=>anuncioBase38(i)
+ if(i===23||!decir30(i,text,true,pista))pista()
+}
+function anuncioBase38(i){
+ if(!voz9[i]||!sound)return
  let name='locutor'+i,buf=pcmCache.get(name)
  if(!buf){
   const bytes=atob(voz9[i])
@@ -454,8 +464,7 @@ function announce(text){
   buf=claridad29(buf,i)
   pcmCache.set(name,buf)
  }
- const pista=()=>{announcer9=emit(buf,.83,name)}
- if(i===23||!decir30(i,text,true,pista))pista()
+ announcer9=emit(buf,.83,name)
 }
 
 // Ocho compases originales para teclado, bajo y percusión, a 100 bpm.
@@ -6718,6 +6727,7 @@ function teclas29(k){
  if(screenName==='inicio'&&k==='KeyH'){abrir29();return true}
  if(!leyendo29()||k==='KeyM'||k==='KeyN')return false
  if(screenName==='finales'&&frases29&&/^(Digit|Numpad)[123]$/.test(k))leerFrase30(+k.at(-1)-1)
+ else if(screenName==='finales'&&frases29&&['Digit4','Numpad4'].includes(k))escucharGanador38(cursor)
  else if(screenName==='finales'&&['Enter','Space','NumpadEnter'].includes(k))cambiar29()
  else if(['Escape','Enter','NumpadEnter','Space','KeyH'].includes(k))cerrar29()
  else if(screenName==='finales'){
@@ -6756,7 +6766,7 @@ function pagina29(){
  textAt('N.º '+n+'     /     '+(abierto?'FINAL DE ARCADE':frases29?'VOCES DEL JUEGO':'FINAL BLOQUEADO'),516,142,17,co,'left',false,2)
  textAt(abierto?titulo:frases29?'En el ring':'Una historia por ganar',514,203,44,cream,'left',true,0,675)
  line([516,229,1189,229],1,bronce28)
- const parrafo=abierto?prosa:frases29?(!activarVoces30?'Activá las voces con F2.':voces30.length?'Pulsá 1, 2 o 3 para escuchar cada frase. También podés hacer clic en el texto.':'Este navegador no ofrece voces locales en español. Pulsá 1, 2 o 3 para oír sonidos de combate.'):i===6&&!openBoss?'Primero vencé a Borges en Arcade. Después elegilo y ganá otra vez para descubrir su final.':'Completá Arcade con '+shortName(i)+' para leer este final.'
+ const parrafo=abierto?prosa:frases29?guia38(i):i===6&&!openBoss?'Primero vencé a Borges en Arcade. Después elegilo y ganá otra vez para descubrir su final.':'Completá Arcade con '+shortName(i)+' para leer este final.'
  const lineas=renglones29(parrafo)
  lineas.forEach((s,k)=>textAt(s,516,274+k*Math.min(36,168/Math.max(1,lineas.length-1)),25,cream,'left',true,0,663))
  if(!abierto)for(const [k,t] of voz.entries()){
@@ -7056,6 +7066,85 @@ const reparto30=[
  [.92,1.01,0],[.88,.92,2],[.74,1.19,4],[.79,.88,0],[.84,.9,2],
  [1.05,1.1,4],[.87,.95,0],[.8,1.04,2],[.94,1.02,4],[1.02,1.09,1]
 ]
+// Cada archivo trae una pista Opus y su lista de cortes. Se conserva el respaldo anterior.
+const pistas38=new Map(),textos38=new Map(),pendientes38=new Set()
+let muestra38=null
+function registrar38(indice,cortes,b64){
+ const C=typeof window!=='undefined'&&(window.OfflineAudioContext||window.webkitOfflineAudioContext)
+ if(!C)return
+ const decodificar=async()=>{
+  const ctx=new C(1,1,hz)
+  const raw=Uint8Array.from(atob(b64),s=>s.charCodeAt(0))
+  const wav=await ctx.decodeAudioData(raw.buffer)
+  const canal=wav.getChannelData(0)
+  for(const [id,ini,fin,nivel,autor,frase] of cortes){
+   if(fin>wav.duration+.025||ini<0||ini>=fin)continue
+   pistas38.set(id,{canal,rate:wav.sampleRate,ini,fin,nivel})
+   if(frase)textos38.set(autor+'|'+frase,id)
+  }
+  cargarVoces30()
+  if(typeof previousMenu!=='undefined')previousMenu=''
+ }
+ const p=decodificar().catch(()=>{}).finally(()=>pendientes38.delete(p))
+ pendientes38.add(p)
+}
+function preparar38(id){
+ const cache='voz38/'+id
+ if(pcmCache.has(cache))return pcmCache.get(cache)
+ const {canal,rate,ini,fin,nivel}=pistas38.get(id)
+ const anuncio=id[0]==='a'&&id!=='a23',autor=Number(id.split('_')[0])
+ // Diferencias moderadas entre los personajes que comparten intérprete.
+ const timbre=anuncio?.96:([1,1.035,1,1.012,1,1,1,.986,.95,1,1.02,1.04,.93,.97,.965,1.06,.99,.944,1.01,.974][autor]||1)
+ const velocidad=anuncio||id==='a23'?timbre:Math.max(timbre,(fin-ini)/2.14)
+ const n=Math.round((fin-ini)*hz/velocidad),salida=new Float32Array(n+(anuncio?3600:0))
+ let bajo=0
+ for(let j=0;j<n;j++){
+  const x=(ini+j*velocidad/hz)*rate,k=Math.floor(x)
+  if(k+1>=canal.length)break
+  const bruto=(canal[k]+(canal[k+1]-canal[k])*(x-k))*nivel
+  bajo+=.062*(bruto-bajo)
+  const voz=anuncio?bruto+.29*bajo:bruto
+  const v=Math.tanh(voz*1.15)*Math.min(1,j/135,(n-1-j)/310)
+  salida[j]+=v
+  if(anuncio){
+   salida[j+1104]+=.085*v
+   salida[j+1992]+=.055*v
+   salida[j+3336]+=.03*v
+  }
+ }
+ pcmCache.set(cache,salida)
+ return salida
+}
+function reproducir38(id,locutor=false){
+ if(!sound||!pistas38.has(id)||(!ac&&!captureSound))return false
+ const samples=preparar38(id)
+ callar30()
+ const nodo=emit(samples,locutor?.93:.82,'voz38/'+id)
+ if(nodo){
+  const fin=nodo.onended
+  muestra38=hablando30=nodo
+  nodo.onended=()=>{
+   fin?.()
+   if(muestra38===nodo)muestra38=null
+   if(hablando30===nodo)hablando30=null
+  }
+ }
+ return true
+}
+function escucharGanador38(i){
+ if(!sound)return
+ callar30()
+ if(reproducir38('a'+i,true))return
+ if(!decir30(i,'Gana '+shortName(i),true))anuncioBase38(i)
+}
+function guia38(i){
+ if(!sound)return 'Activá el sonido con M para escuchar las voces.'
+ if(!activarVoces30)return 'Activá las frases con F2. Con 4 escuchás al locutor.'
+ if(!textos38.has(i+'|'+historias29[i][2])&&!voces30.length){
+  return pendientes38.size?'Cargando las voces…':'Voz no disponible. Con 4 escuchás al locutor.'
+ }
+ return 'Pulsá 1, 2 o 3 para oír cada frase, o hacé clic en el texto. Con 4 escuchás al locutor anunciar la victoria.'
+}
 let activarVoces30=true,voces30=[],hablando30=null
 try{activarVoces30=localStorage.getItem('letramuerta.voces.v1')!=='0'}catch{}
 function sistema30(){
@@ -7070,23 +7159,31 @@ function cargarVoces30(){
  }catch{voces30=[]}
  const b=typeof document!=='undefined'&&document.getElementById('voces')
  if(b){
-  b.textContent=(!activarVoces30?'Sin frases':!voces30.length?'Voz integrada':idioma30(voces30[0])==='es-ar'?'Voces AR':'Voces ES')+' [F2]'
-  b.title=voces30.length?'Activar o desactivar los parlamentos hablados':'El navegador no ofrece una voz local en español. Se mantienen el locutor, las exclamaciones y el texto.'
+  b.textContent=(!activarVoces30?'Sin frases':pistas38.has('a20')?'Voces AR':!voces30.length?'Voz integrada':idioma30(voces30[0])==='es-ar'?'Voces AR':'Voces ES')+' [F2]'
+  b.title=pistas38.size||voces30.length?'Activar o desactivar los parlamentos hablados':'El navegador no ofrece una voz local en español. Se mantienen el locutor, las exclamaciones y el texto.'
  }
 }
 function callar30(){
  if(!hablando30)return
  hablando30=null
+ if(muestra38){
+  const n=muestra38
+  muestra38=null
+  try{n.stop()}catch{}
+  return
+ }
  try{sistema30()?.cancel()}catch{}
 }
 function cambiarVoces30(){
- callar30();activarVoces30=!activarVoces30
+ callar30();previousMenu='';activarVoces30=!activarVoces30
  try{localStorage.setItem('letramuerta.voces.v1',activarVoces30?'1':'0')}catch{}
  cargarVoces30()
 }
 function decir30(i,texto,locutor=false,fallo=null){
+ if(!sound||!activarVoces30)return false
+ if(!locutor&&reproducir38(textos38.get(i+'|'+texto)))return true
  const s=sistema30()
- if(!sound||!activarVoces30||!voces30.length||!s||typeof SpeechSynthesisUtterance==='undefined')return false
+ if(!voces30.length||!s||typeof SpeechSynthesisUtterance==='undefined')return false
  const [tono,ritmo,id]=locutor?[.76,1,0]:reparto30[i]
  const argentinas=voces30.filter(v=>idioma30(v)==='es-ar')
  if(locutor&&!argentinas.length)return false
@@ -7104,7 +7201,7 @@ function frase30(i,n){
  if(activarVoces30&&!decir30(i,historias29[i][n])&&n===3)effect('voice',i,.39)
 }
 function microfono30(){
- if(intro===144&&round===1&&mode!==3){
+ if(intro===149&&round===1&&mode!==3){
   const lado=leg%2&&mode===2?1:0
   decir30(actors[lado].who,replica29(actors[lado].who,actors[1-lado].who,lado))
  }
@@ -7646,7 +7743,7 @@ while(elapsed>=1/60){screenTicks++;clockMusic();
 if(screenName==='resultado'&&screenTicks===140&&winIndex>=0&&mode!==3&&!leyendo29()&&!hablando30)decir30(actors[winIndex].who,historias29[actors[winIndex].who][4])
 if(screenName==='galeria'){if(!gallery11.paused)sonidoEscena11(gallery11.n,++gallery11.t)}else if(screenName==='estudio')labTick();else simulate();elapsed-=1/60}
 if(esperar20()){elapsed=0;requestAnimationFrame(step);return}
-let key=[frases29,epilogo29,screenName,book9.actor,book9.d,index9.page,index9.reverse,index9.device,pads9.filter(Boolean).length,pick,mode,cursor,p1,p2,place,series,difficulty,invalid].join('-')
+let key=[sound,activarVoces30,pistas38.size,frases29,epilogo29,screenName,book9.actor,book9.d,index9.page,index9.reverse,index9.device,pads9.filter(Boolean).length,pick,mode,cursor,p1,p2,place,series,difficulty,invalid].join('-')
 if(leyendo29()&&screenTicks<60||screenName==='resultado'&&screenTicks<127||screenName==='galeria'||screenName==='estudio'||screenName==='inicio'||pasar28||key!==previousMenu||screenName==='duelo'||screenName==='remate')draw()
 previousMenu=key
 requestAnimationFrame(step)}
@@ -7673,7 +7770,7 @@ window.addEventListener("gamepaddisconnected",()=>{if(listen9)poll9()})
 }
 window.addEventListener('keydown',e=>{
 if(e.ctrlKey||e.metaKey||e.altKey||!ready)return
-if(!keys.flat().includes(e.code)&&!['F2','PageUp','PageDown','KeyZ','KeyB','KeyX','KeyI','KeyV','Period','Comma','KeyQ','KeyE','KeyY','KeyO','KeyP','Digit6','Numpad6','Digit5','Numpad5','Digit3','Digit4','Numpad3','Numpad4','Digit1','Digit2','Numpad1','Numpad2','Escape','KeyM','KeyC','KeyT','KeyN','Space','Enter','NumpadEnter'].includes(e.code))return
+if(!keys.flat().includes(e.code)&&!['F2','PageUp','PageDown','KeyZ','KeyB','KeyX','KeyI','KeyV','Period','Comma','KeyQ','KeyE','KeyY','KeyO','KeyP','Digit6','Numpad6','Digit5','Numpad5','Digit3','Digit4','Numpad4','Numpad3','Numpad4','Digit1','Digit2','Numpad1','Numpad2','Escape','KeyM','KeyC','KeyT','KeyN','Space','Enter','NumpadEnter'].includes(e.code))return
 e.preventDefault();if(e.repeat)return;unlock();press9('kbd'+e.code,physical9(e.code))})
 window.addEventListener('keyup',e=>releaseKey9('kbd'+e.code))
 window.addEventListener('focus',()=>focus9=true)
