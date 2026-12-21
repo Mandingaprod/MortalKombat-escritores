@@ -109,7 +109,7 @@ function sello26(j,t,c){
  g.restore()
 }
 function celebrar26(w){
- const t=Math.min(122,screenTicks),j=w.who,color=w.side?blue:gold
+ const t=reduce28?122:Math.min(122,screenTicks),j=w.who,color=w.side?blue:gold
  const q=S(t,0,34),pulso=sin(pi*S(t,7,59)),saludo=sin(pi*S(t,38,93))
  const a=fighter(j,0),pose=marcha26(a,0)
  pose.ang+=.075*saludo-.058*pulso

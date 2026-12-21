@@ -103,9 +103,9 @@ function huella35(s){
 // Último acento de cada remate en coordenadas locales (antes del espejo).
 const finales35=[
  ['papel',858,419],['sombra',704,327],['agua',875,414],['cristal',866,415],['tierra',803,564],
- ['madera',827,590],['cobre',791,290],['cosmos',640,420],['hilo',854,579],['papel',847,596],
- ['papel',810,565],['tierra',646,542],['flash',706,353],['letras',831,569],['pelicula',846,340],
- ['piedra',888,497],['letras',775,394],['fuego',578,430],['agua',870,590],['papel',916,389],
+ ['madera',433,631],['cobre',791,290],['cosmos',640,420],['hilo',854,579],['papel',847,596],
+ ['papel',810,565],['papel',447,304],['flash',706,353],['letras',831,569],['pelicula',846,340],
+ ['piedra',888,497],['letras',427,212],['fuego',578,430],['agua',870,590],['papel',916,389],
  ['hilo',878,385],['piedra',827,597],['pelicula',836,375],['cuerda',876,530],['papel',805,442],
  ['humo',892,304],['acero',644,438]
 ]
@@ -127,5 +127,72 @@ function cierre35(n,t){
   if(n===18||n===2)oval(x,y,39+179*escala,8+34*escala,color,1-escala,2)
   if(n===11)sand(x,y,edad*1.5,58)
   else restos35(tipo,x,y,edad*.85,1,1.05)
+ }
+}
+
+// El ancho es la condición de impacto de cada efecto. La tinta se cierra al entrar en su cuadro activo.
+const zonas42={
+ fruit:[91,'limon',24],tunnel:[115,'tierra',28],door:[151,'madera',17],trap:[136,'piedra',18],
+ lluvia:[103,'letras',30,48,66,84],aula:[108,'tiza',24,44],loza:[89,'loza',36,48,60],
+ enero:[126,'calor',23],grabador:[249,'ondas',21]
+}
+function blancos42(){
+ for(const e of extras){
+  if(e.t<0||e.used)continue
+  const zona=zonas42[e.kind]
+  if(!zona)continue
+  const [radio,material,...tiempos]=zona,idx=tiempos.findIndex(n=>n>=e.t)
+  if(idx<0)continue
+  const x=e.target??e.x,y=638,c=paleta35[material]
+  const t=tiempos[idx],u=reduce28?1:S(e.t,idx?tiempos[idx-1]:0,t)
+  const a=reduce28?.65:.38+.55*u
+  glow(x,y,radio+12,16,c,.32*a)
+  for(const lado of [-1,1]){
+   const punta=x+lado*radio
+   line([punta,y-7,punta,y,punta-lado*radio,y],4,ink,a)
+   line([punta,y-7,punta,y,punta-lado*radio*u,y],2.3,c,a)
+  }
+  diamond(x,y,4,c)
+ }
+}
+// Acentos intermedios. Cada lista está sincronizada con la acción del remate.
+const focos42=[
+ [[866,348],[844,482]],[[762,331],[668,320]],[[878,604],[877,390],[865,386]],
+ [[895,310],[877,437]],[[890,604],[861,561],[830,576]],[[985,407],[853,407],[721,407]],
+ [[790,298],[800,341]],[[656,380],[640,414]],[[864,591],[861,505]],
+ [[817,317],[832,436],[858,549]],[[756,255],[872,349],[891,590],[830,520]],
+ [[441,292]],[[919,323],[699,338]],[[862,421],[847,468]],
+ [[890,399],[881,419],[835,444],[821,394]],[[885,462],[887,509],[888,554]],
+ [[424,230],[431,222]],[[609,465]],[[871,489],[870,569]],[[885,313],[904,468]],
+ [[874,349],[881,398]],[[846,559],[648,330],[644,419],[646,477],[650,507]],[[852,384],[840,369]],
+ [[904,420],[900,460],[901,505],[887,536],[876,570]],[[868,379],[851,406],[817,433]],
+ [[852,394],[890,351]],[[699,396],[658,391],[627,416],[700,437],[631,415]]
+]
+function secuencia42(n,t){
+ if(reduce28)return
+ const [material]=finales35[n],c=paleta35[material]
+ const marcas=finishes[n][3]
+ for(let i=0;i<marcas.length-1;i++){
+  const edad=t-marcas[i]
+  if(edad< -5||edad>=12)continue
+  const [x,y]=focos42[n][i],k=win(edad,-5,-.2,1,11)
+  if(n===5){
+   line([x-162,623,x-162,158,x+162,158,x+162,623],3,'#ffd994',k*.72)
+   glow(x,628,175,14,'#ffbc67',.65*k)
+  }else if(n===12||n===14||n===22){
+   for(const d of [-1,1])for(const l of [-1,1]){
+    const a=x+d*(186-30*k),b=y+l*155
+    line([a-d*41,b,a,b,a,b-37*l],2.5,c,.86*k)
+   }
+  }else if(n===7||n===11||n===16){
+   // El polvo fluye hacia el punto de fuga.
+   for(let j=0;j<18;j++){
+    const u=1-clamp((edad+5+rand(j)*2)/17),b=j*2.4+u
+    line([x+254*u*cos(b),y+143*u*sin(b),x+272*u*cos(b),y+153*u*sin(b)],2,c,k)
+   }
+  }else{
+   glow(x,y,131,92,c,k*.32)
+   if(edad>=0)restos35(material,x,y,edad*1.5,1,.44)
+  }
  }
 }

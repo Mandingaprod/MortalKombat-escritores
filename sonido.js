@@ -50,7 +50,11 @@ if(pan&&ac.createStereoPanner){
  stereo.pan.value=pan;gain.connect(stereo);stereo.connect(ac.destination)
 }else gain.connect(ac.destination)
 fuentes26.add(node)
-if(pista)sonando34.set(node,gain)
+if(pista){
+ gain.base42=volume
+ if(typeof muestra38!=='undefined'&&muestra38)gain.gain.value=volume*.52
+ sonando34.set(node,gain)
+}
 node.onended=()=>{fuentes26.delete(node);sonando34.delete(node)}
 node.start(delay?ac.currentTime+delay:0);return node}
 // Foley CC0 de Kenney, Impact Sounds: {"hit":["impactPunch_medium_000.ogg","impactPunch_medium_002.ogg"],"heavy":["impactPunch_heavy_001.ogg","impactPunch_heavy_003.ogg"],"guard":["impactSoft_medium_001.ogg"],"drop":["impactSoft_heavy_002.ogg"]}
@@ -147,12 +151,25 @@ function gesto37(kind,who,amp,actor){
  if(actor)pausas37.set(actor,{tick,espera:Math.max(golpe?20:26,Math.ceil(pcm.length*60/hz)+3)})
  const pan=actor?Math.max(-.38,Math.min(.38,(actor.x-640)/1450)):0
  // Dejar libre el inicio del impacto y quitar protagonismo a los gestos de ataque.
- emit(pcm,amp*(golpe?.61:.39),key,pan,golpe?.048:0)
+ emit(pcm,amp*(golpe?.61:.39)*(typeof muestra38!=='undefined'&&muestra38 ? .48 : 1),key,pan,golpe?.048:0)
 }
 function effect(kind,who,amp=1,actor=null){
  if(!sound)return
  cargarFoley36()
  if((kind==='voice'||kind==='hurt')&&typeof banco37!=='undefined'&&perfiles37[who])return gesto37(kind,who,amp,actor)
+ // El contacto de un especial usa el impacto grabado y una segunda capa según el objeto.
+ if((kind==='boom'||kind==='invoke')&&bancoFoley36.size){
+  const golpe=kind==='boom'
+  const papel=[0,1,6,8,9,10,18].includes(who)
+  const frente=tomarFoley36(golpe?'heavy':'air')
+  if(frente){
+   const lado=actor?Math.max(-.4,Math.min(.4,(actor.x-640)/1350)):0
+   const capa=tomarFoley36(papel?'cierre':golpe?'drop':'step')
+   emit(frente.pcm,amp*(golpe?.78:.55),frente.key,lado)
+   if(capa)emit(capa.pcm,amp*(golpe?.38:.27),capa.key,lado,golpe?.04:.027)
+   return
+  }
+ }
  const clip=tomarFoley36(kind)
  if(clip){
   const nivel={hit:.72,heavy:.82,guard:.65,drop:.8,step:.46,air:.55,cierre:.78}[kind]||.7

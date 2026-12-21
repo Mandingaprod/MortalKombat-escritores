@@ -145,6 +145,7 @@ textAt(lesson>=0?'ESPACIO   Repetir      ·      Q   Práctica libre':mode===3?'
 textAt('C   CONTROLES',42,698,14,cream,'left',false,1);textAt('ESC   PAUSA',1238,698,14,cream,'right',false,1)}
 function fight(){
 if(enMapa27())return recorrido27()
+if(screenName==='resultado'&&actors[winIndex]&&!roundOnly)return resultado42(actors[winIndex])
 g.save();rect(0,0,W,H,ink);const impulso=sparks.find(s=>s.m&&s.t<4)
 const vibracion=reduce28?0:Math.min(shake,7)
 g.translate(impulso?impulso.dir*vibracion*(freeze?1:-.45):vibracion*sin(tick*7),vibracion*cos((tick+freeze)*4)*.36)
@@ -156,7 +157,7 @@ playFinish();g.restore();return}
 const pulso30=sparks.find(s=>s.m&&s.t<10&&(s.firma||s.type==='heavy'||s.m==='kick'&&s.type!=='guard'))
 const escala=plano25()+(reduce28||!pulso30?0:.022*(1-S(pulso30.t,0,10)))
 g.translate(640,641);g.scale(escala,escala);g.translate(-640,-641)
-lluvia16(false);visitas14(false);packDraw9(false);verseDraw(false);drawBoss();otherPieces(false);setPieces(false);apparition();for(let gate of gates)drawGate(gate)
+blancos42();lluvia16(false);visitas14(false);packDraw9(false);verseDraw(false);drawBoss();otherPieces(false);setPieces(false);apparition();for(let gate of gates)drawGate(gate)
 elenco23(place,escenaTick)
 for(const e of ondas23)reaccionSuelo23(place,e.x,tick-e.inicio,e.peso)
 for(let e of extras){if(e.kind==="roc")thiefDraw10(e);if(e.kind==="cash")burn10(e)}
@@ -183,25 +184,47 @@ if(roundOnly&&ending&&ending<83&&screenName==='duelo'){
 }
 if(ending&&!roundOnly&&!finishReady&&ending<32)textAt(roundTime?'K. O.':'TIEMPO',640,334,81,cream,'center',true,4)
 if(screenName==='duelo')return
-let result=screenName==='resultado',w=actors[winIndex]
-if(result&&w&&!roundOnly){
-g.drawImage(ground,0,0);rect(0,0,W,H,'#0f0a17',.45)
-celebrar26(w)
-g.save();g.translate(191,0)
-}
-if(!result||!w||roundOnly)rect(0,0,W,H,'#04060c',.63);rect(305,145,670,435,'#11141c',.95)
+const result=screenName==='resultado'
+rect(0,0,W,H,'#04060c',.63);rect(305,145,670,435,'#11141c',.95)
 g.strokeStyle='#b38e56';g.strokeRect(316,156,648,413)
-let which=winIndex===0?'J1':mode===1?'J2':mode===3?'PRÁCTICA':'CPU'
-textAt(!result?'PAUSA':champion()?([1,3,7,8,19].includes(w.who)?'CAMPEONA DE ARCADE':'CAMPEÓN DE ARCADE'):w?'GANA '+which+'  ·  '+shortName(w.who).toUpperCase():'EMPATE',640,218,39,cream,'center',true)
-textAt(!result?options[mode]:secreto27?(winIndex===0?'Variante desbloqueada · '+ediciones27[p2]:'Tu lugar en la ruta sigue guardado'):champion()?'Borges desbloqueado'+(permanent?'':' en esta sesión'):mode===3?'Fin de la práctica':(mode===2?'Duelo '+(leg+1)+' de 5     /     ':'Resultado   ')+score.join('  –  '),640,248,20,gold)
+textAt(result?'EMPATE':'PAUSA',640,218,39,cream,'center',true)
+textAt(result?score.join('  –  '):options[mode],640,248,20,gold)
 ribbon(266)
-let opts=[!result?'Seguir jugando':champion()?'Nuevo Arcade':mode===2&&(secreto27||winIndex===0)?'Siguiente rival':'Revancha','Elegir personajes','Volver al inicio']
+const opts=[result?'Revancha':'Seguir jugando',mode===2&&partida20?'Menú de Arcade':'Elegir personajes','Volver al inicio']
 for(let i=0;i<3;i++)btn(640,327+78*i,372,opts[i],cursor===i,()=>{cursor=i;enter()})
 if(mode===2&&!result)textAt(consejos21[p2],640,615,20,cream,'center',false,0,630)
-if(result&&w&&!roundOnly){
- rect(310,592,660,59,ink,.91)
- textAt(historias29[w.who][4],640,631,24,cream,'center',true,0,620)
 }
-if(result&&champion())textAt((nuevo27?'RÉCORD   ·   ':'')+(run27?.puntos||0)+' PUNTOS    /    '+(run27?.derrotas||0)+' DERROTAS',640,541,19,blue)
-if(mode===2&&partida20)textAt(local20?'Progreso guardado en este navegador':'Sin almacenamiento · El progreso se pierde al cerrar la pestaña',640,548,17,local20?blue:gold,'center',false,0,585)
-if(result&&w&&!roundOnly){g.restore();for(let b of buttons)b[0]+=191}}
+// El retrato, la frase y las acciones tienen zonas separadas. Un solo sistema de coordenadas para ratón y teclado.
+function resultado42(w){
+ const arcade=mode===2,fin=champion(),co=w.side?blue:gold
+ const cpu=w.side&&mode!==1,ganador=cpu?'CPU':w.side?'J2':'J1'
+ const titulo=secreto27&&cpu?'Duelo secreto perdido':fin?([1,3,7,8,19].includes(w.who)?'Campeona de Arcade':'Campeón de Arcade'):cpu?'Derrota':'Victoria de '+ganador
+ g.drawImage(ground,0,0)
+ rect(0,0,W,H,grad(g.createLinearGradient(0,0,W,0),['#0e0a159c','#090a13e9','#080a14ff']))
+ g.save();g.translate(40,0);celebrar26(w);g.restore()
+ line([515,78,515,644],1,bronce28,.84)
+ for(let y of [78,644])diamond(515,y,5,gold)
+ const x=873
+ pluma28(x,76,.83,co)
+ const etiqueta=secreto27?'DUELO SECRETO':arcade?'ARCADE    /    DUELO '+(leg+1)+' DE 5':mode===1?'DOS JUGADORES':'CONTRA LA COMPUTADORA'
+ textAt(etiqueta,x,121,17,co,'center',false,2.7)
+ textAt(titulo,x,181,52,papel28,'center',true,.4,633)
+ line([591,210,1155,210],1,bronce28,.8)
+ for(let i=0;i<2;i++){
+  const d=i?1:-1
+  textAt(shortName(actors[i].who),x+82*d,256,25,i===winIndex?co:cream,i?'left':'right',true,0,207)
+  textAt(score[i],x+d*35,260,37,i===winIndex?co:cream,'center',true)
+ }
+ diamond(x,248,4,gold)
+ line([591,283,1155,283],1,bronce28,.8)
+ textAt('«'+historias29[w.who][4]+'»',x,326,24,cream,'center',true,.1,610)
+ const nota=fin?'Borges desbloqueado'+(permanent?'':' en esta sesión')+'    ·    '+(nuevo27?'Récord de ':'')+(run27?.puntos||0)+' puntos    ·    '+(run27?.derrotas||0)+' derrotas':
+  secreto27?(cpu?'Conservás tu lugar en el recorrido.':'Variante desbloqueada · '+ediciones27[p2]):
+  arcade&&cpu?consejos21[p2]:arcade&&tour[leg+1]!=null?'Próximo rival · '+shortName(tour[leg+1]):places[place][0]
+ textAt(nota,x,366,19,co,'center',false,.4,638)
+ const opts=[fin?'Nuevo Arcade':arcade&&(secreto27||!cpu)?'Siguiente rival':'Revancha',arcade&&partida20?'Menú de Arcade':'Elegir personajes','Volver al inicio']
+ for(let i=0;i<3;i++)btn(x,431+68*i,408,opts[i],cursor===i,()=>{cursor=i;enter()},50)
+ if(arcade&&partida20)textAt(local20?'Progreso guardado en este navegador':'Sin almacenamiento · El progreso se pierde al cerrar la pestaña',x,621,17,local20?blue:gold,'center',false,0,620)
+ textAt(pads9.some(Boolean)?'CRUCETA    ELEGIR      /      A    CONFIRMAR':'FLECHAS    ELEGIR      /      ENTER    CONFIRMAR',x,666,15,cream,'center',false,2)
+ frameEdge()
+}

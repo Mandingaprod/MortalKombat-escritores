@@ -9,7 +9,7 @@ const paisajes11=[
  'Las gotas forman círculos en el reflejo de la luna.','Una lluvia de flores de jacarandá cruza el café.',
  'La luz del puerto se refleja entre los veleros.','El viento levanta hojas de la costa.',
  'Llueve bajo las arcadas y sobre el empedrado.','Se desprenden hojas sueltas de los libros.',
- 'Las velas proyectan destellos sobre los retratos.','El expreso de los Andes   ·   Corto mudo en tres planos.',
+ 'Las velas proyectan destellos sobre los retratos.','El expreso de los Andes   ·   Corto mudo en cuatro planos.',
  'Los relámpagos iluminan la fachada bajo la lluvia.','La prensa expulsa pliegos recién impresos.',
  'Una bandada cruza el Paraná al atardecer.','Una ráfaga de páginas atraviesa la luz de la ventana.']
 function galleryOpen11(){gallery11.returnTo=cursor;goTo('galeria');gallery11.clean=false;gallery11.paused=false;gallerySet11(0)}
@@ -134,6 +134,7 @@ function ambiente11(n,t,bg){
   g.beginPath();g.moveTo(x,y-6);g.lineTo(to,y-size);g.lineTo(to,y+size);g.lineTo(x,y+6);g.fill();g.restore()
   glow(x,y,45,43,'#fff3bd',.38)
  }
+ if(!reduce28)suceso42(n,t)
  switch(n){
   case 0:storm();lamp(63,409);lamp(209,367);lamp(271,419)
     for(let j=0;j<11;j++){let u=cycle(j,286+j*4);glow(u*1470-95,446+rand(j)*86,167,22,'#e5af70',.16*sin(pi*u))}break
@@ -180,6 +181,7 @@ function ambiente11(n,t,bg){
 const timbre11=['trueno','campana','agua','rueda','hojas','reloj','mar','tiza','gota','hojas','bocina','agua','lluvia','papel','reloj','rueda','lluvia','prensa','agua','papel']
 function sonidoEscena11(n,t){
  if(!sound||(!ac&&!captureSound))return
+ if(n===15&&[414,855].includes(t%1170))silbato42()
  const kind=timbre11[n],interval={trueno:507,mar:108,agua:154,rueda:48,gota:76,prensa:62,lluvia:84,reloj:60,papel:97,tiza:200,hojas:164,bocina:565,campana:436}[kind]
  if((t-(kind==='trueno'?125:13))%interval)return
  const key='amb11'+kind,duration={mar:2.25,agua:2.65,trueno:2.6,rueda:.81,prensa:.85,lluvia:1.57,reloj:.15,bocina:1.7,gota:.45,campana:1.8}[kind]||1.14
@@ -210,4 +212,78 @@ function sonidoEscena11(n,t){
   pcmCache.set(key,a)
  }
  emit(pcmCache.get(key),screenName==='galeria'?.14:intro?.118:.082,key)
+}
+
+// Eventos ocasionales del fondo. Las posiciones solo dependen del reloj del escenario.
+function suceso42(n,t){
+ const fase=(t+79*n)%733
+ if(n===15)return
+ if(n===1||n===0||n===16){
+  const p=(t+43*n)%507,k=win(p,88,99,107,131)
+  if(n===1){
+   const x=1350-1450*fase/733,y=92+fase*.149
+   line([x,y,x+94,y-7],1,'#ffeedb',.23)
+   glow(x,y,14,9,'#ffb676',.77);oval(x,y,2,2,'#fff2d7')
+  }else if(k){
+   g.save();g.globalAlpha*=.47*k
+   const x=n===16?896:723
+   const trazo=[x-45,-5,x+4,65,x-22,81,x+48,132,x+18,142,x+70,206]
+   line(trazo,6,'#99bff7',.33);line(trazo,1.8,'#e6f6ff')
+   line([x+48,132,x+78,127,x+106,155],1,'#bfdaff')
+   g.restore()
+  }
+ }else if([2,6,10,11,18].includes(n)){
+  // Barca distante con dos planos de estela.
+  const u=fase/733,x=(n===2||n===11?635:235)+u*(n===2||n===11?730:1140)
+  const y=([0,0,417,0,0,0,432,0,0,0,452,419,0,0,0,0,0,0,399][n])+1.7*sin(t*.048)
+  g.save();g.translate(x,y);g.globalAlpha*=win(u,0,.09,.92,1)*.8
+  for(let i=0;i<3;i++)line([-18,1,-42-i*12,2+i*2+sin(t*.04+i),-89-i*11,5+2*i],1.5,'#ffecbb',.47-i*.1)
+  g.rotate(.038*sin(t*.042))
+  forma28([-25,-6,25,-7,15,0,-17,0],'#21202a')
+  line([0,-5,0,-48],1.3,'#201f27')
+  forma28([-1,-45,-17,-11,-1,-10],'#f3daba')
+  forma28([2,-40,3,-10,19,-11],'#af846b')
+  g.restore()
+ }else if(n===8||n===12){
+  const u=(t%187)/187,x=n===8?749:1014
+  const y=495+186*u
+  for(let j=-1;j<2;j++)oval(x+7*j,y,35+107*u,5+14*u,'#badcff',.46*win(u,0,.12,.24,1),1.3)
+ }else if([7,13,17,19].includes(n)){
+  const u=(t%436)/436
+  if(u>.68)return
+  const c=n===7?'#ede6cf':'#edc681',x=n===17?924:345
+  for(let i=0;i<12;i++){
+   const a=rand(i+n),p=clamp((u-.009*i)*2),s=sin(pi*p)
+   if(s<.001)continue
+   const X=x+(n===17?-1:1)*p*(121+253*a),Y=(n===17?367:242)-123*s*a+285*p*p
+   g.save();g.translate(X,Y);g.rotate(i*.78+p*4.5)
+   g.globalAlpha*=.52*s
+   textAt('LETRAMUERTA·'[i],0,0,14+9*a,c,'center',true)
+   g.restore()
+  }
+ }else{
+  // Luz oblicua entre ramas, vitrinas y marcos.
+  const u=(fase%733)/733,x=-145+u*1570
+  const c=n===9?'#d8c1fd':'#ffdd9d'
+  glow(x,321,118,322,c,.15*sin(pi*u))
+  for(let i=0;i<4;i++){
+   const a=x+i*20,y=138+62*sin(t*.023+i)
+   line([a,y,a-112,540],i===2?19:4,c,.054*sin(pi*u))
+  }
+ }
+}
+
+function silbato42(){
+ const key='silbato42'
+ if(!pcmCache.has(key)){
+  const out=new Float32Array(Math.round(hz*1.45))
+  let fase=0
+  for(let i=0;i<out.length;i++){
+   const t=i/hz
+   fase+=tau*(326-23*S(t,.28,.89)+1.9*sin(33*t))/hz
+   out[i]=(.45*sin(fase)+.21*sin(1.49*fase)+.11*sin(2.007*fase))*win(t,0,.135,.56,1.42)
+  }
+  pcmCache.set(key,out)
+ }
+ emit(pcmCache.get(key),screenName==='galeria'?.112:.049,key)
 }

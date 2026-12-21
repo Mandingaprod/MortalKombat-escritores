@@ -33,9 +33,26 @@ function marcha26(a,dist){
   return [x*paso/32*peso/k,-alza*z*peso/k,z*peso*(frente?-.12:.14)]
  })
  const vuelo=sin(pi*(abs(d)-32)/64)**2
- return reparto32(a,caracter30(a,{pies,dx:(1-va)*amp*.61*doble+va*(d>0?3:-2),
+ return balance42(a,reparto32(a,caracter30(a,{pies,dx:(1-va)*amp*.61*doble+va*(d>0?3:-2),
   dy:(1-va)*amp*(1.08+.82*onda+.16*doble)+va*(6-4*vuelo),
-  ang:sesgo+.012*onda+va*((d>0?.038:-.037)+.017*sin(pi*d/64))},va),d,va)
+  ang:sesgo+.012*onda+va*((d>0?.038:-.037)+.017*sin(pi*d/64))},va),d,va),va,fase,d)
+}
+// Carga de peso sobre la pierna de apoyo. Los pies plantados no se desplazan.
+function balance42(a,p,va,fase,d){
+ if(a.previo30||a.stun||a.down||a.y||a.attack||a.guard||a.bind||a.launch||a.land||clinch||reduce28)return p
+ const [peso,ang,pie,dur]=maneras30[a.who]
+ const reposo=(1-va)*(1-S(huellas23.get(a)?.freno||0,0,6))
+ const giro=sin(fase-.68),cambio=sin(fase*.5+pie*pi)
+ const fasePaso=pi*d/64
+ // La cadera inicia el cambio de apoyo y el hombro lo completa después.
+ p.dx+=reposo*(.23*peso*cambio+.87*giro)+va*(1.65*cos(fasePaso-.4))
+ p.dy+=reposo*(.8+.73*cos(fase))+.9*va*cos(2*fasePaso)
+ p.ang+=reposo*(.19*ang*giro-.011*cambio)-va*.016*cos(fasePaso-1)
+ for(let i=0;i<2;i++){
+  const z=clamp(-p.pies[i][1]/10)
+  p.pies[i][2]+=z*va*(.075+.002*dur)*sin(fasePaso+(i?0:pi))
+ }
+ return p
 }
 function figura26(a,pose){
  const j=a.who,[u,v,rx,ry,tx,fx,fy,ax]=anatomia26[j]
@@ -66,7 +83,8 @@ function figura26(a,pose){
   const [x,y,l]=i?[fx,fy,ax]:[rx,ry,tx]
   const A=[u+sign*(falda?31:j===14?22:16),ancla],B=[x,y],C=[l,232]
   const P=[A[0]+dx,A[1]+dy],Q=[l+px,232+py]
-  const rodilla=[x+.5*(dx+px)+(i?.52:-.26)*(dy-py),y+.49*(dy+py)]
+  // Intersección de los arcos de muslo y tibia. Amortiguar el paso por la extensión máxima.
+  const rodilla=rodilla42(A,B,C,P,Q,i,falda)
   const fin=sign*112,borde=falda?ancla-1:ancla-7
   glow(l+px+6,250,29,5,'#000207',.93*clamp(1+py/9))
   pieza([0,228,fin,228,fin,258,0,258],C,Q,rot)
@@ -99,4 +117,18 @@ function apoyo26(a){
  const p=huellas23.get(a)
  if(p?.caida||a.who<2&&(a.move||p?.freno&&p.freno<6))return false
  return figura26(a,marcha26(a,p?.dist??(a.move?a.walk:0)))
+}
+
+function rodilla42(A,B,C,P,Q,i,falda){
+ const x=Q[0]-P[0],y=Q[1]-P[1],d=Math.max(1,Math.hypot(x,y))
+ const largo=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
+ const l=largo(A,B),r=largo(B,C),e=(l*l-r*r+d*d)/(2*d)
+ const h=Math.sqrt(Math.max(0,l*l-e*e))
+ const lado=(B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0])>=0?1:-1
+ const dx=P[0]-A[0],dy=P[1]-A[1],px=Q[0]-C[0],py=Q[1]-C[1]
+ const u=B[0]+.5*(dx+px)+(i?.52:-.26)*(dy-py),v=B[1]+.49*(dy+py)
+ // El borde de las faldas oculta la articulación y fija el inicio de la pantorrilla.
+ if(falda)return [u,v]
+ const mover=t=>7*Math.tanh(t/11)
+ return [u+mover(P[0]+(x*e+lado*y*h)/d-u),v+mover(P[1]+(y*e-lado*x*h)/d-v)]
 }

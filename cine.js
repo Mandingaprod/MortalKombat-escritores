@@ -13,7 +13,7 @@ function emulsion12(){
 function copiaCine12(t){
  const w=736,h=427
  if(!copia12){copia12=createCanvas(w,h);plate12=emulsion12()}
- let q=Math.floor((t%924)/3)*3
+ let q=Math.floor((t%1170)/3)*3
  if(q===cacheFrame12)return
  cacheFrame12=q
  let ctx=copia12.getContext('2d')
@@ -22,8 +22,8 @@ function copiaCine12(t){
  function rod(x,y,X,Y,weight,c){
   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.lineWidth=weight;ctx.strokeStyle=c;ctx.stroke()
  }
- const cut=q<354?0:q<660?1:q<802?2:3
- const f=q-[0,354,660,802][cut]
+ const cut=q<354?0:q<660?1:q<804?2:q<1047?4:3
+ const f=q-[0,354,660,1047,804][cut]
  box(0,0,w,h,'#100f0f')
  ctx.save();ctx.translate(rand(q+7)*2.4-1,rand(7*q)*1.7-1)
  if(cut===3){
@@ -39,6 +39,8 @@ function copiaCine12(t){
   ctx.font='700 66px Edicion';ctx.fillText('de los Andes',w/2,270)
   for(let d of [-1,1])rod(w/2+d*15,323,w/2+d*157,323,1.3,'#dacbaf')
   dot(w/2,323,4,'#dacbaf')
+ }else if(cut===4){
+  anden42(ctx,f,rod,box,dot)
  }else{
   let sky=images.andes,engine=images.tren
   let k=[.201,.455,.128][cut],speed=1.86,travel=speed*q
@@ -109,6 +111,20 @@ function copiaCine12(t){
     ctx.strokeStyle='#272526';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x,70);ctx.quadraticCurveTo(x-263,119,x-527,70);ctx.stroke()
    }
   }
+  if(cut===2){
+   // La boca del túnel tapa el convoy de derecha a izquierda.
+   const x=778-608*S(f,32,142)
+   box(x,0,740,430,'#151413')
+   for(let i=0;i<19;i++){
+    const u=x-39-25*sin(i*1.7)
+    box(u,i*24,140,26,i%2?'#201f1c':'#1e1d1c')
+    rod(u,i*24,u+44,i*24+3,2,'#4a443c')
+   }
+   ctx.save();ctx.translate(x+12,bed+7);ctx.scale(.29,1)
+   ctx.beginPath();ctx.arc(0,-45,58,Math.PI,2*Math.PI)
+   ctx.lineTo(58,0);ctx.lineTo(-58,0);ctx.fillStyle='#050505';ctx.fill()
+   ctx.strokeStyle='#584f42';ctx.lineWidth=6;ctx.stroke();ctx.restore()
+  }
   box(0,0,w,h,'#88470219')
  }
  ctx.restore()
@@ -118,7 +134,7 @@ function copiaCine12(t){
  let shade=ctx.createRadialGradient(368,202,97,368,210,439)
  shade.addColorStop(0,'#08070800');shade.addColorStop(.78,'#0b090935');shade.addColorStop(1,'#0806059c')
  box(0,0,w,h,shade)
- let fade=cut===3?1-win(f,0,11,108,122):cut===0?1-S(f,0,10):cut===2?S(f,126,142):0
+ let fade=cut===3?1-win(f,0,11,108,122):cut===0?1-S(f,0,10):cut===2?S(f,126,142):cut===4?1-win(f,0,15,219,243):0
  box(0,0,w,h,'rgba(10,9,11,'+Math.max(fade,.035*rand(q+32))+')')
 }
 function film11(t){
@@ -127,5 +143,56 @@ function film11(t){
  g.globalAlpha=screenName==='galeria'?.94:.65
  g.drawImage(copia12,264,96,736,427)
  g.restore()
- glow(635,572,467,62,'#d1b282',.105+.027*sin(t*.2))
+ const tiempo=t%1170,apertura=tiempo>=804&&tiempo<1047?win(tiempo,804,860,964,1047):0
+ glow(635,572,467,62,'#d1b282',.105+.027*sin(t*.2)+.19*apertura)
+ if(!reduce28)for(let i=0;i<26;i++){
+  const u=(t*.0017+rand(i+259))%1
+  oval(1160-u*899,117+u*(rand(38*i)*347-65)+6*sin(t*.02+i),1.3,1.3,'#ffe7bf',.46*sin(pi*u))
+ }
+}
+
+// Cuarto plano. Desde la ventanilla, los postes cercanos cruzan más rápido que el andén.
+function anden42(ctx,t,rod,box,dot){
+ const sky=images.andes
+ ctx.drawImage(sky,-72-t*.34,-8,sky.width*.58,sky.height*.58)
+ const avance=4.45*t-.0066*t*t
+ box(0,317,740,115,'#514c43')
+ for(let j=0;j<16;j++){
+  const x=j*105-avance%105
+  rod(x,317,x+(x-368)*.24,430,2,'#282621')
+ }
+ for(let j=0;j<4;j++){
+  const x=807+265*j-avance
+  box(x,80,250,238,'#625c51')
+  box(x-12,68,278,22,'#252421')
+  for(let l=0;l<3;l++){
+   const u=x+23+l*77
+   box(u,130,45,88,'#201e1a');box(u+4,134,37,81,'#c7aa7c')
+   rod(u+22,133,u+22,215,3,'#282620');rod(u,170,u+45,170,3,'#282620')
+  }
+ }
+ const x=914-avance
+ for(const d of [-1,1]){
+  const a=x+d*142
+  box(a-6,133,12,195,'#1b1b1a');box(a-10,300,20,30,'#373530')
+  rod(a,251,a+d*38,204,6,'#191817')
+ }
+ box(x-198,121,396,93,'#191917');ctx.strokeStyle='#ded1b0';ctx.lineWidth=3;ctx.strokeRect(x-192,127,384,81)
+ ctx.textAlign='center';ctx.font='700 42px Cartel';ctx.fillStyle='#f8e8c8';ctx.fillText('L A S   C U E V A S',x,182,352)
+ const reloj=x+222
+ dot(reloj,100,43,'#27241f');dot(reloj,100,38,'#ede1c0')
+ for(let i=0;i<12;i++)dot(reloj+31*cos(i*pi/6),100+31*sin(i*pi/6),2,'#232121')
+ rod(reloj,100,reloj-15,89,4,'#1d1916');rod(reloj,100,reloj+6,73,3,'#211e19')
+ rod(reloj,144,reloj,322,7,'#292621')
+ for(let i=0;i<3;i++){
+  const a=x+116+i*41,b=321-i%2*27
+  box(a,b-25,39,25,'#30271e');rod(a+7,b-24,a+7,b,3,'#988366');rod(a+32,b-24,a+32,b,3,'#988366')
+  rod(a+14,b-25,a+14,b-30,2,'#231e1b');rod(a+14,b-30,a+25,b-30,2,'#231e1b')
+ }
+ for(let i=0;i<4;i++){
+  const z=291+i*561-avance*2.22
+  box(z,0,33,430,'#151414');rod(z,154,z+92,0,13,'#1d1b1a')
+ }
+ box(0,0,740,43,'#161513');box(0,378,740,53,'#161513')
+ rod(0,380,740,380,3,'#c4ab80')
 }

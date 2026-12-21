@@ -83,7 +83,11 @@ if(a.y){a.walk=0;return}
 a.run11=a.move===a.d?a.run11+1:0
 if(a.move){
  let speed=marcha(a,a.move===a.d)
- if(moving!==a.move)speed*=moving?.52:.74
+ // La zancada se carga en tres cuadros. No se almacena impulso contra la pared.
+ if(moving!==a.move)a.paso42=moving?0:1
+ const fase=a.paso42??3
+ speed*=[.37,.71,.93,1][fase]
+ a.paso42=Math.min(3,fase+1)
 a.x+=a.move*speed;a.walk+=a.move*a.d*speed
 }
 else {
@@ -93,7 +97,7 @@ else {
 return}
 m=a.attack;let q=ventana18(a),prevAge=a.age;a.age+=age12(a)
 if(prevAge<q.first-4&&a.age>=q.first-4){
-effect(m==='power'?'invoke':'air',a.who,m==='jab'?.53:1)
+effect(m==='power'?'invoke':'air',a.who,m==='jab'?.53:1,a)
 if(m==='power'||m==='kick'||m==='cross'||m==='sweep'||m==='upper')effect('voice',a.who,.78,a)}
 if(!a.y&&a.age<=q.first){
 a.x+=a.d*(pasoAtaque(a,m)+(a.serie25?.length>1?1.35:0))}
@@ -154,7 +158,9 @@ if(a.y<=0){if(a.vy<-3&&!a.down){a.land=perfiles[a.who][6];a.brake12=a.land+4;
  pulso23(a.x,.65)
  paso26(a,true)}a.y=0;a.vy=0;if(!a.launch&&a.queue.length&&a.queue[0].key!=='jump')a.queue=a.queue.filter(o=>!o.aerea18)}
 if(a.hit19)suelo19(a);else if(a.down===32){effect('drop',a.who);shake=Math.max(shake,4);sparks.push({x:a.x,y:633,t:0,type:'dust'})}
-a.x+=a.vx;a.vx*=a.down?.89:.73;a.x=Math.max(126,Math.min(1154,a.x))}
+a.x+=a.vx
+// Al llegar al piso, el rozamiento frena la caída. No prolongar el deslizamiento al incorporarse.
+a.vx*=a.down?(a.hit19?.suelo!=null ? .69 : .89):.73;a.x=Math.max(126,Math.min(1154,a.x))}
 function separate(a,b){
 if(abs(a.y-b.y)>127||a.down||b.down)return
 let d=a.x<=b.x?1:-1,over=155-abs(a.x-b.x)
@@ -248,7 +254,7 @@ if(m==='power'&&b.hit19){
  if(specialType==='lemon')b.hit19.limon35=true
 }
 if(m==='power')acento26(a.who,m)
-effect(letras&&!down?'hit':m==='power'?'boom':down?'heavy':m==='kick'?'heavy':'hit',b.who)
+effect(letras&&!down?'hit':m==='power'?'boom':down?'heavy':m==='kick'?'heavy':'hit',m==='power'?a.who:b.who,1,b)
 effect('hurt',b.who,down?.95:.58,b)}
 if(amount){b.trailWait=18;b.trail=b.trailWaitOld&&b.trail>b.hp?b.trail:b.hp;b.trailWaitOld=true}
 if(lesson>=0&&a.side===0&&!blocked){

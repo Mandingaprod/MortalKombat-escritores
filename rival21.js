@@ -1,8 +1,8 @@
 // 0, 1 y 2 son los perfiles originales de Versus. Cada fila recorre cinco duelos.
 const curva21=[
- [.19,.31,.49,.555,1.03],
- [.51,.705,.85,.99,1.60],
- [.94,1.125,1.26,1.52,1.97]
+ [.19,.32,.42,.49,1.03],
+ [.43,.63,.8,.91,1.60],
+ [.85,1.015,1.125,1.36,1.97]
 ]
 function rival21(a){return mode===2&&a.side===1}
 function jefe21(a){return rival21(a)&&a.who===6}
@@ -88,7 +88,20 @@ function alerta21(a){
 function aviso21(a){
  const aviso=alerta21(a)
  if(!aviso)return
+ const peligro=!!a.split?.wind||!!a.call12,c=peligro?gold:blue
+ const x=a.call12?a.x:a.split?.wind?a.split.x:null
+ // Marca el origen, no la posición futura del jugador.
+ if(x!=null){
+  const px=Math.max(65,Math.min(1215,x)),p=clamp(aviso[1])
+  for(let lado of [-1,1]){
+   const u=px+lado*(18+54*(1-p))
+   line([u+lado*10,615,u,626,u+lado*10,637],4,ink)
+   line([u+lado*10,615,u,626,u+lado*10,637],2.3,c)
+  }
+ }
  rect(418,131,444,42,'#0d0f18',.94)
  textAt(aviso[0],640,158,17,cream,'center',false,1.2,416)
- rect(418,170,444*aviso[1],3,gold)
+ rect(418,169,444,4,'#433a35')
+ rect(418,169,444*clamp(aviso[1]),4,c)
+ for(let i=1;i<4;i++)rect(417+i*111,169,2,4,ink)
 }

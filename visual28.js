@@ -70,8 +70,18 @@ function portada28(){
   let d=j%2?1:-1,x=640+d*(297+307*rand(j*8))+11*sin(t*.009+j),y=573-(rand(137+j)*517+t*(.12+rand(j)*.31))%531
   oval(x,y,1+rand(j+5),1+rand(j+5),d<0?gold:blue,.33+.21*sin(j+t*.04))
  }
+ // Los nombres se componen fuera de la columna de navegación.
+ for(const [x,j,c] of [[217,0,gold],[1063,1,blue]]){
+  const ancho=294
+  const fondo=grad(g.createLinearGradient(x-147,0,x+147,0),['#06071100','#090916ef','#090916fa','#090916ef','#06071100'])
+  rect(x-147,473,ancho,85,fondo)
+  for(const d of [-1,1])line([x+d*17,477,x+d*109,477],1,c,.67)
+  diamond(x,477,4,c)
+  textAt(roster[j][0].toUpperCase(),x,501,15,c,'center',false,3)
+  textAt(shortName(j),x,538,35,papel28,'center',true,1,252)
+ }
  for(let i=0;i<options.length;i++){
-  const y=338+i*40,on=cursor===i
+  const y=341+i*39,on=cursor===i
   const str=i===2&&partida20?'Arcade   ·   Continuar':options[i]
   if(on){
    glow(640,y,281,46,'#c23420',.5)
@@ -88,9 +98,14 @@ function portada28(){
  textAt(detalle,640,584,20,gold,'center',false,.65,640)
  if(cambio)for(let d of [-1,1])buttons.push([640+(d<0?-155:0),558,155,39,()=>{difficulty=(difficulty+3+d)%3}])
  const pad=pads9.some(Boolean)
+ for(const d of [-1,1]){
+  const x=640+d*239
+  line([x,329,x,550],1,bronce28,.54)
+  for(let i=0;i<6;i++)diamond(x,341+39*i,i===cursor?5:2.2,i===cursor?gold:bronce28)
+ }
  textAt(pad?'MANDO CONECTADO    ·    CRUCETA   ELEGIR    ·    A   CONFIRMAR':padWarning||'FLECHAS    ELEGIR      /      ENTER    CONFIRMAR',640,613,14,cream,'center',false,2)
  line([69,632,1211,632],1,bronce28,.73)
- const enlaces=[['Q','Guía',start10],['V','Movimientos',openLab],['Z','Especiales',list9],['B','Remates',indexToggle9],['G','Escenarios',galleryOpen11],['R','Récords',()=>press('KeyR')],['H','Finales',abrir29]]
+ const enlaces=[['Q','Guía',start10],['V','Movimientos',openLab],['Z','Especiales',list9],['B','Remates',indexToggle9],['G','Escenarios',galleryOpen11],['R','Récords',()=>press('KeyR')],['H','Voces y finales',abrir29]]
  enlaces.forEach(([k,n,fn],i)=>{
   const x=62+168*i
   rect(x,648,36,28,'#231e22');border(x,648,36,28,bronce28)
@@ -101,12 +116,14 @@ function portada28(){
 }
 function selector28(){
  const co=pick?blue:gold,n=roster[cursor],activo=!bossLock(cursor)
- const titulo=pick?(mode===1?'Elegí al segundo jugador':'Elegí a tu rival'):'Elegí tu personaje'
+ const titulo=pick?(mode===1?'Elegí al segundo jugador':mode===2?'Elegí al primer rival':'Elegí a tu rival'):'Elegí tu personaje'
  g.drawImage(home,0,0);rect(0,0,W,H,'#070914',.86)
  glow(245,329,445,398,pick?'#135577':'#903a22',.75)
  sello28(246,337,213,co)
  const h=903
+ g.save();g.beginPath();g.rect(26,102,450,527);g.clip()
  figure(cursor,248,h+104,h)
+ g.restore()
  rect(0,354,504,366,grad(g.createLinearGradient(0,354,0,648),['#0b0c1500','#0b0c15ed','#0b0c15']))
  rect(0,0,W,101,'#080a12',.96)
  pluma28(70,62,.66,co)
@@ -116,6 +133,13 @@ function selector28(){
  line([47,101,1233,101],1,bronce28)
  line([477,116,477,625],1,bronce28,.5)
  const variante=mode===2&&!pick&&disponible27(cursor)
+ if(!variante&&activo){
+  const nombres=moveNames9(cursor),s=nombres.join('   ·   ')
+  const texto=nombres.length>2?nombres.slice(0,2).join('   ·   '):s
+  rect(52,384,393,46,'#080c17',.88)
+  line([55,385,442,385],1,co,.8)
+  textAt(texto,248,414,19,cream,'center',true,.1,367)
+ }
  if(variante)btn(249,406,377,ediciones27[cursor]+'   ·   Espacio / X',true,()=>press('Space'),40)
  textAt(n[0].toUpperCase(),248,464,18,co,'center',false,3)
  textAt(n[1],248,510,48,papel28,'center',true,0,415)
@@ -136,7 +160,7 @@ function selector28(){
   rect(x,y+92,w,25,on?co:'#14141f')
   textAt(i===7?'S. Ocampo':i===8?'V. Ocampo':roster[i][1],x+w/2,y+111,18,on?ink:cream,'center',false,.4,125)
   border(x,y,w,h,on?co:'#736153',on?3:1)
-  if(on){border(x-3,y-3,w+6,h+6,co);for(const d of [0,1])diamond(x+d*w,y,4,co)}
+  if(on){for(const [u,v] of [[0,0],[1,0],[0,1],[1,1]]){const a=x+u*w,b=y+v*h;line([a+(u?-16:16),b,a,b,a,b+(v?-16:16)],4,cream)}border(x-3,y-3,w+6,h+6,co);for(const d of [0,1])diamond(x+d*w,y,4,co)}
   if(!pick&&mode===2&&disponible27(i))diamond(x+w-15,y+14,7,gold)
   if(i===p1&&pick){rect(x,y,32,23,gold);textAt('J1',x+16,y+18,17,ink)}
   buttons.push([x,y,w,h,()=>{if(red40&&red40.yo!==null)return;cursor=i;enter()}])
@@ -187,8 +211,17 @@ function barra28(a){
  rect(0,87,435,4,'#392f34')
  rect(0,87,435*clamp(1-a.cd/recarga28(a)),4,a.cd?'#ac9d8d':col)
  g.restore()
- const especial=(a.alt&&a.attack==='power')&&secondMoves[a.who]||(a.split?'Enciclopédico · Libros':a.who===8&&(a.attack==='power'&&a.arrow)?'Flecha de Sur':roster[a.who][2])
- textAt(especial+(a.cd?'    /    '+Math.ceil(a.cd/60)+' s':'    /    LISTO'),x,114,16,a.cd?cream:col,align,false,.4,430)
+ const inv=a.who===6&&extras.find(e=>e.side===a.side&&e.kind==='friend'&&e.t<36)
+ const activo=a.attack==='power'
+ const especial=activo&&a.arrow&&a.who===8?'Flecha de Sur':activo&&a.alt&&secondMoves[a.who]||(!activo&&inv?moveNames9(6)[inv.who===10?2:3]:a.split?'Enciclopédico · Libros':roster[a.who][2])
+ const usando=activo||inv
+ if(usando){
+  const ancho=358
+  rect(x-(a.side?ancho:0),96,ancho,27,ink,.82)
+  rect(x-2,96,4,27,col)
+ }
+ const texto=usando?especial.toUpperCase():especial+(a.cd?'    /    '+Math.ceil(a.cd/60)+' s':'    /    LISTO')
+ textAt(texto,x+(usando?d*12:0),115,usando?18:16,usando?col:a.cd?cream:col,align,false,usando?1:.4,usando?335:430)
 }
 function reloj28(){
  const libre=mode===3,seg=Math.ceil(roundTime/60)
@@ -206,13 +239,16 @@ function cambio28(origen,destino){
 }
 function transicion28(){
  if(!pasar28)return
- if(screenTicks>=14){pasar28=false;return}
- const v=S(screenTicks,0,14),x=-90+840*v
+ if(screenTicks>=17){pasar28=false;return}
+ const v=S(screenTicks,0,17),x=-90+870*v
  for(const lado of [-1,1]){
   g.save();g.translate(640,0);g.scale(lado,1)
   forma28([x-67,0,820,0,820,720,x+64,720],'#0c0b14')
   line([x-67,0,x+64,720],3,gold,1-v)
   line([x-58,0,x+73,720],1,bronce28,1-v)
+  for(let k=0;k<6;k++)line([x-51+k*4,0,x+80+k*4,720],1,bronce28,(1-v)*.61)
+  for(let i=1;i<16;i++)diamond(x-46+i*8.2,45*i,2.4,bronce28)
+  if(lado>0&&v<.49)pluma28(x+126,360,1.32,gold)
   g.restore()
  }
 }

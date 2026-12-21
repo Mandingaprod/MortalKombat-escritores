@@ -187,10 +187,14 @@ let [title,slot]=finishes[finType]
 f=Math.floor(finalTick/2);id=slot;accent='#e1b276'
 g.save()
 if(actors[winIndex].x>actors[1-winIndex].x){g.translate(W,0);g.scale(-1,1)}
-finishes[finType][4](ground);cierre35(finType,finalTick/2);g.restore()
+finishes[finType][4](ground);secuencia42(finType,finalTick/2);cierre35(finType,finalTick/2);g.restore()
 rect(0,0,W,101,'#090911',.88)
 textAt(shortName(actors[winIndex].who).toUpperCase(),640,31,17,gold,'center',false,3)
-textAt(title,640,76,39,cream,'center',true)
+textAt(title,640,76,39,cream,'center',true,0,990)
+const puntos=finishes[finType][3],total=finLength()
+line([0,99,W,99],2,'#695137')
+line([0,99,W*f/total,99],2,gold)
+for(const t of puntos)diamond(W*t/total,99,4,f>=t?cream:bronce28)
 rect(0,668,W,52,'#070811',.87);textAt('ENTER    /    SALTEAR',640,701,16,gold,'center',false,2)}
 
 function signText(message,x,y,size,color,serif){
@@ -343,7 +347,7 @@ let key=places[place][1],stage=images[key[0]],hh=key[1]==='2'?stage.height:stage
 let t=S(f,33,94),p=choose(16,0,27,1,42,2,120,3,139,4,169,5),x=282
 let X=x+145,Y=212
 if(f>=33){
-rect(0,0,W,H,'#faf9f5')
+rect(0,0,W,H,'#faf9f5',reduce28?.86:S(f,32,44))
 if(t<1)for(let i=0;i<32;i++)for(let j=0;j<18;j++){
 let a=i*40+20,b=j*40+20,k=S(f,32+rand(i+j*32)*27,72+rand(i*18+j+2)*23)
 g.save();g.translate(a+(X-a)*k,b+(Y-b)*k-174*sin(pi*k)*sin(i*87+j));g.rotate(k*5*sin(i*44+j));g.scale(1-k,1-k);g.drawImage(stage,i*stage.width/32,top+j*hh/18,stage.width/32,hh/18,-20.5,-20.5,41,41);g.restore()}}

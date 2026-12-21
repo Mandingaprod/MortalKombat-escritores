@@ -2,9 +2,18 @@
 
 ## [▶ Jugar en el navegador](https://mandingaprod.github.io/MortalKombat-escritores/)
 
-**Versión 0.41** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
+**Versión 0.42** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
 
-Juego de combate en español para teclado o mando. El título es provisional. La versión 0.41 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Para dos personas en el mismo equipo elegí **Dos jugadores · Local**.
+Juego de combate en español para teclado o mando. El título es provisional. La versión 0.42 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Para dos personas en el mismo equipo elegí **Dos jugadores · Local**.
+
+## Del apoyo al remate · 0.42
+
+- **Práctica**. Girá mientras caminás, saltá y observá la flexión al caer. Las rodillas siguen la posición de la cadera y el tobillo. La zancada acelera en tres cuadros. Después de un derribo, el piso frena el deslizamiento. Los cambios usan las ilustraciones del juego.
+- **Especiales y remates**. La barra identifica el especial en curso. Nueve ataques con zona fija marcan el piso antes del impacto. Los 27 remates suman acentos intermedios y una línea que marca sus momentos clave. En Práctica, **5** abre el ensayo de remates.
+- **Mezcla**. Cada escritor tiene su propio ajuste de ritmo, graves y presencia sobre las mismas grabaciones. El volumen de la música baja durante una intervención y se recupera al terminar. Los especiales combinan impactos, roces y cierres de libro del banco de sonido. **H** y después **Enter** abre las voces.
+- **Escenarios**. Con **G**, **C** y **Enter** se ve el cine sin interfaz. El tren entra en el túnel y pasa por Las Cuevas. El cuarto plano comienza a los 13,4 segundos. El corto completo dura 19,5 segundos. Otros fondos suman reflejos, veleros, ráfagas de letras o cambios de luz.
+- **Arcade**. Se graduaron los primeros cuatro rivales. En el último duelo, las marcas bajo Borges indican de qué lado se prepara el ataque o la convocatoria. Se conserva su daño y el requisito para desbloquearlo. [Resultados de las simulaciones](Arcade_v042.md).
+- **Presentación**. La portada identifica a Sarmiento y Pizarnik. La selección muestra los primeros especiales y el resultado reúne marcador, frase y siguiente acción. En Arcade, después de perder aparece una pista contra ese rival.
 
 ## Voces, equilibrio y patadas · 0.41
 
@@ -14,9 +23,9 @@ En vuelo, invertir la dirección frena el avance antes de cambiar de rumbo. El a
 
 Se revisaron las distancias de ataque, la recuperación, el tiempo de recarga y la defensa de la computadora. El Limón de Saer conserva su daño. [Ver las mediciones de los 20 personajes](Balance_v041.md).
 
-## Duelo online · Beta 0.41
+## Duelo online · Beta 0.42
 
-1. Entrá en [la edición web](https://mandingaprod.github.io/MortalKombat-escritores/?v=041) y pulsá **O** o elegí **Duelo online**.
+1. Entrá en [la edición web](https://mandingaprod.github.io/MortalKombat-escritores/?v=042) y pulsá **O** o elegí **Duelo online**.
 2. **Crear sala** te asigna J1. Copiá el enlace con **L** o el código de 12 caracteres con **C** y compartilo en privado. La invitación vence a los 10 minutos y admite a una sola persona.
 3. J2 puede abrir el enlace y confirmar con **Enter**, o ir a **Ingresar con código** y pegar la invitación con Ctrl + V. Ambos deben usar la misma versión.
 4. Cada persona elige su personaje y confirma con **Enter**. Se mantiene el desbloqueo individual de Borges. Gana quien se lleva dos asaltos. Para una revancha ambos deben confirmar con **Enter**. Pueden volver a elegir.
@@ -288,11 +297,13 @@ node prueba38.cjs
 node prueba39.cjs
 node prueba40.cjs
 node prueba41.cjs
+node prueba42.cjs
+node prueba42.cjs arcade 108
 ```
 
 El sitio estático se genera en `dist/`. Se sirve por HTTP con esa carpeta como raíz. La rama `gh-pages` contiene la distribución pública. La compilación web no requiere claves ni consultas a Drive.
 
-Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v041.html`. Consultá `Guia_v035.md` para los controles y `LEEME.md` para los guiones de prueba y video.
+Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v042.html`. Consultá `Guia_v035.md` para los controles y `LEEME.md` para los guiones de prueba y video.
 
 ## Cómo actualizar
 

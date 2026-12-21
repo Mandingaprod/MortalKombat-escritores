@@ -17,7 +17,8 @@ function enlace32(a){
  const p=huellas23.get(a)
  if(!a.attack&&a.who>1&&(a.launch||p?.caida||a.land)){
   const queda=p?.caida||a.land,plazo=perfiles[a.who][6]+4
-  const q=a.launch?[0,.42,1,.53][a.launch]:win(queda,0,plazo*.57,plazo*.68,plazo+1)
+  const golpe=huellas23.get(a)?.peso42??1
+  const q=a.launch?[0,.34,.92,.56][a.launch]:win(queda,0,plazo*.64,plazo*.8,plazo+1)*golpe
   const pose=marcha26(a,0)
   pose.dy+=q*(a.launch?13:18)
   pose.ang+=q*(a.launch?.087:.116);pose.dx+=q*(a.launch?-3:4)
@@ -37,7 +38,8 @@ function arco32(a,key,i,h,dx,dy,carga){
  const [,,w,,base,cx,,,H]=atlas9[key+a.who].cells[i]
  const [,,w0,,,x0,,,H0]=atlas9['A'+a.who].cells[0]
  const origen=(x0-w0/2)*tall9[a.who]/H0
- const giro=(a.vy>0?1:-1)*.025*sin(pi*carga)
+ const rumbo=Math.max(-1,Math.min(1,(a.air||0)*a.d/7))
+ const giro=.021*Math.tanh(a.vy/3)*sin(pi*carga)+rumbo*.014*carga
  const cabeza=origen+dx+giro*h
  render9(a,key+a.who,i,h,0,cabeza+(w/2-cx)*h/H,Math.min(a.y,dy+(base-H-4)*h/H))
  return true

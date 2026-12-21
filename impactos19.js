@@ -77,7 +77,8 @@ function reaccion19(a){
   }
  }
  const edad=piso===null?0:n-piso
- const dy=edad<6?-(piso>20?9:5)*sin(pi*edad/6):0
+ const rebote=(piso>20?10:barrido?4:7)
+ const dy=edad<7?-rebote*4*edad*(7-edad)/49:edad<11?-rebote*.23*(edad-7)*(11-edad)/4:0
  if(!j)return plancha('caida',5,0,dy)
  const c=atlas9['caida'+j].cells[4]
  return fig('caida',4,1.13*c[8]/c[2],0,0,dy)

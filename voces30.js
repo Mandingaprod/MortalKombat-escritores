@@ -48,14 +48,19 @@ function arlt41(canal,ini,rate){
  unir(frase,.099,.66,.975,1)
  out.push(...new Float32Array(2600))
  unir(r,.446,.088,.945,.92)
- unir(frase,.099,.18,.85,.99)
+ unir(frase,.099,.204,.86,1)
+ for(let i=0;i<300;i++)out[out.length-1-i]*=i/300
  return Float32Array.from(out)
 }
-const voces41={
- // Velocidad, cuerpo y realce de consonantes para las seis voces de apoyo.
- 0:[.964,.14,.13],2:[1.024,.06,.16],4:[.972,.10,.15],
- 5:[1.018,.06,.17],6:[.932,.11,.095],9:[1.05,.04,.13]
-}
+// Velocidad, graves, presencia, énfasis y posición de la sílaba destacada.
+// Un solo procesado al cargar cada corte. El locutor conserva su mezcla.
+const voces42=[
+ [.954,.16,.105,.09,.64],[1.012,-.045,.075,.065,.36],[1.008,.04,.154,.075,.68],[1.036,.025,.052,.082,.52],
+ [.98,.11,.13,.085,.38],[1.023,.06,.11,.12,.73],[.919,.14,.08,.066,.55],[.982,.055,.05,.06,.71],
+ [.958,.043,.112,.092,.46],[1.065,-.04,.075,.11,.32],[1.009,.045,.05,.065,.52],[1.035,-.02,.103,.074,.74],
+ [.914,.16,.028,.116,.37],[.967,.119,.03,.058,.69],[.953,.11,.116,.077,.52],[1.069,-.052,.083,.092,.62],
+ [.987,.076,.062,.085,.48],[.94,.118,.08,.092,.64],[1.022,.051,.094,.058,.34],[.997,.04,.034,.10,.66]
+]
 function preparar38(id){
  const cache='voz38/'+id
  if(pcmCache.has(cache))return pcmCache.get(cache)
@@ -67,12 +72,12 @@ function preparar38(id){
   const linea=arlt41(canal,ini,rate)
   if(linea){canal=linea;rate=hz;ini=0;fin=linea.length/hz}
  }
- const perfil=voces41[autor]
- const tono=anuncio?(id==='a20'?.948:id==='a21'?.887:.914):perfil?.[0]||([1,1.035,1,1.012,1,1,1,.986,.95,1,1.02,1.04,.93,.97,.965,1.06,.99,.944,1.01,.974][autor]||1)
+ const perfil=voces42[autor],tipo=Number(id.split('_')[1])
+ const tono=anuncio?(id==='a20'?.948:id==='a21'?.887:.914):perfil?perfil[0]*(tipo===1?1.012:tipo===2?.991:1):1
  const velocidad=anuncio||id==='a23'?tono:Math.max(tono,(fin-ini)/2.14)
  const n=Math.round((fin-ini)*hz/velocidad),salida=new Float32Array(n+(anuncio?5300:0))
  const ecos=[[433,.082],[773,.061],[1253,-.042],[1949,.039],[3011,.025],[4583,.015]]
- let bajo=0,medio=0,rumor=0,env=0,pico=0
+ let bajo=0,medio=0,rumor=0,env=0,pico=0,siseo=0,aire=0
  const cuerpo=anuncio?.32:perfil?.[1]||0,presencia=anuncio?.23:perfil?.[2]||0
  for(let j=0;j<n;j++){
   const x=(ini+j*velocidad/hz)*rate,k=Math.floor(x)
@@ -81,9 +86,19 @@ function preparar38(id){
   if(anuncio||perfil){
    rumor+=.014*(bruto-rumor);bruto-=rumor
    bajo+=.063*(bruto-bajo);medio+=.39*(bruto-medio)
+   if(perfil){
+    // Control de sibilancias de ataque rápido y liberación más lenta.
+    aire+=.63*(bruto-aire)
+    const ruido=bruto-aire
+    siseo+=(Math.abs(ruido)-siseo)*(Math.abs(ruido)>siseo?.03:.002)
+    const exceso=Math.max(0,siseo-.026-.14*env)
+    bruto-=ruido*Math.min(.72,exceso*10)
+    const u=j/n,centro=perfil[4]+(tipo===1?.09:tipo===2?-.07:0)
+    bruto*=.972+perfil[3]*Math.exp(-(((u-centro)/.159)**2))
+   }
    bruto+=cuerpo*bajo+presencia*(bruto-medio)
    env+=(Math.abs(bruto)-env)*(Math.abs(bruto)>env?.018:.0008)
-   bruto*=Math.min(1.34,Math.sqrt(.235/(env+.031)))
+   bruto*=perfil?Math.min(1.16,Math.pow(.159/(env+.037),.28)):Math.min(1.34,Math.sqrt(.235/(env+.031)))
   }
   const v=Math.tanh(bruto*1.15)*Math.min(1,j/135,(n-1-j)/310)
   salida[j]+=v
@@ -105,9 +120,10 @@ function reproducir38(id,locutor=false){
  if(nodo){
   const fin=nodo.onended
   muestra38=hablando30=nodo
+  fondoVoz42(true)
   nodo.onended=()=>{
    fin?.()
-   if(muestra38===nodo)muestra38=null
+   if(muestra38===nodo){muestra38=null;fondoVoz42(false)}
    if(hablando30===nodo)hablando30=null
   }
  }
@@ -145,12 +161,20 @@ function cargarVoces30(){
   b.title=pistas38.size||voces30.length?'Activar o desactivar los parlamentos hablados':'El navegador no ofrece una voz local en español. Se mantienen el locutor, las exclamaciones y el texto.'
  }
 }
+function fondoVoz42(habla){
+ if(!ac||typeof sonando34==='undefined')return
+ for(const gain of sonando34.values()){
+  if(gain.base42==null||!gain.gain.setTargetAtTime)continue
+  gain.gain.setTargetAtTime(gain.base42*(habla?.52:1),ac.currentTime,habla?.021:.13)
+ }
+}
 function callar30(){
  if(!hablando30)return
  hablando30=null
  if(muestra38){
   const n=muestra38
   muestra38=null
+  fondoVoz42(false)
   try{n.stop()}catch{}
   return
  }

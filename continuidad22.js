@@ -138,7 +138,8 @@ function patada22(a){
 function mano22(a){
  const t=a.age,j=a.who,cruz=a.attack==='cross',q=attacks[a.attack]
  const salida=win(t,1,q.first,q.last,finAtaque(a,a.attack))
- const giro=.034*win(t,0,4,4,q.first)-.025*win(t,q.last,q.last+3,q.last+4,finAtaque(a,a.attack))
+ // Cargar el cruzado con el torso y recoger el puño antes de recuperar la guardia.
+ const giro=(cruz?.048:.029)*win(t,0,4,4,q.first)-.025*win(t,q.last,q.last+3,q.last+4,finAtaque(a,a.attack))
  if(!j){
   const p=pose8(a)
   if(a.enlace22&&t===1)return pose22(a,'jab',5,.858,6)
@@ -150,7 +151,7 @@ function mano22(a){
  if(a.enlace22&&t===1)i=5
  const [,,w,,,,l,r,H]=atlas9['A'+j].cells[i]
  const alto=i===0?1:i===7?.982:.992
- return pose22(a,'A',i,alto,(w-l-r)*alto*tall9[j]/(2*H)+(cruz?26:13)*salida,giro)
+ return pose22(a,'A',i,alto,(w-l-r)*alto*tall9[j]/(2*H)+(cruz?26:13)*salida-(cruz?6:3)*win(t,0,2,2,q.first),giro)
 }
 function continuidad22(a){
  if(a.previo22||a.sway9!==undefined||a.bind||a.cage||a.split||a.heat||a.ret12||a.launch||clinch)return false

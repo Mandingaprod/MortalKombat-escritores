@@ -3,7 +3,8 @@
 const huellas23=new WeakMap()
 function avance23(a,antes){
  const prev=huellas23.get(a)
- let p={dist:0,freno:0,caida:0,signo:a.d}
+ let p={dist:0,freno:0,caida:0,signo:a.d,vy:a.vy,peso42:prev?.peso42??1}
+ if(a.land&&!prev?.caida)p.peso42=.7+.53*S(-(prev?.vy||0),5,16)
  if(a.land&&!a.down&&!a.stun&&(!prev||!prev.caida))p.caida=perfiles[a.who][6]+4
  else if(prev?.caida&&!a.y)p.caida=prev.caida-1
  if(a.move&&!a.y&&!a.guard&&!a.attack&&!a.launch&&!a.land&&!a.down&&!a.stun&&!a.bind){
