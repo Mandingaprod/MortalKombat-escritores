@@ -3683,11 +3683,12 @@ rect(0,0,W,155,grad(g.createLinearGradient(0,0,0,155),['#060710ff','#080e19da','
 for(let i=0;i<2;i++){
 let a=actors[i],x=i?1220:60,d=i?-1:1,col=i?blue:gold,align=i?'right':'left'
 barra28(a)
-if(a.who===6&&mode!==3)textAt((a.split?'MONTONERO    ·    ':'')+(a.friendCD?'ALIADOS   '+Math.ceil(a.friendCD/60)+' s':i?(mode===1?'Z   ESPECIALES':'BIOY    /    SILVINA'):'Z   ESPECIALES'),x,193,15,col,align,false,1)
-let msg=a.lana&&a.bind?'SUÉTER   ·   '+(a.bind/60).toFixed(1).replace('.',',')+' s':clinch&&clinch.b===a&&clinch.t<=10?(i&&mode!==1?'AGARRE':'ESCAPE   ·   '+(using9[i]?'R3':mode!==1?'P':i?'Y':'E')):a.notice?a.note:a.answer>0?'CONTRAPUNTO':a.heat>0?'PISO ARDIENTE':a.bind?'INMOVILIZADO':a.guardHit?'BLOQUEO':a.combo>1&&a.show>0?a.combo+' GOLPES  ·  '+a.total+' DE DAÑO':a.down>26?'DERRIBO':''
+if(a.who===6&&mode!==3)textAt((a.split?'MONTONERO    ·    ':'')+(a.friendCD?'ALIADOS   '+Math.ceil(a.friendCD/60)+' s':red40?'ALIADOS LISTOS':i?(mode===1?'Z   ESPECIALES':'BIOY    /    SILVINA'):'Z   ESPECIALES'),x,193,15,col,align,false,1)
+let msg=a.lana&&a.bind?'SUÉTER   ·   '+(a.bind/60).toFixed(1).replace('.',',')+' s':clinch&&clinch.b===a&&clinch.t<=10?(i&&mode!==1?'AGARRE':'ESCAPE   ·   '+(red40?(red40.lado===i?tecla39(red40.mando?3:0,9):'RIVAL'):using9[i]?'R3':mode!==1?'P':i?'Y':'E')):a.notice?a.note:a.answer>0?'CONTRAPUNTO':a.heat>0?'PISO ARDIENTE':a.bind?'INMOVILIZADO':a.guardHit?'BLOQUEO':a.combo>1&&a.show>0?a.combo+' GOLPES  ·  '+a.total+' DE DAÑO':a.down>26?'DERRIBO':''
 if(msg){let y=mode===3&&lesson<0?207:134;rect(x-8*d,y,296*d,43,'#090c17',.84);textAt(msg,x+5*d,y+28,20,col,align,false,1,270)}}
 reloj28()
 rect(0,663,W,57,'#080a12',.83)
+if(red40)return
 textAt(lesson>=0?'ESPACIO   Repetir      ·      Q   Práctica libre':mode===3?'Q  Guía     T  '+training[drill]+'     6  Combo     Espacio  Reiniciar     1 / 2  Ver     5  Remate'+(p1===6?'     3   El Sur     4   Doble':''):reto29()||places[place][0].toUpperCase(),640,698,18,gold,'center',false,1.5,933)
 textAt('C   CONTROLES',42,698,14,cream,'left',false,1);textAt('ESC   PAUSA',1238,698,14,cream,'right',false,1)}
 function fight(){
@@ -7910,8 +7911,9 @@ function peer40(){
 async function conectar40(lado){
  const r=red40
  if(lado&&!codigo40(r.id)){r.nota='Ingresá los 12 caracteres del código.';return}
+ if(!['menu','codigo'].includes(r.fase))return
  if(!web20||!window.RTCPeerConnection)return falla40('Abrí la edición web en un navegador con WebRTC.')
- r.fase='conectar';r.lado=lado;r.nota='';r.desde=Date.now()
+ r.fase='conectar';r.lado=lado;r.nota='';r.desde=Date.now();buttons=[]
  const err=msg=>{if(red40===r)falla40(msg)}
  r.reloj=setInterval(()=>{
   if(red40!==r)return
@@ -8149,8 +8151,11 @@ function dibujar40(){
  if(f==='elegir'){selector28();return}
  if(f==='juego'){
   fight();buttons=[]
-  rect(468,675,344,30,ink,.92)
-  textAt('SOS J'+(1+r.lado)+'     /     '+latencia40()+'     /     ESC   SALIR',640,696,16,r.rtt>=165?red:cream)
+  if(!finish9&&screenName==='duelo'&&intro<23){
+   textAt('SOS J'+(1+r.lado)+'    /    '+latencia40(),42,698,16,r.rtt>=165?red:blue,'left',false,.55,273)
+   textAt(places[place][0].toUpperCase(),640,698,18,gold,'center',false,1.5,598)
+   textAt('ESC   SALIR DEL DUELO',1238,698,15,cream,'right',false,1)
+  }
   if(r.pausa>18||r.salida){
    rect(274,288,732,100,ink,.96);border(274,288,732,100)
    textAt(r.salida?'¿Salir del duelo?':'Esperando al rival…',640,332,32,gold,'center',true)
