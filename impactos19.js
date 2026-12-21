@@ -10,7 +10,7 @@ function suelo19(a){
  effect('drop',a.who,peso);textura26(luces23[place]?.[4],.39*peso)
  shake=Math.max(shake,5*peso)
  pulso23(Math.max(170,Math.min(1110,a.x+57*h.dir)),peso)
- sparks.push({type:'suelo19',x:Math.max(170,Math.min(1110,a.x+57*h.dir)),t:0,peso})
+ sparks.push({type:'suelo19',x:Math.max(170,Math.min(1110,a.x+57*h.dir)),t:0,peso,limon35:h.limon35,dir:h.dir})
 }
 function polvo19(x,t,peso){
  const q=t/19,dist=1-(1-q)**3

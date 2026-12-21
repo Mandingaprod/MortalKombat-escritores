@@ -32,7 +32,7 @@ if(e.kind==='bird')e.x+=13*d
 if(e.kind==='tunnel')e.now=e.x+(e.target-e.x)*S(t,0,29)
 if(e.kind==='fruit')e.now=e.x+(e.target-e.x)*clamp(t/24)
 if(b.down||b.invulnerable)return
-function strike(z,amount,dir=d){e.used=true;hits.push([a,b,'power',dir,z,amount])}
+function strike(z,amount,dir=d){e.used=true;hits.push([a,b,'power',dir,z,amount,false,e.kind])}
 if(e.kind==='film'&&e.hits.includes(t)){
 let gap=(b.x-filmX(e,t))*d
 if(gap>=-38&&gap<306&&abs(b.y-e.tape[t].y)<126){

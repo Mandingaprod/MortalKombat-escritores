@@ -96,7 +96,7 @@ if(o.t<0)return true
 o.x+=o.d*(o.kind==='rose'?13:o.kind==='pack'?30:18)
 let z=shotHeight(o)
 if(!b.invulnerable&&!b.down&&abs(o.x-b.x)<76&&z>b.y+10&&z<b.y+(b.guard==='low'?263:422)){
-hits.push([actors[o.side],b,'power',o.d,z,o.kind==='pack'?23:o.kind==='book'?15:0])
+hits.push([actors[o.side],b,'power',o.d,z,o.kind==='pack'?23:o.kind==='book'?15:0,false,o.kind])
 if(o.kind==='rose')extras.push({kind:'petals',x:o.x,y:641-z,t:0,life:34})
 return false}
 return o.x>-85&&o.x<1365&&o.t<100}

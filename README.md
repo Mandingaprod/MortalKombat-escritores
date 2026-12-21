@@ -2,13 +2,31 @@
 
 ## [▶ Jugar en el navegador](https://mandingaprod.github.io/MortalKombat-escritores/)
 
-**Versión 0.34** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
+**Versión 0.35** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
 
-Juego de combate en español para teclado o mando. El título es provisional. La versión 0.34 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Los modos de dos jugadores comparten una computadora.
+Juego de combate en español para teclado o mando. El título es provisional. La versión 0.35 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Los modos de dos jugadores comparten una computadora.
 
 ## Cómo jugar
 
-En la portada pulsá **Q** para entrenar o **V** para ver los movimientos. Usá **A** y **D** para desplazarte, **W** para saltar, **S** para agacharte y **U**, **I**, **J** y **K** para atacar. Para la voladora pulsá **I** en el aire. Para bajar en picada, usá **S + I** cerca del punto más alto del salto.
+En la portada pulsá **Q** para entrenar o **V** para ver los movimientos. Usá **A** y **D** para desplazarte, **W** para saltar, **S** para agacharte y **U**, **I**, **J** y **K** para atacar. Para la voladora pulsá **I** en el aire. Para bajar en picada, usá **K** o **S + I** cerca del punto más alto del salto.
+
+## Especiales, remates y combate · 0.35
+
+Para probar los cambios, entrá a **Práctica** con **Q**. Con **6** acercás a los dos luchadores. **T** cambia la conducta del rival. Probá una patada voladora contra la guardia alta y después contra un rival quieto. Si bloquea, el atacante rebota. Si conecta, frena y recoge la pierna.
+
+| Ataque en el aire | Individual | J1 local | J2 local | Mando |
+|---|---|---|---|---|
+| Patada voladora | I | G | K | B |
+| Patada en picada | K o S + I | V o S + G | I o ↓ + K | Y o ↓ + B |
+| Puño descendente | J o S + U | H o S + F | L o ↓ + J | X o ↓ + A |
+
+Saltá con **W** (J2 y mando usan **↑**). Para la picada y el puño descendente necesitás altura. En el suelo, **S + I** sigue siendo el barrido y **S + U** el gancho.
+
+- La guardia puede cambiar de altura al absorber un golpe sin acortar la recuperación. Al bloquear un golpe común, se descartan los siguientes golpes de la serie que ya estuvieran en espera.
+- El motor reconoce el combo propio si los tres botones se pulsan en orden antes de que empiece el siguiente cuadro. Con un solo botón se ejecuta únicamente el golpe correspondiente.
+- Los 37 especiales dejan rastros del material que golpea al rival. En **El Aleph**, las seis apariciones llegan a distintas alturas. En **El limonero real**, el fruto rebota contra la guardia o estalla y deja gotas al caer el rival.
+- Los 27 remates tienen un acento visual sincronizado con el desenlace. En **El libro de arena**, las hojas mantienen la ilustración y el número mientras giran. Los textos se leen desde ambos lados.
+- En Práctica, **5** abre la ventana de cuatro segundos para ensayar el remate. Las teclas y la distancia aparecen en pantalla. Si pasa el tiempo, el rival cae.
 
 ## Música de los veinte escenarios · 0.34
 
@@ -138,14 +156,14 @@ En **Contra la computadora** y **Arcade**, usá las flechas horizontales de la p
 
 La velocidad de desplazamiento conserva los valores de cada ficha. El alcance de los ataques de pie y la fuerza del gancho, la patada baja y la barrida dependen del escritor. Las diferencias rigen para ambos lados. En el visor **V**, las muestras **12** y **13** comparan el vuelo y la recogida de la pierna en las dos últimas versiones.
 
-[Ver los 20 combos y sus controles](Guia_v034.md#las-veinte-combinaciones)
+[Ver los 20 combos y sus controles](Guia_v035.md#las-veinte-combinaciones)
 
 ## Cuatro botones de ataque · 0.24
 
 Con la mano derecha, usá **U** e **I** para el puño y la patada altos. Una fila más abajo, **J** y **K** atacan al cuerpo y a la pierna. **O** bloquea de pie y **P** agarra o permite escapar de una toma.
 
 - **S + U** da un gancho ascendente. A corta distancia levanta al rival. Si falla, quedás expuesto hasta recuperar la guardia.
-- **K** da una patada baja rápida. **S + I** barre las piernas y derriba. En el aire, **J** y **K** sirven para atacar en picada.
+- **K** da una patada baja rápida. **S + I** barre las piernas y derriba. En el aire, **J** da el puño descendente y **K** la patada en picada.
 - **Adelante + J** da un cruzado. También sale al encadenar dos puños bajos o al cerrar la serie **U, I, J**.
 - En modo individual, las combinaciones de especiales y remates que terminaban en **O** ahora terminan en **J**. Consultá las listas con **Z** y **B**.
 - En el visor **V**, las muestras **14** y **15** comparan puños y patadas a la misma escala. Pulsá **S** para verlos más despacio.
@@ -203,7 +221,7 @@ node prueba26.cjs
 
 El sitio estático se genera en `dist/`. Se sirve por HTTP con esa carpeta como raíz. La rama `gh-pages` contiene la distribución pública. La compilación web no requiere claves ni consultas a Drive.
 
-Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v034.html`. Consultá `Guia_v034.md` para los controles y `LEEME.md` para los guiones de prueba y video.
+Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v035.html`. Consultá `Guia_v035.md` para los controles y `LEEME.md` para los guiones de prueba y video.
 
 ## Cómo actualizar
 

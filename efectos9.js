@@ -49,7 +49,13 @@ function lemon9(e){
   return
  }
  let a=t-e.hit
- if(!e.blocked&&a<18){
+ if(e.blocked){
+  // Una defensa exitosa desvía la fruta sin mostrar la explosión de un acierto.
+  const salida=1-S(a,8,22)
+  if(salida>0)prop(5,x-d*a*7,601-abs(sin(a*.235))*74*salida,.156,1-d*a*.19,salida)
+  return
+ }
+ if(a<18){
   if(!reduce28)gajos30(x,a,d)
   const z=1-exp(-a*.16)
   oval(x,633,22+z*170,10+19*z,'#ffce34',(1-a/18)*.94,5-4*z)
@@ -110,6 +116,7 @@ function pages9(t){
  if(apertura<.001)return
  rect(-10,82,1300,600,'#040612',apertura*.84)
  g.save();g.translate(372+268*apertura,306+75*apertura);g.scale(.22+apertura*.78,.22+apertura*.78)
+ if(actors[winIndex].x>actors[1-winIndex].x)g.scale(-1,1)
  glow(0,0,569,349,'#d09c53',.43)
  rect(-365,-217,730,440,'#381819')
  border(-357,-209,714,423,'#cf9753',3)
@@ -119,53 +126,12 @@ function pages9(t){
   for(let i=13;i>0;i--)rect(0,-186+i,332+i,378,i%2?'#8e6e48':'#c19c66')
   g.restore()
  }
- const folios=[405,19,823,7,1784,48,251,328,11,541]
  const u=4*clamp((t-87)/52),pag=Math.min(3,Math.floor(u)),p=.36*(u-pag)+.64*ease(u-pag)
- const z=sin(pi*p)
- function pagina(d,n){
-  const x=d*167
-  rect(x-167,-190,334,378,grad(g.createLinearGradient(0,0,d*334,0),['#a67d4d','#e3c692','#f7e9c1','#ebd9af']))
-  textAt('E L    L I B R O    D E    A R E N A',x,-159,11,'#694f32','center',true)
-  line([x-124,-151,x+124,-151],1,'#856035')
-  for(let j=0;j<23;j++){
-   for(let k=0;k<10;k++)rect(x-123+25*k,-135+j*12,12+11*rand(n*420+j*13+k),2+rand(j+5),'#422e21',.65)
-  }
-  textAt(String(folios[n]),x,166,20,'#654327','center',true)
-  if([0,3,6,9].includes(n)){
-   rect(x-95,-140,190,278,'#efe0b3');border(x-90,-136,180,270,'#7b5d3d')
-   clip(x-87,-133,174,264,()=>{
-    g.filter='sepia(1)';person(loserSheet(),n%3, x,-d,.46,.9,112,true)
-   })
-  }
- }
- pagina(-1,2*pag);pagina(1,2*pag+3)
- const extremo=334*cos(pi*p)
- const sombra=grad(g.createLinearGradient(extremo-108,0,extremo+108,0),['#30170600','#321805ab','#30170600'])
- clip(-334,-190,668,378,()=>rect(extremo-108,-190,216,378,sombra,z))
- // La hoja se acerca a la cámara. Las líneas de tinta se curvan junto a la fibra.
- function punto(v){
-  const ang=pi*p-.49*z*sin(pi*v),h=sin(ang)*v
-  const esc=1/(1-.136*h)
-  return [334*v*cos(ang)*esc,(-1+z*(9*v-22*sin(pi*v)))*esc,189*esc]
- }
- let a=punto(0)
- for(let i=1;i<=60;i++){
-  const b=punto(i/60),rev=b[0]<a[0],n=2*pag+(rev?2:1)
-  const lum=80+Math.round(10*z*cos(i*.075)-8*z+4*i/60)
-  g.fillStyle='hsl(42,56%,'+lum+'%)';g.strokeStyle=g.fillStyle;g.lineWidth=1.15
-  g.beginPath();g.moveTo(a[0],a[1]-a[2]);g.lineTo(b[0],b[1]-b[2]);g.lineTo(b[0],b[1]+b[2]);g.lineTo(a[0],a[1]+a[2]);g.closePath();g.fill();g.stroke()
-  if(i>7&&i<=52)for(let j=0;j<23;j++){
-   const y=(-134+j*12)/189
-   if(rand(n*31+j*71+i)>.14)line([a[0],a[1]+a[2]*y,b[0],b[1]+b[2]*y],2,'#553819',.65)
-  }
-  a=b
- }
- if(abs(cos(pi*p))>.44){
-  g.save();g.translate(...punto(.5).slice(0,2));g.scale(abs(cos(pi*p)),1)
-  textAt(String(folios[2*pag+(p<.5?1:2)]),0,167,20,'#634321','center',true)
-  textAt('E L    L I B R O    D E    A R E N A',0,-158,11,'#694f32','center',true);g.restore()
- }
- line([a[0],a[1]-a[2],a[0],a[1]+a[2]],2,'#fff9db')
+ g.drawImage(folio35(2*pag),-334,-189,334,378)
+ g.drawImage(folio35(2*pag+3),0,-189,334,378)
+ if(p<.002)g.drawImage(folio35(2*pag+1),0,-189,334,378)
+ else if(p>.998)g.drawImage(folio35(2*pag+2),-334,-189,334,378)
+ else hoja35(2*pag+1,p)
  rect(-17,-189,34,377,grad(g.createLinearGradient(-17,0,17,0),['#4b2b0700','#4723077a','#4b2b0700']))
  g.restore()
 }
@@ -238,11 +204,15 @@ function universe9(e){
   if(n<0||n>15)continue
   let j=[0,2,4,5,1,3][i]
   let [sx,sy,w,h]=atlas9.aleph.cells[j],scale=(j===3?.67:.49)*win(n,0,5,9,15),a=pi*i*.8
-  let r=(1-S(n,1,10))*171
-  g.save();g.translate(x+d*(r*cos(a)-53+146*S(n,3,12)),y+r*.7*sin(a)-30*cos(a))
+  // El centro de cada aparición alcanza el mismo punto y altura que el golpe.
+  const r=(1-S(n,0,9))*171,objetivo=actors[1-e.side]
+  const avance=S(n,2,9),meta=641-[230,290,184,307,243,296][i]
+  const X=(x+d*(r*cos(a)-53))*(1-avance)+(objetivo.x-d*41)*avance
+  const Y=(y+r*.7*sin(a)-30*cos(a))*(1-avance)+meta*avance
+  g.save();g.translate(X,Y)
   g.rotate((1-S(n,0,9))*.32*sin(a));g.scale(d*scale,scale)
   g.drawImage(images.aleph,sx,sy,w,h,-w/2,-h/2,w,h);g.restore()
-  burst(x+110*d,y,n-9,12,'#ffdb94',.6)
+  burst(X,Y,n-9,12,'#ffdb94',.6)
  }
 }
 function charge9(e,front){

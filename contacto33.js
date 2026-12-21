@@ -52,9 +52,9 @@ function reaccion33(a){
  if(a.down===48&&!a.y&&a.hit19&&!a.previo30&&!a.split&&!clinch&&Object.hasOwn(puntas33,a.hit19.m))return figura26(a,marcha26(a,0))
  if(!a.hit19||a.previo30||a.y||a.bind||a.attack||a.split||a.down||!a.stun||a.sway9!==undefined||clinch)return false
  const {m,duracion,dir}=a.hit19,t=duracion-a.stun
- const datos={jab:[3,-.095,-2,2],cross:[4,-.164,-5,3],kick:[5,-.203,-8,5],body:[5,.215,-7,11],shin:[4,-.068,-6,13]}[m]
+ const datos=m==='power'?(a.hit19.altura35<110?[4,-.08,-6,14]:a.hit19.altura35<220?[4,.18,-6,10]:[4,-.17,-7,4]):{jab:[3,-.095,-2,2],cross:[4,-.164,-5,3],kick:[5,-.203,-8,5],body:[5,.215,-7,11],shin:[4,-.068,-6,13]}[m]
  if(!datos)return false
- const [tope,angulo,x,y]=datos,pierna=m==='shin',recoge=a.stun<=5
+ const [tope,angulo,x,y]=datos,pierna=m==='shin'||m==='power'&&a.hit19.altura35<110,recoge=a.stun<=5
  if(!pierna&&!recoge&&t>tope)return false
  const peso=win(t,-1,tope,pierna?7:duracion-6,duracion)
  const pose=marcha26(a,0),lado=-a.d*dir

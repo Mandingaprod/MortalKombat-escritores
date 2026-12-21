@@ -164,8 +164,8 @@ for(let p of missiles)p.kind?drawShot(p):p.wave?drawWave(p):inkWave(p)
 for(let p of foams)drawWave(p,true)
 drawTies();drawExtra();setPieces(true);otherPieces(true);verseDraw(true);packDraw9(true);ray9()
 for(let s of sparks){
-if(s.m){contacto20(s);if(s.m==='power'&&s.type!=='guard'){estallido26(s);fragmentos29(s)}continue}
-if(s.type==='suelo19'){continue}
+if(s.m){contacto20(s);huella35(s);continue}
+if(s.type==='suelo19'){if(s.limon35)restos35('limon',s.x,632,s.t,s.dir,.64);continue}
 if(s.type==='dust'){sand(s.x,s.y,s.t,30);continue}
 let heavy=s.type==='heavy',block=s.type==='guard',col=block?'#afe8ff':heavy?'#ff9752':'#ffce78'
 burst(s.x,s.y,s.t,heavy?54:23,col,heavy?.9:.56)

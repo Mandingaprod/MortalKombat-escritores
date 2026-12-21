@@ -38,7 +38,9 @@ function vuelo30(a,t,ultimo){
  if(a.previo30||a.previo25||a.previo26)return {t,retro:0}
  const edad=t-(a.contacto30??1000)
  if(edad<0)return {t,retro:0}
- return {t:Math.max(t,ultimo+Math.min(8,Math.max(0,edad-1))),retro:win(edad,0,3,4,9)}
+ // Una curva de recogida continua evita volver a extender la pierna al final del rebote.
+ const inicio=a.contacto30
+ return {t:inicio+(25-inicio)*S(edad,0,9),retro:win(edad,0,3,4,9)}
 }
 function rastro30(a){
  if(reduce28||a.previo30||a.previo25||a.previo26||!enVuelo18(a)||!a.y)return

@@ -1,6 +1,6 @@
-# Fuentes de Letra muerta 0.34
+# Fuentes de Letra muerta 0.35
 
-Para reconstruir el HTML en la carpeta descomprimida, ejecutá `python3 preparar.py`. No requiere conexión ni bibliotecas de Python externas. Los recursos gráficos comprimidos están en arte.json, los recortes y los apoyos en atlas.json y elenco.json, los estados del visor en muestras.json. La carpeta tipografias contiene las fuentes integradas. El compilador genera Letra_muerta_v034.html.
+Para reconstruir el HTML en la carpeta descomprimida, ejecutá `python3 preparar.py`. No requiere conexión ni bibliotecas de Python externas. Los recursos gráficos comprimidos están en arte.json, los recortes y los apoyos en atlas.json y elenco.json, los estados del visor en muestras.json. La carpeta tipografias contiene las fuentes integradas. El compilador genera Letra_muerta_v035.html.
 
 Para repetir las pruebas instalá Node.js y @napi-rs/canvas, creá el directorio work y ejecutá `node prueba9.cjs`, `node pruebaJefe.cjs`, `node muestra.cjs` y `node test.cjs`. Para regenerar las secuencias del visor usá `node muestras.cjs` y recompilá el HTML. Los videos requieren FFmpeg. Ejecutá `sh video.sh remates Duelos_y_remates_v09.mp4` y después `sh video.sh elenco Elenco_v09.mp4`. Ambos usan los mismos archivos temporales.
 
@@ -168,3 +168,9 @@ Con Node, ejecutá `node prueba33.cjs` para verificar contactos y decisiones. `n
 El catálogo y los motivos están en partitura30.js. Los arreglos, los niveles de tensión y los timbres de las veinte piezas están en partitura34.js. El motor comparte la síntesis con el disco y conserva las últimas 192 muestras de instrumentos. El HTML no descarga los MP3.
 
 Ejecutá `node prueba34.cjs` para recorrer los veinte temas completos y comprobar las transiciones, la mezcla de voces y golpes y la pausa. Con Node, FFmpeg y Python 3, `node musica34.cjs` genera los MP3 estéreo, la muestra y el ZIP en work. El disco agrega un acorde de cierre y reverberación. En vivo la música vuelve a empezar sin ese final.
+
+## Versión 0.35
+
+Ejecutá `node prueba35.cjs` para comprobar los 37 comandos especiales, los materiales del impacto, los 27 remates, las series de tres botones y el rebote contra la guardia. Las pruebas incluyen ambos lados y ambos jugadores.
+
+Después de generar el HTML portátil, `node galeria35.cjs` guarda 64 capturas en work/capturas35 y las reúne en work/Capturas_v035.zip. Requiere @napi-rs/canvas y Python 3. Los fondos, las posiciones iniciales y el proyectil que devuelve Victoria se preparan para la prueba.

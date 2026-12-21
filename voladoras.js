@@ -55,7 +55,8 @@ function dibujarVuelo18(a){
  const rival=nueva&&screenName==='duelo'&&actors.includes(a)?actors[1-a.side]:null
  const delta=rival?(rival.x-a.x)*a.d:0
  const prox=rival?win(delta,-15,70,281,363)*win(t,first-4,first,last,last+4):0
- const objetivo=rival?Math.min(52,Math.max(0,a.y+suela18(a)-rival.y-tall9[rival.who]+22))*prox:0
+ const techo=rival?.guard==='low'?260:rival?tall9[rival.who]:0
+ const objetivo=rival?Math.min(52,Math.max(0,a.y+suela18(a)-rival.y-techo+22))*prox:0
  const ang=carga*(Math.asin(Math.max(-.8,Math.min(.8,(alto-suela18(a)+objetivo)/(Math.hypot(dx,dy)*u))))-Math.atan2(dy,dx))
  const vuelo=nueva&&!a.previo30
  const centro=641-a.y-alto-(vuelo?3*prepara-4*recoge+3*retro:0)

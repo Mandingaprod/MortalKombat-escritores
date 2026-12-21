@@ -22,12 +22,17 @@ goTo('duelo');actors=[fighter(p1,0),fighter(p2,1)]
 if(!same||place<0)place=otroFondo20()
 if(!same||!ground)ground=decor(places[place]);missiles=[];sigils=[];sparks=[];intro=mode===3?0:round===1&&!same?151:75;roundTime=3600;winIndex=-1;freeze=0;shake=0;tick=0;ai={};ending=0;finishReady=false;finalTick=0;antes27(repeticion);guardar20();tone(160,.38,.13)}
 function queueInput(a,key,alt=false,arrow=false){
-if(clinch||a.down>8||ending||key==='power'&&a.cd)return
+if(freeze&&a.freno35===tick||clinch||a.down>8||ending||key==='power'&&a.cd)return
 limpiarCola20(a)
 if(key==='power')a.queue=[]
-if(a.queue.length>=2)return
-const enlace20=!!prefijo25(a,key)||anticipar20(a,key)
-a.queue.push({key,alt,arrow,enlace20,aerea18:(key==='kick'||key==='jab')&&!!(a.y||a.launch||a.queue[0]?.key==='jump'),expires:tick+(enlace20?42:a.attack?16:Math.max(10,Math.min(13,a.land)))})}
+// Dos o tres pulsaciones pueden llegar antes del siguiente cuadro.
+// Solo se reserva el tercer lugar para el combo propio exacto.
+const serie=!a.attack&&!a.y&&!a.launch&&!a.land&&!a.stun&&!a.down&&!a.bind&&a.queue.length>0&&
+ [...a.queue.map(o=>o.key),key].map(k=>tecla25[k]||(k==='cross'?'E':'-')).join('')
+const arranque35=!!serie&&estilos25[a.who].serie.startsWith(serie)
+if(a.queue.length>=(arranque35?3:2))return
+const enlace20=arranque35||!!prefijo25(a,key)||anticipar20(a,key)
+a.queue.push({key,alt,arrow,enlace20,arranque35,aerea18:(key==='kick'||key==='jab')&&!!(a.y||a.launch||a.queue[0]?.key==='jump'),expires:tick+(enlace20?42:a.attack?16:Math.max(10,Math.min(13,a.land)))})}
 function command(a,b){
 if(a.side&&cpuMatch())return intel10(a,b)
 if(a.side&&mode===3){
@@ -59,7 +64,9 @@ if(!a.stun&&!a.attack&&!a.launch)a.d=(b.split&&b.split.clock>28&&abs(b.split.x-a
 const cargando=m&&a.queue[0].aerea18&&a.queue[0].alt&&a.y<=43&&a.vy>0
 if(m&&!a.launch&&!cargando&&(!a.attack||chain&&m!=='jump')&&!(a.y>0&&['jump','power','body','sweep','shin','upper'].includes(m))&&!(m==='power'&&a.cd)){
 if(m==='jump')a.move=inpt.move||a.queue[0].direccion30||a.move
-a.arrow=!!a.queue[0].arrow;a.alt=!!a.queue.shift().alt;startMove(a,m)}
+a.arrow=!!a.queue[0].arrow;a.alt=!!a.queue.shift().alt
+for(const reserva of a.queue)reserva.arranque35=false
+startMove(a,m)}
 if(a.launch){
 if(--a.launch===0){a.vy=perfiles[a.who][4];effect('air',a.who,.47)}
 return}
@@ -115,6 +122,11 @@ if(a.stun)a.stun--
 if(a.down)a.down--
 if(!a.down&&!a.stun)a.hit19=null
 let inp=command(a,b)
+ // Después de bloquear, se puede preparar la otra altura durante el repliegue.
+ // La guardia no regala otro bloqueo justo ni acorta la recuperación.
+ if(a.guardHit&&a.guard&&inp.guard&&inp.guard!==a.guard){
+  a.guard=inp.guard;a.parry=0
+ }
 if(a.ret12)step12(a);else if(!a.bind&&!a.down&&!a.stun&&!a.guardHit&&!a.land)action(a,b,inp)
 // El gesto no inmoviliza al jugador.
 if(a.gesto30===null&&a.reto29>tick+20&&!a.attack&&!a.down&&!a.stun&&!a.bind&&!a.move&&!a.guard&&!a.y&&!a.launch&&!a.land)a.gesto30=tick-9
@@ -123,7 +135,10 @@ a.flex22=flexion22(a,a.flex22||0)
 a.cover8=a.guard==="high"?(a.cover8||0)+1:0
 a.low=Math.min(5,Math.max(0,a.low+(a.guard==='low'?1:-1)))
 if((a.y||a.vy>0||a.launch)&&!a.down&&!a.stun){
- if(active12(a)){a.air*=.967}else if(inp.move){let f=a.who===9?.74:.48;a.air=a.air*(1-f)+inp.move*5.71*f*perfiles[a.who][5]}
+ if(enVuelo18(a)&&a.contacto30!=null){
+ // El apoyo sobre la guardia devuelve parte del impulso, incluso si se sigue avanzando.
+ a.air*=.87
+}else if(active12(a)){a.air*=.967}else if(inp.move){let f=a.who===9?.74:.48;a.air=a.air*(1-f)+inp.move*5.71*f*perfiles[a.who][5]}
  else a.air*=.968
  if(!a.launch)a.x+=a.air
 }else a.air=0
@@ -169,6 +184,7 @@ const precise=blocked&&b.parry>0&&m!=='power'
 const punish=!blocked&&m!=='grab'&&m!=='power'&&b.attack&&b.age>ventana18(b).last&&!b.landed
 if(blocked){
  a.queue=a.queue.filter(o=>!o.enlace20)
+ if(m!=='power'){a.freno35=tick;a.serie25='';a.path12='';a.queue=a.queue.filter(o=>o.key==='jump')}
  b.guardHit=precise?3:8;b.vx=dir*(precise?1:5);a.combo=0;effect('guard',b.who)
  if(precise){
   note10(b,'BLOQUEO JUSTO');b.parry=0;a.queue=[];a.vx=-dir*2.3
@@ -186,7 +202,7 @@ b.queue=[];b.attack='';b.guard='';b.guardHit=0;b.launch=0;b.move=0;b.land=0
 let count=b.stun>0&&a.combo<(letras?4:3)?a.combo+1:1
 a.cadenaSuelo28=normal28(a,m)&&(count===1||a.cadenaSuelo28)
 a.total=(count>1?a.total:0)+amount;a.combo=count;a.show=48
-b.hurt=m==='body'||m==='sweep'||m==='shin'?'body':'head'
+b.hurt=m==='body'||m==='sweep'||m==='shin'||m==='power'&&z<205?'body':'head'
 b.shock8=q.stun;b.stun=down?0:q.stun;b.down=down?48:0;b.bind=0;b.cage=0;b.web=0;b.heat=0
 if(specialType==='flash'&&!down){b.photo=true;b.bind=66;b.stun=0;b.y=0;b.vy=0}
 if(m==='power'&&dmg===9&&!down){b.web=85;b.bind=85;b.stun=0;b.y=0;b.vy=0;b.photo=false}
@@ -220,6 +236,11 @@ if(specialType==='houndsEnd'||specialType==='cashEnd'){b.vy=6;b.vx=dir*13}
 impacto11(a,b,m,down)
 if(firma)golpeFinal25(a,b,dir,m)
 recibir19(b,m,dir)
+if(m==='power'&&b.hit19){
+ b.hit19.altura35=z
+ if(specialType==='cosmosEnd'){b.vy=8.8;b.vx=dir*15}
+ if(specialType==='lemon')b.hit19.limon35=true
+}
 if(m==='power')acento26(a.who,m)
 effect(letras&&!down?'hit':m==='power'?'boom':down?'heavy':m==='kick'?'heavy':'hit',b.who)
 effect('hurt',b.who,down?.95:.58)}
@@ -236,12 +257,17 @@ if(!blocked&&b.hp>0&&b.hp<=50&&!a.reto29&&mode!==3){
  a.reto29=tick+132;a.gesto30=null
  if(!hablando30)frase30(a.who,3)
 }
-if(!blocked&&enVuelo18(a)){
+if(enVuelo18(a)&&m==='kick'){
  a.contacto30=a.age
+ a.air=dir*(blocked?(precise?-6.6:-4.6):Math.min(1.6,Math.max(0,a.air*dir)*.22))
+ if(blocked)a.vy=Math.min(1.5,a.vy)
+}
+if(!blocked&&enVuelo18(a)&&m==='kick'){
  freeze=Math.max(freeze,a.dive12?8:7)
  shake=Math.max(shake,5.5)
 }
-sparks.push({x,y,t:0,m,autor:a.who,firma,precise,type:blocked?'guard':down?'heavy':'hit',dir})}
+sparks.push({x,y,t:0,m,autor:a.who,firma,precise,aire35:m==='kick'&&enVuelo18(a),
+ material35:m==='power'?material35(a,specialType,z,dmg):'',tipo35:specialType,serie35:blocked?0:a.combo,type:blocked?'guard':down?'heavy':'hit',dir})}
 function simulate(){
 if(screenName==='remate'){
 if(finType===11&&[181,206,232,257].includes(finalTick))textura26('página',.31)

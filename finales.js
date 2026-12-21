@@ -187,7 +187,7 @@ let [title,slot]=finishes[finType]
 f=Math.floor(finalTick/2);id=slot;accent='#e1b276'
 g.save()
 if(actors[winIndex].x>actors[1-winIndex].x){g.translate(W,0);g.scale(-1,1)}
-finishes[finType][4](ground);g.restore()
+finishes[finType][4](ground);cierre35(finType,finalTick/2);g.restore()
 rect(0,0,W,101,'#090911',.88)
 textAt(shortName(actors[winIndex].who).toUpperCase(),640,31,17,gold,'center',false,3)
 textAt(title,640,76,39,cream,'center',true)
@@ -278,7 +278,7 @@ let v=(f*.023+rand(i))%1
 rect(444+v*575,298+(191+v*182)*sin(13*i+4*v)*v,2+rand(i+1)*4,4,'#ffe9a7',b*(1-v))}
 if(k>.01)person(loserSheet(),choose(15,2,36,2,48,0,80,1),x,-1,k,1,y)
 person(id,choose(17,0,28,1,87,2,139,3,157,4,200,5),302)
-if(f>=78&&f<150)pages9(f)
+if(f>=78&&f<150)pages9(finalTick/2)
 sand(433,284,f-74);sand(372,298,f-140,32)
 let v=S(f,151,166)
 if(v){let X=1230-732*v
