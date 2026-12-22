@@ -19,8 +19,8 @@ while(elapsed>=1/60){screenTicks++;clockMusic();
 if(screenName==='resultado'&&screenTicks===140&&winIndex>=0&&mode!==3&&!leyendo29()&&!hablando30)decir30(actors[winIndex].who,historias29[actors[winIndex].who][4])
 if(screenName==='galeria'){if(!gallery11.paused)sonidoEscena11(gallery11.n,++gallery11.t)}else if(screenName==='estudio')labTick();else if(red40)paso40();else simulate();elapsed-=1/60}
 if(esperar20()){elapsed=0;requestAnimationFrame(step);return}
-let key=[sound,activarVoces30,pistas38.size,frases29,epilogo29,screenName,book9.actor,book9.d,index9.page,index9.reverse,index9.device,pads9.filter(Boolean).length,pick,mode,cursor,p1,p2,place,series,difficulty,invalid].join('-')
-if(red40||editor39||leyendo29()&&screenTicks<60||screenName==='resultado'&&screenTicks<127||screenName==='galeria'||screenName==='estudio'||screenName==='inicio'||pasar28||key!==previousMenu||screenName==='duelo'||screenName==='remate')draw()
+let key=[sound,activarVoces30,pistas38.size,frases29,epilogo29,screenName,book9.actor,book9.d,book9.visor,index9.page,index9.reverse,index9.device,pads9.filter(Boolean).length,pick,mode,cursor,p1,p2,place,series,difficulty,invalid].join('-')
+if(red40||editor39||screenName==='tecnicas'&&book9.visor||leyendo29()&&screenTicks<60||screenName==='resultado'&&screenTicks<127||screenName==='galeria'||screenName==='estudio'||screenName==='inicio'||pasar28||key!==previousMenu||screenName==='duelo'||screenName==='remate')draw()
 previousMenu=key
 requestAnimationFrame(step)}
 async function init(){
@@ -35,7 +35,7 @@ web20=!assets.K.startsWith('data:')
 const lista=web20?portada20:Object.keys(assets).filter(k=>k!=='matte')
 const tipografia=document.fonts?Promise.all([document.fonts.load('700 24px Cartel'),document.fonts.load('700 32px Edicion')]).catch(()=>{}):null
 await Promise.all([tipografia,cargarLote20(lista,q=>el('load').textContent='Preparando la biblioteca… '+Math.floor(q*100)+' %',4)])
-home=decor(places[19]);ready=true;enlace40();el('load').hidden=true;draw();requestAnimationFrame(step)
+home=decor(places[19]);ready=true;enlace40();enlace47();el('load').hidden=true;draw();requestAnimationFrame(step)
 if(web20){
  // Retratos a baja concurrencia para que entrar en práctica tenga prioridad.
  cargarLote20(['voz20',...roster.map(r=>'ficha'+r[4])],()=>{},2).catch(()=>{})

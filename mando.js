@@ -157,7 +157,7 @@ function padCode9(btn,side){
  if(move)return move
  if(screenName==='galeria')return ({0:'Enter',1:'Escape',2:'Space',3:'KeyI',9:'Escape'})[btn]
  if(screenName==='estudio')return ({0:'Space',1:'Escape',2:'KeyS',3:'KeyR',4:'Comma',5:'Period',9:'Escape'})[btn]
- if(screenName==='tecnicas')return ({0:'Enter',1:'Escape',2:'Space',4:'Escape',9:'Escape'})[btn]
+ if(screenName==='tecnicas')return ({0:'Enter',1:'Escape',2:'Space',3:'KeyV',4:'Escape',9:'Escape'})[btn]
  if(btn===4)return 'KeyZ'
  if(screenName==='indice')return ({0:'Enter',1:'Escape',2:'Space',3:'KeyX',9:'Escape'})[btn]
  if(screenName==='controles')return btn===0?'KeyR':btn===2?'KeyB':btn<2||btn===9?'Escape':undefined
@@ -314,4 +314,3 @@ function guiaMando43(){
  btn(1043,636,317,'Volver   ·   Esc / Start',false,closeHelp,43)
  textAt('J o Select cambia de vista. Para un bloqueo justo, cubrite un instante antes del golpe.',640,684,17,cream)
 }
-

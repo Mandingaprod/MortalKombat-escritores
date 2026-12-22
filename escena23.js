@@ -74,7 +74,7 @@ function elenco23(n,t){
  try{
   g=figuras23.getContext('2d')
   g.clearRect(0,0,W,H)
-  for(let a of lista)drawActor(a)
+  for(let a of lista)receptor47(a)
   g.save();g.globalCompositeOperation='source-atop'
   for(const a of lista)if(a.attack==='power'&&!a.stun){
    const luz=win(a.age,2,14,18,36)

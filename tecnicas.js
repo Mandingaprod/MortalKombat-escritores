@@ -76,11 +76,22 @@ function list9(){
  goTo('tecnicas')
 }
 function browse9(code){
+ if(code==='KeyM')return toggleSound()
+ if(code==='KeyN')return toggleMusic()
+ if(code==='KeyV'){abrirFirma47(book9.actor);return}
+ if(book9.visor){
+  if(['Escape','KeyZ','KeyC'].includes(code)){book9.visor=false;return}
+  if(['Enter','NumpadEnter'].includes(code)){abrirFirma47(book9.actor);return}
+  if(code==='Space'){book9.d*=-1;abrirFirma47(book9.actor)}
+  if(code.startsWith('Arrow'))abrirFirma47((book9.actor+(['ArrowLeft','ArrowUp'].includes(code)?19:1))%20)
+  return
+ }
  if(['KeyZ','Enter','Escape','KeyC'].includes(code))list9()
  if(code==='Space')book9.d*=-1
  if(code.startsWith('Arrow'))book9.actor=(20+book9.actor+(['ArrowLeft','ArrowUp'].includes(code)?-1:1))%20
 }
 function techDraw9(){
+ if(book9.visor)return muestra47()
  title(true)
  let {actor:i,d}=book9
  textAt(roster[i].slice(0,2).join(' ').trim(),640,142,44,cream,'center',true)
@@ -95,7 +106,8 @@ function techDraw9(){
   for(let dev=0;dev<4;dev++)textAt(txt9(s,dev===2?-d:d,dev),[491,671,872,1082][dev],y,20,gold,'center',false,.5,199)
  }
  fila25(i)
- textAt('Espacio invierte los lados. Para el combo, soltá las direcciones y pulsá los tres botones en orden.',640,558,17,blue)
+ textAt('Soltá las direcciones y encadená los tres golpes. Espacio invierte los lados.',93,560,18,blue,'left',false,.25,735)
+ btn(1020,554,323,pads9.some(Boolean)?'Ver efecto   ·   Y / V':'Ver efecto   ·   V',true,()=>abrirFirma47(i),42)
  btn(250,630,264,'‹   Anterior',false,()=>browse9('ArrowLeft'))
  btn(640,630,310,'Siguiente   ›',false,()=>browse9('ArrowRight'))
  btn(1020,630,266,'Volver   ·   Esc',true,list9)

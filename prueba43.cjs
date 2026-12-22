@@ -113,3 +113,57 @@ assert(firma25(a,b,'kick'));assert(!firma25(a,b,'power'))
 golpeFinal25(a,b,1,'kick',332,445)
 for(tick=0;tick<=27;tick++)firmaVisual46(a)
 `)
+
+// Todas las secuencias contra un rival a la distancia de Práctica, desde ambos lados.
+run(`
+ready=true;mode=1;sound=false;decor=()=>1;effect=tone=announce=strum=()=>{}
+let depth=0,operaciones=0
+const stub=(...args)=>{operaciones++;assert(!args.some(n=>typeof n==='number'&&!Number.isFinite(n)));return g}
+g=new Proxy({width:1024,height:1536,measureText:()=>({width:80}),save(){depth++},restore(){assert(depth>0);depth--}},{get:(o,k)=>o[k]??stub})
+images=new Proxy({},{get:()=>g});home=g
+document.createElement=()=>({getContext:()=>g})
+assert.equal(new Set(obras47.map(o=>o[0])).size,20)
+const danios=[34,31,32,32,34,33,34,32,32,32,32,33,33,33,33,32,34,33,32,33]
+for(let n=0;n<20;n++)for(let lado=0;lado<2;lado++){
+ p1=lado?2:n;p2=lado?n:2;newDuel();intro=0
+ const a=actors[lado],b=actors[1-lado]
+ a.x=lado?731:549;b.x=1280-a.x
+ for(const c of estilos25[n].serie)register9(lado,'----PKE-L'.indexOf(c))
+ for(let i=0;i<78&&!a.trazo46;i++)simulate()
+ assert(a.trazo46);assert.equal(a.combo,3);assert.equal(a.total,danios[n]);assert.equal(a.note,estilos25[n].nombre.toUpperCase())
+ const hp=b.hp
+ for(let i=0;i<70;i++){
+  const antes=JSON.stringify([a,b])
+  receptor47(b)
+  operaciones=0
+  firmaVisual46(a)
+  assert.equal(operaciones>0,edad47(a)<48)
+  assert.equal(depth,0)
+  assert.equal(JSON.stringify([a,b]),antes)
+  simulate()
+ }
+ assert.equal(b.hp,hp)
+}
+mode=3;p1=2;p2=1;begin(true)
+const [a,b]=actors
+a.attack='kick';a.combo=2;a.serie25='EPK';b.stun=7;b.guard='high'
+connect(a,b,'kick',1,322);assert(!a.trazo46)
+a.combo=2;b.stun=0;b.guard='';connect(a,b,'kick',1,322);assert(!a.trazo46)
+goTo('inicio');press('KeyZ');assert.equal(screenName,'tecnicas')
+press(padCode9(3,0));assert(book9.visor)
+for(let i=0;i<20;i++){
+ assert.equal(book9.actor,i)
+ for(let t of [0,10,29,90]){screenTicks=t;draw();assert.equal(depth,0)}
+ screenTicks=0;press('ArrowRight')
+}
+press('Escape');assert(!book9.visor);press('Escape');assert.equal(screenName,'inicio')
+let muestras=0
+captureSound=(pcm,vol,pan,delay)=>{
+ assert(pcm.length<=hz*.55);assert(pcm.every(x=>Number.isFinite(x)&&abs(x)<.81));assert(pcm.some(x=>abs(x)>.01))
+ assert(vol>0&&vol<1&&abs(pan)<1&&delay<.1);muestras++
+}
+sound=true;for(let i=0;i<20;i++)sonido47(i,55*i)
+sound=false;sonido47(2);assert.equal(muestras,20)
+`)
+console.log('OK · 40 combos de autor, daño, bloqueo, duración, audio y visor')
+

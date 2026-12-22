@@ -2,15 +2,21 @@
 
 ## [▶ Jugar en el navegador](https://mandingaprod.github.io/MortalKombat-escritores/)
 
-**Versión 0.46** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
+**Versión 0.47** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
 
-Juego de combate en español para teclado o mando. El título es provisional. La versión 0.46 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Para dos personas en el mismo equipo elegí **Dos jugadores · Local**.
+Juego de combate en español para teclado o mando. El título es provisional. La versión 0.47 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Para dos personas en el mismo equipo elegí **Dos jugadores · Local**.
+
+## Combos de autor · 0.47
+
+[Ver los efectos desde Cortázar](https://mandingaprod.github.io/MortalKombat-escritores/?v=047&combo=cortazar&rock=tinta). En el menú de especiales (**Z**), pulsá **V** o **Y** del mando. Las flechas o la cruceta cambian de autor. **Enter** o **A** repiten la muestra y **Esc** o **B** vuelven a la tabla. El visor muestra las teclas actuales de un jugador y del primer mando. Las imágenes se ven en cámara lenta y quedan en pantalla para poder examinarlas.
+
+Para probarlos en combate, elegí **Práctica** y pulsá **6**. Soltá las direcciones y enlazá los tres botones antes de que el rival se recupere. Cada escritor tiene una ilustración y un sonido de cierre, mezclado con las muestras de Kenney del juego. El efecto dura 48 cuadros y solo se activa si se completa la serie. Respeta el ajuste de movimiento reducido del dispositivo. No añade daño, cambia la trayectoria ni interrumpe la pelea.
 
 ## Combate · 0.46
 
 En la apertura hablan los dos rivales por turno si hay voces disponibles. El gancho conserva el brazo unido al cuerpo y se corrigió la mano extra de Marechal. Cuando gana Cortázar aparece una sola rayuela entre el personaje y el resultado, desde Tierra hasta Cielo.
 
-El combo propio encadena tres golpes seguidos a corta distancia. Tres trazos de tinta marcan el cierre. Los especiales tardan entre 6 y 7,5 segundos en recargar, con un margen si el rival sigue inmovilizado. En Práctica se conservan los 1,25 segundos.
+El combo propio encadena tres golpes seguidos a corta distancia. Los especiales tardan entre 6 y 7,5 segundos en recargar, con un margen si el rival sigue inmovilizado. En Práctica se conservan los 1,25 segundos.
 
 ## Música · 0.46
 
