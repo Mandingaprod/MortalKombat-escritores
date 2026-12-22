@@ -9,9 +9,9 @@ let t=0,total=0,pares=0
 function pasar(){for(let i=0;i<2;i++)while(q[i].length&&q[i][0][0]<=t)j[i].recibir(q[i].shift()[1])}
 j.forEach((x,i)=>x.init(i,d=>{q[1-i].push([t+2+(t%73===0?8:0)+(i?1:0),d]);total++}))
 for(;t<22;t++)pasar()
-j[0].tap('ArrowRight');j[0].tap('ArrowDown');j[0].tap('Enter')
+j[0].tap('ArrowDown');j[0].tap('Enter')
 ck(j[0].estado()[0]==='seleccion','Borges')
-j[0].tap('ArrowLeft');j[0].tap('Enter');j[1].tap('ArrowRight');j[1].tap('ArrowRight');j[1].tap('Enter')
+j[0].tap('ArrowLeft');j[0].tap('Enter');j[1].tap('ArrowRight');j[1].tap('Enter')
 j[1].swap()
 for(;t<4200;t++){
  pasar()
@@ -49,3 +49,4 @@ ck(j[1].estado()[0]==='inicio'&&j[0].estado()[1]==='error','desconexión')
 return {pares,total,fin:j[0].estado()[5]}
 }
 console.log(probar(motor,html,"sound=false;ready=true;mode=0;screenName='inicio'\ndecor=()=>1;effect=tone=announce=strum=()=>{}\notroFondo20=()=>13\nfunction pulsar(code,on=true){if(on)listeners.keydown({code,preventDefault(){}});else listeners.keyup({code})}\nfunction toque(code){pulsar(code);pulsar(code,false)}\ntoque('KeyO')\nif(red40?.fase!=='menu')throw Error('menú')\ntecla40('ArrowRight');tecla40('Enter');pegar40('https://example.test/#sala=ABCD-EF23-GH45')\nif(red40.id!=='ABCDEF23GH45')throw Error('código')\nreturn {\n init(i,send){\n const r=red40;r.lado=i;r.fase='conectar';r.activa=true;r.c={send,open:true,close(){}}\n enviar40(['hola',42,i])\n },key:pulsar,tap:toque,recibir:recibir40,\n pad(k,on){if(on)press9('p0_'+k,padCode9(k,0),0);else releaseKey9('p0_'+k)},\n step(){paso40()},blur:liberar40,swap(){[mapa39[0][4],mapa39[0][5]]=[mapa39[0][5],mapa39[0][4]]},\n remate(){score=[1,0];round=2;actors[1].hp=0},\n estado(){return [screenName,red40?.fase,red40?.frame,score.join(),red40?.n,red40?.nota,red40?.aceptoRival]},\n foto(){return JSON.stringify([screenName,round,place,tick,roundTime,score,freeze,winIndex,actors.map(a=>[a.who,a.hp,a.x,a.y,a.attack,a.stun,a.down,a.age,a.guard]),[...held]])}\n}"))
+

@@ -53,9 +53,9 @@ buttons.push([x-w/2,y-h/2,w,h,fn])}
 function figure(i,x,y,h,dir=1,a=1){
 let im=images['ficha'+roster[i][4]],w=h*im.width/im.height
 g.save();g.translate(x,y);g.scale(dir,1);g.globalAlpha=a;g.drawImage(im,-w/2,-h,w,h);g.restore()}
-const headX=[0,.45,.445,.329,.51,.447,.445,.452,.435,.47,.43,.44,.427,.46,.455,.464,.471,.466,.49,.458,.49]
+const headX=[0,.45,.445,.329,.51,.49,.445,.452,.435,.47,.43,.44,.484,.46,.455,.464,.471,.466,.49,.458,.49]
 // Encuadres de las fotos a escala uniforme.
-const encuadre30={3:.284,4:.222,7:.224,8:.228,9:.23,11:.218,12:.241,13:.234,14:.239,15:.231,20:.23}
+const encuadre30={3:.284,4:.222,5:.197,7:.224,8:.228,9:.23,11:.218,12:.198,13:.234,14:.239,15:.231,20:.23}
 function face(i,x,y,w,h){
 let n=roster[i][4],im=images['ficha'+n],srcH=im.height*(encuadre30[n]??.25),srcW=srcH*w/h
 g.drawImage(im,im.width*headX[n]+(n===17?im.height*.049:0)-srcW/2,0,srcW,srcH,x,y,w,h)}
@@ -66,8 +66,9 @@ textAt('LETRA  MUERTA',640,65,38,gold,'center',true,4);ribbon(84);frameEdge()}
 function selection(){selector28()}
 function help(){
  if(editor39){panel39();return}
+ if(guia43){guiaMando43();return}
  title(true);textAt('Controles',640,129,39,cream,'center',true)
- const labels=['Movimiento','Saltar y agacharse','Puño alto y bajo','Patada alta y baja','Bloqueo alto','Agarre y escape','Gancho ascendente','Barrida','Cruzado','Esquiva','Especiales y remates']
+ const labels=['Movimiento','Salto y bloqueo bajo','Puño alto y bajo','Patada alta y baja','Bloqueo alto','Agarre y escape','Gancho ascendente','Barrida','Cruzado','Esquiva','Especiales y remates']
  const cols=[0,1,2,3,4].map(d=>{
   const k=mapa39[d].map(nombre39)
   return [k[0]+'  '+k[1],k[2]+'  '+k[3],k[4]+' / '+k[6],k[5]+' / '+k[8],k[7],k[9],k[3]+' + '+k[4],k[3]+' + '+k[5],'Adel. + '+k[6],'Atrás + '+k[7],d<3?'Z / B':'LB / RB']
@@ -79,16 +80,17 @@ function help(){
   cols.forEach((a,d)=>textAt(i<0?grupo39[d]:a[i],413+175*d,y,18,i<0?gold:cream,'center',false,0,164))
  }
  textAt('Q   Práctica guiada     ·     Z   Especiales y combos     ·     Esc   Pausa',640,548,19,gold)
- textAt(aviso39||'Elegí Redefinir para cambiar las teclas o los botones de ataque de cada jugador.',640,585,19,blue)
- btn(279,644,294,'Remates   ·   B',false,indexToggle9)
- btn(640,644,346,'Redefinir   ·   R',true,iniciar39)
- btn(1001,644,294,'Volver   ·   Esc',false,closeHelp)
+ textAt(aviso39||'Mantené abajo para el bloqueo bajo. Para el alto, mantené el botón de bloqueo.',640,585,19,blue)
+ btn(205,644,252,'Joystick   ·   J',true,()=>vista43(1))
+ btn(496,644,266,'Remates   ·   B',false,indexToggle9)
+ btn(785,644,270,'Redefinir   ·   R',false,iniciar39)
+ btn(1075,644,242,'Volver   ·   Esc',false,closeHelp)
 }
 function goTo(name){
 if(name!==screenName)cortar34()
 if(screenName!==name)callar30()
 cambio28(screenName,name)
-screenName=name;if(name==='resultado')unlockBoss();if(name==='inicio'||name==='seleccion')lesson=-1;screenTicks=0;held.clear();sources9.clear();cursor=0;buttons=[];for(const a of actors)a.queue=[]}
+screenName=name;if(name==='resultado')unlockBoss();if(name==='inicio'||name==='seleccion')lesson=-1;screenTicks=0;held.clear();sources9.clear();cursor=name==='seleccion'&&bossLock(0)?1:0;buttons=[];for(const a of actors)a.queue=[]}
 function closeHelp(){goTo(lastScreen);cursor=saveCursor}
 function openHelp(){
 if(editor39){cerrar39(false);return}
@@ -96,13 +98,14 @@ aviso39=''
 if(leyendo29())return
 if(screenName==='controles'){closeHelp();return}
 if(screenName==='remate'||screenName==='archivo')return
+guia43=pads9[0]?1:pads9[1]?2:0
 saveCursor=screenName==='duelo'?0:cursor;lastScreen=screenName==='duelo'?'pausa':screenName;goTo('controles')}
 function newDuel(){score=[0,0];round=1;roundOnly=false;begin()}
 function startTour(){
-tour=[p2,...[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19].filter(x=>x!==6&&x!==p1&&x!==p2)];leg=0
+tour=[p2,...[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19].filter(x=>!jefes43.includes(x)&&x!==p1&&x!==p2)];leg=0
 for(let j=tour.length-1;j>1;j--){let h=1+Math.floor(Math.random()*j);[tour[h],tour[j]]=[tour[j],tour[h]]}
-tour=tour.slice(0,4).concat(6);arranque27({edicion27});newDuel()}
-function champion(){return mode===2&&!secreto27&&!roundOnly&&winIndex===0&&tour.length===5&&leg===4&&p2===6&&tour[4]===6&&score[0]===2}
+tour=tour.slice(0,7).concat(jefes43);arranque27({edicion27});newDuel()}
+function champion(){return mode===2&&!secreto27&&!roundOnly&&winIndex===0&&ruta43(tour,p1)&&ultimo43()&&p2===6&&score[0]===2}
 function resultAction(){
 
 if(mode===2&&partida20&&(secreto27||winIndex===0)&&!champion()){reanudar20();return}
@@ -125,7 +128,7 @@ else if(screenName==='seleccion'){
 if(bossLock(cursor)||cursor>=20||pick&&mode===2&&cursor===p1){tone(97,.24);invalid=34;return}
 if(!pick){if(edicion27!==cursor)edicion27=0;p1=cursor;pick=1;
  if(typeof web20!=='undefined'&&web20)cargarLote20(recursosActor20(p1),()=>{},2).catch(()=>{})
- cursor=(p1+1)%20;if(bossLock(cursor))cursor++}
+ cursor=(p1+1)%20;while(bossLock(cursor))cursor=(cursor+1)%20}
 else{p2=cursor;if(mode===2)startTour();else newDuel()}}
 else if(screenName==='pausa'||screenName==='resultado'){
 if(cursor===0){if(screenName==='pausa')goTo('duelo');else resultAction()}
@@ -134,8 +137,11 @@ else goTo('inicio')}
 else if(screenName==='controles')closeHelp()}
 function toggleSound(){callar30();sound=!sound;if(!sound)for(const src of fuentes26)try{src.stop()}catch{};el('sound').textContent=(sound?'Silenciar':'Activar sonido')+' [M]';tone(530)}
 function press(code){
+if(screenName==='controles'&&code==='KeyJ'){vista43((guia43+1)%3);return}
 if(screenName==='inicio'&&code==='KeyO'){abrir40();return}
 if(screenName==='controles'&&(code==='KeyR'||code==='Enter'||code==='NumpadEnter')){iniciar39();return}
+if(screenName==='inicio'&&code==='KeyP'){mostrar43();return}
+if(screenName==='avance'&&!['KeyM','KeyN','F2','KeyC'].includes(code)){hojear43(code);return}
 if(code==='F2'){cambiarVoces30();return}
 if(typeof carga20!=="undefined"&&carga20){entradaCarga20(code);return}
 if(teclas29(code)||teclas27(code))return

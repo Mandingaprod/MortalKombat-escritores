@@ -1,6 +1,6 @@
 // Entrenamiento guiado con el mismo lector de entradas que usa el duelo.
 function start10(){
- mode=3;p1=0;p2=17;pick=0;drill=0;lesson=0
+ mode=3;p1=1;p2=2;pick=0;drill=0;lesson=0
  newDuel();reset10()
 }
 function reset10(){

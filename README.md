@@ -2,9 +2,17 @@
 
 ## [▶ Jugar en el navegador](https://mandingaprod.github.io/MortalKombat-escritores/)
 
-**Versión 0.42** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
+**Versión 0.43** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
 
-Juego de combate en español para teclado o mando. El título es provisional. La versión 0.42 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Para dos personas en el mismo equipo elegí **Dos jugadores · Local**.
+Juego de combate en español para teclado o mando. El título es provisional. La versión 0.43 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Para dos personas en el mismo equipo elegí **Dos jugadores · Local**.
+
+## Mando y Arcade · 0.43
+
+En la portada, **P** o **R3** muestra las fichas de Rodolfo Walsh, Alberto Laiseca y Angélica Gorodischer. Las frases son originales del juego. Usá las flechas para cambiar de personaje y de frase.
+
+Abrí Controles con **C**. **J** o **Select** alterna entre la tabla y los dos mandos. El dibujo reconoce qué botón pulsás y muestra los cambios que guardaste con **Redefinir**. **Start** vuelve al juego o al menú. En el esquema original mantené **LT / L2** para bloquear arriba o **↓** para cubrirte abajo. **Atrás + LT / L2** sirve para esquivar. En la tabla podés consultar todos los comandos.
+
+Arlt usa la síntesis de voz del navegador en español. La disponibilidad, el acento y la calidad dependen del equipo. El resto del reparto mantiene sus audios. La selección muestra los retratos revisados de Saer, Piglia y Borges.
 
 ## Del apoyo al remate · 0.42
 
@@ -150,7 +158,7 @@ Los veinte personajes tienen ajustes de movimiento. Se mantienen los controles, 
 
 ## Finales y diálogos · 0.29
 
-**Borges empieza bloqueado en todos los modos, incluida Práctica.** Aparece como jefe en el quinto duelo de Arcade. Vencelo en dos asaltos para habilitarlo. El remate es opcional. Si ya lo desbloqueaste en este navegador, conservás el premio. Aunque ya esté habilitado, en Arcade se reserva para el último duelo y no podés elegirlo como primer rival.
+**Hernández, Sarmiento y Borges** son los jefes de los duelos 8, 9 y 10. Al vencer a cada uno en Arcade lo habilitás para todos los modos, incluida Práctica. Los tres quedan reservados para el final al elegir al primer rival de Arcade. Si ya tenías a Borges, lo conservás. Las rutas guardadas de cinco duelos siguen hasta su final original.
 
 Al terminar Arcade aparece una historia del personaje con el que ganaste. Pulsá **Enter** o **A** en el mando para pasar al resultado. Hay 20 finales. Para leer el de Borges, una vez habilitado, completá Arcade con él y enfrentá a su doble.
 
@@ -179,9 +187,9 @@ Cada rombo iluminado junto al nombre indica un asalto ganado. Con dos ganás el 
 
 [Consultar las pruebas por personaje y dificultad](Balance_v028.md)
 
-## Arcade y Borges · 0.27
+## Arcade y los tres jefes · 0.43
 
-Elegí tu personaje y tu primer rival. En la pantalla de la ruta se ven los cinco duelos, con el siguiente rival marcado en celeste. Confirmá con **Enter** o **A** del mando. Con **Esc** o **B** volvés a la portada. Cada duelo se juega al mejor de tres asaltos. La revancha entre asaltos sigue siendo automática.
+Elegí tu personaje y tu primer rival. En la pantalla de la ruta se ven los diez duelos, con el siguiente rival marcado en celeste. Confirmá con **Enter** o **A** del mando. Con **Esc** o **B** volvés a la portada. Cada duelo se juega al mejor de tres asaltos. La revancha entre asaltos sigue siendo automática.
 
 ### Dos desafíos secretos
 

@@ -3,6 +3,7 @@ buttons=[]
 if(red40){dibujar40();return}
 if(leyendo29())pagina29();else if(screenName==='records')palmares27();else if(screenName==='archivo')menuArcade20();else if(screenName==='galeria')galleryDraw11();else if(screenName==='tecnicas')techDraw9()
 else if(screenName==='indice')indexDraw9()
+else if(screenName==='avance')avance43()
 else if(screenName==='estudio')labDraw()
 else if(screenName==='inicio')title()
 else if(screenName==='seleccion')selection()

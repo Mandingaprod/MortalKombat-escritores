@@ -134,7 +134,7 @@ function pagina29(){
  textAt('N.º '+n+'     /     '+(abierto?'FINAL DE ARCADE':frases29?'VOCES DEL JUEGO':'FINAL BLOQUEADO'),516,142,17,co,'left',false,2)
  textAt(abierto?titulo:frases29?'En el ring':'Una historia por ganar',514,203,44,cream,'left',true,0,675)
  line([516,229,1189,229],1,bronce28)
- const parrafo=abierto?prosa:frases29?guia38(i):i===6&&!openBoss?'Primero vencé a Borges en Arcade. Después elegilo y ganá otra vez para descubrir su final.':'Completá Arcade con '+shortName(i)+' para leer este final.'
+ const parrafo=abierto?prosa:frases29?guia38(i):!libre43(i)?'Primero vencé a '+shortName(i)+' en Arcade. Después elegilo y ganá otra vez para descubrir su final.':'Completá Arcade con '+shortName(i)+' para leer este final.'
  const lineas=renglones29(parrafo)
  lineas.forEach((s,k)=>textAt(s,516,274+k*Math.min(36,168/Math.max(1,lineas.length-1)),25,cream,'left',true,0,663))
  if(!abierto)for(const [k,t] of voz.entries()){

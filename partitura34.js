@@ -116,7 +116,7 @@ function tocar34(n,gal){
  }
  if(musicSteps-->0)return
  const j=beat%16,b=Math.floor(beat/16),nivel=nivel34(gal,b)
- const sube=nivel>0,limite=nivel===2,jefe=!gal&&mode===2&&leg===4
+ const sube=nivel>0,limite=nivel===2,jefe=!gal&&mode===2&&ultimo43()&&!secreto27
  const pulso=paso*(limite?.92:1)
  musicSteps=Math.round((beat+1)*pulso)-Math.round(beat*pulso)-1
  const amp=(gal?.62:tick<52?.19:hablando30?.13:freeze?.18:.315)*(limite?.84:sube?.91:1)

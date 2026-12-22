@@ -1,6 +1,6 @@
 // Teclas y botones físicos. Los códigos internos del combate se mantienen estables.
 const clave39='letramuerta.controles.v1'
-const accion39=['Izquierda','Derecha','Saltar','Agacharse','Puño alto','Patada alta','Puño bajo','Bloqueo','Patada baja','Agarre y escape']
+const accion39=['Izquierda','Derecha','Saltar','Bloqueo bajo','Puño alto','Patada alta','Puño bajo','Bloqueo alto','Patada baja','Agarre y escape']
 const grupo39=['Individual','Local · J1','Local · J2','Mando 1','Mando 2']
 const internos39=[keys[0].concat('KeyE'),keys[1].concat('KeyY')]
 const pad39=[14,15,12,13,0,1,2,6,3,11]
@@ -30,7 +30,7 @@ function codigo39(c){
  return internos39.some(a=>a.includes(c))?null:c
 }
 function iniciar39(){
- editor39={m:copiar39(mapa39),g:mode===1?1:0,k:4,captura:false,nota:''}
+ editor39={m:copiar39(mapa39),g:guia43?guia43+2:mode===1?1:0,k:4,captura:false,nota:''}
  aviso39='';limpiar39()
 }
 function limpiar39(){
@@ -137,7 +137,12 @@ function releaseKey9(source){
 }
 function physical9(code){return codigo39(code)}
 function padCode9(btn,side){
+ if(screenName==='controles'){
+  if(btn===8)return 'KeyJ'
+  if(guia43)return btn===9?'Escape':undefined
+ }
  if(enMapa27())return side?undefined:({0:'Enter',1:'Escape',9:'Enter',12:'ArrowUp',13:'ArrowDown',14:'ArrowLeft',15:'ArrowRight'})[btn]
+ if(screenName==='inicio'&&btn===11)return 'KeyP'
  if(screenName==='inicio'&&btn===10)return 'KeyH'
  if(screenName==='inicio'&&btn===6)return 'KeyB'
  if(screenName==='inicio'&&btn===5)return 'KeyR'
@@ -200,10 +205,12 @@ function poll9(){
   let before=screenName
   for(let k of down9)if(!slot.down.has(k)){
    if(editor39){editarMando39(k,i);break}
+   if(before==='controles'&&guia43&&k!==8&&k!==9&&guia43!==i+1)vista43(i+1)
    const code=padCode9(k,i)
    if(code){unlock();press9('p'+i+'_'+k,code,i)}
    if(before!==screenName)break
   }
+  if(screenName==='controles'&&guia43&&(down9.size!==slot.down.size||[...down9].some(b=>!slot.down.has(b))))previousMenu=''
   slot.down=down9
  }
 }
@@ -211,3 +218,99 @@ function hint9(symbol){
  const d=red40?(red40.mando?3:0):using9[winIndex]&&pads9[winIndex]?3+winIndex:mode===1?1+winIndex:0
  return tecla39(d,internos39[winIndex].indexOf(codes9()[symbol]))
 }
+
+let guia43=0
+function vista43(n){guia43=n;aviso39='';limpiar39()}
+function boton43(b){return ['A / ×','B / ○','X / □','Y / △','LB / L1','RB / R1','LT / L2','RT / R2','Select','Start','L3','R3','↑','↓','←','→'][b]}
+function accion43(d,b){
+ const k=mapa39[d].indexOf(b)
+ return k>=0?accion39[k]:({4:'Ver especiales',5:'Ver remates',7:'Ensayar remate',10:'Cambiar rival de práctica'})[b]
+}
+function guiaMando43(){
+ const d=guia43+2,p=pads9[guia43-1],down=p?.down||new Set(),m=mapa39[d],alto=m[7],cobre='#b18a58'
+ const lit=b=>down.has(b)?blue:b===alto?gold:cream
+ title(true)
+ textAt('Controles',75,70,34,cream,'left',true)
+ for(let i=0;i<3;i++){
+  const x=858+i*138
+  rect(x-65,38,130,42,i===guia43?'#742923':'#171721')
+  border(x-65,38,130,42,i===guia43?gold:cobre)
+  textAt(['Tabla','Mando 1','Mando 2'][i],x,66,19,i===guia43?cream:gold)
+  buttons.push([x-65,38,130,42,()=>vista43(i)])
+ }
+ textAt('XBOX   /   PLAYSTATION',640,118,15,gold,'center',false,2)
+ function placa(x,y,w,b){
+  rect(x-w/2,y-15,w,30,down.has(b)?blue:b===alto?'#703122':'#101420')
+  border(x-w/2,y-15,w,30,lit(b),1.5)
+  textAt(boton43(b),x,y+6,18,down.has(b)?ink:lit(b))
+ }
+ function ref(b,x,y,u,v,sub=''){
+  const left=x<640,k=left?303:977,sign=left?1:-1
+  line(b===2?[977,322,915,322,888,311,760,311,752,301]:[k,y-6,k+sign*39,y-6,u-sign*20,v,u,v],down.has(b)?3:1.5,down.has(b)?blue:b===alto?gold:cobre)
+  diamond(k,y-6,3,lit(b))
+  const a=left?'right':'left'
+  textAt((b<4?boton43(b)+'    ':'')+accion43(d,b),x,y,22,lit(b),a,false,.35,231)
+  if(sub)textAt(sub,x,y+22,17,gold,a)
+ }
+ ref(6,283,151,470,145,alto===6?'Mantené el gatillo':'')
+ ref(4,283,202,470,186)
+ ref(7,997,151,810,145,'Solo en Práctica')
+ ref(5,997,202,810,186)
+ for(const [x,b] of [[490,6],[790,7]]){
+  placa(x,145,100,b);placa(x,186,120,b-2)
+ }
+ g.save();g.beginPath()
+ g.moveTo(640,212);g.bezierCurveTo(539,212,454,172,422,240)
+ g.bezierCurveTo(395,297,365,437,416,444)
+ g.bezierCurveTo(453,453,477,372,525,360)
+ g.bezierCurveTo(576,342,704,342,755,360)
+ g.bezierCurveTo(803,372,827,453,864,444)
+ g.bezierCurveTo(915,437,885,297,858,240)
+ g.bezierCurveTo(826,172,741,212,640,212)
+ g.fillStyle=grad(g.createLinearGradient(0,200,0,445),['#354355','#1d2534','#10131f']);g.fill()
+ g.strokeStyle='#c29863';g.lineWidth=2;g.stroke();g.restore()
+ const cara=[[2,736,282],[3,790,238],[1,844,282],[0,790,326]]
+ for(const [b,x,y] of cara)ref(b,997,[375,284,328,240][b],x+23,y)
+ for(const [b,x,y] of cara){
+  const col=down.has(b)?blue:b===alto?gold:['#93e5ad','#ff978d','#8ac9ff','#ffcf76'][b]
+  oval(x,y,25,25,down.has(b)?blue:ink);oval(x,y,25,25,col,1,2)
+  textAt(boton43(b),x,y+6,18,down.has(b)?ink:col,'center',false,0,43)
+ }
+ textAt('Cruceta o palanca',283,258,23,cream,'right')
+ textAt('←  →   Moverse',283,287,19,down.has(14)||down.has(15)?blue:cream,'right')
+ textAt('↑   Saltar',283,313,19,down.has(12)?blue:cream,'right')
+ textAt('↓   Bloqueo bajo',283,339,20,down.has(13)?blue:gold,'right')
+ line([303,279,432,279],1.5,cobre);diamond(303,279,3,cream)
+ line([337,279,390,365,533,365],1.5,cobre)
+ rect(476,225,31,108,ink);rect(438,264,107,31,ink)
+ for(const [b,x,y] of [[14,454,279],[15,529,279],[12,491,241],[13,491,317]]){
+  if(down.has(b))rect(x-14,y-14,28,28,blue)
+  textAt(boton43(b),x,y+7,21,down.has(b)?ink:b===13?gold:cream)
+ }
+ for(const [x,b] of [[570,10],[710,11]]){
+  oval(x,354,37,37,ink);oval(x,354,34,34,down.has(b)?blue:cobre,1,2)
+  const dx=b===10?7*(down.has(15)-down.has(14)):0,dy=b===10?7*(down.has(13)-down.has(12)):0
+  oval(x+dx,354+dy,26,26,down.has(b)?blue:'#233343')
+  textAt(boton43(b),x+dx,361+dy,19,down.has(b)?ink:lit(b))
+ }
+ pluma28(640,256,.58,gold)
+ textAt('START   ·   PAUSA',640,294,15,cream,'center',false,1)
+ line([710,392,710,417,743,417],1.5,cobre)
+ textAt('R3   ·   '+accion43(d,11),755,424,20,lit(11),'left')
+ textAt('Presioná la palanca derecha',755,445,16,cream,'left')
+ textAt('L3   ·   Cambiar rival en Práctica',651,425,16,lit(10),'right')
+ const prueba=[...down].filter(b=>b!==8&&b!==9).map(b=>boton43(b)+'  ·  '+accion43(d,b)).join('     +     ')
+ textAt(prueba||aviso39||(p?'Probá los botones. Se iluminan al pulsarlos.':'Conectá el mando '+guia43+' y pulsá un botón para probarlo.'),640,480,20,blue,'center',false,.6,1090)
+ rect(73,498,1134,97,'#101622',.98);border(73,498,1134,97,'#785b40')
+ const tips=[['Bloqueo alto','Mantené '+boton43(alto)],['Bloqueo bajo','Mantené ↓'],['Esquiva','Atrás + '+boton43(alto)],['Gancho / Barrida','↓ + '+boton43(m[4])+'   /   ↓ + '+boton43(m[5])]]
+ tips.forEach(([t,s],i)=>{
+  const x=206+278*i
+  if(i)line([x-139,516,x-139,577],1,cobre)
+  textAt(t,x,535,23,gold,'center',true);textAt(s,x,570,21,cream,'center',false,0,261)
+ })
+ btn(237,636,317,'Tabla   ·   J / Select',false,()=>vista43(0),43)
+ btn(640,636,317,'Redefinir   ·   R',true,iniciar39,43)
+ btn(1043,636,317,'Volver   ·   Esc / Start',false,closeHelp,43)
+ textAt('J o Select cambia de vista. Para un bloqueo justo, cubrite un instante antes del golpe.',640,684,17,cream)
+}
+

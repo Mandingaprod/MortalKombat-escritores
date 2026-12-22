@@ -29,7 +29,7 @@ function apertura26(){
   rect(0,0,W,92,'#080b13',.97)
   line([38,90,1242,90],1,gold,.6)
   textAt(places[place][0].toUpperCase(),640,59,31,cream,'center',true,2,890)
-  textAt(duelo?secreto27?'DUELO SECRETO':leg===4?'JEFE FINAL':'DUELO 0'+(leg+1)+' / 05':'ASALTO 0'+round,48,55,17,gold,'left',false,2)
+  textAt(duelo?secreto27?'DUELO SECRETO':etapa43():'ASALTO 0'+round,48,55,17,gold,'left',false,2)
   textAt(mode===1?'DOS JUGADORES':levels[difficulty].toUpperCase(),1232,55,17,blue,'right',false,2)
   rect(0,380,W,270,grad(g.createLinearGradient(0,380,0,650),['#07091200','#070912dc','#070912']))
   rect(0,647,W,73,'#070912')

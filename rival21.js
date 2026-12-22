@@ -1,13 +1,18 @@
-// 0, 1 y 2 son los perfiles originales de Versus. Cada fila recorre cinco duelos.
+// 0, 1 y 2 son los perfiles originales de Versus. Curva de las partidas anteriores.
 const curva21=[
  [.19,.32,.42,.49,1.03],
  [.43,.63,.8,.91,1.60],
  [.85,1.015,1.125,1.36,1.97]
 ]
+const curva43=[
+ [.19,.28,.35,.42,.49,.56,.63,.76,.89,1.03],
+ [.43,.55,.67,.78,.88,.98,1.08,1.24,1.42,1.60],
+ [.85,.95,1.05,1.15,1.25,1.36,1.46,1.62,1.79,1.97]
+]
 function rival21(a){return mode===2&&a.side===1}
 function jefe21(a){return rival21(a)&&a.who===6}
 function valor21(a,f,n,d){
- const k=rival21(a)?curva21[difficulty][leg]:difficulty
+ const k=rival21(a)?(tour.length===10?curva43:curva21)[difficulty][leg]:difficulty
  if(k===0)return f
  if(k===1)return n
  if(k===2)return d
@@ -63,13 +68,13 @@ const consejos21=[
 function entrada21(){
  rect(296,231,688,191,'#090d16',.94)
  border(303,238,674,177,'#ba915d')
- for(let j=0;j<5;j++){
-  const x=640+(j-2)*38
-  if(j<4)line([x+9,262,x+29,262],1,gold,.6)
+ for(let j=0;j<tour.length;j++){
+  const x=640+(j-(tour.length-1)/2)*38
+  if(j<tour.length-1)line([x+9,262,x+29,262],1,gold,.6)
   diamond(x,262,j===leg?6:4,j===leg?blue:j<leg?gold:'#8c8175')
   if(j>leg)diamond(x,262,2.5,ink)
  }
- textAt((leg===4?'JEFE FINAL':'DUELO '+(leg+1)+' DE 5')+'    ·    '+levels[difficulty].toUpperCase(),640,297,17,gold,'center',false,2)
+ textAt((etapa43())+'    ·    '+levels[difficulty].toUpperCase(),640,297,17,gold,'center',false,2)
  textAt(shortName(p2).toUpperCase(),640,351,49,cream,'center',true,1,619)
  textAt(consejos21[p2],640,392,20,blue,'center',false,0,626)
 }

@@ -39,7 +39,7 @@ function pegar40(t){
 }
 function copiar40(link){
  const r=red40
- const s=link?location.origin+location.pathname+'?v=042#sala='+r.id:r.id
+ const s=link?location.origin+location.pathname+'?v=043#sala='+r.id:r.id
  r.nota='Copiá a mano el código que figura arriba.'
  try{navigator.clipboard.writeText(s).then(()=>r.nota=link?'Enlace copiado. Enviáselo a tu rival.':'Código copiado. Enviáselo a tu rival.').catch(()=>{})}catch{}
 }
@@ -144,7 +144,7 @@ function elegir40(){
  const r=red40
  Object.assign(r,{fase:'elegir',n:r.n+1,yo:null,rival:null,fondo:null,listo:false,otroListo:false,acepto:false,aceptoRival:false,nota:'',salida:false})
  r.fuentes.clear();r.eventos=[];mode=1;pick=0;edicion27=0;drill=0;lesson=-1
- goTo('seleccion');cursor=r.lado
+ goTo('seleccion');cursor=1+r.lado
 }
 function estadoRival40(){const r=red40;return r.rival===null?'RIVAL ELIGIENDO':'RIVAL LISTO'}
 function confirmar40(){

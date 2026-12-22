@@ -6,7 +6,23 @@ function unlockBoss(){
  registrar29(p1)
  openBoss=true
  try{localStorage.setItem(bossSave,'1');permanent=localStorage.getItem(bossSave)==='1'}catch{}}
-function bossLock(i){return i===6&&(!openBoss||mode===2&&!!pick)}
+const jefes43=[17,0,6]
+const ganados43=new Set()
+let avisoPremio43=''
+for(const j of [17,0])try{
+ if(localStorage.getItem('letramuerta.arcade.jefe.'+j)==='1')ganados43.add(j)
+}catch{}
+function libre43(i){return !jefes43.includes(i)||(i===6?openBoss:ganados43.has(i))}
+function bossLock(i){return !libre43(i)||mode===2&&!!pick&&jefes43.includes(i)}
+function rango43(i){return i===6?'JEFE FINAL':'JEFE '+(3-jefes43.indexOf(i))}
+function premio43(){
+ avisoPremio43=''
+ if(mode!==2||roundOnly||winIndex!==0||score[0]!==2||secreto27||tour[leg]!==p2||libre43(p2)||p2===6)return
+ if(tour.length!==10||!ruta43(tour,p1)||leg<7)return
+ ganados43.add(p2)
+ avisoPremio43=shortName(p2)+' desbloqueado'
+ try{localStorage.setItem('letramuerta.arcade.jefe.'+p2,'1')}catch{avisoPremio43+=' en esta sesión'}
+}
 function ally(a,n){
  if(a.who!==6||a.friendCD||ending||intro||a.hp<=0)return
  const b=actors[1-a.side],d=a.x<b.x?1:-1

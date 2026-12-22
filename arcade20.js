@@ -1,14 +1,25 @@
 // Un solo recorrido local. Nunca se serializan objetos del motor ni el reloj a medio asalto.
 const ranura20='letramuerta.arcade.recorrido.v1'
 let local20=true,partida20=null
+// Las partidas de cinco combates siguen hasta el final sin cambiar de rival.
+function ruta43(t,jugador){
+ if(!Array.isArray(t)||![5,10].includes(t.length)||new Set(t).size!==t.length)return false
+ const final=t.length===5?[6]:jefes43
+ return final.every((j,k)=>t[t.length-final.length+k]===j)
+  &&t.slice(0,-final.length).every(n=>Number.isInteger(n)&&n>=0&&n<20&&n!==jugador)
+}
+function ultimo43(){return leg===tour.length-1&&tour[leg]===6}
+function etapa43(i=leg,t=tour){
+ const rango=t.length===10&&i>=7?10-i:0
+ return i===t.length-1?'JEFE FINAL':rango?'JEFE '+rango:'DUELO '+(i+1)+' DE '+t.length
+}
 function valida20(v){
  const indice=(n,tope)=>Number.isInteger(n)&&n>=0&&n<tope
- return v&&v.version===1&&indice(v.p1,20)&&(v.p1!==6||openBoss)&&indice(v.leg,5)
+ return v&&indice(v.p1,20)&&ruta43(v.tour,v.p1)&&indice(v.leg,v.tour.length)
+  &&(v.version===1&&v.tour.length===5?(v.p1!==6||openBoss):v.version===2&&v.tour.length===10&&libre43(v.p1))
   &&indice(v.place,places.length)&&indice(v.difficulty,3)&&Array.isArray(v.tour)
   &&(!v.secreto27||v.secreto27===acceso27[v.leg])
   &&(!v.oferta27||!v.secreto27&&v.oferta27===acceso27[v.leg]&&v.score?.[0]===0&&v.score?.[1]===0)
-  &&v.tour.length===5&&v.tour[4]===6&&new Set(v.tour).size===5
-  &&v.tour.slice(0,4).every(i=>indice(i,20)&&i!==v.p1)
   &&Array.isArray(v.score)&&v.score.length===2&&v.score.every(n=>indice(n,2))
 }
 function leer20(){
@@ -26,10 +37,10 @@ function escribir20(v){
  }catch{local20=false}
 }
 function guardar20(fin=false){
- if(mode!==2||tour.length!==5||p2!==(secreto27||tour[leg]))return
- const v={version:1,p1,tour:tour.slice(),place,leg,score:score.slice(),difficulty}
+ if(mode!==2||!ruta43(tour,p1)||p2!==(secreto27||tour[leg]))return
+ const v={version:tour.length===5?1:2,p1,tour:tour.slice(),place,leg,score:score.slice(),difficulty}
  if(fin&&!roundOnly){
-  cerrar27(v)
+  premio43();cerrar27(v)
   if(champion()){epilogo29=true;unlockBoss();escribir20(null);return}
  }else{
   if(secreto27)v.secreto27=secreto27
@@ -60,13 +71,13 @@ function menuArcade20(){
   figure(i,x,557,327,d)
   textAt(shortName(i),x,610,31,cream,'center',true,0,310)
  }
- for(let i=0;i<5;i++){
-  const x=472+i*84
-  if(i)line([x-74,236,x-10,236],1,i<=v.leg?gold:'#776454')
+ for(let i=0;i<v.tour.length;i++){
+  const dx=v.tour.length===5?84:46,x=640+(i-(v.tour.length-1)/2)*dx
+  if(i)line([x-dx+10,236,x-10,236],1,i<=v.leg?gold:'#776454')
   diamond(x,236,i===v.leg?10:6,i<=v.leg?gold:'#776454')
   if(i===v.leg)diamond(x,236,5,ink)
  }
- textAt((v.secreto27?'DUELO SECRETO':v.leg===4?'JEFE FINAL':'DUELO '+(v.leg+1)+' DE 5')+'    ·    '+levels[v.difficulty].toUpperCase(),640,283,19,blue,'center',false,2)
+ textAt((v.secreto27?'DUELO SECRETO':etapa43(v.leg,v.tour))+'    ·    '+levels[v.difficulty].toUpperCase(),640,283,19,blue,'center',false,2)
  textAt('Asalto '+(1+v.score[0]+v.score[1])+'     /     '+v.score.join(' – '),640,329,34,cream,'center',false)
  textAt(places[v.place][0],640,360,19,gold,'center',false,0,450)
  ;['Continuar partida','Nueva partida   ‹ '+levels[difficulty]+' ›','Volver'].forEach((s,i)=>btn(640,415+i*57,390,s,cursor===i,()=>{cursor=i;enter()}))

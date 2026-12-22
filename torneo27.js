@@ -55,7 +55,7 @@ function jugar27(extra){
  if(extra&&oferta27){
   secreto27=oferta27;oferta27=0;p2=secreto27;newDuel()
  }else{
-  oferta27=0;goTo('duelo');intro=leg===4?280:151;guardar20()
+  oferta27=0;goTo('duelo');intro=ultimo43()?280:151;guardar20()
  }
  tone(290,.37,.12,'triangle',690)
 }
@@ -77,23 +77,29 @@ function teclas27(k){
 }
 function recorrido27(){
  title(true)
- const reto=oferta27,actual=leg===4?'Jefe final':'Duelo '+(leg+1)+' de 5'
+ const reto=oferta27,actual=ultimo43()?'Jefe final':'Duelo '+(leg+1)+' de '+tour.length
  textAt(reto?'Duelo secreto':actual,640,151,52,cream,'center',true)
  textAt(shortName(p1).toUpperCase()+'    /    '+levels[difficulty].toUpperCase()+'    /    '+(run27?.puntos||0)+' PUNTOS',640,188,17,gold,'center',false,2)
- line([202,221,1078,221],1,'#705644')
- for(let j=0;j<5;j++){
-  const x=202+219*j,i=tour[j],a=j===leg,col=a?blue:j<leg?gold:'#998377'
-  diamond(x,221,a?8:5,col)
-  if(j>leg)diamond(x,221,3,ink)
-  if(a)glow(x,360,164,176,'#2990af',.53)
-  rect(x-96,244,192,200,a?'#18465a':'#26232b')
-  face(i,x-96,249,192,151)
-  rect(x-96,244,192,156,'#0b0912',a?0:j<leg?.71:.28)
-  rect(x-96,398,192,46,'#0a0c16')
-  border(x-96,244,192,200,col,a?3:1)
-  textAt(shortName(i),x,429,22,a?blue:cream,'center',true,0,180)
-  textAt(j<leg?'SUPERADO':a?'PRÓXIMO':j===4?'JEFE FINAL':'0'+(j+1),x,474,16,col,'center',false,2)
+ const largo=tour.length===10
+ const paso=largo?116:219,ancho=largo?106:192
+ const inicio=640-paso*(tour.length-1)/2
+ line([inicio,225,1280-inicio,225],1,'#866844')
+ for(let j=0;j<tour.length;j++){
+  const x=inicio+paso*j,i=tour[j],a=j===leg,col=a?blue:j<leg?gold:'#a99887',izq=x-ancho/2
+  const jefe=largo?j>=7:j===4,oculto=jefe&&j>leg&&!libre43(i)
+  diamond(x,225,a?8:5,col)
+  if(j>leg)diamond(x,225,3,ink)
+  if(a)glow(x,335,ancho,165,'#2990af',.52)
+  rect(izq,251,ancho,161,a?'#18465a':'#26232b')
+  if(!oculto)face(i,izq,253,ancho,119)
+  else pluma28(x,315,1.1,gold)
+  rect(izq,251,ancho,121,'#0b0912',a?0:j<leg?.71:.19)
+  rect(izq,372,ancho,40,'#0a0c16')
+  border(izq,251,ancho,161,col,a?3:1)
+  textAt(oculto?rango43(i):roster[i][1],x,399,largo?18:22,a?blue:cream,'center',!largo,0,ancho-8)
+  textAt(j<leg?'SUPERADO':a?'PRÓXIMO':jefe?rango43(i):String(j+1).padStart(2,'0'),x,445,15,col,'center',false,1,ancho)
  }
+ textAt('VS.   '+shortName(p2).toUpperCase(),640,487,22,blue,'center',false,1.5)
  if(reto){
   textAt('Venciste 2 a 0. Derrotá a '+shortName(reto)+' para desbloquear «'+ediciones27[reto]+'».',640,521,24,cream,'center',true,0,1100)
   textAt('Si perdés, seguís con '+shortName(p2)+'.',640,554,19,blue)
@@ -101,7 +107,7 @@ function recorrido27(){
   btn(818,609,320,'Seguir la ruta',!!cursor,()=>jugar27(false))
  }else{
   textAt(places[place][0],640,537,32,cream,'center',true)
-  btn(640,609,390,leg===4?'Enfrentar a Borges':'Empezar el duelo',true,()=>jugar27(false))
+  btn(640,609,390,ultimo43()?'Enfrentar a Borges':'Empezar el duelo',true,()=>jugar27(false))
  }
  textAt((reto?'← →   ELEGIR      ·      ':'')+'ENTER / A   CONFIRMAR      ·      ESC / B   SALIR Y CONTINUAR DESPUÉS',640,673,15,gold,'center',false,1)
 }
@@ -119,7 +125,7 @@ function palmares27(){
   textAt(h.ganados+' ganados   /   '+h.perdidos+' perdidos',x,400,18,cream)
   textAt('Títulos    '+h.coronas,x,429,18,gold)
  })
- textAt('Borges    ·    '+(openBoss?'Disponible':'Completá Arcade para desbloquearlo'),640,493,23,cream,'center',true)
+ textAt(jefes43.map(i=>shortName(i)+'   ·   '+(libre43(i)?'Disponible':'Duelo '+(8+jefes43.indexOf(i)))).join('       /       '),640,493,23,cream,'center',true)
  for(const i of [7,10]){
   const ok=disponible27(i)
   textAt(shortName(i)+'    /    '+ediciones27[i]+'    ·    '+(ok?'Elegí con Espacio o X en Arcade':'Ganá 2 a 0 el duelo '+(i===7?2:4)+' y superá el desafío'),640,i===7?533:566,19,ok?blue:gold)
