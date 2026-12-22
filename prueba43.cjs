@@ -9,7 +9,11 @@ run(`
 sound=false;ready=true;decor=()=>1;effect=tone=announce=strum=()=>{}
 g=new Proxy({measureText:()=>({width:80}),width:1024,height:1536},{get:(o,k)=>o[k]??((...args)=>{assert(!args.some(a=>typeof a==='number'&&!Number.isFinite(a)),String(k));return g})})
 images=new Proxy({},{get:()=>g});home=g
-assert.equal(plancha32('ficha19'),null)
+for(const key of ['ficha19','A13','B13','golpe13','paso13','caida13'])assert.equal(plancha32(key),null)
+for(const key of ['A13','B13','golpe13','paso13','caida13'])assert(recursosActor20(13).includes(key))
+assert(!recursosActor20(13).includes('caras32_0'))
+assert(recursosActor20(12).includes('caras32_0'))
+assert.equal(plancha32('A16').j,3)
 press('KeyP');assert.equal(screenName,'avance')
 for(let i=0;i<3;i++){assert.equal(cursor,i);assert(assets[invitados43[i][2]]);draw();press('ArrowDown');assert.equal(lectura43,1);press('ArrowRight')}
 press('Escape')
@@ -64,3 +68,15 @@ for(mode of [0,1,2,3])for(let i of [17,0,6]){
 `)
 console.log('OK · 323 rutas, tres niveles, reanudación, premios, mandos, avances y guardados anteriores')
 
+run(`
+let starts=0,stops=0,vol=0
+ac={currentTime:0,createBufferSource(){return {start(){starts++},stop(){stops++},connect(){}}},createGain(){return {gain:{setTargetAtTime(v){vol=v}},connect(){}}}}
+pista45={duration:51.226}
+screenName='inicio';music=sound=focus9=true
+cambiar45();clockMusic();clockMusic();assert.equal(starts,1)
+screenName='duelo';intro=0;clockMusic();let full=vol;hablando30={};clockMusic();assert(vol<full)
+ac.currentTime=4;screenName='pausa';clockMusic();assert.equal(stops,1);assert.equal(offset45,4)
+screenName='duelo';clockMusic();assert.equal(starts,2)
+toggleMusic();assert.equal(stops,2);toggleMusic();clockMusic();assert.equal(starts,3)
+cambiar45();assert.equal(stops,3);assert.equal(rock45,false)
+`)

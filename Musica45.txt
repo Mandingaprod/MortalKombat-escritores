@@ -1,0 +1,14 @@
+Letra muerta · Al margen
+Prueba original de rock instrumental, 24 compases a 112,5 bpm.
+Arreglo, edición, cambios de afinación y duración, amplificación y mezcla para el juego.
+
+Guitarra eléctrica y bajo eléctrico de Karoryfer, editados por Nicholaus P. Brosowsky
+para tonejs-instruments. Muestras bajo CC BY 3.0.
+https://github.com/nbrosowsky/tonejs-instruments
+https://github.com/nbrosowsky/tonejs-instruments/blob/master/sample-source-info.txt
+https://creativecommons.org/licenses/by/3.0/
+
+Batería de Virtuosity Drums, Versilian Studios y Karoryfer Samples.
+Interpretación de Austin McMahon. Muestras bajo CC0 1.0.
+https://github.com/sfzinstruments/virtuosity_drums
+https://creativecommons.org/publicdomain/zero/1.0/

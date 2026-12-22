@@ -13,7 +13,8 @@ const tomas32=[
  [[877,11,319,392],[878,418,329,394],[854,835,369,397]]
 ]
 function plancha32(k){
- if(k==='ficha19')return null // Saer conserva la unión natural del cuello de la foto original.
+ // Saer ya tiene la cabeza y el cuello en la misma toma, incluso en los golpes.
+ if(k==='ficha19'||/^(A|B|paso|golpe)13$/.test(k))return null
  const m=/^(A|B|paso|golpe|ficha)(\d+)$/.exec(k)
  if(!m)return null
  const j=(m[1]==='ficha'?fotos32:elenco32).indexOf(+m[2])

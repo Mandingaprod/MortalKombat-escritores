@@ -2,9 +2,15 @@
 
 ## [▶ Jugar en el navegador](https://mandingaprod.github.io/MortalKombat-escritores/)
 
-**Versión 0.44** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
+**Versión 0.45** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
 
-Juego de combate en español para teclado o mando. El título es provisional. La versión 0.44 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Para dos personas en el mismo equipo elegí **Dos jugadores · Local**.
+Juego de combate en español para teclado o mando. El título es provisional. La versión 0.45 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Para dos personas en el mismo equipo elegí **Dos jugadores · Local**.
+
+## Música y combate · 0.45
+
+**F3** alterna entre el arreglo anterior y **Al margen**, una prueba de rock instrumental con muestras de guitarra, bajo y batería. También podés elegir **Probar rock** en el pie. El enlace con `?v=045&rock=1` la activa al comenzar a jugar. **G** conserva los temas de la galería y **N** silencia la música. Créditos en [Musica45.txt](Musica45.txt).
+
+Saer conserva la cabeza y el cuello de cada toma original en guardia, desplazamientos, golpes y reacciones.
 
 ## Música · 0.44
 

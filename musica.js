@@ -1,6 +1,6 @@
 // Tango de portada. Tema, segunda sección y vuelta con variaciones.
 let music=true,beat=0,musicSteps=0
-function toggleMusic(){music=!music;if(!music)cortar34();el('music').textContent=(music?'Música activa':'Música apagada')+' [N]'}
+function toggleMusic(){music=!music;if(!music){cortar34();frenar45()}el('music').textContent=(music?'Música activa':'Música apagada')+' [N]'}
 function note(midi,vol,len,voice,pan=0,delay=0){
 if(typeof voice==='string')return timbre34(midi,vol,len,voice,pan,delay)
 let code='n'+midi+'_'+voice+'_'+len
@@ -17,6 +17,7 @@ buf[i]=v*Math.min(1,t*(voice===4?11:voice===2?23:190))*(1-S(t,len*.77,len))*exp(
 pcmCache.set(code,buf)}
 emit(pcmCache.get(code),vol,code,0,0,true)}
 function clockMusic(){
+if(banda45())return
 if(!sound||!music||(!ac&&!captureSound)||screenName==='pausa'||screenName==='controles')return
 if(screenName==='galeria'){if(!gallery11.paused)tocar34(gallery11.n,true);return}
 if(musica26())return
@@ -71,3 +72,59 @@ function portada44(){
  if(b===23&&j===6)acorde.forEach((m,k)=>tocar(m,'piano',9,.037,-.12,k*.022))
  beat=(beat+1)%384
 }
+// «Al margen», prueba opcional. La galería sigue permitiendo escuchar cada tema original.
+const archivo45='margen.mp3'
+let rock45=typeof location!=='undefined'&&new URLSearchParams(location.search).get('rock')==='1'
+let pista45=null,cargando45=false,fuente45=null,ganancia45=null,offset45=0,desde45=0,nivel45=-1,fallo45=false
+function etiqueta45(){
+ const b=el('rock45')
+ if(!b)return
+ b.textContent=(fallo45?'Reintentar rock':!rock45?'Probar rock':cargando45?'Cargando rock…':'Volver al original')+' [F3]'
+ b.title='Al margen · Rock instrumental para el menú y el combate. La galería conserva los temas de cada escenario.'
+ b.setAttribute?.('aria-pressed',String(rock45))
+}
+function frenar45(){
+ if(!fuente45)return
+ const t=ac.currentTime
+ offset45=(offset45+Math.max(0,t-desde45))%51.2
+ ganancia45.gain.setTargetAtTime(0,t,.012)
+ fuente45.stop(t+.07)
+ fuente45=null;ganancia45=null;nivel45=-1
+}
+function cambiar45(){
+ rock45=!rock45;fallo45=false
+ cortar34();frenar45();beat=musicSteps=0
+ if(rock45){if(!sound)toggleSound();if(!music)toggleMusic()}
+ etiqueta45()
+}
+async function traer45(){
+ cargando45=true;etiqueta45()
+ try{
+  const r=await fetch(archivo45)
+  if(!r.ok)throw Error('No se pudo abrir Al margen')
+  pista45=await ac.decodeAudioData(await r.arrayBuffer())
+  if(pista45.duration<51)throw Error('Pista incompleta')
+ }catch(e){
+  pista45=null;fallo45=rock45;rock45=false
+ }finally{cargando45=false;etiqueta45()}
+}
+function banda45(){
+ if(!ac||!rock45||!sound||!music||screenName==='galeria'||screenName==='pausa'||screenName==='controles'||!focus9){
+  frenar45();return false
+ }
+ if(!pista45){if(!cargando45)traer45();return true}
+ if(!fuente45){
+  fuente45=ac.createBufferSource();ganancia45=ac.createGain()
+  ganancia45.gain.value=0
+  fuente45.buffer=pista45;fuente45.loop=true
+  // Compensar el retardo de codificación cuando el decodificador lo conserva.
+  const inicio=pista45.duration>51.22?1105/44100:0
+  fuente45.loopStart=inicio;fuente45.loopEnd=Math.min(pista45.duration,inicio+51.2)
+  fuente45.connect(ganancia45);ganancia45.connect(ac.destination)
+  desde45=ac.currentTime;fuente45.start(desde45,inicio+offset45)
+ }
+ const v=hablando30?.045:screenName==='duelo'?(intro||ending||finish9?.069:.119):screenName==='remate'?.054:.15
+ if(nivel45!==v){ganancia45.gain.setTargetAtTime(v,ac.currentTime,v<nivel45?.021:.12);nivel45=v}
+ return true
+}
+

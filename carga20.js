@@ -8,7 +8,8 @@ const laminas20=[
 ]
 function recursosActor20(i){
  let res=['ficha'+roster[i][4],'caida'+i,'golpe'+i,'paso'+i,...laminas20[i].split(' ')]
- if(elenco32.includes(i))res.push(plancha32('A'+i).recurso)
+ const cara=plancha32('A'+i)
+ if(cara)res.push(cara.recurso)
  if(i<5)res.push('andar'+i)
  if(i)res.push('A'+i,'B'+i)
  else res.push(...Object.keys(atlas8).map(k=>'s8_'+k))
