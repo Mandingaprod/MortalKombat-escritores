@@ -99,7 +99,7 @@ function canal40(r,c){
  const inicio=()=>{
   if(red40!==r||r.activa)return
   r.activa=true;r.ultimo=Date.now()
-  enviar40(['hola',42,r.lado]);enviar40(['ping',Date.now()])
+  enviar40(['hola',46,r.lado]);enviar40(['ping',Date.now()])
  }
  c.on('open',inicio);if(c.open)inicio()
 }
@@ -120,7 +120,7 @@ function recibir40(d){
   return
  }
  if(tipo==='hola'&&r.fase==='conectar'){
-  if(n!==42||a!==1-r.lado)return falla40('Necesitan la misma versión del juego.')
+  if(n!==46||a!==1-r.lado)return falla40('Necesitan la misma versión del juego.')
   elegir40();return
  }
  if(n!==r.n)return

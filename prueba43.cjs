@@ -71,12 +71,45 @@ console.log('OK · 323 rutas, tres niveles, reanudación, premios, mandos, avanc
 run(`
 let starts=0,stops=0,vol=0
 ac={currentTime:0,createBufferSource(){return {start(){starts++},stop(){stops++},connect(){}}},createGain(){return {gain:{setTargetAtTime(v){vol=v}},connect(){}}}}
-pista45={duration:51.226}
+cache46[1]={duration:89.48};cache46[2]={duration:51.226}
 screenName='inicio';music=sound=focus9=true
-cambiar45();clockMusic();clockMusic();assert.equal(starts,1)
+cambiar45();clockMusic();clockMusic();assert.equal(starts,1);assert.equal(fuente45.loopEnd,89.48)
 screenName='duelo';intro=0;clockMusic();let full=vol;hablando30={};clockMusic();assert(vol<full)
 ac.currentTime=4;screenName='pausa';clockMusic();assert.equal(stops,1);assert.equal(offset45,4)
 screenName='duelo';clockMusic();assert.equal(starts,2)
 toggleMusic();assert.equal(stops,2);toggleMusic();clockMusic();assert.equal(starts,3)
-cambiar45();assert.equal(stops,3);assert.equal(rock45,false)
+cambiar45();assert.equal(stops,3);assert.equal(tema46,2)
+clockMusic();assert.equal(fuente45.loopEnd-fuente45.loopStart,51.2)
+cambiar45();assert.equal(tema46,0);assert.equal(stops,4)
+cambiar45();assert.equal(tema46,1);assert.equal(offset45,4)
+`)
+
+run(`
+ready=true;decor=()=>1;effect=tone=announce=strum=sonidoEscena11=()=>{}
+const dibujado=[]
+g=new Proxy({measureText:()=>({width:80}),width:1024,height:1536,fillText:(s)=>dibujado.push(s)},{get:(o,k)=>o[k]??((...args)=>{assert(!args.some(a=>typeof a==='number'&&!Number.isFinite(a)),String(k));return g})})
+images=new Proxy({},{get:()=>g});home=g
+mode=1;p1=2;p2=16;newDuel()
+let turnos=[],resta=0
+decir30=(i,txt)=>{assert(!hablando30);turnos.push(i);hablando30={};resta=129}
+sound=activarVoces30=true
+for(let k=0;intro&&k<510;k++){if(resta&&!--resta)hablando30=null;simulate()}
+assert.equal(intro,0);assert.deepEqual(turnos,[2,16])
+assert.equal(tick,0);assert(!hablando30)
+winIndex=0;score=[2,0];screenTicks=120;goTo('resultado');resultado42(actors[0])
+for(const s of ['TIERRA','CIELO',...'123456789','10'])assert.equal(dibujado.filter(v=>v===s).length,1)
+for(let j=0;j<20;j++)for(let lado=0;lado<2;lado++){
+ const a=fighter(j,lado)
+ assert(recarga28(a)>=360)
+ for(let age=1;age<=36;age++)assert(ataque24({...a,age,attack:'upper'}))
+}
+const [a,b]=actors
+a.cd=1;b.bind=30;update(a,b);assert.equal(a.cd,45)
+queueInput(a,'power');assert.equal(a.queue.length,0)
+b.bind=0;for(let t=0;t<45;t++)update(a,b);assert.equal(a.cd,0)
+mode=3;assert.equal(recarga28(a),75)
+a.combo=2;b.stun=13;a.serie25=estilos25[a.who].serie;a.attack='kick'
+assert(firma25(a,b,'kick'));assert(!firma25(a,b,'power'))
+golpeFinal25(a,b,1,'kick',332,445)
+for(tick=0;tick<=27;tick++)firmaVisual46(a)
 `)

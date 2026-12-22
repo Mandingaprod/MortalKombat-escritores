@@ -194,10 +194,19 @@ function frase30(i,n){
  if(activarVoces30&&!decir30(i,historias29[i][n])&&n===3)effect('voice',i,.39)
 }
 function microfono30(){
- if(intro===149&&round===1&&mode!==3){
-  const lado=leg%2&&mode===2?1:0
-  decir30(actors[lado].who,replica29(actors[lado].who,actors[1-lado].who,lado))
+ if(round!==1||mode===3)return false
+ const a=actors[0]
+ // Nunca hacer depender la simulación online de las voces de un navegador.
+ if(intro===149||intro===88){
+  const lado=Number(intro===88),i=actors[lado].who
+  a.espera46=0
+  decir30(i,replica29(i,actors[1-lado].who,lado))
  }
+ if((intro===93||intro===24)&&a.espera46!=null){
+  const espera=red40?80:hablando30&&sound&&activarVoces30?190:0
+  if(a.espera46<espera){a.espera46++;return true}
+ }
+ return false
 }
 function leerFrase30(n){
  callar30()

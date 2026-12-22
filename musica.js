@@ -73,43 +73,53 @@ function portada44(){
  beat=(beat+1)%384
 }
 // «Al margen», prueba opcional. La galería sigue permitiendo escuchar cada tema original.
-const archivo45='margen.mp3'
-let rock45=typeof location!=='undefined'&&new URLSearchParams(location.search).get('rock')==='1'
+const temas46=['Original','Tinta negra','Al margen']
+const archivos46=['','tinta.mp3','margen.mp3']
+const inicio46=typeof location==='undefined'?null:new URLSearchParams(location.search).get('rock')
+let tema46=inicio46==='tinta'?1:inicio46==='1'?2:0
+const cache46=[],posiciones46=[0,0,0]
+let carga46=0
 let pista45=null,cargando45=false,fuente45=null,ganancia45=null,offset45=0,desde45=0,nivel45=-1,fallo45=false
 function etiqueta45(){
  const b=el('rock45')
  if(!b)return
- b.textContent=(fallo45?'Reintentar rock':!rock45?'Probar rock':cargando45?'Cargando rock…':'Volver al original')+' [F3]'
- b.title='Al margen · Rock instrumental para el menú y el combate. La galería conserva los temas de cada escenario.'
- b.setAttribute?.('aria-pressed',String(rock45))
+ b.textContent=(fallo45?'Reintentar rock':cargando45?'Cargando…':temas46[tema46])+' [F3]'
+ b.title='Cambiar a '+temas46[(tema46+1)%3]+' · Original / Tinta negra (Suno) / Al margen. La galería conserva sus temas.'
+ b.setAttribute?.('aria-label','Música actual, '+temas46[tema46]+'. '+b.title)
 }
 function frenar45(){
  if(!fuente45)return
  const t=ac.currentTime
- offset45=(offset45+Math.max(0,t-desde45))%51.2
+ offset45=(offset45+Math.max(0,t-desde45))%(fuente45.loopEnd-fuente45.loopStart)
  ganancia45.gain.setTargetAtTime(0,t,.012)
  fuente45.stop(t+.07)
  fuente45=null;ganancia45=null;nivel45=-1
 }
 function cambiar45(){
- rock45=!rock45;fallo45=false
  cortar34();frenar45();beat=musicSteps=0
- if(rock45){if(!sound)toggleSound();if(!music)toggleMusic()}
+ posiciones46[tema46]=offset45
+ tema46=fallo45||((tema46+1)%3)
+ carga46++;fallo45=false;cargando45=false
+ pista45=cache46[tema46]||null;offset45=posiciones46[tema46]
+ if(tema46){if(!sound)toggleSound();if(!music)toggleMusic()}
  etiqueta45()
 }
 async function traer45(){
+ const seleccion=tema46,n=++carga46
  cargando45=true;etiqueta45()
  try{
-  const r=await fetch(archivo45)
-  if(!r.ok)throw Error('No se pudo abrir Al margen')
-  pista45=await ac.decodeAudioData(await r.arrayBuffer())
-  if(pista45.duration<51)throw Error('Pista incompleta')
+  const r=await fetch(archivos46[seleccion])
+  if(!r.ok)throw Error('No se pudo abrir '+temas46[seleccion])
+  const pista=await ac.decodeAudioData(await r.arrayBuffer())
+  if(pista.duration<51)throw Error('Pista incompleta')
+  cache46[seleccion]=pista
+  if(n===carga46)pista45=pista
  }catch(e){
-  pista45=null;fallo45=rock45;rock45=false
- }finally{cargando45=false;etiqueta45()}
+  if(n===carga46){pista45=null;fallo45=seleccion;tema46=0;offset45=0}
+ }finally{if(n===carga46){cargando45=false;etiqueta45()}}
 }
 function banda45(){
- if(!ac||!rock45||!sound||!music||screenName==='galeria'||screenName==='pausa'||screenName==='controles'||!focus9){
+ if(!ac||!tema46||!sound||!music||screenName==='galeria'||screenName==='pausa'||screenName==='controles'||!focus9){
   frenar45();return false
  }
  if(!pista45){if(!cargando45)traer45();return true}
@@ -118,8 +128,8 @@ function banda45(){
   ganancia45.gain.value=0
   fuente45.buffer=pista45;fuente45.loop=true
   // Compensar el retardo de codificación cuando el decodificador lo conserva.
-  const inicio=pista45.duration>51.22?1105/44100:0
-  fuente45.loopStart=inicio;fuente45.loopEnd=Math.min(pista45.duration,inicio+51.2)
+  const inicio=tema46===2&&pista45.duration>51.22?1105/44100:0
+  fuente45.loopStart=inicio;fuente45.loopEnd=tema46===1?pista45.duration:Math.min(pista45.duration,inicio+51.2)
   fuente45.connect(ganancia45);ganancia45.connect(ac.destination)
   desde45=ac.currentTime;fuente45.start(desde45,inicio+offset45)
  }
@@ -127,4 +137,3 @@ function banda45(){
  if(nivel45!==v){ganancia45.gain.setTargetAtTime(v,ac.currentTime,v<nivel45?.021:.12);nivel45=v}
  return true
 }
-

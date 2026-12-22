@@ -7,5 +7,6 @@ for f,name in [('serif','Edicion'),('palo','Cartel')]:
  enc=base64.b64encode(P('tipografias/'+f+'.ttf').read_bytes()).decode()
  s=s.replace('<style>','<style>\n@font-face{font-family:'+name+';font-weight:700;src:url(data:font/ttf;base64,'+enc+') format("truetype")}\n')
 js=js.replace("'margen.mp3'", "'data:audio/mpeg;base64,"+base64.b64encode(P('margen.mp3').read_bytes()).decode()+"'")
+js=js.replace("'tinta.mp3'", "'data:audio/mpeg;base64,"+base64.b64encode(P('tinta.mp3').read_bytes()).decode()+"'")
 s=s.replace('</body>', '<!-- '+P('Musica45.txt').read_text()+' -->\n</body>')
-P('Letra_muerta_v045.html').write_text(s.replace('/*JUEGO*/',js))
+P('Letra_muerta_v046.html').write_text(s.replace('/*JUEGO*/',js))

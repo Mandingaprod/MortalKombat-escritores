@@ -43,10 +43,10 @@ let row=keys[a.side]
 return{move:Number(held.has(row[1]))-Number(held.has(row[0])),guard:held.has(row[3])?'low':held.has(row[7])?'high':''}}
 function recarga28(a){
  if(mode===3)return 75
- if(a.who===13)return 345
- if([3,5,12,16,19].includes(a.who))return 246
- if(a.who===9||a.who===4)return 241
- return 270
+ if(a.who===13)return 450
+ if([3,5,12,16,19].includes(a.who))return 375
+ if(a.who===9||a.who===4)return 360
+ return 405
 }
 function startMove(a,m){
 preparar25(a,m);a.inercia20=0;prepararEstilo(a,m);if(m==="jump"){a.air=a.move*5.6*perfiles[a.who][5];a.launch=4;a.guard='';return}
@@ -114,7 +114,11 @@ if(a.who===1&&a.alt)invoca16(a,b)
 if(a.who===1&&!a.alt&&a.age>=14&&a.age<39&&!a.landed)a.x+=a.d*15}
 if(a.age>(enVuelo18(a)?q.end:finAtaque(a,m))){soltar18(a);if(['body','sweep'].includes(m))a.release9=6;a.attack=''}}
 function update(a,b){
-if(a.glare9)a.glare9--;if(a.answer)a.answer--;if(a.heat&&--a.heat===21&&a.stun)a.vy=5.8;if(a.web)a.web--;if(a.cage)a.cage--;if(a.bind&&!--a.bind&&a.lana){a.lana=false;effect("air",a.who,.5)}if(a.invulnerable)a.invulnerable--;if(a.cd)a.cd--
+if(a.glare9)a.glare9--;if(a.answer)a.answer--;if(a.heat&&--a.heat===21&&a.stun)a.vy=5.8;if(a.web)a.web--;if(a.cage)a.cage--;if(a.bind&&!--a.bind&&a.lana){a.lana=false;effect("air",a.who,.5)}if(a.invulnerable)a.invulnerable--;if(a.cd){
+ a.cd--
+ // Si el rival todavía está inmovilizado, dejarle tiempo para defenderse.
+ if(mode!==3&&a.cd<45&&(b.bind||b.cage||b.down||b.stun||b.heat))a.cd=45
+}
 if(a.brake12)a.brake12--;if(a.lock12)a.lock12--;if(a.notice)a.notice--
 if(a.rest)a.rest--
 if(a.parry)a.parry--
@@ -246,7 +250,7 @@ if(specialType==='cosmosEnd'){a.combo=7;a.total=28;a.show=54;a.cosmos9=0}
 if(specialType==='hound'||specialType==='cash'){b.down=0;b.stun=18;b.vx=dir*2.1;b.hurt='body'}
 if(specialType==='houndsEnd'||specialType==='cashEnd'){b.vy=6;b.vx=dir*13}
 impacto11(a,b,m,down)
-if(firma)golpeFinal25(a,b,dir,m)
+if(firma)golpeFinal25(a,b,dir,m,x,y)
 recibir19(b,m,dir)
 if(m==='power'&&b.hit19){
  b.hit19.altura35=z
@@ -290,7 +294,7 @@ return}
 if(screenName!=='duelo')return
 if(finish9){finishTick9();return}
 if(enMapa27())return
-if(intro){microfono30();sonidoEscena11(place,++escenaTick);if(--intro===17){tone(612,.27);announce('¡A pelear!')};return}
+if(intro){escenaTick++;if(microfono30())return;if(--intro===17){tone(612,.27);announce('¡A pelear!')};return}
 if(freeze>0){freeze--;return}
 tick++;if(lesson>=0&&completed&&!--completed){lesson++;if(lesson>3){lesson=-1;drill=0;begin(true);note10(actors[0],'PRÁCTICA COMPLETA',120)}else reset10();return}if(!ending)sonidoEscena11(place,++escenaTick);gates=gates.filter(o=>++o.t<45);foams=foams.filter(o=>++o.t<22);ties=ties.filter(o=>++o.t<18);shake*=.59;sparks=sparks.filter(j=>++j.t<19);sigils=sigils.filter(p=>++p.t<51)
 let [a,b]=actors

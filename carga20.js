@@ -39,7 +39,10 @@ function recortar20(k,im){
    if(k==='p')px[i]*=clamp((244-l)/38)
    else px[i]=matte.includes(k)?px[i]*clamp((201-l)/54):255*clamp((255-l)/22)
   }
-  m.putImageData(frame,0,0);im=cv
+  m.putImageData(frame,0,0)
+  // La mano de la primera toma invade el margen libre de la segunda.
+  if(k==='golpe16')m.clearRect(454,74,100,75)
+  im=cv
  }
  images[k]=im
  if(k.startsWith('s8_'))cleanSheets8(k)

@@ -26,7 +26,7 @@ function marcha26(a,dist){
  const [,,,,,,,,amp,periodo,sesgo,paso,alza]=anatomia26[a.who]
  const peso=1-S(huellas23.get(a)?.freno||0,0,6)
  const d=dist*32/paso,va=S(abs(d),0,18)*peso
- const fase=(screenName==='duelo'&&intro?-intro:tick)*tau/periodo+a.who*1.357
+ const fase=(screenName==='duelo'&&intro?escenaTick:tick)*tau/periodo+a.who*1.357
  const k=tall9[a.who]/250,onda=sin(fase),doble=sin(2*fase+.8)
  const pies=[false,true].map(frente=>{
   const [x,z]=suela23(d,frente)

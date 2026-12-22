@@ -24,7 +24,7 @@ for k in [n for n in parts if n.startswith('pista38_')]:
 parts.remove('gestos37')
 shutil.copy('gestos37.js',build/'gestos37.js')
 shutil.copy('voz.json',build/'voz.json')
-for file in ['peerjs.min.js','Licencia_PeerJS.txt','margen.mp3','Musica45.txt']:shutil.copy(file,build/file)
+for file in ['peerjs.min.js','Licencia_PeerJS.txt','margen.mp3','tinta.mp3','Musica45.txt']:shutil.copy(file,build/file)
 js='const voz9=[]'+';\nconst atlas9='+fuente('elenco')+';\nconst saltos18='+fuente('saltos18')+';\nconst series8='+fuente('muestras')+',atlas8='+fuente('atlas')+';\nconst places='+fuente('escenarios')+',assets='+json.dumps(data,ensure_ascii=False)+';\n'+'\n'.join(P(k+'.js').read_text() for k in parts)
 s=P('base.html').read_text()
 for f,name in [('serif','Edicion'),('palo','Cartel')]:

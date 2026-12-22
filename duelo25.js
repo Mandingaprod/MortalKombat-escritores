@@ -52,9 +52,29 @@ function enlace25(a,b,m){
 function firma25(a,b,m){
  return a.combo===2&&b.stun>0&&a.serie25?.length===3&&a.attack===m&&!a.y&&m!=='power'
 }
-function golpeFinal25(a,b,dir,m){
+// Tres trazos breves en el punto de impacto. Sin golpes ni daño adicionales.
+function firmaVisual46(a){
+ const marca=a.trazo46,t=tick-a.firma25
+ if(!marca||t<0||t>=26)return
+ const color=a.side?blue:gold,k=1-S(t,10,26)
+ g.save();g.translate(marca.x,marca.y);g.scale(marca.dir,1)
+ g.globalAlpha*=k
+ for(let i=0;i<3;i++){
+  const u=reduce28?1:S(t+3-2*i,0,9)
+  if(!u)continue
+  const x=-58+16*i,y=36+9*i
+  const p=[x,y,x+40*u,y-49*u,x+(114-i*9)*u,y-(100+i*4)*u]
+  line(p,12-i*2,ink,.86);line(p,6-i,color);line(p,1.6,cream)
+  if(!reduce28)for(let j=0;j<6;j++){
+   const d=rand(47*i+j)
+   oval(p[4]+(13+39*d)*u,p[5]+(rand(83*i+j)-.5)*52*u,1+3*d,1+2*d,color,u)
+  }
+ }
+ g.restore()
+}
+function golpeFinal25(a,b,dir,m,x,y){
  const estilo=estilos25[a.who]
- a.firma25=tick
+ a.firma25=tick;a.trazo46={x,y,dir}
  // Una patada a la tibia quita el apoyo, un directo levanta, el resto aleja.
  b.vy=m==='shin'?2.6:m==='jab'?8.7:m==='kick'?6.1:4.6
  b.vx=dir*((m==='kick'?19:m==='body'?16:12)+estilo.fuerza)

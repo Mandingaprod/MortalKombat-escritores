@@ -38,7 +38,7 @@ function apertura26(){
    textAt(variante27(a)?ediciones27[a.who].toUpperCase():i?mode===1?'JUGADOR  2':'COMPUTADORA':'JUGADOR  1',x,513,17,color,'center',false,3)
    textAt(shortName(a.who).toUpperCase(),x,576,49,cream,'center',true,1,552)
    line([x-101,603,x+101,603],1,color,.85);diamond(x,603,4,color)
-   if(round===1)textAt(replica29(a.who,actors[1-i].who,i),x,636,23,cream,"center",true,0,568)
+   if(round===1)textAt(replica29(a.who,actors[1-i].who,i),x,636,23,(intro>88?0:1)===i?color:cream,"center",true,0,568)
   }
   g.save();g.translate(640,339);g.rotate(pi/4)
   rect(-47,-47,94,94,'#0d101b');border(-47,-47,94,94,gold,2);border(-42,-42,84,84,'#826749');g.restore()
@@ -56,6 +56,29 @@ function apertura26(){
 // El emblema se construye alrededor del ganador. El tiempo se limita al final
 // de la animación para que el menú quede quieto y siga aceptando entradas.
 const sellos26=['pluma','barco','rayuela','ola','cerco','rosa','aleph','foto','sur','páginas','órbitas','azulejo','túnel','limón','brújula','película','espiral','cuerdas','diario','campo']
+// Un solo tablero en el eje de la pantalla, entre la figura y la ficha.
+function rayuela46(t,c){
+ const entrada=S(t,0,38)
+ g.save();g.translate(640,351);g.globalAlpha*=entrada
+ g.lineJoin='round';g.lineCap='round'
+ g.shadowColor='#080912';g.shadowBlur=4
+ const trazo=(p)=>{line(p,3,c);line(p.map((n,i)=>n+1.9*rand(i+7)-1),1,cream,.77)}
+ const filas=[[1],[2],[3],[4,5],[6],[7,8],[9],[10]]
+ for(let i=0;i<filas.length;i++){
+  const fila=filas[i],y=208-51*i,w=42*fila.length
+  rect(-w,y-51,w*2,51,'#111320',.86)
+  trazo([-w,y,-w,y-51,w,y-51,w,y,-w,y])
+  if(fila.length===2)trazo([0,y-51,0,y])
+  fila.forEach((n,k)=>textAt(String(n),42-w+84*k,y-16,28,cream,'center',true))
+ }
+ g.beginPath();g.ellipse(0,-200,60,51,0,pi,tau)
+ g.closePath();g.fillStyle='#181823';g.fill()
+ g.strokeStyle=c;g.lineWidth=3;g.stroke()
+ textAt('CIELO',0,-215,18,c,'center',false,2)
+ textAt('TIERRA',0,237,17,c,'center',false,2)
+ diamond(0,254,3,c)
+ g.restore()
+}
 function sello26(j,t,c){
  const z=S(t,1,52),a=z*tau,h=sellos26[j]
  g.save();g.translate(241,349);g.globalAlpha*=.8*z
@@ -81,13 +104,15 @@ function sello26(j,t,c){
    for(let x=-181;x<=181;x+=3)l.push(x,25*i-76+(j===3?24*sin(x*.028+i*.45+a):j===17?x*.32:j===19?51*cos(x*.013+i*.32):0))
    line(l,i%3?1:3,c,.72)
   }
- }else if(h==='película'||h==='rayuela'||h==='diario'||h==='páginas'){
-  g.rotate(j===2?.23:-.21)
+ }else if(h==='rayuela'){
+  g.restore()
+  return
+ }else if(h==='película'||h==='diario'||h==='páginas'){
+  g.rotate(-.21)
   for(const x of [-146,146]){
    border(x-37,-154,74,308,c,2)
    for(let i=0;i<8;i++){
     if(j===15){rect(x-32,i*38-148,7,13,c);rect(x+25,i*38-148,7,13,c)}
-    else if(j===2)textAt(String(i+1),x,i*38-129,19,c,'center',true)
     else for(let n=0;n<4;n++)rect(x-29,i*38-144+n*7,52-n%2*13,2,c,.55)
     if(i%2===1)line([x-37,i*38-114,x+37,i*38-114],1,c)
    }
