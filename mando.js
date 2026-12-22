@@ -224,13 +224,14 @@ function vista43(n){guia43=n;aviso39='';limpiar39()}
 function boton43(b){return ['A / ×','B / ○','X / □','Y / △','LB / L1','RB / R1','LT / L2','RT / R2','Select','Start','L3','R3','↑','↓','←','→'][b]}
 function accion43(d,b){
  const k=mapa39[d].indexOf(b)
- return k>=0?accion39[k]:({4:'Ver especiales',5:'Ver remates',7:'Ensayar remate',10:'Cambiar rival de práctica'})[b]
+ return k>=0?accion39[k]:({4:'Ver especiales',5:'Ver remates',7:'Ensayar remate',10:'Cambiar conducta del rival'})[b]
 }
 function guiaMando43(){
  const d=guia43+2,p=pads9[guia43-1],down=p?.down||new Set(),m=mapa39[d],alto=m[7],cobre='#b18a58'
  const lit=b=>down.has(b)?blue:b===alto?gold:cream
- title(true)
+ g.drawImage(home,0,0);rect(0,0,W,H,'#070911',.83);frameEdge()
  textAt('Controles',75,70,34,cream,'left',true)
+ textAt('LETRA  MUERTA',530,66,24,gold,'center',true,4)
  for(let i=0;i<3;i++){
   const x=858+i*138
   rect(x-65,38,130,42,i===guia43?'#742923':'#171721')
@@ -246,7 +247,7 @@ function guiaMando43(){
  }
  function ref(b,x,y,u,v,sub=''){
   const left=x<640,k=left?303:977,sign=left?1:-1
-  line(b===2?[977,322,915,322,888,311,760,311,752,301]:[k,y-6,k+sign*39,y-6,u-sign*20,v,u,v],down.has(b)?3:1.5,down.has(b)?blue:b===alto?gold:cobre)
+  line(b===2?[977,322,924,322,896,310,817,310,790,291,758,291]:[k,y-6,k+sign*39,y-6,u-sign*20,v,u,v],down.has(b)?3:1.5,down.has(b)?blue:b===alto?gold:cobre)
   diamond(k,y-6,3,lit(b))
   const a=left?'right':'left'
   textAt((b<4?boton43(b)+'    ':'')+accion43(d,b),x,y,22,lit(b),a,false,.35,231)
@@ -298,7 +299,7 @@ function guiaMando43(){
  line([710,392,710,417,743,417],1.5,cobre)
  textAt('R3   ·   '+accion43(d,11),755,424,20,lit(11),'left')
  textAt('Presioná la palanca derecha',755,445,16,cream,'left')
- textAt('L3   ·   Cambiar rival en Práctica',651,425,16,lit(10),'right')
+ textAt('L3   ·   Conducta del rival en Práctica',651,425,16,lit(10),'right')
  const prueba=[...down].filter(b=>b!==8&&b!==9).map(b=>boton43(b)+'  ·  '+accion43(d,b)).join('     +     ')
  textAt(prueba||aviso39||(p?'Probá los botones. Se iluminan al pulsarlos.':'Conectá el mando '+guia43+' y pulsá un botón para probarlo.'),640,480,20,blue,'center',false,.6,1090)
  rect(73,498,1134,97,'#101622',.98);border(73,498,1134,97,'#785b40')
@@ -308,7 +309,7 @@ function guiaMando43(){
   if(i)line([x-139,516,x-139,577],1,cobre)
   textAt(t,x,535,23,gold,'center',true);textAt(s,x,570,21,cream,'center',false,0,261)
  })
- btn(237,636,317,'Tabla   ·   J / Select',false,()=>vista43(0),43)
+ btn(237,636,317,'Cambiar vista   ·   J / Select',false,()=>vista43((guia43+1)%3),43)
  btn(640,636,317,'Redefinir   ·   R',true,iniciar39,43)
  btn(1043,636,317,'Volver   ·   Esc / Start',false,closeHelp,43)
  textAt('J o Select cambia de vista. Para un bloqueo justo, cubrite un instante antes del golpe.',640,684,17,cream)
