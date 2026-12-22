@@ -15,6 +15,7 @@ function timbre34(mid,vol,dur,tipo,pan,delay){
  let buf=banco34.get(key)
  if(!buf){
   buf=onda34(mid,tipo,N)
+  if(['piano','criolla','arco','flauta','fuelle','vidrio','electrica'].includes(tipo))buf=sala44(buf)
   if(banco34.size>=192){
    const vieja=banco34.keys().next().value
    banco34.delete(vieja);audioCache.delete(vieja)
@@ -25,7 +26,9 @@ function timbre34(mid,vol,dur,tipo,pan,delay){
 }
 // El ruido de teclas y parches nunca consume el azar del juego.
 function onda34(mid,tipo,N){
- const sr=hz,f=440*2**((mid-69)/12),dur=N/sr,buf=new Float32Array(N)
+ const sr=hz,f=440*2**((mid-69)/12),dur=N/sr
+ if(tipo==='piano'||tipo==='bajo'||tipo==='criolla')return cuerda44(tipo,f,N)
+ const buf=new Float32Array(N)
  // Las cuerdas largas no necesitan ruido. Se calculan fuera del bucle de percusión.
  if(tipo==='arco'){
   for(let i=0;i<N;i++){
@@ -44,22 +47,15 @@ function onda34(mid,tipo,N){
   z+=.42*(r-z);grave+=.051*(z-grave)
   let y
   if(tipo==='fuelle'){
-   const a=p+vib+.42*exp(-43*t),b=p*1.003+vib
-   y=(sin(a)+.5*sin(b)+.44*sin(2*a)+.35*sin(3*b)+.17*sin(4*a)+.22*sin(5*b)+.13*sin(7*a)+.15*sin(7*b)+.16*sin(9*b)+.11*sin(11*a)+.036*z)
-   y*=.42*(1-exp(-57*t))*(.65+.24*sin(pi*q)+.11*sin(23*t))*(1-q**6)
-  }else if(tipo==='bajo'){
-   const x=p+.52*(1-exp(-62*t))
-   y=(sin(x)+.42*sin(2*x)+.23*sin(3*x)*exp(-6*t)+.22*z*exp(-43*t))*exp(-3.4*t)
-  }else if(tipo==='piano'){
-   y=(sin(p)+.43*sin(2.001*p)+.32*sin(3.004*p)*exp(-6*t)+.17*sin(4.007*p)+.13*sin(6.02*p)+.16*z*exp(-77*t))*exp(-5.1*t)
+   const a=p+vib+.31*exp(-39*t),b=p*1.002+vib+.14*sin(12*t)
+   y=(sin(a)+.5*sin(b)+.44*sin(2*a)+.35*sin(3*b)+.17*sin(4*a)+.22*sin(5*b)+.13*sin(7*a)+.15*sin(7*b)+.105*sin(9*b)+.07*sin(11*a)+.061*z)
+   y*=.43*(1-exp(-41*t))*(.68+.27*sin(pi*q)+.05*sin(19*t))*(1-q**5)
   }else if(tipo==='golpe'){
    y=(sin(tau*(51*t+1.31*(1-exp(-55*t))))+.34*z*exp(-74*t))*exp(-13*t)
   }else if(tipo==='tecla'){
    y=(z-grave+.2*sin(p)+.19*sin(2.3*p))*exp(-87*t)+.31*(r-z)*exp(-160*Math.abs(t-.026))
   }else if(tipo==='caja'){
    y=(z-grave)*exp(-21*t)+.32*sin(p)*exp(-27*t)
-  }else if(tipo==='criolla'){
-   y=(sin(p+.26*exp(-77*t))+.43*sin(2.001*p)+.21*sin(4.003*p)*exp(-6*t)+.33*z*exp(-81*t))*exp(-4*t)
   }else if(tipo==='flauta'){
    y=(sin(p+vib)+.17*sin(2*p+vib)+.1*sin(3*p)+.12*z)*(1-exp(-39*t))*(1-q**3)*.78
   }else if(tipo==='vidrio'){
@@ -120,7 +116,13 @@ function tocar34(n,gal){
  const pulso=paso*(limite?.92:1)
  musicSteps=Math.round((beat+1)*pulso)-Math.round(beat*pulso)-1
  const amp=(gal?.62:tick<52?.19:hablando30?.13:freeze?.18:.315)*(limite?.84:sube?.91:1)
- const play=(m,v,d,a,p=0,retraso=0)=>note(m,a*amp,Math.min(2.25,d*paso/60),v,p,retraso*pulso/60)
+ const play=(m,v,d,a,p=0,retraso=0)=>{
+  const tecla=v==='piano',cuerda=tecla||v==='criolla'
+  const acento=j===0?1.04:j%4===3?.91:1
+  const r=cuerda?[.004,.013,.008,.018][(j+b)%4]:v==='fuelle'?.008:0
+  const largo=tecla?1.36:v==='criolla'?1.17:1
+  note(m,a*amp*acento*(tecla?.92:1),Math.min(2.25,d*paso*largo/60),v,p,retraso*pulso/60+r)
+ }
  const puente=b>=8&&b<16, c=b%8
  let base
  if(n===13){
@@ -183,7 +185,7 @@ function tocar34(n,gal){
    if(!a||sube&&a%2===0)play(36,'golpe',3,parche==='escobilla'?.099:.16)
    if(a||parche==='bombo')play(parche==='madera'?73:parche==='bombo'?41:56,parche,2.3,a%2?.125:.09,.19)
   }
-  if(k>=0){
+  if(k>=0&&!(puente&&c===0&&k%2)){
    const notas=[base+12,quinta,tercera,quinta,base+24,tercera]
    const acorde=respuesta==='piano'&&n!==2
    play(notas[k],respuesta,acorde?1.65:3.1,acorde?.071:.103,-.32)
@@ -199,7 +201,11 @@ function tocar34(n,gal){
    play(m,solista,(solista==='arco'?1.25:.88)*d,solista==='madera'?.226:.181,.19)
    if(sube&&(i%2===0||c>=6))play(m-12,puente?voz:'piano',d*.86,.085,-.14,.04)
   }
-  if(!j)play(base+12,'arco',15,.138,-.17)
+  if(!j&&!(puente&&c<2))play(base+12,'arco',15,.125,-.17)
+  if(b>=16&&!limite&&c%2===1&&[4,10,13].includes(j)){
+   const m=j===4?quinta:j===10?tercera:base+12
+   play(m,voz==='criolla'?'piano':'criolla',3.7,.088,.36,.08)
+  }
   if(sube&&j%4===2)play(63,'escobilla',1.8,.092,-.24)
   if(sube&&(j===4||j===12))play(53,parche==='bombo'?'bombo':'caja',2.3,.151,.12)
   if(c===7&&j===14)play(root+23,'piano',1.7,.101)
@@ -211,4 +217,46 @@ function tocar34(n,gal){
  }
  if(jefe&&j%4===0)play(root+[0,1,7,-5][j/4],'electrica',3.25,.12,-.16)
  beat=(beat+1)%384
+}
+
+// Osciladores recursivos para que la primera nota no demore el dibujo del juego.
+function cuerda44(tipo,f,N){
+ const out=new Float32Array(N),piano=tipo==='piano',bajo=tipo==='bajo'
+ const amps=piano?[.76,.46,.24,.115,.08,.042,.025,.032]:bajo?[.84,.54,.26,.14,.08,.03]:[.82,.43,.17,.06,.11,.055,.028]
+ const B=piano?.00018:bajo?.00007:.000036
+ const caida=piano?1.17+f*.00105:bajo?3.12:3.48
+ function parcial(freq,a,k){
+  if(freq>hz*.44)return
+  let paso=tau*freq/hz,coef=2*Math.cos(paso),u=0,v=-sin(paso),e=a,r=exp(-k/hz)
+  for(let i=0;i<N;i++){
+   const w=coef*u-v
+   v=u;u=w;out[i]+=u*e;e*=r
+  }
+ }
+ for(let k=1;k<=amps.length;k++){
+  let freq=f*k*Math.sqrt(1+B*(k*k-1)),a=amps[k-1],d=caida+(k-1)*(bajo?1.8:.85)
+  parcial(freq,a*(piano?.66:1),d)
+  if(piano)parcial(freq*1.00165,a*.34,d*.88)
+ }
+ parcial(bajo?88:piano?203:104,bajo?.14:.082,bajo?31:43)
+ parcial(bajo?153:352,.042,68)
+ let seed=9813+Math.floor(f),aire=0,e=1
+ const a=exp(-(bajo?49:78)/hz)
+ for(let i=0;i<N;i++){
+  seed=(seed*16807)%2147483647
+  aire+=.49*(seed/1073741824-1-aire)
+  out[i]=(out[i]+aire*e*(bajo?.23:.155))*Math.min(1,i/(bajo?105:piano?122:55),(N-i)/Math.min(N/3,piano?4480:1600))
+  e*=a
+ }
+ return out
+}
+function sala44(buf){
+ // Reflexiones tempranas de una sala chica. La cola termina con la nota al silenciar.
+ const n=buf.length,out=new Float32Array(n+5880)
+ for(let i=0;i<n;i++){
+  const x=buf[i]
+  out[i]+=x;out[i+563]+=.084*x;out[i+976]-=.064*x;out[i+1447]+=.063*x
+  out[i+2121]+=.046*x;out[i+3397]-=.031*x;out[i+4739]+=.022*x;out[i+5871]+=.015*x
+ }
+ return out
 }
