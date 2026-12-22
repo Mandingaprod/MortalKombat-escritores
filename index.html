@@ -5,7 +5,7 @@
 @font-face{font-family:Edicion;font-weight:700;src:url(./serif.ttf) format("truetype")}
 
 *{box-sizing:border-box}body{background:#090c12;color:#f8ebd4;margin:0;min-height:100vh;font:17px/1.5 Cartel;display:grid;place-items:center}main{width:min(98vw,1440px,calc((100vh - 66px)*1.77778));min-width:min(96vw,660px)}canvas{display:block;width:100%;height:auto;outline:1px solid #826842;box-shadow:0 8px 65px #000;touch-action:manipulation}footer{display:flex;flex-wrap:wrap;justify-content:space-between;padding:12px 0;gap:10px;color:#cbbda9;font-size:16px}button{border:0;color:#efd19a;background:none;cursor:pointer;font:inherit}canvas:fullscreen{object-fit:contain;background:#07080c}button:hover{text-decoration:underline}b{color:#e9ce9b}
-</style></head><body><main><div id="load">Preparando la biblioteca…</div><canvas width="1280" height="720" id="game" aria-label="Letra muerta. Elegí un modo con las flechas y pulsá Enter. C para ver los controles. J cambia entre la tabla y los dos mandos. O para jugar online." tabindex="0"></canvas><footer><span><b>LETRA MUERTA</b> &nbsp; / &nbsp; 0.44 · Duelo de escritores</span><div><button id="help">Controles [C]</button> · <button id="sound">Sonido [M]</button> · <button id="music">Música [N]</button> · <button id="voces">Voces [F2]</button> · <button id="full">Pantalla completa</button></div></footer></main>
+</style></head><body><main><div id="load">Preparando la biblioteca…</div><canvas width="1280" height="720" id="game" aria-label="Letra muerta. Elegí un modo con las flechas y pulsá Enter. C para ver los controles. J cambia entre la tabla y los dos mandos. O para jugar online. F3 para probar el rock instrumental." tabindex="0"></canvas><footer><span><b>LETRA MUERTA</b> &nbsp; / &nbsp; 0.45 · Duelo de escritores</span><div><button id="help">Controles [C]</button> · <button id="sound">Sonido [M]</button> · <button id="rock45">Probar rock [F3]</button> · <button id="music">Música [N]</button> · <button id="voces">Voces [F2]</button> · <button id="full">Pantalla completa</button></div></footer></main>
 <script src="./pista38_0.js" defer></script>
 <script src="./pista38_1.js" defer></script>
 <script src="./pista38_2.js" defer></script>
@@ -503,7 +503,7 @@ function anuncioBase38(i){
 
 // Tango de portada. Tema, segunda sección y vuelta con variaciones.
 let music=true,beat=0,musicSteps=0
-function toggleMusic(){music=!music;if(!music)cortar34();el('music').textContent=(music?'Música activa':'Música apagada')+' [N]'}
+function toggleMusic(){music=!music;if(!music){cortar34();frenar45()}el('music').textContent=(music?'Música activa':'Música apagada')+' [N]'}
 function note(midi,vol,len,voice,pan=0,delay=0){
 if(typeof voice==='string')return timbre34(midi,vol,len,voice,pan,delay)
 let code='n'+midi+'_'+voice+'_'+len
@@ -520,6 +520,7 @@ buf[i]=v*Math.min(1,t*(voice===4?11:voice===2?23:190))*(1-S(t,len*.77,len))*exp(
 pcmCache.set(code,buf)}
 emit(pcmCache.get(code),vol,code,0,0,true)}
 function clockMusic(){
+if(banda45())return
 if(!sound||!music||(!ac&&!captureSound)||screenName==='pausa'||screenName==='controles')return
 if(screenName==='galeria'){if(!gallery11.paused)tocar34(gallery11.n,true);return}
 if(musica26())return
@@ -574,6 +575,62 @@ function portada44(){
  if(b===23&&j===6)acorde.forEach((m,k)=>tocar(m,'piano',9,.037,-.12,k*.022))
  beat=(beat+1)%384
 }
+// «Al margen», prueba opcional. La galería sigue permitiendo escuchar cada tema original.
+const archivo45='margen.mp3'
+let rock45=typeof location!=='undefined'&&new URLSearchParams(location.search).get('rock')==='1'
+let pista45=null,cargando45=false,fuente45=null,ganancia45=null,offset45=0,desde45=0,nivel45=-1,fallo45=false
+function etiqueta45(){
+ const b=el('rock45')
+ if(!b)return
+ b.textContent=(fallo45?'Reintentar rock':!rock45?'Probar rock':cargando45?'Cargando rock…':'Volver al original')+' [F3]'
+ b.title='Al margen · Rock instrumental para el menú y el combate. La galería conserva los temas de cada escenario.'
+ b.setAttribute?.('aria-pressed',String(rock45))
+}
+function frenar45(){
+ if(!fuente45)return
+ const t=ac.currentTime
+ offset45=(offset45+Math.max(0,t-desde45))%51.2
+ ganancia45.gain.setTargetAtTime(0,t,.012)
+ fuente45.stop(t+.07)
+ fuente45=null;ganancia45=null;nivel45=-1
+}
+function cambiar45(){
+ rock45=!rock45;fallo45=false
+ cortar34();frenar45();beat=musicSteps=0
+ if(rock45){if(!sound)toggleSound();if(!music)toggleMusic()}
+ etiqueta45()
+}
+async function traer45(){
+ cargando45=true;etiqueta45()
+ try{
+  const r=await fetch(archivo45)
+  if(!r.ok)throw Error('No se pudo abrir Al margen')
+  pista45=await ac.decodeAudioData(await r.arrayBuffer())
+  if(pista45.duration<51)throw Error('Pista incompleta')
+ }catch(e){
+  pista45=null;fallo45=rock45;rock45=false
+ }finally{cargando45=false;etiqueta45()}
+}
+function banda45(){
+ if(!ac||!rock45||!sound||!music||screenName==='galeria'||screenName==='pausa'||screenName==='controles'||!focus9){
+  frenar45();return false
+ }
+ if(!pista45){if(!cargando45)traer45();return true}
+ if(!fuente45){
+  fuente45=ac.createBufferSource();ganancia45=ac.createGain()
+  ganancia45.gain.value=0
+  fuente45.buffer=pista45;fuente45.loop=true
+  // Compensar el retardo de codificación cuando el decodificador lo conserva.
+  const inicio=pista45.duration>51.22?1105/44100:0
+  fuente45.loopStart=inicio;fuente45.loopEnd=Math.min(pista45.duration,inicio+51.2)
+  fuente45.connect(ganancia45);ganancia45.connect(ac.destination)
+  desde45=ac.currentTime;fuente45.start(desde45,inicio+offset45)
+ }
+ const v=hablando30?.045:screenName==='duelo'?(intro||ending||finish9?.069:.119):screenName==='remate'?.054:.15
+ if(nivel45!==v){ganancia45.gain.setTargetAtTime(v,ac.currentTime,v<nivel45?.021:.12);nivel45=v}
+ return true
+}
+
 
 // Avance, retroceso, impulso vertical, control horizontal del salto y recuperación al caer.
 // La orientación y las distancias se resuelven en coordenadas de la arena, no de la pantalla.
@@ -6692,7 +6749,8 @@ const laminas20=[
 ]
 function recursosActor20(i){
  let res=['ficha'+roster[i][4],'caida'+i,'golpe'+i,'paso'+i,...laminas20[i].split(' ')]
- if(elenco32.includes(i))res.push(plancha32('A'+i).recurso)
+ const cara=plancha32('A'+i)
+ if(cara)res.push(cara.recurso)
  if(i<5)res.push('andar'+i)
  if(i)res.push('A'+i,'B'+i)
  else res.push(...Object.keys(atlas8).map(k=>'s8_'+k))
@@ -8053,7 +8111,8 @@ const tomas32=[
  [[877,11,319,392],[878,418,329,394],[854,835,369,397]]
 ]
 function plancha32(k){
- if(k==='ficha19')return null // Saer conserva la unión natural del cuello de la foto original.
+ // Saer ya tiene la cabeza y el cuello en la misma toma, incluso en los golpes.
+ if(k==='ficha19'||/^(A|B|paso|golpe)13$/.test(k))return null
  const m=/^(A|B|paso|golpe|ficha)(\d+)$/.exec(k)
  if(!m)return null
  const j=(m[1]==='ficha'?fotos32:elenco32).indexOf(+m[2])
@@ -8971,6 +9030,8 @@ if(red40||editor39||leyendo29()&&screenTicks<60||screenName==='resultado'&&scree
 previousMenu=key
 requestAnimationFrame(step)}
 async function init(){
+etiqueta45()
+el('rock45').onclick=()=>{unlock();cambiar45();c.focus()}
 cargarVoces30()
 sistema30()?.addEventListener?.('voiceschanged',cargarVoces30)
 const botonVoz=document.getElementById('voces')
@@ -8993,6 +9054,7 @@ window.addEventListener("gamepaddisconnected",()=>{if(listen9)poll9()})
 }
 window.addEventListener('keydown',e=>{
 if(e.ctrlKey||e.metaKey||e.altKey||!ready)return
+if(e.code==='F3'){e.preventDefault();if(!e.repeat){unlock();cambiar45()}return}
 if(red40){if(e.code==='Tab'||/^F(?!2$)\d+$/.test(e.code))return;e.preventDefault();if(!e.repeat){unlock();boton40('kbd'+e.code,e.code,-1)}return}
 if(editor39){e.preventDefault();if(!e.repeat)manejar39(e.code);return}
 const juega=screenName==='duelo'&&!enMapa27()
@@ -9003,7 +9065,7 @@ window.addEventListener('keyup',e=>releaseKey9('kbd'+e.code))
 window.addEventListener('focus',()=>focus9=true)
 window.addEventListener('pagehide',()=>{if(red40)salir40()})
 window.addEventListener('paste',e=>{if(red40?.fase==='codigo'){e.preventDefault();pegar40(e.clipboardData.getData('text'))}})
-window.addEventListener('blur',()=>{callar30();focus9=false;if(red40){liberar40();return}sources9.clear();held.clear();if(screenName==='duelo'&&!enMapa27())goTo('pausa')})
+window.addEventListener('blur',()=>{frenar45();callar30();focus9=false;if(red40){liberar40();return}sources9.clear();held.clear();if(screenName==='duelo'&&!enMapa27())goTo('pausa')})
 c.onclick=e=>{unlock();let r=c.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height
 if(!carga20&&screenName==='estudio'&&x>=60&&x<=1220&&y>=626&&y<=654){lab.playing=false;lab.frame=Math.round(clamp((x-64)/1152)*(series8[lab.k].frames.length-1));return}for(let [a,b,w,h,fn] of buttons)if(x>=a&&x<a+w&&y>=b&&y<b+h){fn();break}c.focus()}
 c.onmousemove=e=>{let r=c.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;c.style.cursor=buttons.some(([a,b,w,h])=>x>=a&&x<a+w&&y>=b&&y<b+h)?'pointer':'default'}
