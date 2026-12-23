@@ -24,6 +24,7 @@ if(red40||editor39||screenName==='tecnicas'&&book9.visor||leyendo29()&&screenTic
 previousMenu=key
 requestAnimationFrame(step)}
 async function init(){
+iniciarArchivo48()
 etiqueta45()
 el('rock45').onclick=()=>{unlock();cambiar45();c.focus()}
 cargarVoces30()
@@ -48,6 +49,8 @@ window.addEventListener("gamepaddisconnected",()=>{if(listen9)poll9()})
 }
 window.addEventListener('keydown',e=>{
 if(e.ctrlKey||e.metaKey||e.altKey||!ready)return
+if(e.code==='F4'){e.preventDefault();if(!e.repeat&&!editor39)cambiarArchivo48();return}
+if(e.target?.closest?.('#fuentes48')&&['Space','Enter','NumpadEnter'].includes(e.code))return
 if(e.code==='F3'){e.preventDefault();if(!e.repeat){unlock();cambiar45()}return}
 if(red40){if(e.code==='Tab'||/^F(?!2$)\d+$/.test(e.code))return;e.preventDefault();if(!e.repeat){unlock();boton40('kbd'+e.code,e.code,-1)}return}
 if(editor39){e.preventDefault();if(!e.repeat)manejar39(e.code);return}

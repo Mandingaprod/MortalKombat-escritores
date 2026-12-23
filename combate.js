@@ -20,7 +20,7 @@ if(!same)escenaTick=0;clinch=null;completed=0;finish9=null;roundOnly=false
 extras=[];recordings=[[],[]];gates=[];foams=[];ties=[];
 goTo('duelo');actors=[fighter(p1,0),fighter(p2,1)]
 if(!same||place<0)place=red40?.fondo??otroFondo20()
-if(!same||!ground)ground=decor(places[place]);missiles=[];sigils=[];sparks=[];intro=mode===3?0:round===1&&!same?151:75;roundTime=3600;winIndex=-1;freeze=0;shake=0;tick=0;ai={};ending=0;finishReady=false;finalTick=0;antes27(repeticion);guardar20();tone(160,.38,.13)}
+if(!same||!ground)ground=decor(places[place]);missiles=[];sigils=[];sparks=[];intro=mode===3?0:round===1&&!same?151:75;roundTime=3600;winIndex=-1;freeze=0;shake=0;tick=0;ai={};ending=0;finishReady=false;finalTick=0;antes27(repeticion);prepararArchivo48();guardar20();tone(160,.38,.13)}
 function queueInput(a,key,alt=false,arrow=false){
 if(freeze&&a.freno35===tick||clinch||a.down>8||ending||key==='power'&&a.cd)return
 limpiarCola20(a)

@@ -2,9 +2,40 @@
 
 ## [▶ Jugar en el navegador](https://mandingaprod.github.io/MortalKombat-escritores/)
 
-**Versión 0.47** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
+**Versión 0.48** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
 
-Juego de combate en español para teclado o mando. El título es provisional. La versión 0.47 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Para dos personas en el mismo equipo elegí **Dos jugadores · Local**.
+Juego de combate en español para teclado o mando. El título es provisional. La versión 0.48 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Para dos personas en el mismo equipo elegí **Dos jugadores · Local**.
+
+## Voces de archivo · 0.48
+
+En el primer asalto de 14 cruces, las voces originales intervienen por turno. La réplica conserva su lugar aunque los jugadores cambien de lado. En los demás encuentros se mantienen las voces habituales. Funciona en Arcade, contra la computadora y en dos jugadores locales. Práctica y online conservan su funcionamiento anterior.
+
+- **F4** alterna entre archivo y voces habituales para el próximo duelo. La preferencia se guarda en el navegador.
+- **F2** activa o silencia los parlamentos. **M** controla el sonido general.
+- Abrí **Voces de archivo** debajo del juego desde el menú principal para elegir una pareja. Para jugar contra Borges desde ese panel primero hay que vencerlo en Arcade.
+
+Fogwill vs. Victoria Ocampo, Viñas vs. Fogwill, Fogwill vs. Saer, Fogwill vs. Marechal, Viñas vs. Storni, Fogwill vs. Cortázar, Mujica Láinez vs. Victoria Ocampo, Cortázar vs. Saer, Storni vs. Victoria Ocampo, Bioy Casares vs. Storni, Storni vs. Marechal, Mujica Láinez vs. Borges, Marechal vs. Cortázar, Cortázar vs. Borges.
+
+Diálogos ficticios armados con grabaciones independientes. Los fragmentos se recortaron, filtraron y nivelaron para el juego. Los tiempos de las fuentes son aproximados.
+
+[Radio Universidad Nacional de La Plata · Archivo de la Palabra / SEDICI · CC BY 2.5 Argentina](https://creativecommons.org/licenses/by/2.5/ar/)
+
+- [Leopoldo Marechal · Al domador Celedonio Barral](https://sedici.unlp.edu.ar/handle/10915/26420) · 05:51
+- [Julio Cortázar · Tres cuentos](https://sedici.unlp.edu.ar/handle/10915/26422) · 01:52 y 02:54
+- [Victoria Ocampo · Testimonio en Berisso, registro completo. En el primer pasaje lee palabras de Sarmiento](https://sedici.unlp.edu.ar/handle/10915/26305) · 01:13 y 02:32
+- [Adolfo Bioy Casares · Archivo de la Palabra I, pista 4](https://sedici.unlp.edu.ar/handle/10915/25297) · 00:04
+- [Manuel Mujica Láinez · Laberintos](https://sedici.unlp.edu.ar/handle/10915/28973) · 00:00 y 00:36
+
+[Radio Universidad Nacional de La Plata · Archivo de la Palabra / SEDICI · CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+
+- [Alfonsina Storni · Una charlilla apurada, SODRE](https://sedici.unlp.edu.ar/handle/10915/32940) · 04:53, 05:24 y 27:03
+- [Jorge Luis Borges · Texas](https://sedici.unlp.edu.ar/handle/10915/33207) · 00:24 y 00:30
+
+[Canal Encuentro / Educ.ar · CC BY-NC-SA](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es) Los cortes de Educ.ar conservan las condiciones de atribución, uso no comercial y compartir igual indicadas en cada ficha. Las fichas no especifican número de versión.
+
+- [David Viñas · Biografías de la literatura](https://www.educ.ar/recursos/128170/david-vinas) · 02:52 y 02:54
+- [Rodolfo Fogwill · Biografías de la literatura](https://www.educ.ar/recursos/128171/rodolfo-fogwill) · 02:55, 03:05, 15:27, 15:28 y 20:57
+- [Juan José Saer · La palabra](https://www.educ.ar/recursos/101895/juan-jose-saer) · 10:09
 
 ## Combos de autor · 0.47
 
@@ -329,11 +360,12 @@ node prueba40.cjs
 node prueba41.cjs
 node prueba42.cjs
 node prueba42.cjs arcade 108
+node prueba48.cjs
 ```
 
 El sitio estático se genera en `dist/`. Se sirve por HTTP con esa carpeta como raíz. La rama `gh-pages` contiene la distribución pública. La compilación web no requiere claves ni consultas a Drive.
 
-Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v042.html`. Consultá `Guia_v035.md` para los controles y `LEEME.md` para los guiones de prueba y video.
+Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v048.html`. Consultá `Guia_v035.md` para los controles y `LEEME.md` para los guiones de prueba y video.
 
 ## Cómo actualizar
 

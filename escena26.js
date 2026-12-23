@@ -38,8 +38,9 @@ function apertura26(){
    textAt(variante27(a)?ediciones27[a.who].toUpperCase():i?mode===1?'JUGADOR  2':'COMPUTADORA':'JUGADOR  1',x,513,17,color,'center',false,3)
    textAt(shortName(a.who).toUpperCase(),x,576,49,cream,'center',true,1,552)
    line([x-101,603,x+101,603],1,color,.85);diamond(x,603,4,color)
-   if(round===1)textAt(replica29(a.who,actors[1-i].who,i),x,636,23,(intro>88?0:1)===i?color:cream,"center",true,0,568)
+   if(round===1)textAt(dueto48?fraseArchivo48(i):replica29(a.who,actors[1-i].who,i),x,636,23,((intro>88?0:1)^(dueto48?.primero??0))===i?color:cream,"center",true,0,568)
   }
+  if(dueto48)textAt('VOCES DE ARCHIVO  ·  MONTAJE',640,695,15,gold,'center',false,2,490)
   g.save();g.translate(640,339);g.rotate(pi/4)
   rect(-47,-47,94,94,'#0d101b');border(-47,-47,94,94,gold,2);border(-42,-42,84,84,'#826749');g.restore()
   textAt('VS',640,350,32,gold,'center',true)
