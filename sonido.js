@@ -44,7 +44,7 @@ if(captureSound)captureSound(samples,volume,pan,delay)
 if(!ac)return
 let buf=audioCache.get(key)
 if(!buf){buf=ac.createBuffer(1,samples.length,hz);buf.getChannelData(0).set(samples);if(key)audioCache.set(key,buf)}
-let node=ac.createBufferSource(),gain=ac.createGain();node.buffer=buf;gain.gain.value=volume;node.connect(gain)
+let node=ac.createBufferSource(),gain=ac.createGain();node.buffer=buf;gain.gain.value=volume;node.volumen49=gain.gain;node.connect(gain)
 if(pan&&ac.createStereoPanner){
  const stereo=ac.createStereoPanner()
  stereo.pan.value=pan;gain.connect(stereo);stereo.connect(ac.destination)
@@ -142,18 +142,53 @@ function gesto37(kind,who,amp,actor){
  const anterior=turnos37.get(clave)
  if(actor){
   const antes=pausas37.get(actor)
-  if(antes&&tick>=antes.tick&&tick-antes.tick<antes.espera&&!fuerte)return
+  if(antes&&tick>=antes.tick&&tick-antes.tick<antes.espera){
+   // Un impacto puede cortar un esfuerzo. Una ráfaga no apila alaridos.
+   if(!golpe||antes.golpe&&(!fuerte||tick-antes.tick<9))return
+   if(antes.nodo&&ac)try{
+    const t=ac.currentTime
+    antes.nodo.volumen49?.setTargetAtTime(0,t,.008)
+    antes.nodo.stop(t+.035)
+   }catch{}
+  }
  }
  let n=anterior?anterior.n+1:who
  if(lista[n%lista.length]===anterior?.id)n++
  const id=lista[n%lista.length],{pcm,key}=grabacion37(id,who)
  turnos37.set(clave,{id,n})
- if(actor)pausas37.set(actor,{tick,espera:Math.max(golpe?20:26,Math.ceil(pcm.length*60/hz)+3)})
  const pan=actor?Math.max(-.38,Math.min(.38,(actor.x-640)/1450)):0
  // Dejar libre el inicio del impacto y quitar protagonismo a los gestos de ataque.
- emit(pcm,amp*(golpe?.61:.39)*(typeof muestra38!=='undefined'&&muestra38 ? .48 : 1),key,pan,golpe?.048:0)
+ const nivel=amp*(fuerte?.49:golpe?.38:.27)*[1,.91,.96][n%3]
+ const nodo=emit(pcm,nivel*(typeof muestra38!=='undefined'&&muestra38 ? .48 : 1),key,pan,fuerte?.048:golpe?.068:0)
+ if(actor)pausas37.set(actor,{tick,golpe,nodo,espera:Math.max(golpe?20:26,Math.ceil(pcm.length*60/hz)+4)})
 }
-function effect(kind,who,amp=1,actor=null){
+// Cada toma tiene tres matices. Mantener el banco acotado e independiente del
+// generador aleatorio de la partida. El golpe al cuerpo pierde más agudos.
+function contacto49(clip,kind,m){
+ const ronda=Math.floor((turnosFoley36.get(kind)-1)/bancoFoley36.get(kind).length)%3
+ const timbre=kind==='guard'?'bloqueo':m==='body'||m==='shin'?'cuerpo':
+   m==='kick'||m==='sweep'?'pierna':m==='upper'||m==='cross'?'fuerte':'directo'
+ const [ritmo,filtro,nivel]={
+  bloqueo:[1.03,.48,.65],cuerpo:[.91,.36,.83],pierna:[.93,.64,.84],
+  fuerte:[.97,.77,.8],directo:[1.04,.85,.67]
+ }[timbre]
+ const key=clip.key+'/'+timbre+'/'+ronda
+ let pcm=pcmCache.get(key)
+ if(!pcm){
+  const paso=ritmo*[1,.967,1.028][ronda],base=clip.pcm
+  pcm=new Float32Array(Math.floor((base.length-1)/paso))
+  let bajo=0
+  for(let i=0;i<pcm.length;i++){
+   const pos=i*paso,j=Math.floor(pos)
+   const x=base[j]+(base[j+1]-base[j])*(pos-j)
+   bajo+=filtro*(x-bajo)
+   pcm[i]=bajo
+  }
+  pcmCache.set(key,pcm)
+ }
+ return {pcm,key,nivel:nivel*[1,.94,.98][ronda]}
+}
+function effect(kind,who,amp=1,actor=null,m=""){
  if(!sound)return
  cargarFoley36()
  if((kind==='voice'||kind==='hurt')&&typeof banco37!=='undefined'&&perfiles37[who])return gesto37(kind,who,amp,actor)
@@ -172,8 +207,11 @@ function effect(kind,who,amp=1,actor=null){
  }
  const clip=tomarFoley36(kind)
  if(clip){
-  const nivel={hit:.72,heavy:.82,guard:.65,drop:.8,step:.46,air:.55,cierre:.78}[kind]||.7
-  emit(clip.pcm,amp*nivel,clip.key)
+  const pan=actor?Math.max(-.43,Math.min(.43,(actor.x-640)/1260)):0
+  if(kind==='hit'||kind==='heavy'||kind==='guard'){
+   const toma=contacto49(clip,kind,m)
+   emit(toma.pcm,amp*toma.nivel,toma.key,pan)
+  }else emit(clip.pcm,amp*({drop:.8,step:.46,air:.48,cierre:.78}[kind]||.7),clip.key,pan)
   return
  }
  emit(renderSound(kind,who),amp*.74,kind+who)

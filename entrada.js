@@ -25,6 +25,7 @@ previousMenu=key
 requestAnimationFrame(step)}
 async function init(){
 iniciarArchivo48()
+iniciarPrivado49()
 etiqueta45()
 el('rock45').onclick=()=>{unlock();cambiar45();c.focus()}
 cargarVoces30()

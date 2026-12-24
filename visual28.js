@@ -120,9 +120,9 @@ function selector28(){
  g.drawImage(home,0,0);rect(0,0,W,H,'#070914',.86)
  glow(245,329,445,398,pick?'#135577':'#903a22',.75)
  sello28(246,337,213,co)
- const h=903
+ const h=cursor===6?821:cursor===18?861:903
  g.save();g.beginPath();g.rect(26,102,450,527);g.clip()
- figure(cursor,248,h+104,h)
+ figure(cursor,cursor===6?255:cursor===18?240:248,h+(cursor===6?118:104),h)
  g.restore()
  rect(0,354,504,366,grad(g.createLinearGradient(0,354,0,648),['#0b0c1500','#0b0c15ed','#0b0c15']))
  rect(0,0,W,101,'#080a12',.96)
@@ -270,7 +270,11 @@ const invitados43=[
 let lectura43=0
 function mostrar43(){lectura43=0;goTo('avance')}
 function hojear43(k){
+ if(cursor===1&&invitado49.length)callar30()
  if(['Escape','KeyP'].includes(k)){goTo('inicio');return}
+ if(cursor===1&&invitado49.length&&(k==='Space'||k==='Enter'||k==='NumpadEnter')){
+  escuchar49(invitado49[lectura43%invitado49.length]);return
+ }
  if(['ArrowLeft','ArrowRight'].includes(k)){
   cursor=(cursor+(k==='ArrowLeft'?2:1))%3;lectura43=0
  }else if(['ArrowUp','ArrowDown','Enter','NumpadEnter','Space'].includes(k))lectura43=(lectura43+(k==='ArrowUp'?2:1))%3
@@ -301,6 +305,10 @@ function avance43(){
   buttons.push([x,y,655,90,()=>hojear43('Digit'+(i+1))])
  })
  textAt('«'+movs[lectura43][2]+'»',865,552,26,col,'center',true,0,658)
+ if(cursor===1&&invitado49.length){
+  const voz=invitado49[lectura43%invitado49.length]
+  btn(255,612,398,'▶  '+voz.texto+'   ·   Enter',false,()=>escuchar49(voz),42)
+ }
  btn(635,614,196,'‹  Anterior',false,()=>hojear43('ArrowLeft'),42)
  btn(860,614,204,'Siguiente  ›',true,()=>hojear43('ArrowRight'),42)
  btn(1091,614,204,'Volver  ·  Esc',false,()=>hojear43('Escape'),42)

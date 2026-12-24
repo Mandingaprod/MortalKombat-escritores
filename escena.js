@@ -88,6 +88,21 @@ glow(a.x,640,197-a.y*.29,22,'#03040a',.84-a.y*.0026)
 if(!a.y)glow(x,642,136,11,'#01030a',.9)
 if(a.split&&!a.stun&&!a.down&&!a.bind&&!a.y&&(!atk||atk==='power')){
  k='enciclopedia';p=a.guard?1:a.split.pinza?(a.split.wind<7?2:a.split.wind<12?3:4):atk==='power'?age<10?2:age<18?3:age<38?4:0:0}
+// Registro de las tomas del especial con la guardia. Mover la figura
+// completa sobre el apoyo de los zapatos, sin estirar la cara o el cuello.
+if(atk==='power'&&!a.split&&!a.down&&!a.stun&&!a.bind&&!a.cage){
+ if(k==='mov05'){
+  unit=.793
+  x+=a.d*[13,24,33][p]
+  bottom+=3
+ }else if(k==='mov19'){
+  unit=.842
+  x+=a.d*[-10,1,12,14,15,10][p]
+ }else if(k==='arte18'){
+  unit=.822
+  x+=a.d*[3,9,7,16,9,4][p]
+ }
+}
 person(k,p,x,a.d,unit,1,bottom,true)
 if(a.who===1&&!a.alt&&atk==='power'){
 let z=win(age,6,17,37,47)

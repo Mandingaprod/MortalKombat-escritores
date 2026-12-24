@@ -55,7 +55,7 @@ let im=images['ficha'+roster[i][4]],w=h*im.width/im.height
 g.save();g.translate(x,y);g.scale(dir,1);g.globalAlpha=a;g.drawImage(im,-w/2,-h,w,h);g.restore()}
 const headX=[0,.45,.445,.329,.51,.49,.445,.452,.435,.47,.43,.44,.484,.46,.455,.464,.471,.466,.49,.458,.49]
 // Encuadres de las fotos a escala uniforme.
-const encuadre30={3:.284,4:.222,5:.197,7:.224,8:.228,9:.23,11:.218,12:.198,13:.234,14:.239,15:.231,20:.23}
+const encuadre30={3:.284,4:.222,5:.224,7:.224,8:.228,9:.23,11:.218,12:.218,13:.234,14:.239,15:.231,19:.225,20:.23}
 function face(i,x,y,w,h){
 let n=roster[i][4],im=images['ficha'+n],srcH=im.height*(encuadre30[n]??.25),srcW=srcH*w/h
 g.drawImage(im,im.width*headX[n]+(n===17?im.height*.049:0)-srcW/2,0,srcW,srcH,x,y,w,h)}

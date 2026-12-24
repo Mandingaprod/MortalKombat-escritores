@@ -2,9 +2,20 @@
 
 ## [▶ Jugar en el navegador](https://mandingaprod.github.io/MortalKombat-escritores/)
 
-**Versión 0.48** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
+**Versión 0.49** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
 
-Juego de combate en español para teclado o mando. El título es provisional. La versión 0.48 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Para dos personas en el mismo equipo elegí **Dos jugadores · Local**.
+Juego de combate en español para teclado o mando. El título es provisional. La versión 0.49 incluye 20 escritores, 37 comandos especiales, 27 remates y 20 escenarios. Para dos personas en el mismo equipo elegí **Dos jugadores · Local**.
+
+## Novedades de la versión 0.49
+
+- Hay 21 tomas nuevas de ficción para Arlt, Silvina Ocampo, Hernández, Mansilla y Sara Gallardo. Para escucharlas, pulsá **H**, elegí al personaje con las flechas y pulsá **Enter**. Usá **1**, **2** y **3** para probar las frases. **F2** activa o silencia las voces.
+
+- En **Voces de archivo → Archivo privado** podés cargar la prueba IV en HTML o el paquete V en JSON. La edición web conserva los 14 cruces públicos. Los archivos se leen como datos en memoria. No se suben, no se guardan en el navegador y no se reproducen online. F4 y F2 se aplican también a estas voces. Las parejas privadas respetan los desbloqueos de Arcade.
+- La ficha de Laiseca permite escuchar las tomas disponibles con Enter. Es un adelanto. Todavía no es un luchador seleccionable.
+- En la selección se ajustaron los encuadres de Borges, Piglia y Saer. Se alinearon las poses de sus especiales con la guardia y se redujo el halo en los saltos de Saer.
+- Los golpes y bloqueos usan tomas grabadas con variaciones de timbre y posición estéreo. La reacción puede interrumpir un esfuerzo y las ráfagas dejan espacio entre voces.
+- En el Arcade de diez peleas, Borges espera a tener distancia para convocar aliados y depende menos de la guardia durante el desdoblamiento. Se ajustó la dificultad de los tres últimos duelos. Al bloqueo se le da el mismo margen que a las inmovilizaciones antes de recuperar el especial. Práctica mantiene la recarga rápida. Para jugar online, ambos necesitan la misma versión.
+- Para verificar la compilación, ejecutá `python3 web.py`, `node prueba48.cjs` y `node prueba49.cjs`. Para medir Arcade, ejecutá `node medir49.cjs arcade 48`. Compara 612 asaltos por duelo y dificultad con un jugador automático de nivel normal. No predice las victorias de una persona.
 
 ## Voces de archivo · 0.48
 
@@ -39,7 +50,7 @@ Diálogos ficticios armados con grabaciones independientes. Los fragmentos se re
 
 ## Combos de autor · 0.47
 
-[Ver los efectos desde Cortázar](https://mandingaprod.github.io/MortalKombat-escritores/?v=047&combo=cortazar&rock=tinta). En el menú de especiales (**Z**), pulsá **V** o **Y** del mando. Las flechas o la cruceta cambian de autor. **Enter** o **A** repiten la muestra y **Esc** o **B** vuelven a la tabla. El visor muestra las teclas actuales de un jugador y del primer mando. Las imágenes se ven en cámara lenta y quedan en pantalla para poder examinarlas.
+[Ver los efectos desde Cortázar](https://mandingaprod.github.io/MortalKombat-escritores/?v=049&combo=cortazar&rock=tinta). En el menú de especiales (**Z**), pulsá **V** o **Y** del mando. Las flechas o la cruceta cambian de autor. **Enter** o **A** repiten la muestra y **Esc** o **B** vuelven a la tabla. El visor muestra las teclas actuales de un jugador y del primer mando. Las imágenes se ven en cámara lenta y quedan en pantalla para poder examinarlas.
 
 Para probarlos en combate, elegí **Práctica** y pulsá **6**. Soltá las direcciones y enlazá los tres botones antes de que el rival se recupere. Cada escritor tiene una ilustración y un sonido de cierre, mezclado con las muestras de Kenney del juego. El efecto dura 48 cuadros y solo se activa si se completa la serie. Respeta el ajuste de movimiento reducido del dispositivo. No añade daño, cambia la trayectoria ni interrumpe la pelea.
 
@@ -51,7 +62,7 @@ El combo propio encadena tres golpes seguidos a corta distancia. Los especiales 
 
 ## Música · 0.46
 
-**F3** alterna entre la banda original, **Tinta negra** (primera versión, creada con Suno) y **Al margen** (rock instrumental con muestras de guitarra, bajo y batería). También se puede pulsar el nombre de la pista en el pie. [Probar Tinta negra](https://mandingaprod.github.io/MortalKombat-escritores/?v=046&rock=tinta) o [probar Al margen](https://mandingaprod.github.io/MortalKombat-escritores/?v=046&rock=1). **G** conserva los temas de la galería y **N** silencia la música. Créditos en [Musica45.txt](Musica45.txt).
+**F3** alterna entre la banda original, **Tinta negra** (primera versión, creada con Suno) y **Al margen** (rock instrumental con muestras de guitarra, bajo y batería). También se puede pulsar el nombre de la pista en el pie. [Probar Tinta negra](https://mandingaprod.github.io/MortalKombat-escritores/?v=049&rock=tinta) o [probar Al margen](https://mandingaprod.github.io/MortalKombat-escritores/?v=049&rock=1). **G** conserva los temas de la galería y **N** silencia la música. Créditos en [Musica45.txt](Musica45.txt).
 
 Saer conserva la cabeza y el cuello de cada toma original en guardia, desplazamientos, golpes y reacciones.
 
@@ -65,7 +76,7 @@ En la portada, **P** o **R3** muestra las fichas de Rodolfo Walsh, Alberto Laise
 
 Abrí Controles con **C**. **J** o **Select** alterna entre la tabla y los dos mandos. El dibujo reconoce qué botón pulsás y muestra los cambios que guardaste con **Redefinir**. **Start** vuelve al juego o al menú. En el esquema original mantené **LT / L2** para bloquear arriba o **↓** para cubrirte abajo. **Atrás + LT / L2** sirve para esquivar. En la tabla podés consultar todos los comandos.
 
-Arlt usa la síntesis de voz del navegador en español. La disponibilidad, el acento y la calidad dependen del equipo. El resto del reparto mantiene sus audios. La selección muestra los retratos revisados de Saer, Piglia y Borges.
+Las cinco intervenciones de Arlt tienen audio propio. La síntesis del navegador queda como respaldo. La selección muestra los retratos revisados de Saer, Piglia y Borges.
 
 ## Del apoyo al remate · 0.42
 
@@ -86,7 +97,7 @@ Se revisaron las distancias de ataque, la recuperación, el tiempo de recarga y 
 
 ## Duelo online · Beta 0.42
 
-1. Entrá en [la edición web](https://mandingaprod.github.io/MortalKombat-escritores/?v=042) y pulsá **O** o elegí **Duelo online**.
+1. Entrá en [la edición web](https://mandingaprod.github.io/MortalKombat-escritores/?v=049) y pulsá **O** o elegí **Duelo online**.
 2. **Crear sala** te asigna J1. Copiá el enlace con **L** o el código de 12 caracteres con **C** y compartilo en privado. La invitación vence a los 10 minutos y admite a una sola persona.
 3. J2 puede abrir el enlace y confirmar con **Enter**, o ir a **Ingresar con código** y pegar la invitación con Ctrl + V. Ambos deben usar la misma versión.
 4. Cada persona elige su personaje y confirma con **Enter**. Se mantiene el desbloqueo individual de Borges. Gana quien se lleva dos asaltos. Para una revancha ambos deben confirmar con **Enter**. Pueden volver a elegir.
@@ -116,7 +127,7 @@ En la portada pulsá **Q** para entrenar o **V** para ver los movimientos. Usá 
 
 Desde la portada pulsá **H**, elegí una ficha con las flechas y pulsá **Enter**. Con **1**, **2** y **3** escuchás la entrada, el desafío y la victoria. Con **4** el locutor anuncia que ganó el personaje elegido. Escuchar a Borges en la galería no lo desbloquea para jugar.
 
-Los veinte personajes tienen tres frases cada uno. Diecinueve cruces suman otras 38 réplicas. Durante la presentación se muestran las dos líneas y se oye una. **F2** activa o desactiva los parlamentos. **M** controla todo el sonido y **N** solo la música.
+Los veinte personajes tienen tres frases cada uno. Diecinueve cruces suman otras 38 réplicas. Durante la presentación los dos personajes hablan por turno. **F2** activa o desactiva los parlamentos. **M** controla todo el sonido y **N** solo la música.
 
 ### Créditos del doblaje
 
@@ -126,6 +137,7 @@ Son voces sintéticas de personajes de ficción. No se clonaron las voces de los
 - `pista38_1.js` contiene 24 parlamentos de Agustina, voz argentina de HeyGen Voice 1.
 - `pista38_2.js` contiene 36 parlamentos de Sarmiento, Cortázar, Viñas, Arlt, Borges y Aira. Se usó [Piper es_AR-daniela-high](https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_AR/daniela/high), de larcanio, con ajustes de ritmo, altura, fonemas y formantes. Datos de [OpenSLR 61, Google y colaboradores](https://www.openslr.org/61/). El audio de esta pista se comparte bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - `pista38_3.js` contiene otros 38 parlamentos y la intervención del sargento Cruz, con la voz de Facundo.
+- `pista38_4.js` contiene 21 tomas generadas con Sound para el juego. Son voces de ficción, sin clonar los registros de los escritores. Reemplazan cinco parlamentos de Arlt, seis de Silvina Ocampo, cinco de Hernández, dos de Mansilla y tres de Gallardo.
 
 Si falta una pista o el navegador no decodifica Opus, el juego usa el locutor anterior y las voces locales de español disponibles.
 
@@ -365,7 +377,7 @@ node prueba48.cjs
 
 El sitio estático se genera en `dist/`. Se sirve por HTTP con esa carpeta como raíz. La rama `gh-pages` contiene la distribución pública. La compilación web no requiere claves ni consultas a Drive.
 
-Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v048.html`. Consultá `Guia_v035.md` para los controles y `LEEME.md` para los guiones de prueba y video.
+Para generar la versión de un solo archivo que funciona sin conexión, ejecutá `python3 recursos.py recuperar` y después `python3 preparar.py`. El archivo de salida es `Letra_muerta_v049.html`. Consultá `Guia_v035.md` para los controles y `LEEME.md` para los guiones de prueba y video.
 
 ## Cómo actualizar
 

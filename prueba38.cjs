@@ -1,7 +1,7 @@
 // node prueba38.cjs. Verifica el reparto y las rutas de reproducción con Web Audio simulado.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
 const read=k=>fs.readFileSync(k+'.js','utf8')
-const pistas=[0,1,2,3].map(i=>read('pista38_'+i))
+const pistas=[0,1,2,3,4].map(i=>read('pista38_'+i))
 const guion=read('historias29').split('function reto29')[0]
 const init=`
 const {sin,cos,abs,PI:pi,exp}=Math,tau=pi*2
@@ -14,6 +14,10 @@ const pruebas=`
  await Promise.all(pendientes38)
  assert.equal(pistas38.size,122)
  assert.equal(textos38.size,98)
+ assert.equal([...pistas38.values()].filter(p=>p.nueva).length,21)
+ for(const [actor,total] of [[5,5],[7,6],[14,2],[17,5],[19,3]]){
+  for(let n=0;n<total;n++)assert.ok(pistas38.get(actor+'_'+n).nueva)
+ }
  const plays=[]
  captureSound=(x,v)=>{assert.ok(x.length>5000&&x.length<4*hz&&x.every(Number.isFinite));plays.push(x)}
  for(cursor=0;cursor<20;cursor++){
@@ -59,8 +63,8 @@ class OfflineAudioContext{
  async decodeAudioData(b){
   assert.equal(Buffer.from(b,0,4).toString(),'OggS')
   assert.ok(Buffer.from(b).includes('OpusHead'))
-  const x=new Float32Array(24000*70).fill(.25)
-  return {duration:70,sampleRate:24000,getChannelData:()=>x}
+  const x=new Float32Array(24000*100).fill(.25)
+  return {duration:100,sampleRate:24000,getChannelData:()=>x}
  }
 }
-vm.runInNewContext([init,guion,read('voces30'),read('sonido'),...pistas,pruebas].join('\n'),{atob,console,assert,window:{OfflineAudioContext},mockAudio}).catch(e=>{console.error(e);process.exitCode=1})
+vm.runInNewContext([init,guion,read('voces30'),read('sonido'),...pistas.reverse(),pruebas].join('\n'),{atob,console,assert,window:{OfflineAudioContext},mockAudio}).catch(e=>{console.error(e);process.exitCode=1})

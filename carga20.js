@@ -32,7 +32,7 @@ function recortar20(k,im){
   const frame=m.getImageData(0,0,1536,1024),px=frame.data
   // Estas planchas ya traen una máscara parcial. Conservar su silueta incluso
   // cuando el fondo sea gris o el vestuario tenga zonas blancas.
-  const corte={enciclopedia:108,caida5:105,caida8:226,golpe9:184,golpe16:207,paso13:216,paso12:217}[k]
+  const corte={enciclopedia:108,caida5:105,caida8:226,golpe9:184,golpe16:207,paso13:236,paso12:217}[k]
   for(let i=3;i<px.length;i+=4){
    if(corte){px[i]=255*clamp((px[i]-corte)/(251-corte));continue}
    const l=Math.min(px[i-3],px[i-2],px[i-1])

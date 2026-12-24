@@ -44,7 +44,8 @@ function bossTick(a,b,hits){
  if(a.who!==6)return
  if(a.friendCD)a.friendCD--
  if(a.side===1&&cpuMatch()&&!a.friendCD&&tick>=(jefe21(a)?82:305)){
-  if(!a.call12&&(!jefe21(a)||(!pausaJefe21(a,b)&&a.attack!=='power'))){
+  const lugar=tour.length!==10||(!a.attack&&abs(a.x-b.x)>[300,320,340][difficulty])
+  if(!a.call12&&(!jefe21(a)||(lugar&&!pausaJefe21(a,b)&&a.attack!=='power'))){
    a.call12=a.wait12=[60,39,28][difficulty]
    a.next12=jefe21(a)?aliado21(a,b):a.friend===7?10:a.friend===10?7:b.latest?10:7
    tone(326,.26,.06,'triangle',588)

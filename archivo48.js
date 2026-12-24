@@ -8,7 +8,7 @@ try{activarArchivo48=localStorage.getItem('letramuerta.archivo.v1')!=='0'}catch{
 function etiqueta48(){
  const b=el('archivo48')
  if(!b)return
- b.textContent=(estado48==='error'?'Sin archivo':activarArchivo48?'Archivo sí':'Archivo no')+' [F4]'
+ b.textContent=(estado48==='error'&&!privados49.size?'Sin archivo':activarArchivo48?'Archivo sí':'Archivo no')+' [F4]'
  b.setAttribute('aria-pressed',String(activarArchivo48))
  b.title=estado48==='error'?'No se pudo abrir el audio de archivo. Se conservan las voces habituales.':'Cambiar las voces para la próxima presentación. F2 activa o silencia los parlamentos.'
 }
@@ -36,20 +36,30 @@ async function cargarArchivo48(){
 // El diálogo queda fijo al comenzar. Nunca se espera por la red ni por un decodificador.
 function prepararArchivo48(){
  dueto48=null
- if(red40||mode===3||round!==1||!activarArchivo48||estado48!=='listo')return
+ if(red40||mode===3||round!==1||!activarArchivo48)return
+ dueto48=local49(p1,p2)
+ if(dueto48||estado48!=='listo')return
  const directo=cruces48[p1+'/'+p2],par=directo||cruces48[p2+'/'+p1]
  if(par&&archivo48.has(par[0])&&archivo48.has(par[1])){
   dueto48={primero:directo?0:1,claves:directo?[par[0],par[1]]:[par[1],par[0]]}
  }
 }
 function fraseArchivo48(lado){
- return cortes48[dueto48.claves[lado]][0]
+ return dueto48.local?.[lado].texto??cortes48[dueto48.claves[lado]][0]
 }
 function reproducirArchivo48(lado){
  if(!sound||!activarVoces30||!ac)return
- const id=dueto48.claves[lado]
+ const id=dueto48.claves?.[lado],privado=dueto48.local?.[lado]
+ reproducirCorte49(privado?.pcm??archivo48.get(id),privado?null:'archivo48/'+id)
+}
+function escuchar49(voz){
+ if(!voz||red40||!['inicio','avance','resultado'].includes(screenName))return
+ unlock()
+ if(sound&&activarVoces30&&activarArchivo48&&ac)reproducirCorte49(voz.pcm,null)
+}
+function reproducirCorte49(pcm,key){
  callar30()
- const nodo=emit(archivo48.get(id),.94,'archivo48/'+id)
+ const nodo=emit(pcm,.94,key)
  if(!nodo)return
  muestra38=hablando30=nodo
  fondoVoz42(true)
@@ -78,12 +88,13 @@ function iniciarArchivo48(){
   const boton=e.target.closest('[data-duelo]')
   if(!boton||boton.disabled)return
   const [i,j]=boton.dataset.duelo.split('/').map(Number)
-  if(!cruces48[i+'/'+j]||!libre43(i)||!libre43(j))return
+  const privado=privados49.has(i+'/'+j)
+  if((!privado&&!cruces48[i+'/'+j])||!libre43(i)||!libre43(j))return
   if(!ready||carga20||red40||!['inicio','resultado'].includes(screenName)||leyendo29()){
    aviso.textContent='Volvé al menú principal para elegir otro duelo.'
    return
   }
-  if(estado48!=='listo'){
+  if(!privado&&estado48!=='listo'){
    aviso.textContent=estado48==='error'?'No se pudo cargar el archivo. Probá recargar la página.':'Los audios se están preparando. Volvé a intentarlo en unos segundos.'
    return
   }

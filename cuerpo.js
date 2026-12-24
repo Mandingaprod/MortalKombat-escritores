@@ -65,7 +65,7 @@ function intel10(a,b){
  const speed=Math.round(valor21(a,24,14,8)),dx=abs(a.x-b.x)
  if(a.ret12||a.down||a.stun||a.bind||a.land||a.guardHit||a.launch){ai={next:tick+1};return ai}
  // El bastón protege arriba durante la separación. Una barrida rompe la defensa.
- if(jefe21(a)&&a.split&&a.split.clock<65&&!a.attack&&!a.y&&!a.split.wind){
+ if(jefe21(a)&&a.split&&a.split.clock<(tour.length===10?[60,45,33][difficulty]:65)&&!a.attack&&!a.y&&!a.split.wind){
   ai={next:tick+1}
   return {guard:'high'}
  }

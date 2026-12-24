@@ -18,10 +18,16 @@ function registrar38(indice,cortes,b64){
   const canal=wav.getChannelData(0)
   for(const [id,ini,fin,nivel,autor,frase] of cortes){
    if(fin>wav.duration+.025||ini<0||ini>=fin)continue
-   pistas38.set(id,{canal,rate:wav.sampleRate,ini,fin,nivel})
-   if(frase&&autor!==5)textos38.set(autor+'|'+frase,id)
+   // La descarga de las pistas es paralela. Si ya llegó la nueva toma,
+   // conservarla aunque la pista original termine de decodificar después.
+   if(indice!==4&&pistas38.get(id)?.nueva)continue
+   if(indice===4){
+    pcmCache.delete('voz38/'+id)
+    audioCache.delete('voz38/'+id)
+   }
+   pistas38.set(id,{canal,rate:wav.sampleRate,ini,fin,nivel,nueva:indice===4})
+   if(frase&&(autor!==5||indice===4))textos38.set(autor+'|'+frase,id)
   }
-  if(indice===3){pcmCache.delete('voz38/5_0');audioCache.delete('voz38/5_0')}
   cargarVoces30()
   if(typeof previousMenu!=='undefined')previousMenu=''
  }
@@ -41,13 +47,14 @@ const voces42=[
 function preparar38(id){
  const cache='voz38/'+id
  if(pcmCache.has(cache))return pcmCache.get(cache)
- let {canal,rate,ini,fin,nivel}=pistas38.get(id)
+ let {canal,rate,ini,fin,nivel,nueva}=pistas38.get(id)
  const anuncio=id[0]==='a'&&id!=='a23',autor=Number(id.split('_')[0])
  if(id==='a21')fin=25.918
  if(id==='a22')ini=25.942
- const perfil=voces42[autor],tipo=Number(id.split('_')[1])
+ const perfil=nueva?null:voces42[autor],tipo=Number(id.split('_')[1])
  const tono=anuncio?(id==='a20'?.948:id==='a21'?.887:.914):perfil?perfil[0]*(tipo===1?1.012:tipo===2?.991:1):1
- const velocidad=anuncio||id==='a23'?tono:Math.max(tono,(fin-ini)/2.14)
+ // Las tomas de 0.49 ya vienen editadas, con la pausa y la altura definitivas.
+ const velocidad=nueva?1:anuncio||id==='a23'?tono:Math.max(tono,(fin-ini)/2.14)
  const n=Math.round((fin-ini)*hz/velocidad),salida=new Float32Array(n+(anuncio?5300:0))
  const ecos=[[433,.082],[773,.061],[1253,-.042],[1949,.039],[3011,.025],[4583,.015]]
  let bajo=0,medio=0,rumor=0,env=0,pico=0,siseo=0,aire=0
@@ -118,7 +125,7 @@ function vozArlt43(){
 function guia38(i){
  if(!sound)return 'Activá el sonido con M para escuchar las voces.'
  if(!activarVoces30)return 'Activá las frases con F2. Con 4 escuchás al locutor.'
- if(i===5){
+ if(i===5&&!textos38.has(i+'|'+historias29[i][2])){
   const voz=vozArlt43()
   return voz?'Voz del navegador · '+voz.name+' ('+voz.lang+'). Pulsá 1, 2 o 3 para escuchar a Arlt.':'Sin voz en español disponible. Podés leer las frases y oír al locutor con 4.'
  }
@@ -172,7 +179,7 @@ function cambiarVoces30(){
 }
 function decir30(i,texto,locutor=false,fallo=null){
  if(!sound||!activarVoces30)return false
- if(!locutor&&i!==5&&reproducir38(textos38.get(i+'|'+texto)))return true
+ if(!locutor&&reproducir38(textos38.get(i+'|'+texto)))return true
  const s=sistema30()
  const arlt=i===5&&!locutor?vozArlt43():null
  if((!voces30.length&&!arlt)||!s||typeof SpeechSynthesisUtterance==='undefined')return false
@@ -211,6 +218,5 @@ function microfono30(){
 }
 function leerFrase30(n){
  callar30()
- if(cursor===5){if(activarVoces30)decir30(5,historias29[5][2+n]);return}
  if(activarVoces30&&!decir30(cursor,historias29[cursor][2+n]))effect(n===2?'hurt':'voice',cursor,.58)
 }

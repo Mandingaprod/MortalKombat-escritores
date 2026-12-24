@@ -117,7 +117,7 @@ function update(a,b){
 if(a.glare9)a.glare9--;if(a.answer)a.answer--;if(a.heat&&--a.heat===21&&a.stun)a.vy=5.8;if(a.web)a.web--;if(a.cage)a.cage--;if(a.bind&&!--a.bind&&a.lana){a.lana=false;effect("air",a.who,.5)}if(a.invulnerable)a.invulnerable--;if(a.cd){
  a.cd--
  // Si el rival todavía está inmovilizado, dejarle tiempo para defenderse.
- if(mode!==3&&a.cd<45&&(b.bind||b.cage||b.down||b.stun||b.heat))a.cd=45
+ if(mode!==3&&a.cd<45&&(b.bind||b.cage||b.down||b.stun||b.heat||b.guardHit||b.glare9||b.web))a.cd=45
 }
 if(a.brake12)a.brake12--;if(a.lock12)a.lock12--;if(a.notice)a.notice--
 if(a.rest)a.rest--
@@ -201,7 +201,7 @@ const punish=!blocked&&m!=='grab'&&m!=='power'&&b.attack&&b.age>ventana18(b).las
 if(blocked){
  a.queue=a.queue.filter(o=>!o.enlace20)
  if(m!=='power'){a.freno35=tick;a.serie25='';a.path12='';a.queue=a.queue.filter(o=>o.key==='jump')}
- b.guardHit=precise?3:8;b.vx=dir*(precise?1:5);a.combo=0;effect('guard',b.who)
+ b.guardHit=precise?3:8;b.vx=dir*(precise?1:5);a.combo=0;effect('guard',b.who,precise?.84:1,b,m)
  if(precise){
   note10(b,'BLOQUEO JUSTO');b.parry=0;a.queue=[];a.vx=-dir*2.3
   tone(920,.13,.068,'sine',1360)
@@ -258,8 +258,8 @@ if(m==='power'&&b.hit19){
  if(specialType==='lemon')b.hit19.limon35=true
 }
 if(m==='power')acento26(a.who,m)
-effect(letras&&!down?'hit':m==='power'?'boom':down?'heavy':m==='kick'?'heavy':'hit',m==='power'?a.who:b.who,1,b)
-effect('hurt',b.who,down?.95:.58,b)}
+effect(letras&&!down?'hit':m==='power'?'boom':down?'heavy':m==='kick'?'heavy':'hit',m==='power'?a.who:b.who,1,b,m)
+effect('hurt',b.who,down?.95:a.combo>1?.49:m==='jab'?.5:.65,b)}
 if(amount){b.trailWait=18;b.trail=b.trailWaitOld&&b.trail>b.hp?b.trail:b.hp;b.trailWaitOld=true}
 if(lesson>=0&&a.side===0&&!blocked){
  if(lesson===0&&a.combo===3&&m==='kick')pass10()
