@@ -16,7 +16,7 @@
 .cruces48 button{border:1px solid #795f3b;padding:8px 12px;text-align:left}
 .cruces48 button:disabled{color:#acaaab;cursor:not-allowed;border-color:#444}
 .cruces48 button:enabled:hover,.cruces48 button:focus-visible{background:#33271b}
-</style></head><body><main><div id="load">Preparando la biblioteca…</div><canvas width="1280" height="720" id="game" aria-label="Letra muerta. Elegí un modo con las flechas y pulsá Enter. C para ver los controles. Z y después V para ver los combos. J cambia entre la tabla y los dos mandos. O para jugar online. F3 para elegir entre Original, Tinta negra y Al margen. F4 cambia las voces de archivo." tabindex="0"></canvas><footer><span><b>LETRA MUERTA</b> &nbsp; / &nbsp; 0.51 · Duelo de escritores</span><div><button id="help">Controles [C]</button> · <button id="sound">Sonido [M]</button> · <button id="rock45">Original [F3]</button> · <button id="music">Música [N]</button> · <button id="voces">Voces [F2]</button> · <button id="archivo48" type="button" aria-pressed="true">Archivo sí [F4]</button> · <button id="full">Pantalla completa</button></div></footer><details id="fuentes48"><summary>Voces de archivo · 29 duelos y créditos</summary>
+</style></head><body><main><div id="load">Preparando la biblioteca…</div><canvas width="1280" height="720" id="game" aria-label="Letra muerta. Elegí un modo con las flechas y pulsá Enter. C para ver los controles. Z y después V para ver los combos. J cambia entre la tabla y los dos mandos. O para jugar online. F3 para elegir entre Original, Tinta negra y Al margen. F4 cambia las voces de archivo." tabindex="0"></canvas><footer><span><b>LETRA MUERTA</b> &nbsp; / &nbsp; 0.52 · Duelo de escritores</span><div><button id="help">Controles [C]</button> · <button id="sound">Sonido [M]</button> · <button id="rock45">Original [F3]</button> · <button id="music">Música [N]</button> · <button id="voces">Voces [F2]</button> · <button id="archivo48" type="button" aria-pressed="true">Archivo sí [F4]</button> · <button id="full">Pantalla completa</button></div></footer><details id="fuentes48"><summary>Voces de archivo · 29 duelos y créditos</summary>
 <p>Desde el menú principal, elegí un duelo contra la computadora. Jugás con el primer personaje. Para enfrentar a Borges desde acá, primero tenés que vencerlo en Arcade.</p>
 <p>F4 cambia las voces para el próximo duelo. F2 activa los parlamentos y M controla el sonido.</p>
 <div class="cruces48"><button type="button" data-duelo="12/8">Fogwill vs. Victoria Ocampo</button><button type="button" data-duelo="4/12">Viñas vs. Fogwill</button><button type="button" data-duelo="12/13">Fogwill vs. Saer</button><button type="button" data-duelo="12/16">Fogwill vs. Marechal</button><button type="button" data-duelo="4/3">Viñas vs. Storni</button><button type="button" data-duelo="12/2">Fogwill vs. Cortázar</button><button type="button" data-duelo="11/8">Mujica Láinez vs. Victoria Ocampo</button><button type="button" data-duelo="2/13">Cortázar vs. Saer</button><button type="button" data-duelo="3/8">Storni vs. Victoria Ocampo</button><button type="button" data-duelo="10/3">Bioy Casares vs. Storni</button><button type="button" data-duelo="3/16">Storni vs. Marechal</button><button type="button" data-duelo="11/6">Mujica Láinez vs. Borges</button><button type="button" data-duelo="16/2">Marechal vs. Cortázar</button><button type="button" data-duelo="2/6">Cortázar vs. Borges</button><button type="button" data-duelo="2/15">Cortázar vs. Puig</button><button type="button" data-duelo="4/15">Viñas vs. Puig</button><button type="button" data-duelo="12/15">Fogwill vs. Puig</button><button type="button" data-duelo="8/15">Victoria Ocampo vs. Puig</button><button type="button" data-duelo="15/6">Puig vs. Borges</button><button type="button" data-duelo="15/3">Puig vs. Storni</button><button type="button" data-duelo="18/1">Piglia vs. Pizarnik</button><button type="button" data-duelo="9/6">Aira vs. Borges</button><button type="button" data-duelo="12/9">Fogwill vs. Aira</button><button type="button" data-duelo="18/3">Piglia vs. Storni</button><button type="button" data-duelo="1/2">Pizarnik vs. Cortázar</button><button type="button" data-duelo="12/1">Fogwill vs. Pizarnik</button><button type="button" data-duelo="2/21">Cortázar vs. Laiseca</button><button type="button" data-duelo="21/12">Laiseca vs. Fogwill</button><button type="button" data-duelo="8/21">Victoria Ocampo vs. Laiseca</button></div><p role="status" id="aviso48"></p>
@@ -197,6 +197,7 @@ function help(){
  btn(1075,644,242,'Volver   ·   Esc',false,closeHelp)
 }
 function goTo(name){
+if(name!==screenName||name==='duelo')silencio52()
 if(name!==screenName)cortar34()
 if(screenName!==name)callar30()
 cambio28(screenName,name)
@@ -247,6 +248,11 @@ else goTo('inicio')}
 else if(screenName==='controles')closeHelp()}
 function toggleSound(){callar30();sound=!sound;if(!sound)for(const src of fuentes26)try{src.stop()}catch{};el('sound').textContent=(sound?'Silenciar':'Activar sonido')+' [M]';tone(530)}
 function press(code){
+if(screenName==='controles'&&guia43&&!editor39){
+ const i=guia43-1
+ if(code==='KeyV'){prueba52(i);return}
+ if(code==='ArrowLeft'||code==='ArrowRight'){intensidad52(i,niveles52[i]+(code==='ArrowRight'?1:-1));return}
+}
 if(screenName==='controles'&&code==='KeyJ'){vista43((guia43+1)%3);return}
 if(screenName==='inicio'&&code==='KeyO'){abrir40();return}
 if(screenName==='controles'&&(code==='KeyR'||code==='Enter'||code==='NumpadEnter')){iniciar39();return}
@@ -4460,13 +4466,15 @@ if(!blocked&&enVuelo18(a)&&m==='kick'){
  freeze=Math.max(freeze,a.dive12?6:5)
  shake=Math.max(shake,5.5)
 }
+const material=m==='power'?material35(a,specialType,z,dmg):''
+impacto52(a,b,m,blocked,precise,firma,material)
 sparks.push({x,y,t:0,m,autor:a.who,firma,precise,aire35:m==='kick'&&enVuelo18(a),
- material35:m==='power'?material35(a,specialType,z,dmg):'',tipo35:specialType,serie35:blocked?0:a.combo,type:blocked?'guard':down?'heavy':'hit',dir})}
+ material35:material,tipo35:specialType,serie35:blocked?0:a.combo,type:blocked?'guard':down?'heavy':'hit',dir})}
 function simulate(){
 if(screenName==='remate'){
 if(finType===11&&[181,206,232,257].includes(finalTick))textura26('página',.31)
-if(++finalTick>=finLength()*2){if(mode===3){begin(true);return}goTo('resultado');announce('Gana '+shortName(actors[winIndex].who))}
-if(finalTick%2===0&&finishes[finType][3].includes(finalTick/2)){const ultimo=finishes[finType][3].at(-1)===finalTick/2;effect(ultimo?'cierre':'invoke',actors[winIndex].who,ultimo?.78:.61);acento26(actors[winIndex].who,'fin')}
+if(++finalTick>=finLength()*2){if(mode===3){begin(true);return}goTo('resultado');announce('Gana '+shortName(actors[winIndex].who));return}
+if(finalTick%2===0&&finishes[finType][3].includes(finalTick/2)){const ultimo=finishes[finType][3].at(-1)===finalTick/2;remate52(ultimo);effect(ultimo?'cierre':'invoke',actors[winIndex].who,ultimo?.78:.61);acento26(actors[winIndex].who,'fin')}
 return}
 if(screenName!=='duelo')return
 if(finish9){finishTick9();return}
@@ -5853,6 +5861,7 @@ function codigo39(c){
  return internos39.some(a=>a.includes(c))?null:c
 }
 function iniciar39(){
+ silencio52()
  editor39={m:copiar39(mapa39),g:guia43?guia43+2:mode===1?1:0,k:4,captura:false,nota:''}
  aviso39='';limpiar39()
 }
@@ -6015,12 +6024,14 @@ function poll9(){
   if(!v||all.some(p=>p.index===v.index))continue
   for(let k of v.down)releaseKey9('p'+i+'_'+k)
   if(!red40&&screenName==='duelo'&&(!i||mode===1))goTo('pausa')
+  parar52(i);avisar52(i,'')
   pads9[i]=null;using9[i]=false
  }
  for(let p of all){
   let i=pads9.findIndex(v=>v&&v.index===p.index)
   if(i<0){
    i=pads9.indexOf(null);if(i<0)continue
+   avisar52(i,'')
    pads9[i]={index:p.index,down:new Set()}
   }
   const slot=pads9[i],down9=botones28(p,slot.down)
@@ -6029,6 +6040,10 @@ function poll9(){
   for(let k of down9)if(!slot.down.has(k)){
    if(editor39){editarMando39(k,i);break}
    if(before==='controles'&&guia43&&k!==8&&k!==9&&guia43!==i+1)vista43(i+1)
+   if(before==='controles'&&guia43&&down9.has(7)){
+    if(k===0){prueba52(i);continue}
+    if(k===14||k===15){intensidad52(i,niveles52[i]+(k===15?1:-1));continue}
+   }
    const code=padCode9(k,i)
    if(code){unlock();press9('p'+i+'_'+k,code,i)}
    if(before!==screenName)break
@@ -6043,7 +6058,7 @@ function hint9(symbol){
 }
 
 let guia43=0
-function vista43(n){guia43=n;aviso39='';limpiar39()}
+function vista43(n){silencio52();avisos52.fill('');guia43=n;aviso39='';limpiar39()}
 function boton43(b){return ['A / ×','B / ○','X / □','Y / △','LB / L1','RB / R1','LT / L2','RT / R2','Select','Start','L3','R3','↑','↓','←','→'][b]}
 function accion43(d,b){
  const k=mapa39[d].indexOf(b)
@@ -6125,17 +6140,150 @@ function guiaMando43(){
  textAt('L3   ·   Conducta del rival en Práctica',651,425,16,lit(10),'right')
  const prueba=[...down].filter(b=>b!==8&&b!==9).map(b=>boton43(b)+'  ·  '+accion43(d,b)).join('     +     ')
  textAt(prueba||aviso39||(p?'Probá los botones. Se iluminan al pulsarlos.':'Conectá el mando '+guia43+' y pulsá un botón para probarlo.'),640,480,20,blue,'center',false,.6,1090)
- rect(73,498,1134,97,'#101622',.98);border(73,498,1134,97,'#785b40')
+ rect(73,490,1134,62,'#101622',.98);border(73,490,1134,62,'#785b40')
  const tips=[['Bloqueo alto','Mantené '+boton43(alto)],['Bloqueo bajo','Mantené ↓'],['Esquiva','Atrás + '+boton43(alto)],['Gancho / Barrida','↓ + '+boton43(m[4])+'   /   ↓ + '+boton43(m[5])]]
  tips.forEach(([t,s],i)=>{
   const x=206+278*i
-  if(i)line([x-139,516,x-139,577],1,cobre)
-  textAt(t,x,535,23,gold,'center',true);textAt(s,x,570,21,cream,'center',false,0,261)
+  if(i)line([x-139,499,x-139,543],1,cobre)
+  textAt(t,x,514,20,gold,'center',true);textAt(s,x,540,19,cream,'center',false,0,261)
  })
- btn(237,636,317,'Cambiar vista   ·   J / Select',false,()=>vista43((guia43+1)%3),43)
- btn(640,636,317,'Redefinir   ·   R',true,iniciar39,43)
- btn(1043,636,317,'Volver   ·   Esc / Start',false,closeHelp,43)
- textAt('J o Select cambia de vista. Para un bloqueo justo, cubrite un instante antes del golpe.',640,684,17,cream)
+ panel52(guia43-1)
+ btn(237,643,317,'Cambiar vista   ·   J / Select',false,()=>vista43((guia43+1)%3),43)
+ btn(640,643,317,'Redefinir   ·   R',true,iniciar39,43)
+ btn(1043,643,317,'Volver   ·   Esc / Start',false,closeHelp,43)
+ textAt('Intensidad   ← →  o  RT + ← →        ·        Probar   V  o  RT + A',640,684,17,cream)
+}
+
+// Efectos locales. Ni los tiempos del motor ni el estado de red dependen del mando.
+const clave52='letramuerta.vibracion.v1'
+const nombres52=['Apagada','Suave','Media','Fuerte'],ganancia52=[0,.37,.68,1]
+const niveles52=(()=>{
+ let v
+ try{v=JSON.parse(localStorage.getItem(clave52))}catch{}
+ return [0,1].map(i=>Array.isArray(v)&&Number.isInteger(v[i])&&v[i]>=0&&v[i]<4?v[i]:2)
+})()
+const activos52=[null,null],avisos52=['','']
+function motor52(i){
+ try{
+  const pad=pads9[i]
+  if(!pad)return
+  const p=Array.from(navigator.getGamepads()).find(p=>p&&p.index===pad.index&&p.connected!==false)
+  const m=p?.vibrationActuator
+  if(typeof m?.playEffect==='function'&&(!m.effects?.length||m.effects.includes('dual-rumble')))return m
+ }catch{}
+}
+function avisar52(i,s){
+ avisos52[i]=s
+ previousMenu=''
+}
+function parar52(i){
+ const efecto=activos52[i]
+ if(!efecto)return
+ activos52[i]=null
+ if(avisos52[i]==='Probando…')avisar52(i,'')
+ clearTimeout(efecto.reloj)
+ try{Promise.resolve(efecto.motor.reset?.()).catch(()=>{})}catch{}
+}
+function silencio52(){
+ parar52(0);parar52(1)
+}
+function intensidad52(i,n){
+ parar52(i)
+ niveles52[i]=Math.max(0,Math.min(3,n))
+ avisar52(i,'')
+ try{localStorage.setItem(clave52,JSON.stringify(niveles52))}
+ catch{avisar52(i,'Solo en esta sesión')}
+}
+// Cada tramo indica milisegundos, peso del motor grave y del motor agudo.
+function vibrar52(i,serie,escala=1,prioridad=1,prueba=false){
+ const nivel=ganancia52[niveles52[i]]
+ if(!focus9||document.hidden||!nivel||!pads9[i])return
+ const motor=motor52(i)
+ if(!motor){if(prueba)avisar52(i,'Sin soporte de vibración');return}
+ if(activos52[i]?.prioridad>prioridad)return
+ parar52(i)
+ const efecto={motor,prioridad},intensidad=escala*nivel
+ activos52[i]=efecto
+ const fallo=()=>{
+  if(activos52[i]!==efecto)return
+  parar52(i)
+  avisar52(i,'No respondió. Probá por USB.')
+ }
+ function emitir(n){
+  if(activos52[i]!==efecto)return
+  if(!focus9||document.hidden||!pads9[i])return parar52(i)
+  const [ms,grave,agudo]=serie[n]
+  try{
+   const r=motor.playEffect('dual-rumble',{duration:ms,startDelay:0,
+    strongMagnitude:grave*intensidad,weakMagnitude:agudo*intensidad})
+   Promise.resolve(r).then(estado=>{
+    if(activos52[i]!==efecto)return
+    if(estado==='preempted')fallo()
+    else if(prueba&&n===serie.length-1)avisar52(i,'Prueba enviada')
+   },fallo)
+  }catch{fallo();return}
+  efecto.reloj=setTimeout(()=>{
+   if(activos52[i]!==efecto)return
+   if(n+1<serie.length)emitir(n+1)
+   else activos52[i]=null
+  },ms+38)
+ }
+ emitir(0)
+}
+function prueba52(i){
+ if(!pads9[i])return avisar52(i,'Conectá el mando')
+ if(!niveles52[i])return avisar52(i,'Elegí una intensidad')
+ parar52(i)
+ avisar52(i,'Probando…')
+ vibrar52(i,[[130,.12,.92],[235,.93,.25]],1,5,true)
+}
+function lado52(lado,serie,escala,prioridad){
+ if(red40){
+  if(red40.lado===lado&&red40.mando&&!red40.salida)vibrar52(0,serie,escala,prioridad)
+ }else if((lado===0||mode===1)&&using9[lado])vibrar52(lado,serie,escala,prioridad)
+}
+function especial52(material){
+ switch(material){
+  case 'flash':case 'rayo':case 'cristal':return [[52,.15,1],[72,.48,.68]]
+  case 'piedra':case 'tierra':case 'madera':case 'sombra':return [[194,1,.22]]
+  case 'papel':case 'letras':case 'pelicula':case 'tiza':return [[39,.09,.74],[46,.19,.8],[60,.29,.85]]
+  case 'portal':case 'cosmos':case 'espejo':case 'ondas':return [[75,.3,.87],[125,.89,.31]]
+  case 'acero':case 'cobre':case 'flecha':return [[87,.77,.98],[48,.23,.57]]
+  case 'agua':case 'lana':case 'hilo':case 'cuerda':return [[152,.49,.42],[67,.26,.45]]
+  default:return [[120,.75,.63]]
+ }
+}
+function impacto52(a,b,m,bloqueo,justo,firma,material){
+ if(screenName!=='duelo'||!pads9.some(Boolean))return
+ let serie,prioridad=1
+ if(!b.hp){serie=[[220,1,.52]];prioridad=4}
+ else if(bloqueo)serie=justo?[[40,.04,.84],[35,.06,.47]]:[[43,.08,.4]]
+ else if(firma){serie=[[50,.34,.86],[57,.61,.74],[115,.95,.57]];prioridad=3}
+ else if(m==='power'){serie=especial52(material);prioridad=2}
+ else if(m==='upper')serie=[[128,.93,.64]]
+ else if(m==='kick'||m==='sweep'||m==='grab')serie=[[93,.7,.38]]
+ else serie=[[58,.23,.51]]
+ lado52(b.side,serie,1,prioridad)
+ lado52(a.side,serie,bloqueo?.28:.48,prioridad)
+}
+function remate52(ultimo){
+ const serie=ultimo?[[98,.72,.91],[285,1,.62]]:[[70,.49,.31]]
+ lado52(winIndex,serie,.64,ultimo?4:2)
+ lado52(1-winIndex,serie,1,ultimo?4:2)
+}
+function panel52(i){
+ const n=niveles52[i],msg=avisos52[i]||(!pads9[i]?'Sin mando':!motor52(i)?'Vibración no disponible':!n?'Desactivada':'Mando '+(i+1)+' conectado')
+ rect(73,558,1134,53,'#192130');border(73,558,1134,53,'#785b40')
+ textAt('Vibración',95,592,24,gold,'left',true)
+ textAt(msg,230,591,17,blue,'left',false,0,233)
+ for(let j=0;j<4;j++){
+  const x=479+j*109
+  rect(x,566,104,37,j===n?'#743025':'#10141e')
+  border(x,566,104,37,j===n?gold:'#594550')
+  textAt(nombres52[j],x+52,591,18,j===n?cream:gold)
+  buttons.push([x,566,104,37,()=>intensidad52(i,j)])
+ }
+ btn(1053,584,276,'Probar vibración · V',false,()=>prueba52(i),37)
 }
 
 // Las direcciones se leen al pulsar, según la orientación del personaje.
@@ -9532,7 +9680,7 @@ function pegar40(t){
 }
 function copiar40(link){
  const r=red40
- const s=link?location.origin+location.pathname+'?v=051#sala='+r.id:r.id
+ const s=link?location.origin+location.pathname+'?v=052#sala='+r.id:r.id
  r.nota='Copiá a mano el código que figura arriba.'
  try{navigator.clipboard.writeText(s).then(()=>r.nota=link?'Enlace copiado. Enviáselo a tu rival.':'Código copiado. Enviáselo a tu rival.').catch(()=>{})}catch{}
 }
@@ -10174,9 +10322,10 @@ if(!asignada&&!keys.flat().includes(e.code)&&!['F2','PageUp','PageDown','KeyZ','
 e.preventDefault();if(e.repeat)return;unlock();press9('kbd'+e.code,physical9(e.code))})
 window.addEventListener('keyup',e=>releaseKey9('kbd'+e.code))
 window.addEventListener('focus',()=>focus9=true)
-window.addEventListener('pagehide',()=>{if(red40)salir40()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)silencio52()})
+window.addEventListener('pagehide',()=>{silencio52();if(red40)salir40()})
 window.addEventListener('paste',e=>{if(red40?.fase==='codigo'){e.preventDefault();pegar40(e.clipboardData.getData('text'))}})
-window.addEventListener('blur',()=>{frenar45();callar30();focus9=false;if(red40){liberar40();return}sources9.clear();held.clear();if(screenName==='duelo'&&!enMapa27())goTo('pausa')})
+window.addEventListener('blur',()=>{silencio52();frenar45();callar30();focus9=false;if(red40){liberar40();return}sources9.clear();held.clear();if(screenName==='duelo'&&!enMapa27())goTo('pausa')})
 c.onclick=e=>{unlock();let r=c.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height
 if(!carga20&&screenName==='estudio'&&x>=60&&x<=1220&&y>=626&&y<=654){lab.playing=false;lab.frame=Math.round(clamp((x-64)/1152)*(series8[lab.k].frames.length-1));return}for(let [a,b,w,h,fn] of buttons)if(x>=a&&x<a+w&&y>=b&&y<b+h){fn();break}c.focus()}
 c.onmousemove=e=>{let r=c.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;c.style.cursor=buttons.some(([a,b,w,h])=>x>=a&&x<a+w&&y>=b&&y<b+h)?'pointer':'default'}
