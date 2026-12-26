@@ -1,6 +1,7 @@
 function draw(){
 buttons=[]
 if(red40){dibujar40();return}
+if(pagina53()){pantalla53();return}
 if(leyendo29())pagina29();else if(screenName==='records')palmares27();else if(screenName==='archivo')menuArcade20();else if(screenName==='galeria')galleryDraw11();else if(screenName==='tecnicas')techDraw9()
 else if(screenName==='indice')indexDraw9()
 else if(screenName==='avance')avance43()
@@ -49,6 +50,7 @@ window.addEventListener("gamepaddisconnected",()=>{if(listen9)poll9()})
 }
 window.addEventListener('keydown',e=>{
 if(e.ctrlKey||e.metaKey||e.altKey||!ready)return
+if(editar53>=0){e.preventDefault();nombreTecla53(e);return}
 if(e.code==='F4'){e.preventDefault();if(!e.repeat&&!editor39)cambiarArchivo48();return}
 if(e.target?.closest?.('#fuentes48')&&['Space','Enter','NumpadEnter'].includes(e.code))return
 if(e.code==='F3'){e.preventDefault();if(!e.repeat){unlock();cambiar45()}return}
@@ -67,6 +69,6 @@ window.addEventListener('blur',()=>{silencio52();frenar45();callar30();focus9=fa
 c.onclick=e=>{unlock();let r=c.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height
 if(!carga20&&screenName==='estudio'&&x>=60&&x<=1220&&y>=626&&y<=654){lab.playing=false;lab.frame=Math.round(clamp((x-64)/1152)*(series8[lab.k].frames.length-1));return}for(let [a,b,w,h,fn] of buttons)if(x>=a&&x<a+w&&y>=b&&y<b+h){fn();break}c.focus()}
 c.onmousemove=e=>{let r=c.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;c.style.cursor=buttons.some(([a,b,w,h])=>x>=a&&x<a+w&&y>=b&&y<b+h)?'pointer':'default'}
-el('music').onclick=()=>{unlock();toggleMusic();c.focus()};el('help').onclick=()=>{if(red40||carga20)return;unlock();if(screenName==='tecnicas'){list9();return}if(screenName==='indice'){indexToggle9();return}if(screenName==='estudio')labKey('Escape');openHelp();c.focus()};el('sound').onclick=()=>{unlock();toggleSound();c.focus()};el('sound').textContent='Silenciar [M]'
+el('music').onclick=()=>{unlock();toggleMusic();c.focus()};el('help').onclick=()=>{if(red40||carga20||pagina53())return;unlock();if(screenName==='tecnicas'){list9();return}if(screenName==='indice'){indexToggle9();return}if(screenName==='estudio')labKey('Escape');openHelp();c.focus()};el('sound').onclick=()=>{unlock();toggleSound();c.focus()};el('sound').textContent='Silenciar [M]'
 el('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else c.requestFullscreen?.();c.focus()}}
 init().catch(err=>{console.error(err.name,err.message,err.stack);el('load').textContent='No se pudo cargar el juego. Recargá la página para reintentar.'})

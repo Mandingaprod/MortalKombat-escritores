@@ -208,9 +208,9 @@ const result=screenName==='resultado'
 rect(0,0,W,H,'#04060c',.63);rect(305,145,670,435,'#11141c',.95)
 g.strokeStyle='#b38e56';g.strokeRect(316,156,648,413)
 textAt(result?'EMPATE':'PAUSA',640,218,39,cream,'center',true)
-textAt(result?score.join('  –  '):options[mode],640,248,20,gold)
+textAt(result?score.join('  –  '):mesa53?formato53():options[mode],640,248,20,gold)
 ribbon(266)
-const opts=[result?'Revancha':'Seguir jugando',mode===2&&partida20?'Menú de Arcade':'Elegir personajes','Volver al inicio']
+const opts=mesa53?acciones53(result):[result?'Revancha':'Seguir jugando',mode===2&&partida20?'Menú de Arcade':'Elegir personajes','Volver al inicio']
 for(let i=0;i<3;i++)btn(640,327+78*i,372,opts[i],cursor===i,()=>{cursor=i;enter()})
 if(mode===2&&!result)textAt(consejos21[p2],640,615,20,cream,'center',false,0,630)
 }
@@ -218,7 +218,7 @@ if(mode===2&&!result)textAt(consejos21[p2],640,615,20,cream,'center',false,0,630
 function resultado42(w){
  const arcade=mode===2,fin=champion(),co=w.side?blue:gold
  const cpu=w.side&&mode!==1,ganador=cpu?'CPU':w.side?'J2':'J1'
- const titulo=secreto27&&cpu?'Duelo secreto perdido':fin?([1,3,7,8,19].includes(w.who)?'Campeona de Arcade':'Campeón de Arcade'):cpu?'Derrota':'Victoria de '+ganador
+ const titulo=mesa53?'Victoria de '+nombre53((mesa53.ultimo||mesa53.orden)[winIndex]):secreto27&&cpu?'Duelo secreto perdido':fin?([1,3,7,8,19].includes(w.who)?'Campeona de Arcade':'Campeón de Arcade'):cpu?'Derrota':'Victoria de '+ganador
  g.drawImage(ground,0,0)
  rect(0,0,W,H,grad(g.createLinearGradient(0,0,W,0),['#0e0a159c','#090a13e9','#080a14ff']))
  g.save();g.translate(40,0);celebrar26(w);g.restore()
@@ -230,7 +230,7 @@ function resultado42(w){
  }
  const x=julio?990:873,ancho=julio?462:638
  pluma28(x,76,.83,co)
- const etiqueta=secreto27?'DUELO SECRETO':arcade?'ARCADE    /    DUELO '+(leg+1)+' DE '+tour.length:mode===1?'DOS JUGADORES':'CONTRA LA COMPUTADORA'
+ const etiqueta=mesa53?(mesa53.tipo?'EL GANADOR SE QUEDA':mesa53.ronda===1?'TÍTULO DEL TORNEO':'TORNEO LOCAL'):secreto27?'DUELO SECRETO':arcade?'ARCADE    /    DUELO '+(leg+1)+' DE '+tour.length:mode===1?'DOS JUGADORES':'CONTRA LA COMPUTADORA'
  textAt(etiqueta,x,121,17,co,'center',false,2.7,ancho)
  textAt(titulo,x,181,52,papel28,'center',true,.4,ancho)
  line([x-ancho*.44,210,x+ancho*.44,210],1,bronce28,.8)
@@ -242,11 +242,11 @@ function resultado42(w){
  diamond(x,248,4,gold)
  line([x-ancho*.44,283,x+ancho*.44,283],1,bronce28,.8)
  textAt('«'+historias29[w.who][4]+'»',x,326,24,cream,'center',true,.1,julio?ancho:610)
- const nota=fin?'Borges desbloqueado'+(permanent?'':' en esta sesión')+'    ·    '+(nuevo27?'Récord de ':'')+(run27?.puntos||0)+' puntos    ·    '+(run27?.derrotas||0)+' derrotas':
+ const nota=mesa53?(mesa53.tipo?'Racha de '+consecutiva53(mesa53.racha)+'   ·   Récord de '+mesa53.mejor:mesa53.ronda===1?'¡Ganaste la final!':'Sigue   ·   '+turno53(0)+' vs. '+turno53(1)):fin?'Borges desbloqueado'+(permanent?'':' en esta sesión')+'    ·    '+(nuevo27?'Récord de ':'')+(run27?.puntos||0)+' puntos    ·    '+(run27?.derrotas||0)+' derrotas':
   secreto27?(cpu?'Conservás tu lugar en el recorrido.':'Variante desbloqueada · '+ediciones27[p2]):
   arcade&&cpu?consejos21[p2]:arcade&&tour[leg+1]!=null?(avisoPremio43?avisoPremio43+'    /    ':'')+'Próximo rival · '+shortName(tour[leg+1]):places[place][0]
  textAt(nota,x,366,19,co,'center',false,.4,ancho)
- const opts=[fin?'Nuevo Arcade':arcade&&(secreto27||!cpu)?'Siguiente rival':'Revancha',arcade&&partida20?'Menú de Arcade':'Elegir personajes','Volver al inicio']
+ const opts=mesa53?acciones53(true):[fin?'Nuevo Arcade':arcade&&(secreto27||!cpu)?'Siguiente rival':'Revancha',arcade&&partida20?'Menú de Arcade':'Elegir personajes','Volver al inicio']
  for(let i=0;i<3;i++)btn(x,431+68*i,408,opts[i],cursor===i,()=>{cursor=i;enter()},50)
  if(arcade&&partida20)textAt(local20?'Progreso guardado en este navegador':'Sin almacenamiento · El progreso se pierde al cerrar la pestaña',x,621,17,local20?blue:gold,'center',false,0,julio?ancho:620)
  textAt(pads9.some(Boolean)?'CRUCETA    ELEGIR      /      A    CONFIRMAR':'FLECHAS    ELEGIR      /      ENTER    CONFIRMAR',x,666,15,cream,'center',false,2,ancho)

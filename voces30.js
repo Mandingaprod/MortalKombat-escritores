@@ -213,13 +213,15 @@ function microfono30(){
  const a=actors[0]
  // Nunca hacer depender la simulación online de las voces de un navegador.
  if(intro===149||intro===88){
-  const lado=Number(intro===88)^(dueto48?.primero??0),i=actors[lado].who
+  const lado=Number(intro===88)^primero53(),i=actors[lado].who
   a.espera46=0
   if(dueto48)reproducirArchivo48(lado)
   else decir30(i,replica29(i,actors[1-lado].who,lado))
  }
- if((intro===93||intro===(dueto48?34:24))&&a.espera46!=null){
-  const espera=red40?80:hablando30&&sound&&activarVoces30?(dueto48?290:190):0
+ if(a.espera46!=null&&(intro===93||intro===34||intro===24)){
+  const rival=!!rival53(p1,p2)
+  if(intro!==93&&intro!==(dueto48||rival?34:24))return false
+  const espera=red40?80:Math.max(rival?55:0,hablando30&&sound&&activarVoces30?(dueto48?290:190):0)
   if(a.espera46<espera){a.espera46++;return true}
  }
  return false

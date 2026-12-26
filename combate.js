@@ -271,7 +271,10 @@ shake=Math.max(shake,blocked?1.5:down?7:m==='kick'?5:3)
 if(!blocked)golpe30(a,b,down||firma)
 if(!blocked&&b.hp>0&&b.hp<=50&&!a.reto29&&mode!==3){
  a.reto29=tick+132;a.gesto30=null
- if(!hablando30)frase30(a.who,3)
+ if(!hablando30){
+  if(rival53(a.who,b.who))decir30(a.who,desafio53(a.who,b.who))
+  else frase30(a.who,3)
+ }
 }
 if(enVuelo18(a)&&m==='kick'){
  a.contacto30=a.age

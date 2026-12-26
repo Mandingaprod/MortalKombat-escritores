@@ -81,27 +81,27 @@ function portada28(){
   textAt(shortName(j),x,538,35,papel28,'center',true,1,252)
  }
  for(let i=0;i<options.length;i++){
-  const y=341+i*39,on=cursor===i
+  const y=335+i*34,on=cursor===i
   const str=i===2&&partida20?'Arcade   ·   Continuar':options[i]
   if(on){
    glow(640,y,281,46,'#c23420',.5)
-   forma28([416,y,441,y-21,839,y-21,864,y,839,y+21,441,y+21],grad(g.createLinearGradient(410,0,870,0),['#532026','#a32d22','#792023','#582025']),gold,1.4)
+   forma28([416,y,441,y-17,839,y-17,864,y,839,y+17,441,y+17],grad(g.createLinearGradient(410,0,870,0),['#532026','#a32d22','#792023','#582025']),gold,1.4)
    for(let d of [-1,1]){diamond(640+d*193,y,5,gold);diamond(640+d*193,y,2,'#892d1c')}
   }
   textAt(str,640,y+8,on?27:24,on?'#ffefce':'#ebd9bd','center',false,on?1.1:.4,353)
-  buttons.push([420,y-20,440,40,()=>{cursor=i;enter()}])
+  buttons.push([420,y-17,440,34,()=>{cursor=i;enter()}])
  }
  const cambio=(cursor===0||cursor===2)&&!(cursor===2&&partida20)
  const detalle=cambio?(cursor===2?'10 duelos     /     ':'')+'‹    Dificultad    ·    '+levels[difficulty]+'    ›':cursor===2?
  shortName(partida20.p1)+(partida20.secreto27?'    ·    Duelo secreto':'    ·    Duelo '+(partida20.leg+1)+' de '+partida20.tour.length)+'    ·    '+levels[partida20.difficulty]:
- ['','Dos personas en un teclado','','Sin reloj y con vida recargable','Guía de movimientos','Sala privada    ·    Dos equipos    ·    O'][cursor]
+ ['','Dos mandos o un teclado compartido','','Sin reloj y con vida recargable','Guía de movimientos','Sala privada    ·    Dos equipos    ·    O','Torneo local    /    El ganador se queda'][cursor]
  textAt(detalle,640,584,20,gold,'center',false,.65,640)
  if(cambio)for(let d of [-1,1])buttons.push([640+(d<0?-155:0),558,155,39,()=>{difficulty=(difficulty+3+d)%3}])
  const pad=pads9.some(Boolean)
  for(const d of [-1,1]){
   const x=640+d*239
   line([x,329,x,550],1,bronce28,.54)
-  for(let i=0;i<6;i++)diamond(x,341+39*i,i===cursor?5:2.2,i===cursor?gold:bronce28)
+  for(let i=0;i<options.length;i++)diamond(x,335+34*i,i===cursor?5:2.2,i===cursor?gold:bronce28)
  }
  textAt(pad?'MANDO CONECTADO    ·    CRUCETA   ELEGIR    ·    A   CONFIRMAR':padWarning||'FLECHAS    ELEGIR      /      ENTER    CONFIRMAR',640,613,14,cream,'center',false,2)
  line([69,632,1211,632],1,bronce28,.73)
@@ -115,23 +115,29 @@ function portada28(){
  })
 }
 function selector28(){
- const co=pick?blue:gold,n=roster[cursor],activo=!bossLock(cursor)
- const titulo=pick?(mode===1?'Elegí al segundo jugador':mode===2?'Elegí al primer rival':'Elegí a tu rival'):'Elegí tu personaje'
+ const azar=cursor===roster.length,co=pick?blue:gold,n=roster[cursor],activo=!bossLock(cursor)
+ const titulo=mesa53?'J'+(pick+1)+'   ·   '+turno53(pick):pick?(mode===1?'Elegí al segundo jugador':mode===2?'Elegí al primer rival':'Elegí a tu rival'):'Elegí tu personaje'
  g.drawImage(home,0,0);rect(0,0,W,H,'#070914',.86)
  glow(245,329,445,398,pick?'#135577':'#903a22',.75)
  sello28(246,337,213,co)
  const h=cursor===6?781:cursor===18?841:cursor>=20?845:903
  g.save();g.beginPath();g.rect(26,102,450,527);g.clip()
- figure(cursor,cursor===6?247:cursor===18?245:248,h+(cursor===6?115:104),h)
+ if(azar)textAt('?',248,364,248,co,'center',true)
+ else figure(cursor,cursor===6?247:cursor===18?245:248,h+(cursor===6?115:104),h)
  g.restore()
  rect(0,354,504,366,grad(g.createLinearGradient(0,354,0,648),['#0b0c1500','#0b0c15ed','#0b0c15']))
  rect(0,0,W,101,'#080a12',.96)
  pluma28(70,62,.66,co)
  textAt(red40?'ONLINE    /    J'+(red40.lado+1):mode===1?'DOS JUGADORES':options[mode].toUpperCase(),105,68,19,co,'left',false,2)
- textAt(titulo,640,75,43,papel28,'center',true)
+ textAt(titulo,640,75,43,papel28,'center',true,0,554)
  textAt(red40?estadoRival40():pick?'J1   /   '+shortName(p1):roster.filter((_,i)=>libre43(i)).length+' DISPONIBLES',1214,68,17,co,'right',false,1.5,240)
  line([47,101,1233,101],1,bronce28)
  line([477,116,477,625],1,bronce28,.5)
+ if(azar){
+  textAt('Al azar',248,472,50,papel28,'center',true)
+  textAt('Se sortea al confirmar',248,521,23,co)
+  textAt('Solo participan los personajes disponibles.',248,563,19,cream)
+ }else{
  const variante=mode===2&&!pick&&disponible27(cursor)
  if(!variante&&activo){
   const nombres=moveNames9(cursor),s=nombres.join('   ·   ')
@@ -151,6 +157,7 @@ function selector28(){
   textAt(['AVANCE','RETROCESO','SALTO'][j],x,606,13,cream,'left',false,1)
   rect(x,614,114,5,'#544745');rect(x,614,114*clamp(v),5,co)
  }
+ }
  for(let i=0;i<roster.length;i++){
   const x=494+i%6*124,y=122+Math.floor(i/6)*128,w=116,h=117,on=cursor===i
   rect(x,y,w,h,on?pick?'#24637b':'#94422c':'#293241')
@@ -165,11 +172,7 @@ function selector28(){
   if(i===p1&&pick){rect(x,y,32,23,gold);textAt('J1',x+16,y+18,17,ink)}
   buttons.push([x,y,w,h,()=>{if(red40&&red40.yo!==null)return;cursor=i;enter()}])
  }
- rect(1114,506,116,117,'#11141f',.84)
- border(1114,506,116,117,bronce28)
- pluma28(1172,542,.67,co)
- textAt('23 AUTORES',1172,579,14,co,'center',false,1)
- textAt('Z · Técnicas',1172,603,15,cream)
+ casilla53(co)
  line([48,640,1232,640],1,bronce28)
  const mismo=pick&&mode===2&&cursor===p1
  if(red40){leyenda28(640,673,red40.yo!==null?'ELECCIÓN CONFIRMADA    /    ESPERANDO AL RIVAL    /    ESC   SALIR':bossLock(cursor)?'VENCELO EN ARCADE PARA DESBLOQUEARLO    /    ESC   SALIR':'FLECHAS   MOVER     /     ENTER   CONFIRMAR     /     ESC   SALIR',co);frameEdge();return}
@@ -187,7 +190,7 @@ function barra28(a){
  const d=a.side?-1:1,col=a.side?blue:gold,x=a.side?1160:120
  const baja=a.hp<=25&&mode!==3,t=reduce28?0:tick
  const leyenda=a.side?(mode===1?'J2':mode===3?'PRÁCTICA':'CPU'):'J1'
- const nombre=shortName(a.who).toUpperCase()+(variante27(a)?'  ·  '+ediciones27[a.who]:'')
+ const nombre=(mesa53?turno53(a.side)+'  ·  ':'')+shortName(a.who).toUpperCase()+(variante27(a)?'  ·  '+ediciones27[a.who]:'')
  retrato28(a.who,a.side?1218:62,63,d)
  const align=a.side?'right':'left'
  textAt(leyenda,x,42,15,col,align,false,1,42)

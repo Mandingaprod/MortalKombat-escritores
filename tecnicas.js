@@ -72,7 +72,7 @@ function list9(){
  if(screenName==='tecnicas'){goTo(book9.screen);cursor=book9.cursor;return}
  if(!['inicio','seleccion','duelo','pausa','controles'].includes(screenName))return
  const live=['duelo','pausa'].includes(screenName)
- book9={actor:live?p1:screenName==='seleccion'?cursor:0,d:live?actors[0].d:1,screen:screenName==='duelo'?'pausa':screenName,cursor:screenName==='duelo'?0:cursor}
+ book9={actor:live?p1:screenName==='seleccion'&&cursor<roster.length?cursor:0,d:live?actors[0].d:1,screen:screenName==='duelo'?'pausa':screenName,cursor:screenName==='duelo'?0:cursor}
  goTo('tecnicas')
 }
 function browse9(code){

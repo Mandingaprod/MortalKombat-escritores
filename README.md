@@ -2,9 +2,30 @@
 
 ## [▶ Jugar en el navegador](https://mandingaprod.github.io/MortalKombat-escritores/)
 
-**Versión 0.52** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
+**Versión 0.53** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
 
-Juego de combate en español para teclado o mando. El título es provisional. La versión 0.52 incluye 23 escritores, 43 comandos especiales, 30 remates y 20 escenarios. Para dos personas en el mismo equipo elegí **Dos jugadores · Local**.
+Juego de combate en español para teclado o mando. El título es provisional. La versión 0.53 incluye 23 escritores, 43 comandos especiales, 30 remates y 20 escenarios. Para dos personas en el mismo equipo elegí **Dos jugadores · Local**.
+
+## Entre amigos · 0.53
+
+Desde la primera opción de la portada, pulsá **↑** y **Enter** o usá la cruceta y **A**. Se juega en el mismo equipo con dos mandos o el teclado compartido. Usá **← / →** para cambiar la cantidad y **↓** para pasar al botón de inicio. Los nombres son opcionales. Para escribirlos, elegí un renglón y pulsá **Enter**. **Tab** pasa al siguiente, **Enter** guarda y **Esc** cancela la edición.
+
+- **Torneo local** sortea las llaves de 4, 8 o 16 participantes. Quien gana dos asaltos pasa a la siguiente ronda. El cuadro muestra los cruces y quién usa cada mando.
+- **El ganador se queda** admite de 2 a 16 participantes en orden de inscripción. Quien gana conserva su mando. Quien pierde va al final de la fila. La tabla registra las victorias de cada participante, la racha actual y el récord.
+
+El navegador guarda un torneo y una fila por separado al crearlos y después de cada duelo terminado. Si interrumpís un duelo, se vuelve a jugar desde el principio. Antes de reemplazar una partida se pide confirmación. El progreso de Arcade se guarda por separado.
+
+### Selección al azar y rivalidades
+
+La casilla **?** está abajo a la derecha en la selección de escritores. Sortea al confirmar y respeta los bloqueos. Al elegir el primer rival de Arcade excluye también a tu personaje y a los jefes.
+
+Hay 12 cruces nuevos con diálogo de entrada y provocaciones durante el combate. Son ficciones escritas para el juego. Se muestran en pantalla y, si están habilitadas las voces y hay una voz local en español, se leen con la síntesis del navegador. Se conservan los montajes de archivo.
+
+- Walsh y Piglia, Walsh y Borges, Arlt y Walsh, Borges y Piglia, Saer y Piglia.
+- Laiseca y Aira, Gorodischer y Cortázar, Gorodischer y Laiseca.
+- Viñas y Victoria Ocampo, Pizarnik y Silvina Ocampo, Mansilla y Hernández, Storni y Gallardo.
+
+Para probar los torneos, las rachas, el guardado, el sorteo y las rivalidades, ejecutá `python3 web.py` y `node prueba53.cjs`.
 
 ## Vibración del joystick · 0.52
 
@@ -87,7 +108,7 @@ Diálogos ficticios armados con grabaciones independientes. Los fragmentos se re
 
 ## Combos de autor · 0.47
 
-[Ver los efectos desde Cortázar](https://mandingaprod.github.io/MortalKombat-escritores/?v=052&combo=cortazar&rock=tinta). En el menú de especiales (**Z**), pulsá **V** o **Y** del mando. Las flechas o la cruceta cambian de autor. **Enter** o **A** repiten la muestra y **Esc** o **B** vuelven a la tabla. El visor muestra las teclas actuales de un jugador y del primer mando. Las imágenes se ven en cámara lenta y quedan en pantalla para poder examinarlas.
+[Ver los efectos desde Cortázar](https://mandingaprod.github.io/MortalKombat-escritores/?v=053&combo=cortazar&rock=tinta). En el menú de especiales (**Z**), pulsá **V** o **Y** del mando. Las flechas o la cruceta cambian de autor. **Enter** o **A** repiten la muestra y **Esc** o **B** vuelven a la tabla. El visor muestra las teclas actuales de un jugador y del primer mando. Las imágenes se ven en cámara lenta y quedan en pantalla para poder examinarlas.
 
 Para probarlos en combate, elegí **Práctica** y pulsá **6**. Soltá las direcciones y enlazá los tres botones antes de que el rival se recupere. Cada escritor tiene una ilustración y un sonido de cierre, mezclado con las muestras de Kenney del juego. El efecto dura 48 cuadros y solo se activa si se completa la serie. Respeta el ajuste de movimiento reducido del dispositivo. No añade daño, cambia la trayectoria ni interrumpe la pelea.
 
@@ -99,7 +120,7 @@ El combo propio encadena tres golpes seguidos a corta distancia. Los especiales 
 
 ## Música · 0.46
 
-**F3** alterna entre la banda original, **Tinta negra** (primera versión, creada con Suno) y **Al margen** (rock instrumental con muestras de guitarra, bajo y batería). También se puede pulsar el nombre de la pista en el pie. [Probar Tinta negra](https://mandingaprod.github.io/MortalKombat-escritores/?v=052&rock=tinta) o [probar Al margen](https://mandingaprod.github.io/MortalKombat-escritores/?v=052&rock=1). **G** conserva los temas de la galería y **N** silencia la música. Créditos en [Musica45.txt](Musica45.txt).
+**F3** alterna entre la banda original, **Tinta negra** (primera versión, creada con Suno) y **Al margen** (rock instrumental con muestras de guitarra, bajo y batería). También se puede pulsar el nombre de la pista en el pie. [Probar Tinta negra](https://mandingaprod.github.io/MortalKombat-escritores/?v=053&rock=tinta) o [probar Al margen](https://mandingaprod.github.io/MortalKombat-escritores/?v=053&rock=1). **G** conserva los temas de la galería y **N** silencia la música. Créditos en [Musica45.txt](Musica45.txt).
 
 Saer conserva la cabeza y el cuello de cada toma original en guardia, desplazamientos, golpes y reacciones.
 
@@ -134,7 +155,7 @@ Se revisaron las distancias de ataque, la recuperación, el tiempo de recarga y 
 
 ## Duelo online · Beta 0.42
 
-1. Entrá en [la edición web](https://mandingaprod.github.io/MortalKombat-escritores/?v=052) y pulsá **O** o elegí **Duelo online**.
+1. Entrá en [la edición web](https://mandingaprod.github.io/MortalKombat-escritores/?v=053) y pulsá **O** o elegí **Duelo online**.
 2. **Crear sala** te asigna J1. Copiá el enlace con **L** o el código de 12 caracteres con **C** y compartilo en privado. La invitación vence a los 10 minutos y admite a una sola persona.
 3. J2 puede abrir el enlace y confirmar con **Enter**, o ir a **Ingresar con código** y pegar la invitación con Ctrl + V. Ambos deben usar la misma versión.
 4. Cada persona elige su personaje y confirma con **Enter**. Se mantiene el desbloqueo individual de Borges. Gana quien se lleva dos asaltos. Para una revancha ambos deben confirmar con **Enter**. Pueden volver a elegir.

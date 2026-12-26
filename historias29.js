@@ -45,13 +45,15 @@ const cruces29=[
  [6,6,'¿Usted también soñó este duelo?','Sí, pero yo me desperté primero.']
 ]
 function replica29(i,j,lado=0){
+ const especial=rival53(i,j)
+ if(especial)return especial[i===especial[0]?3:4]
  const par=cruces29.find(([x,y])=>x===i&&y===j||x===j&&y===i)
  return par?par[2+(i===j?lado:+(par[0]!==i))]:historias29[i][2]
 }
 function reto29(){
  if(ending||intro||finish9)return ''
  const a=actors.find(a=>a.reto29>tick)
- return a?shortName(a.who)+'   ·   '+historias29[a.who][3]:''
+ return a?shortName(a.who)+'   ·   '+desafio53(a.who,actors[1-a.side].who):''
 }
 const clave29='letramuerta.arcade.finales.v1'
 let frases29=false,epilogo29=false,local29=true

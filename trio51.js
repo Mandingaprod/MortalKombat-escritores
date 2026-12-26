@@ -2,9 +2,9 @@
 const tipos51=['A','B','paso','golpe','caida']
 const bases51=[16,11,8]
 function vecino51(i,d){
- const cols=6,inicio=i-i%cols,n=Math.min(cols,roster.length-inicio)
- if(Math.abs(d)===1)return inicio+(i%cols+d+n)%n
- const lim=Math.ceil((roster.length-i%cols)/cols)*cols
+ const cols=6,inicio=i-i%cols
+ if(Math.abs(d)===1)return inicio+(i%cols+d+cols)%cols
+ const lim=Math.ceil((roster.length+1)/cols)*cols
  return (i+d+lim)%lim
 }
 const altas51=[

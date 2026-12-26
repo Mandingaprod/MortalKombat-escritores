@@ -2,7 +2,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
 const read=k=>fs.readFileSync(k+'.js','utf8')
 const pistas=[0,1,2,3,4].map(i=>read('pista38_'+i))
-const guion=read('historias29').split('function reto29')[0]
+const guion=read('amigos53').slice(read('amigos53').indexOf('const rivalidades53='))+'\n'+read('historias29').split('function reto29')[0]
 const init=`
 const {sin,cos,abs,PI:pi,exp}=Math,tau=pi*2
 let screenName='finales',previousMenu='',sound=true,cursor=0,ac=null,actors=[],winIndex=0

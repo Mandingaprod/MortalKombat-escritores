@@ -142,6 +142,7 @@ function padCode9(btn,side){
   if(btn===8)return 'KeyJ'
   if(guia43)return btn===9?'Escape':undefined
  }
+ if(pagina53())return ({0:'Enter',1:'Escape',9:'Enter',12:'ArrowUp',13:'ArrowDown',14:'ArrowLeft',15:'ArrowRight'})[btn]
  if(enMapa27())return side?undefined:({0:'Enter',1:'Escape',9:'Enter',12:'ArrowUp',13:'ArrowDown',14:'ArrowLeft',15:'ArrowRight'})[btn]
  if(screenName==='inicio'&&btn===11)return 'KeyP'
  if(screenName==='inicio'&&btn===10)return 'KeyH'
