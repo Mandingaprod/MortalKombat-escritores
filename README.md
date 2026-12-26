@@ -2,9 +2,30 @@
 
 ## [▶ Jugar en el navegador](https://mandingaprod.github.io/MortalKombat-escritores/)
 
-**Versión 0.53** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
+**Versión 0.54** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
 
-Juego de combate en español para teclado o mando. El título es provisional. La versión 0.53 incluye 23 escritores, 43 comandos especiales, 30 remates y 20 escenarios. Para dos personas en el mismo equipo elegí **Dos jugadores · Local**.
+Juego de combate en español para teclado o mando. El título es provisional. La versión 0.54 incluye 23 escritores, 43 comandos especiales, 30 remates y 20 escenarios. Para dos personas en el mismo equipo elegí **Dos jugadores · Local**.
+
+## Desafíos literarios y novedades · 0.54
+
+En la portada, subí dos veces desde la primera opción y confirmá **Desafíos literarios**. Elegí la obra con **↑ ↓** y la dificultad con **← →**. Ganá dos asaltos contra la computadora. Cada obra superada queda marcada en este navegador y se puede volver a jugar. Estos duelos son independientes de los desbloqueos de Arcade.
+
+| Obra | Tu personaje | Condición |
+| --- | --- | --- |
+| Rayuela | Cortázar | Solo hacés daño desde el aire. |
+| Operación Masacre | Walsh | Vencé a Arlt antes de que se agoten los 30 segundos. |
+| El limonero real | Saer | Piglia recupera vida tras tres segundos sin recibir golpes. |
+| Los sorias | Laiseca | Empezás cada asalto con media vida. |
+| Kalpa Imperial | Gorodischer | Atacá desde la derecha de Cortázar. |
+| La ciudad ausente | Piglia | Vencé a Walsh sin usar especiales. |
+
+- **Entrenador de combos.** En Práctica libre, pulsá **6** o mantené **LT** y pulsá **View** en Xbox para empezar de cerca. Seguí los tres botones que aparecen arriba. La ayuda avisa si te adelantaste, llegaste tarde, estás lejos, usaste otro botón o te bloquearon. **T** cambia la respuesta del rival.
+- **Escenarios interactivos.** Derribá al rival cerca de los extremos o completá un combo de autor. Los estantes de las dos bibliotecas se desploman y vuelan libros. Las mesas se rompen en el café, la imprenta, los dos salones y la casa de la calle Rodríguez Peña. Se restauran en cada asalto. No suman daño.
+- **Repetición.** En duelos locales, el nocaut decisivo se repite en cámara lenta si se pudieron registrar suficientes cuadros. **Enter** o **A** salta la repetición. La ventana de remate empieza después. Se omite en Práctica, online y con movimiento reducido.
+- **Trajes alternativos.** Ubicate sobre Walsh, Laiseca o Gorodischer. Antes de confirmar, alterná con **X** en el teclado, **Y** en Xbox o el botón del retrato. Son interpretaciones visuales de otras etapas de los autores, sin cambios en el combate.
+- **Estadísticas.** Desde la portada, **R** o **RB** abre Récords. Pulsá **→** para ver las estadísticas, **← →** para cambiar de modalidad y **↑ ↓** para cambiar de página. El favorito es el escritor con más duelos terminados. Se cuentan victorias, derrotas y remates ejecutados desde la 0.54. El modo individual incluye Arcade y desafíos. En local se cuenta por puesto (J1 y J2), en línea solo tu lado. La práctica queda afuera. El guardado depende del almacenamiento del navegador.
+
+Para verificar las novedades ejecutá `python3 web.py` y `node prueba54.cjs`.
 
 ## Entre amigos · 0.53
 
@@ -108,7 +129,7 @@ Diálogos ficticios armados con grabaciones independientes. Los fragmentos se re
 
 ## Combos de autor · 0.47
 
-[Ver los efectos desde Cortázar](https://mandingaprod.github.io/MortalKombat-escritores/?v=053&combo=cortazar&rock=tinta). En el menú de especiales (**Z**), pulsá **V** o **Y** del mando. Las flechas o la cruceta cambian de autor. **Enter** o **A** repiten la muestra y **Esc** o **B** vuelven a la tabla. El visor muestra las teclas actuales de un jugador y del primer mando. Las imágenes se ven en cámara lenta y quedan en pantalla para poder examinarlas.
+[Ver los efectos desde Cortázar](https://mandingaprod.github.io/MortalKombat-escritores/?v=054&combo=cortazar&rock=tinta). En el menú de especiales (**Z**), pulsá **V** o **Y** del mando. Las flechas o la cruceta cambian de autor. **Enter** o **A** repiten la muestra y **Esc** o **B** vuelven a la tabla. El visor muestra las teclas actuales de un jugador y del primer mando. Las imágenes se ven en cámara lenta y quedan en pantalla para poder examinarlas.
 
 Para probarlos en combate, elegí **Práctica** y pulsá **6**. Soltá las direcciones y enlazá los tres botones antes de que el rival se recupere. Cada escritor tiene una ilustración y un sonido de cierre, mezclado con las muestras de Kenney del juego. El efecto dura 48 cuadros y solo se activa si se completa la serie. Respeta el ajuste de movimiento reducido del dispositivo. No añade daño, cambia la trayectoria ni interrumpe la pelea.
 
@@ -120,7 +141,7 @@ El combo propio encadena tres golpes seguidos a corta distancia. Los especiales 
 
 ## Música · 0.46
 
-**F3** alterna entre la banda original, **Tinta negra** (primera versión, creada con Suno) y **Al margen** (rock instrumental con muestras de guitarra, bajo y batería). También se puede pulsar el nombre de la pista en el pie. [Probar Tinta negra](https://mandingaprod.github.io/MortalKombat-escritores/?v=053&rock=tinta) o [probar Al margen](https://mandingaprod.github.io/MortalKombat-escritores/?v=053&rock=1). **G** conserva los temas de la galería y **N** silencia la música. Créditos en [Musica45.txt](Musica45.txt).
+**F3** alterna entre la banda original, **Tinta negra** (primera versión, creada con Suno) y **Al margen** (rock instrumental con muestras de guitarra, bajo y batería). También se puede pulsar el nombre de la pista en el pie. [Probar Tinta negra](https://mandingaprod.github.io/MortalKombat-escritores/?v=054&rock=tinta) o [probar Al margen](https://mandingaprod.github.io/MortalKombat-escritores/?v=054&rock=1). **G** conserva los temas de la galería y **N** silencia la música. Créditos en [Musica45.txt](Musica45.txt).
 
 Saer conserva la cabeza y el cuello de cada toma original en guardia, desplazamientos, golpes y reacciones.
 
@@ -155,7 +176,7 @@ Se revisaron las distancias de ataque, la recuperación, el tiempo de recarga y 
 
 ## Duelo online · Beta 0.42
 
-1. Entrá en [la edición web](https://mandingaprod.github.io/MortalKombat-escritores/?v=053) y pulsá **O** o elegí **Duelo online**.
+1. Entrá en [la edición web](https://mandingaprod.github.io/MortalKombat-escritores/?v=054) y pulsá **O** o elegí **Duelo online**.
 2. **Crear sala** te asigna J1. Copiá el enlace con **L** o el código de 12 caracteres con **C** y compartilo en privado. La invitación vence a los 10 minutos y admite a una sola persona.
 3. J2 puede abrir el enlace y confirmar con **Enter**, o ir a **Ingresar con código** y pegar la invitación con Ctrl + V. Ambos deben usar la misma versión.
 4. Cada persona elige su personaje y confirma con **Enter**. Se mantiene el desbloqueo individual de Borges. Gana quien se lleva dos asaltos. Para una revancha ambos deben confirmar con **Enter**. Pueden volver a elegir.

@@ -47,6 +47,7 @@ function guardar20(fin=false){
   if(oferta27&&!fin)v.oferta27=oferta27
  }
  if(edicion27)v.edicion27=edicion27
+ if(trajes54[0]===p1)v.traje54=p1
  if(run27)v.run27={...run27}
  if(valida20(v))escribir20(v)
 }
@@ -56,7 +57,7 @@ function otroFondo20(){
 function reanudar20(){
  const v=partida20
  if(!valida20(v)){goTo('inicio');return}
- mode=2;p1=v.p1;tour=v.tour.slice();leg=v.leg;arranque27(v);p2=secreto27||tour[leg];difficulty=v.difficulty
+ mode=2;p1=v.p1;trajes54=[p1>=20&&v.traje54===p1?p1:-1,-1];tour=v.tour.slice();leg=v.leg;arranque27(v);p2=secreto27||tour[leg];difficulty=v.difficulty
  score=v.score.slice();round=1+score[0]+score[1];pick=0;drill=0;lesson=-1
  place=v.place;ground=null;escenaTick=0;begin(true)
 }

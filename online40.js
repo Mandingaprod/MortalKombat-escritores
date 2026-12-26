@@ -39,7 +39,7 @@ function pegar40(t){
 }
 function copiar40(link){
  const r=red40
- const s=link?location.origin+location.pathname+'?v=053#sala='+r.id:r.id
+ const s=link?location.origin+location.pathname+'?v=054#sala='+r.id:r.id
  r.nota='Copiá a mano el código que figura arriba.'
  try{navigator.clipboard.writeText(s).then(()=>r.nota=link?'Enlace copiado. Enviáselo a tu rival.':'Código copiado. Enviáselo a tu rival.').catch(()=>{})}catch{}
 }
@@ -125,7 +125,7 @@ function recibir40(d){
  }
  if(n!==r.n)return
  if(tipo==='eleccion'&&r.fase==='elegir'&&r.rival===null&&int40(a,roster.length)){
-  r.rival=a;preparar40()
+  trajes54[1-r.lado]=b===true&&a>=20?a:-1;r.rival=a;preparar40()
  }else if(tipo==='fondo'&&r.lado&&r.fase==='carga'&&r.fondo==null&&int40(a,places.length)&&int40(b,21)&&b>=3){
   r.fondo=a;r.margen=b;cargar40()
  }else if(tipo==='listo'&&r.fase==='carga'){
@@ -152,8 +152,8 @@ function confirmar40(){
  if(r.yo!==null||carga20)return
  if(cursor===roster.length)cursor=sorteo53()
  if(bossLock(cursor))return
- r.yo=cursor
- if(enviar40(['eleccion',r.n,cursor]))preparar40()
+ r.yo=cursor;guardarTraje54(r.lado,cursor)
+ if(enviar40(['eleccion',r.n,cursor,trajes54[r.lado]===cursor]))preparar40()
 }
 function preparar40(){
  const r=red40
@@ -276,6 +276,7 @@ function tecla40(k){
   if(esc)abrir40()
  }else if(r.fase==='elegir'){
   if(esc)return salir40()
+  if(k==='KeyX')return cambiar54()
   if(ok)return confirmar40()
   if(r.yo!==null)return
   const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-5,ArrowDown:5,KeyA:-1,KeyD:1,KeyW:-5,KeyS:5}[k]

@@ -81,27 +81,27 @@ function portada28(){
   textAt(shortName(j),x,538,35,papel28,'center',true,1,252)
  }
  for(let i=0;i<options.length;i++){
-  const y=335+i*34,on=cursor===i
+  const y=329+i*31,on=cursor===i
   const str=i===2&&partida20?'Arcade   ·   Continuar':options[i]
   if(on){
    glow(640,y,281,46,'#c23420',.5)
-   forma28([416,y,441,y-17,839,y-17,864,y,839,y+17,441,y+17],grad(g.createLinearGradient(410,0,870,0),['#532026','#a32d22','#792023','#582025']),gold,1.4)
+   forma28([416,y,441,y-15,839,y-15,864,y,839,y+15,441,y+15],grad(g.createLinearGradient(410,0,870,0),['#532026','#a32d22','#792023','#582025']),gold,1.4)
    for(let d of [-1,1]){diamond(640+d*193,y,5,gold);diamond(640+d*193,y,2,'#892d1c')}
   }
   textAt(str,640,y+8,on?27:24,on?'#ffefce':'#ebd9bd','center',false,on?1.1:.4,353)
-  buttons.push([420,y-17,440,34,()=>{cursor=i;enter()}])
+  buttons.push([420,y-15,440,31,()=>{cursor=i;enter()}])
  }
  const cambio=(cursor===0||cursor===2)&&!(cursor===2&&partida20)
  const detalle=cambio?(cursor===2?'10 duelos     /     ':'')+'‹    Dificultad    ·    '+levels[difficulty]+'    ›':cursor===2?
  shortName(partida20.p1)+(partida20.secreto27?'    ·    Duelo secreto':'    ·    Duelo '+(partida20.leg+1)+' de '+partida20.tour.length)+'    ·    '+levels[partida20.difficulty]:
- ['','Dos mandos o un teclado compartido','','Sin reloj y con vida recargable','Guía de movimientos','Sala privada    ·    Dos equipos    ·    O','Torneo local    /    El ganador se queda'][cursor]
+ ['','Dos mandos o un teclado compartido','','Entrenador de combos    ·    Sin reloj','Guía de movimientos','Sala privada    ·    Dos equipos    ·    O','Seis obras   ·   Seis reglas de combate','Torneo local    /    El ganador se queda'][cursor]
  textAt(detalle,640,584,20,gold,'center',false,.65,640)
  if(cambio)for(let d of [-1,1])buttons.push([640+(d<0?-155:0),558,155,39,()=>{difficulty=(difficulty+3+d)%3}])
  const pad=pads9.some(Boolean)
  for(const d of [-1,1]){
   const x=640+d*239
-  line([x,329,x,550],1,bronce28,.54)
-  for(let i=0;i<options.length;i++)diamond(x,335+34*i,i===cursor?5:2.2,i===cursor?gold:bronce28)
+  line([x,320,x,553],1,bronce28,.54)
+  for(let i=0;i<options.length;i++)diamond(x,329+31*i,i===cursor?5:2.2,i===cursor?gold:bronce28)
  }
  textAt(pad?'MANDO CONECTADO    ·    CRUCETA   ELEGIR    ·    A   CONFIRMAR':padWarning||'FLECHAS    ELEGIR      /      ENTER    CONFIRMAR',640,613,14,cream,'center',false,2)
  line([69,632,1211,632],1,bronce28,.73)
@@ -115,6 +115,7 @@ function portada28(){
  })
 }
 function selector28(){
+ if(cursor>=20&&cursor<roster.length&&trajes54[lado54()]===cursor)retrato54(cursor)
  const azar=cursor===roster.length,co=pick?blue:gold,n=roster[cursor],activo=!bossLock(cursor)
  const titulo=mesa53?'J'+(pick+1)+'   ·   '+turno53(pick):pick?(mode===1?'Elegí al segundo jugador':mode===2?'Elegí al primer rival':'Elegí a tu rival'):'Elegí tu personaje'
  g.drawImage(home,0,0);rect(0,0,W,H,'#070914',.86)
@@ -123,7 +124,7 @@ function selector28(){
  const h=cursor===6?781:cursor===18?841:cursor>=20?845:903
  g.save();g.beginPath();g.rect(26,102,450,527);g.clip()
  if(azar)textAt('?',248,364,248,co,'center',true)
- else figure(cursor,cursor===6?247:cursor===18?245:248,h+(cursor===6?115:104),h)
+ else conTraje54({who:cursor,side:lado54()},()=>figure(cursor,cursor===6?247:cursor===18?245:248,h+(cursor===6?115:104),h))
  g.restore()
  rect(0,354,504,366,grad(g.createLinearGradient(0,354,0,648),['#0b0c1500','#0b0c15ed','#0b0c15']))
  rect(0,0,W,101,'#080a12',.96)
@@ -139,7 +140,10 @@ function selector28(){
   textAt('Solo participan los personajes disponibles.',248,563,19,cream)
  }else{
  const variante=mode===2&&!pick&&disponible27(cursor)
- if(!variante&&activo){
+ if(cursor>=20&&activo){
+  const alt=trajes54[lado54()]===cursor
+  btn(248,406,383,(alt?variantes54[cursor-20]:'Traje original')+'   ·   '+(pads9.some(Boolean)?'Y':'X'),alt,cambiar54,42)
+ }else if(!variante&&activo){
   const nombres=moveNames9(cursor),s=nombres.join('   ·   ')
   const texto=nombres.length>2?nombres.slice(0,2).join('   ·   '):s
   rect(52,384,393,46,'#080c17',.88)
@@ -191,7 +195,7 @@ function barra28(a){
  const baja=a.hp<=25&&mode!==3,t=reduce28?0:tick
  const leyenda=a.side?(mode===1?'J2':mode===3?'PRÁCTICA':'CPU'):'J1'
  const nombre=(mesa53?turno53(a.side)+'  ·  ':'')+shortName(a.who).toUpperCase()+(variante27(a)?'  ·  '+ediciones27[a.who]:'')
- retrato28(a.who,a.side?1218:62,63,d)
+ conTraje54(a,()=>retrato28(a.who,a.side?1218:62,63,d))
  const align=a.side?'right':'left'
  textAt(leyenda,x,42,15,col,align,false,1,42)
  textAt(nombre,x+d*52,43,25,papel28,align,true,.6,300)

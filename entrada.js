@@ -1,6 +1,8 @@
 function draw(){
 buttons=[]
 if(red40){dibujar40();return}
+if(screenName==='desafios')return lista54()
+if(screenName==='cifras')return cifras54()
 if(pagina53()){pantalla53();return}
 if(leyendo29())pagina29();else if(screenName==='records')palmares27();else if(screenName==='archivo')menuArcade20();else if(screenName==='galeria')galleryDraw11();else if(screenName==='tecnicas')techDraw9()
 else if(screenName==='indice')indexDraw9()

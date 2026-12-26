@@ -64,11 +64,17 @@ function ganador51(i){
  if(!reproducir38('g'+i,true))decir30(i,'Gana '+shortName(i),true)
 }
 async function armar51(tipo,j){
- const n=j-20,base=bases51[n],id=tipo+base,k=tipo+j,retrato='ficha'+(j+1)
- await cargarLote20([retrato,id])
- const original=images[id],im=images[retrato]
+ const id=tipo+bases51[j-20],retrato='ficha'+(j+1)
+ await cargarLote20([retrato,id,'epocas54'])
+ retrato54(j)
+ for(const alt of [false,true])montarTraje54(tipo,j,alt)
+}
+function montarTraje54(tipo,j,alt){
+ const n=j-20,id=tipo+bases51[n],k=tipo+j,retrato='ficha'+(j+1)
+ const original=images[id],im=images[(alt?'alt':'')+retrato]
  const cv=createCanvas(original.width,original.height),ctx=cv.getContext('2d')
  ctx.drawImage(original,0,0)
+ if(alt)tela54(ctx,cv.width,cv.height,n)
  const [sx,sy,sw,sh]=[[384,3,237,277],[324,4,274,279],[388,5,225,277]][n]
  const A=tipo==='A',B=tipo==='B'
  const cells=atlas9[id].cells
@@ -108,8 +114,9 @@ async function armar51(tipo,j){
   ctx.drawImage(im,sx,sy,sw,sh,-ancho/2,-alto/2,ancho,alto)
   ctx.restore()
  })
- images[k]=cv
- if(tipo==='paso')images['andar'+j]=cv
+ const prefijo=alt?'alt':''
+ images[prefijo+k]=cv
+ if(tipo==='paso')images[prefijo+'andar'+j]=cv
 }
 function gesto51(a){
  const t=a.age,u=win(t,5,15,31,48),i=t<8||t>45?0:t<14||t>37?4:5
@@ -218,7 +225,7 @@ function dibujar51(){
 function remate51(){
  const j=actors[winIndex].who,t=f,c=tintas26[j],q=S(t,33,117),u=S(t,74,120)
  const x=852,y=393
- figure(j,258,641,440)
+ conTraje54(actors[winIndex],()=>figure(j,258,641,440))
  glow(x,y,369,335,c,.4)
  g.save();g.translate(x,y)
  if(j===20){

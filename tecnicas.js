@@ -122,6 +122,6 @@ function drill9(){
  rect(0,129,W,72,'#090911',.86)
  textAt(list.join('      /      '),640,155,18,gold,'center',false,.1,1210)
  let recent=a.read9&&tick-a.readTick<105
- practica25(a,dev)
+ practica25(a,dev);ayuda54(a)
  textAt(recent?txt9(a.read9,a.d,dev)+'    '+(a.match9||''):'Z    /    Especiales y combos',966,186,17,recent?blue:cream,'center',false,0,408)
 }

@@ -142,6 +142,8 @@ function padCode9(btn,side){
   if(btn===8)return 'KeyJ'
   if(guia43)return btn===9?'Escape':undefined
  }
+ if(screenName==='duelo'&&repetir54)return ({0:'Enter',9:'Escape'})[btn]
+ if(screenName==='seleccion'&&btn===3)return 'KeyX'
  if(pagina53())return ({0:'Enter',1:'Escape',9:'Enter',12:'ArrowUp',13:'ArrowDown',14:'ArrowLeft',15:'ArrowRight'})[btn]
  if(enMapa27())return side?undefined:({0:'Enter',1:'Escape',9:'Enter',12:'ArrowUp',13:'ArrowDown',14:'ArrowLeft',15:'ArrowRight'})[btn]
  if(screenName==='inicio'&&btn===11)return 'KeyP'
@@ -214,6 +216,7 @@ function poll9(){
     if(k===0){prueba52(i);continue}
     if(k===14||k===15){intensidad52(i,niveles52[i]+(k===15?1:-1));continue}
    }
+   if(!i&&before==='duelo'&&mode===3&&lesson<0&&k===8&&down9.has(6)){press('Digit6');continue}
    const code=padCode9(k,i)
    if(code){unlock();press9('p'+i+'_'+k,code,i)}
    if(before!==screenName)break

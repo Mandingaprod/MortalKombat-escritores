@@ -23,7 +23,7 @@ const roster=[
 ['Sara','Gallardo','Jauría de galgos','Lanzá una jauría. También podés usar Enero.',13]]
 const shortName=i=>i===7?'Silvina Ocampo':i===8?'Victoria Ocampo':roster[i][1]
 const keys=[['KeyA','KeyD','KeyW','KeyS','KeyF','KeyG','KeyH','KeyR','KeyV'],['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyJ','KeyK','KeyL','KeyU','KeyI']]
-const options=['Contra la computadora','Dos jugadores · Local','Arcade','Práctica','Controles','Duelo online','Entre amigos']
+const options=['Contra la computadora','Dos jugadores · Local','Arcade','Práctica','Controles','Duelo online','Desafíos literarios','Entre amigos']
 const levels=['Fácil','Normal','Difícil'],training=['Libre','Guardia alta','Guardia baja','Salto']
 let mode=0,screenName='inicio',lastScreen='inicio',cursor=0,pick=0,p1=0,p2=1,ground,home,place=-1,ready=false
 let held=new Set(),buttons=[],actors=[],sparks=[],tick=0,roundTime=3600,freeze=0,shake=0,elapsed=0,winIndex=-1,ac=null,sound=true,ai={},intro=0,finalTick=0
@@ -87,7 +87,10 @@ function help(){
  btn(1075,644,242,'Volver   ·   Esc',false,closeHelp)
 }
 function goTo(name){
-if(name==='inicio')salirMesa53()
+if(name==='seleccion'||name==='llaves')limpiar54()
+if(name==='inicio'){salirMesa53();reto54=-1;limpiar54();trajes54=[-1,-1];contar54=false}
+if(name==='remate')remate54=true
+if(name==='resultado'){cerrar54();limpiar54()}
 if(name==='resultado')anotar53()
 if(name!==screenName||name==='duelo')silencio52()
 if(name!==screenName)cortar34()
@@ -98,7 +101,7 @@ function closeHelp(){goTo(lastScreen);cursor=saveCursor}
 function openHelp(){
 if(editor39){cerrar39(false);return}
 aviso39=''
-if(leyendo29()||pagina53())return
+if(leyendo29()||pagina53()||['desafios','cifras'].includes(screenName))return
 if(screenName==='controles'){closeHelp();return}
 if(screenName==='remate'||screenName==='archivo')return
 guia43=pads9[0]?1:pads9[1]?2:0
@@ -119,7 +122,8 @@ if(red40){tecla40("Enter");return}
 if(leyendo29()){cerrar29();return}
 tone(434,.12)
 if(screenName==='inicio'){
-if(cursor===6){amigos53();return}
+if(cursor===7){amigos53();return}
+if(cursor===6){abrir54();return}
 if(cursor===5){abrir40();return}
 if(cursor===4){openHelp();return}
 edicion27=0;mode=cursor;pick=0;drill=0;goTo(mode===2&&partida20?'archivo':'seleccion')}
@@ -131,14 +135,16 @@ else if(screenName==='archivo'){
 else if(screenName==='seleccion'){
 if(cursor===roster.length)cursor=sorteo53()
 if(bossLock(cursor)||cursor>=roster.length||pick&&mode===2&&cursor===p1){tone(97,.24);invalid=34;return}
+guardarTraje54(pick,cursor)
 if(!pick){if(edicion27!==cursor)edicion27=0;p1=cursor;pick=1;
  if(typeof web20!=='undefined'&&web20)cargarLote20(recursosActor20(p1),()=>{},2).catch(()=>{})
  cursor=(p1+1)%roster.length;while(bossLock(cursor))cursor=(cursor+1)%roster.length}
 else{p2=cursor;if(mode===2)startTour();else newDuel()}}
 else if(screenName==='pausa'||screenName==='resultado'){
+if(reto54>=0)return accion54()
 if(mesa53)return decidir53()
 if(cursor===0){if(screenName==='pausa')goTo('duelo');else resultAction()}
-else if(cursor===1){edicion27=0;pick=0;if(mode===2&&partida20){goTo('archivo');cursor=1}else{goTo('seleccion');cursor=p1}}
+else if(cursor===1){limpiar54();edicion27=0;pick=0;if(mode===2&&partida20){goTo('archivo');cursor=1}else{goTo('seleccion');cursor=p1}}
 else goTo('inicio')}
 else if(screenName==='controles')closeHelp()}
 function toggleSound(){callar30();sound=!sound;if(!sound)for(const src of fuentes26)try{src.stop()}catch{};el('sound').textContent=(sound?'Silenciar':'Activar sonido')+' [M]';tone(530)}
@@ -155,6 +161,13 @@ if(screenName==='inicio'&&code==='KeyP'){mostrar43();return}
 if(screenName==='avance'&&!['KeyM','KeyN','F2','KeyC'].includes(code)){hojear43(code);return}
 if(code==='F2'){cambiarVoces30();return}
 if(typeof carga20!=="undefined"&&carga20){entradaCarga20(code);return}
+if(repetir54&&screenName==='duelo'){
+ if(['Enter','NumpadEnter','Space'].includes(code))return terminar54()
+ if(!['Escape','KeyM','KeyN'].includes(code))return
+}
+if(screenName==='seleccion'&&code==='KeyX')return cambiar54()
+if(screenName==='records'&&['ArrowRight','ArrowLeft','KeyX'].includes(code))return goTo('cifras')
+if(['desafios','cifras'].includes(screenName)&&!['KeyM','KeyN'].includes(code))return tecla54(code)
 if(pagina53()&&!['KeyM','KeyN'].includes(code))return teclaAmigos53(code)
 if(teclas29(code)||teclas27(code))return
 if(screenName==='galeria'&&code!=='KeyM'&&code!=='KeyN'){galleryInput11(code);return}
@@ -177,6 +190,7 @@ if(screenName==='archivo'){goTo('inicio');cursor=2}
 else if(screenName==='duelo')goTo('pausa')
 else if(screenName==='pausa')goTo('duelo')
 else if(screenName==='controles')closeHelp()
+else if(screenName==='resultado'&&reto54>=0)abrir54(reto54)
 else if(screenName==='resultado'&&mesa53)cuadro53()
 else if(screenName==='seleccion'&&!pick&&mesa53)cuadro53()
 else if(screenName==='seleccion'&&pick){edicion27=0;pick=0;cursor=p1}

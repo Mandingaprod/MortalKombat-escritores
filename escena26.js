@@ -22,7 +22,7 @@ function apertura26(){
    const centro=x-d*(36*pos+83*(1-u))
    g.translate(centro,128+alto);g.scale(alto/tall9[a.who],alto/tall9[a.who]);g.translate(-a.x,-641)
    if(a.who===18)diario31(a,t,false)
-   else figura26({...a,sinSombra12:true},marcha26(a,0))
+   else conTraje54(a,()=>figura26({...a,sinSombra12:true},marcha26(a,0)))
    g.restore()
   }
   line([670,0,610,720],2,'#ffdb9c',.67)
@@ -145,7 +145,7 @@ function celebrar26(w){
  sello26(j,t,color)
  g.save();g.translate(240-35*(1-q),627);g.scale(448/tall9[j],448/tall9[j]);g.translate(-a.x,-641)
  if(j===18)diario31(a,t,true)
- else figura26(a,pose)
+ else conTraje54(w,()=>figura26(a,pose))
  g.restore()
  for(let i=0;i<45;i++){
   const b=tau*rand(i),r=56+q*(68+rand(i+334)*123)

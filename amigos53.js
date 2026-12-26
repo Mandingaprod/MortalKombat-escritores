@@ -192,7 +192,7 @@ function cabecera53(t,s){
  pluma28(66,57,.61,gold)
  textAt('LETRA  MUERTA',105,63,18,gold,'left',true,3)
  textAt(t,640,78,46,papel28,'center',true,0,660)
- textAt('ENTRE AMIGOS',1207,63,16,gold,'right',false,3)
+ textAt(screenName==='desafios'?'OBRAS':screenName==='cifras'?'RÉCORDS':'ENTRE AMIGOS',1207,63,16,gold,'right',false,3)
  line([64,105,1216,105],1,bronce28)
  textAt(s,640,143,20,blue,'center',false,.4,1110)
 }

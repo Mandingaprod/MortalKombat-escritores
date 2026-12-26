@@ -15,13 +15,18 @@ function fighter(who,side){
 return{who,side,flex22:0,enlace22:false,run11:0,turn:0,trail:100,notice:0,parry:0,rest:0,air:0,x:side?949:331,d:side?-1:1,y:0,vy:0,vx:0,move:0,walk:0,land:0,hp:100,cd:0,
 guard:'',stun:0,down:0,hurt:'',guardHit:0,attack:'',age:0,landed:false,queue:[],combo:0,total:0,show:0,bind:0,invulnerable:0,origin:0,delay:0,launch:0,low:0}}
 function begin(same=false,repeticion=false){
+limpiar54();roturas54=[null,null];contar54=mode!==3;remate54=false
 epilogo29=false;ondas23=[];beat=musicSteps=0
 if(!same)escenaTick=0;clinch=null;completed=0;finish9=null;roundOnly=false
 extras=[];recordings=[[],[]];gates=[];foams=[];ties=[];
 goTo('duelo');actors=[fighter(p1,0),fighter(p2,1)]
-if(!same||place<0)place=red40?.fondo??otroFondo20()
-if(!same||!ground)ground=decor(places[place]);missiles=[];sigils=[];sparks=[];intro=mode===3?0:round===1&&!same?151:75;roundTime=3600;winIndex=-1;freeze=0;shake=0;tick=0;ai={};ending=0;finishReady=false;finalTick=0;antes27(repeticion);prepararArchivo48();guardar20();tone(160,.38,.13)}
+if(reto54>=0)place=pruebas54[reto54][3]
+else if(!same||place<0)place=red40?.fondo??otroFondo20()
+if(reto54===3)actors[0].hp=actors[0].trail=50
+if(!same||!ground)ground=decor(places[place]);missiles=[];sigils=[];sparks=[];intro=mode===3?0:round===1&&!same?151:75;roundTime=reto54===1?1800:3600;winIndex=-1;freeze=0;shake=0;tick=0;ai={};ending=0;finishReady=false;finalTick=0;antes27(repeticion);prepararArchivo48();guardar20();tone(160,.38,.13)}
 function queueInput(a,key,alt=false,arrow=false){
+if(practica54(a)){limpiarCola20(a);teclaCombo54(a,key)}
+if(reto54===5&&!a.side&&key==='power'){a.match9='Sin especiales';note10(a,'SIN ESPECIALES');return}
 if(freeze&&a.freno35===tick||clinch||a.down>8||ending||key==='power'&&a.cd)return
 limpiarCola20(a)
 if(key==='power')a.queue=[]
@@ -172,6 +177,7 @@ if(over<=0)return
 let mid=Math.min(1076,Math.max(204,(a.x+b.x)/2));a.x=mid-d*77.5;b.x=mid+d*77.5}
 function normal28(a,m){return !a.y&&['jab','body','cross','kick','shin','sweep','upper'].includes(m)}
 function connect(a,b,m,dir,z,dmg=0,echo=false,specialType=""){
+if(reto54>=0&&!regla54(a,b))return
 let q=attacks[m]
 const pie=specialType==='pie14'||specialType==='caida14',clase=specialType==='regla14'||specialType==='libro14'
 const letras=specialType==='verso16'||specialType==='soledad16'
@@ -287,6 +293,8 @@ if(!blocked&&enVuelo18(a)&&m==='kick'){
  shake=Math.max(shake,5.5)
 }
 const material=m==='power'?material35(a,specialType,z,dmg):''
+if(!blocked){romper54(a,b,down,firma);if(reto54===2&&b.side)b.ultimo54=tick}
+contacto54(a,blocked,firma)
 impacto52(a,b,m,blocked,precise,firma,material)
 sparks.push({x,y,t:0,m,autor:a.who,firma,precise,aire35:m==='kick'&&enVuelo18(a),
  material35:material,tipo35:specialType,serie35:blocked?0:a.combo,type:blocked?'guard':down?'heavy':'hit',dir})}
@@ -297,6 +305,7 @@ if(++finalTick>=finLength()*2){if(mode===3){begin(true);return}goTo('resultado')
 if(finalTick%2===0&&finishes[finType][3].includes(finalTick/2)){const ultimo=finishes[finType][3].at(-1)===finalTick/2;remate52(ultimo);effect(ultimo?'cierre':'invoke',actors[winIndex].who,ultimo?.78:.61);acento26(actors[winIndex].who,'fin')}
 return}
 if(screenName!=='duelo')return
+if(repetir54){if(++repetir54.t>=86)terminar54();return}
 if(finish9){finishTick9();return}
 if(enMapa27())return
 if(intro){escenaTick++;if(microfono30())return;if(--intro===17){tone(612,.27);announce('¡A pelear!')};return}
@@ -321,7 +330,7 @@ if(roundOnly){
  begin(true,true)
  return
 }
-if(finishReady){startFinish9();return}
+if(finishReady){if(!camara54())startFinish9();return}
 goTo('resultado');announce(winIndex<0?'Empate':'Gana '+shortName(actors[winIndex].who))}
 return}
 if(mode!==3&&!actors.some(a=>a.who===14&&!a.alt&&a.attack==="power"&&a.age>=5&&a.age<28))roundTime--
@@ -374,8 +383,10 @@ for(let entry of impacts){
  respond(...entry)
 }
 grabTick10()
+observar54(a,b)
+if(reto54===2&&b.hp>0&&b.hp<100&&tick-(b.ultimo54??0)>180&&tick%12===0)b.hp++
 if(!a.hp||!b.hp||!roundTime){
-winIndex=a.hp===b.hp?-1:a.hp>b.hp?0:1
+winIndex=reto54===1&&!roundTime&&b.hp>0?1:a.hp===b.hp?-1:a.hp>b.hp?0:1
 if(mode!==3&&winIndex>=0)score[winIndex]++
 roundOnly=mode!==3&&Math.max(...score)<2
 guardar20(true)

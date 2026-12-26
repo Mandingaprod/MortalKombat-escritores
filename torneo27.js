@@ -130,6 +130,7 @@ function palmares27(){
   const ok=disponible27(i)
   textAt(shortName(i)+'    /    '+ediciones27[i]+'    ·    '+(ok?'Elegí con Espacio o X en Arcade':'Ganá 2 a 0 el duelo '+(i===7?2:4)+' y superá el desafío'),640,i===7?533:566,19,ok?blue:gold)
  }
- btn(640,620,302,'Volver   ·   Esc',true,()=>press('Escape'))
+ btn(410,620,391,'Estadísticas   ·   →',true,()=>goTo('cifras'))
+ btn(868,620,391,'Volver   ·   Esc',true,()=>press('Escape'))
  textAt(archivoLocal27&&local20?'Guardado en este navegador':'Almacenamiento limitado a esta sesión',640,676,16,cream)
 }
