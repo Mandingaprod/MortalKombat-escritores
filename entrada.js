@@ -33,7 +33,7 @@ const botonVoz=document.getElementById('voces')
 if(botonVoz)botonVoz.onclick=()=>{unlock();cambiarVoces30();c.focus()}
 partida20=leer20()
 web20=!assets.K.startsWith('data:')
-const lista=web20?portada20:Object.keys(assets).filter(k=>k!=='matte')
+const lista=web20?portada20:[...Object.keys(assets).filter(k=>k!=="matte"),...[20,21,22].flatMap(recursosActor20)]
 const tipografia=document.fonts?Promise.all([document.fonts.load('700 24px Cartel'),document.fonts.load('700 32px Edicion')]).catch(()=>{}):null
 await Promise.all([tipografia,cargarLote20(lista,q=>el('load').textContent='Preparando la biblioteca… '+Math.floor(q*100)+' %',4)])
 home=decor(places[19]);ready=true;enlace40();enlace47();el('load').hidden=true;draw();requestAnimationFrame(step)

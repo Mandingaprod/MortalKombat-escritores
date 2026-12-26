@@ -6,7 +6,7 @@ const store=new Map(),mem={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)
 const doc={getElementById:()=>({getContext:()=>({})}),createElement:()=>({getContext:()=>({})})}
 const run=code=>new Function('assert','document','window','navigator','localStorage',js+'\n'+code)(assert,doc,{}, {},mem)
 run(`
-assert.equal(Object.keys(cruces48).length,26)
+assert.equal(Object.keys(cruces48).length,29)
 assert(!Object.keys(cruces48).some(ij=>cruces48[ij.split('/').reverse().join('/')]))
 for(const id of Object.keys(cortes48))archivo48.set(id,new Float32Array(hz))
 estado48='listo'

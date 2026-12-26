@@ -34,6 +34,6 @@ for f,name in [('serif','Edicion'),('palo','Cartel')]:
 for lic in [*P('tipografias').glob('*.txt'),P('Licencia_Flite.txt')]:shutil.copy(lic,build/lic.name)
 s=s.replace('/*JUEGO*/',js)
 assert s.count('</script>')==1 and s.count('/*JUEGO*/')==0
-s=s.replace('<script>', '<script src="./pista38_0.js" defer></script>\n<script src="./pista38_1.js" defer></script>\n<script src="./pista38_2.js" defer></script>\n<script src="./pista38_3.js" defer></script>\n<script src="./pista38_4.js" defer></script>\n<script src="./gestos37.js" defer></script>\n<script>', 1)
+s=s.replace('<script>', '<script src="./pista38_0.js" defer></script>\n<script src="./pista38_1.js" defer></script>\n<script src="./pista38_2.js" defer></script>\n<script src="./pista38_3.js" defer></script>\n<script src="./pista38_4.js" defer></script>\n<script src="./pista38_5.js" defer></script>\n<script src="./gestos37.js" defer></script>\n<script>', 1)
 (build/'index.html').write_text(s)
 print(len(unicos),'imágenes web verificadas.',len(s),'caracteres de HTML.')

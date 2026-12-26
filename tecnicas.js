@@ -83,19 +83,19 @@ function browse9(code){
   if(['Escape','KeyZ','KeyC'].includes(code)){book9.visor=false;return}
   if(['Enter','NumpadEnter'].includes(code)){abrirFirma47(book9.actor);return}
   if(code==='Space'){book9.d*=-1;abrirFirma47(book9.actor)}
-  if(code.startsWith('Arrow'))abrirFirma47((book9.actor+(['ArrowLeft','ArrowUp'].includes(code)?19:1))%20)
+  if(code.startsWith('Arrow'))abrirFirma47((roster.length+book9.actor+(['ArrowLeft','ArrowUp'].includes(code)?-1:1))%roster.length)
   return
  }
  if(['KeyZ','Enter','Escape','KeyC'].includes(code))list9()
  if(code==='Space')book9.d*=-1
- if(code.startsWith('Arrow'))book9.actor=(20+book9.actor+(['ArrowLeft','ArrowUp'].includes(code)?-1:1))%20
+ if(code.startsWith('Arrow'))book9.actor=(roster.length+book9.actor+(['ArrowLeft','ArrowUp'].includes(code)?-1:1))%roster.length
 }
 function techDraw9(){
  if(book9.visor)return muestra47()
  title(true)
  let {actor:i,d}=book9
  textAt(roster[i].slice(0,2).join(' ').trim(),640,142,44,cream,'center',true)
- textAt('ESPECIALES     /     '+String(i+1).padStart(2,'0')+' DE 20      ·      J1 A LA '+(d===1?'IZQUIERDA':'DERECHA'),640,182,17,gold,'center',false,2)
+ textAt('ESPECIALES     /     '+String(i+1).padStart(2,'0')+' DE 23      ·      J1 A LA '+(d===1?'IZQUIERDA':'DERECHA'),640,182,17,gold,'center',false,2)
  for(let [n,title] of ['Movimiento','Solo','J1 local','J2 local','Mando J1'].entries())textAt(title,[92,491,671,872,1082][n],238,20,blue,n?'center':'left')
  let names=moveNames9(i)
  if(i===6)names[0]='El otro / Libros en la división'

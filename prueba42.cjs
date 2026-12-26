@@ -30,17 +30,17 @@ const ck=(b,s)=>{if(!b)throw Error(estado+' / '+s)}
 const fake=(...args)=>{if(args.some(k=>typeof k==='number'&&!Number.isFinite(k)))throw Error(estado+' / coordenada inválida '+args);return g}
 g=new Proxy({height:1024,width:1536,save:()=>depth++,restore:()=>ck(--depth>=0,'pila'),measureText:()=>({width:120}),createImageData:()=>({data:new Uint8ClampedArray(48)}),getImageData:()=>({data:new Uint8ClampedArray(48)}),drawImage:(im,...args)=>{ck(!!im,'imagen');fake(...args)}},{get:(o,k)=>o[k]??fake})
 document.createElement=()=>({getContext:()=>g})
-images=new Proxy({}, {get:(_,k)=>{if(!assets[k]&&!/^andar|^stone|^s8_|^A\d|^B\d/.test(k))throw Error(estado+' falta '+k);return g}})
+images=new Proxy({}, {get:(_,k)=>{if(!assets[k]&&!/^andar|^stone|^s8_|^[AB][0-9]|^(paso|caida|golpe)2[012]$/.test(k))throw Error(estado+' falta '+k);return g}})
 decor=()=>g;home=g;announce=effect=tone=strum=()=>{}
 function pinta(){draw();total++;ck(depth===0,'pila '+depth)}
 for(cursor=0;cursor<6;cursor++)pinta()
-for(let n=0;n<20;n++){
+for(let n=0;n<roster.length;n++){
  estado='escenario '+n
  screenName='seleccion';cursor=n;pick=0;pinta();pick=1;pinta()
- screenName='galeria';gallerySet11(n-gallery11.n)
+ screenName='galeria';gallerySet11(n%places.length-gallery11.n)
  for(let t=0;t<1170;t+=n===15?3:73){gallery11.t=t;pinta()}
  for(let side=0;side<2;side++){
-  p1=side?(n+7)%20:n;p2=side?n:(n+7)%20;mode=1;place=n
+  p1=side?(n+7)%roster.length:n;p2=side?n:(n+7)%roster.length;mode=1;place=n%places.length
   for(let k=0;k<sequences9[n].length;k++){
    estado='técnica '+[n,k,side]
    begin(true);intro=0

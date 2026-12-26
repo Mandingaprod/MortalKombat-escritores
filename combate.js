@@ -109,7 +109,7 @@ if(a.who===6&&a.alt){
  if(a.age===17)a.cosmos9=0
  if(a.age===17)extras.push({kind:'aleph',side:a.side,d:a.d,x:a.x+92*a.d,t:-1,life:76})
 }else if(a.split){if(a.age===17)missiles.push({kind:'book',x:a.x+a.d*106,t:0,d:a.d,side:a.side})}
-else if(a.who>=17)verseMove(a,b);else if(a.who>=14)otherMove(a,b);else if(a.who>=10||a.who===3&&a.alt)libraryMove(a,b);else if(a.who>=5)newAction(a,b);else if(a.who>=2)specialAction(a,b)
+else if(a.who>=20)especial51(a,b);else if(a.who>=17)verseMove(a,b);else if(a.who>=14)otherMove(a,b);else if(a.who>=10||a.who===3&&a.alt)libraryMove(a,b);else if(a.who>=5)newAction(a,b);else if(a.who>=2)specialAction(a,b)
 if(a.who===1&&a.alt)invoca16(a,b)
 if(a.who===1&&!a.alt&&a.age>=14&&a.age<39&&!a.landed)a.x+=a.d*15}
 if(a.age>(enVuelo18(a)?q.end:finAtaque(a,m))){soltar18(a);if(['body','sweep'].includes(m))a.release9=6;a.attack=''}}
@@ -177,7 +177,7 @@ const pie=specialType==='pie14'||specialType==='caida14',clase=specialType==='re
 const letras=specialType==='verso16'||specialType==='soledad16'
 const blocked=letras?b.guard==='high':pie?b.guard==='low':clase?b.guard==='high':!!b.guard&&(b.guard===q.level||m==='power')
 let amount=blocked&&(specialType==='pinza'||letras||pie||clase||specialType==="lana")?0:blocked&&(specialType.startsWith('hound')||specialType.startsWith('cash'))?1:blocked?(m==='power'?3:0):q.damage
-if(m==='power'&&!blocked)amount=dmg||[21,21,16,18,8,19,10,9,17,14,17,16,15,19,16,9,17,14,14,12][a.who]
+if(m==='power'&&!blocked)amount=dmg||[21,21,16,18,8,19,10,9,17,14,17,16,15,19,16,9,17,14,14,12,16,18,15][a.who]
 const firma=!blocked&&firma25(a,b,m)
 if(!blocked){
   if(!a.y&&['upper','shin','sweep'].includes(m))amount+=estilos25[a.who].fuerza
@@ -342,7 +342,7 @@ if(o.age>=q.first&&o.age<=q.last&&dx>=0&&dx<=q.reach&&z-q.h<top&&z+q.h>t.y+8){
 o.landed=true;impacts.push([o,t,m,o.d,z])}}
 for(let e of extras.slice())if(e.kind==="friend")bossStep(e,impacts)
 extras=extras.filter(e=>{
-e.t++;if(e.kind==='lluvia')cae16(e,impacts);if(e.kind==='aula'||e.kind==='loza')paso14(e,impacts);if(e.kind==='roc')thief10(e,impacts);if(e.kind==='cash')cashStep10(e,impacts);if(e.kind==='cruz')cruzStep9(e,impacts);if(e.kind==='aleph')alephStep9(e,impacts);if(e.kind==='charge')chargeStep9(e,impacts);pieceStep(e,impacts);otherStep(e,impacts);verseStep(e,impacts)
+e.t++;if(e.kind==='trio')paso51(e,impacts);if(e.kind==='lluvia')cae16(e,impacts);if(e.kind==='aula'||e.kind==='loza')paso14(e,impacts);if(e.kind==='roc')thief10(e,impacts);if(e.kind==='cash')cashStep10(e,impacts);if(e.kind==='cruz')cruzStep9(e,impacts);if(e.kind==='aleph')alephStep9(e,impacts);if(e.kind==='charge')chargeStep9(e,impacts);pieceStep(e,impacts);otherStep(e,impacts);verseStep(e,impacts)
 if(e.kind==='twin'&&e.t===60){
 let a=actors[e.side],b=actors[1-e.side]
 if(!b.invulnerable&&!b.down&&abs(e.x-b.x)<368&&b.y<111)impacts.push([a,b,'power',e.d,289,12,true])
@@ -350,6 +350,9 @@ effect('air',6)}
 return e.t<e.life})
 missiles=missiles.filter(l=>{
 let t=actors[1-l.side]
+if(t.who===20&&t.attack==='power'&&t.alt&&t.age>=5&&t.age<43&&abs(l.x-t.x)<185&&l.side!==t.side){
+ l.side=t.side;l.d=t.d;l.t=-10;l.kind='pack';l.x=t.x+118*t.d;l.wave=false;t.landed=true
+ effect('guard',20);return true}
 if(t.who===8&&t.attack==='power'&&t.alt&&t.age>4&&t.age<43&&abs(l.x-t.x)<192&&l.kind!=='pack'){
 l.side=t.side;l.d=t.d;l.t=-10;l.kind='pack';l.x=t.x+120*t.d;l.wave=false;t.landed=true
 effect('guard',8);return true}

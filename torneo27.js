@@ -14,7 +14,7 @@ function historial27(){
    7:cuenta27(r?.[7]),10:cuenta27(r?.[10])}
  })
 }
-const records27=historial27()
+// Se carga el historial con el elenco completo en trio51.
 function disponible27(i){return !!ediciones27[i]&&records27.some(r=>r[i])}
 function variante27(a){return mode===2&&(a.side?secreto27:edicion27)===a.who&&!!ediciones27[a.who]}
 function arranque27(v={}){

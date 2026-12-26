@@ -103,7 +103,7 @@ function dibujarVuelo18(a){
  g.rotate(ang)
  g.beginPath()
  g.moveTo(-hip-1,-93);g.lineTo(w-hip+1,-93);g.lineTo(w-hip+1,103)
- const corte=etapa===0?[60,45,53,54,50,46,56,51,83,55,59,50,53,50,58,56,60,61,52,49][j]-hip:abrigo?44:30
+ const corte=etapa===0?[60,45,53,54,50,46,56,51,83,55,59,50,53,50,58,56,60,61,52,49,60,50,83][j]-hip:abrigo?44:30
  g.lineTo(corte,103);g.lineTo(corte,union-92)
  g.quadraticCurveTo(0,union-80,-24,union-92)
  g.lineTo(-hip-1,union-92);g.closePath();g.clip();pintar()

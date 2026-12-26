@@ -66,7 +66,7 @@ function leer29(){
  }catch{}
  return ganadores
 }
-const ganados29=leer29()
+// El registro de finales se lee después de completar el elenco en trio51.
 function registrar29(i){
  ganados29.add(i)
  try{
@@ -87,7 +87,7 @@ function cerrar29(){
 function cambiar29(){callar30();frases29=!frases29;buttons=[]}
 function pasar29(d){
  callar30()
- cursor=(cursor+20+d)%20
+ cursor=(cursor+roster.length+d)%roster.length
  screenTicks=0;tone(350+.5*cursor,.065)
 }
 function teclas29(k){
@@ -128,7 +128,7 @@ function pagina29(){
  rect(472,94,761,477,'#110f17',.94);border(472,94,761,477,'#755335')
  pluma28(79,57,.68,co)
  textAt(gal?'GALERÍA DE FINALES':'ARCADE   /   EPÍLOGO',114,65,23,co,'left',false,3)
- textAt(!local29?'SOLO EN ESTA SESIÓN':ganados29.size+' DE 20   ·   FINALES DESBLOQUEADOS',1220,63,16,cream,'right',false,2,560)
+ textAt(!local29?'SOLO EN ESTA SESIÓN':ganados29.size+' DE 23   ·   FINALES DESBLOQUEADOS',1220,63,16,cream,'right',false,2,560)
  textAt(roster[i][0].toUpperCase(),241,490,19,co,'center',false,3)
  textAt(roster[i][1],241,541,46,cream,'center',true,0,414)
  textAt('N.º '+n+'     /     '+(abierto?'FINAL DE ARCADE':frases29?'VOCES DEL JUEGO':'FINAL BLOQUEADO'),516,142,17,co,'left',false,2)
@@ -147,8 +147,8 @@ function pagina29(){
   textAt('«'+voz[2]+'»',847,527,24,co,'center',true,0,657)
  }
  if(gal){
-  for(let k=0;k<20;k++){
-   const x=165+k*50
+  for(let k=0;k<roster.length;k++){
+   const x=90+k*50
    if(i===k){rect(x-20,592,40,35,co);border(x-22,590,44,39,co)}
    textAt(String(k+1).padStart(2,'0'),x,616,18,i===k?ink:ganados29.has(k)?gold:'#aaaab5')
    if(ganados29.has(k))diamond(x,634,3,gold)

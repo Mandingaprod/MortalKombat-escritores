@@ -105,7 +105,7 @@ function portada28(){
  }
  textAt(pad?'MANDO CONECTADO    ·    CRUCETA   ELEGIR    ·    A   CONFIRMAR':padWarning||'FLECHAS    ELEGIR      /      ENTER    CONFIRMAR',640,613,14,cream,'center',false,2)
  line([69,632,1211,632],1,bronce28,.73)
- const enlaces=[['Q','Guía',start10],['V','Movimientos',openLab],['Z','Especiales',list9],['B','Remates',indexToggle9],['G','Escenarios',galleryOpen11],['R','Récords',()=>press('KeyR')],['H','Voces y finales',abrir29],['P','Avances',mostrar43]]
+ const enlaces=[['Q','Guía',start10],['V','Movimientos',openLab],['Z','Especiales',list9],['B','Remates',indexToggle9],['G','Escenarios',galleryOpen11],['R','Récords',()=>press('KeyR')],['H','Voces y finales',abrir29],['P','Nuevos',mostrar43]]
  enlaces.forEach(([k,n,fn],i)=>{
   const x=57+148*i
   rect(x,648,36,28,'#231e22');border(x,648,36,28,bronce28)
@@ -120,9 +120,9 @@ function selector28(){
  g.drawImage(home,0,0);rect(0,0,W,H,'#070914',.86)
  glow(245,329,445,398,pick?'#135577':'#903a22',.75)
  sello28(246,337,213,co)
- const h=cursor===6?821:cursor===18?861:903
+ const h=cursor===6?781:cursor===18?841:cursor>=20?845:903
  g.save();g.beginPath();g.rect(26,102,450,527);g.clip()
- figure(cursor,cursor===6?255:cursor===18?240:248,h+(cursor===6?118:104),h)
+ figure(cursor,cursor===6?247:cursor===18?245:248,h+(cursor===6?115:104),h)
  g.restore()
  rect(0,354,504,366,grad(g.createLinearGradient(0,354,0,648),['#0b0c1500','#0b0c15ed','#0b0c15']))
  rect(0,0,W,101,'#080a12',.96)
@@ -151,20 +151,25 @@ function selector28(){
   textAt(['AVANCE','RETROCESO','SALTO'][j],x,606,13,cream,'left',false,1)
   rect(x,614,114,5,'#544745');rect(x,614,114*clamp(v),5,co)
  }
- for(let i=0;i<20;i++){
-  const x=499+i%5*147,y=122+Math.floor(i/5)*128,w=137,h=117,on=cursor===i
+ for(let i=0;i<roster.length;i++){
+  const x=494+i%6*124,y=122+Math.floor(i/6)*128,w=116,h=117,on=cursor===i
   rect(x,y,w,h,on?pick?'#24637b':'#94422c':'#293241')
-  glow(x+69,y+65,101,93,on?co:'#8392aa',on?.61:.32)
+  glow(x+w/2,y+65,101,93,on?co:'#8392aa',on?.61:.32)
   face(i,x,y+1,w,96)
-  if(bossLock(i)){rect(x,y,w,94,ink,.67);pluma28(x+69,y+32,.66);textAt(rango43(i),x+69,y+76,16,gold,'center',false,1)}
+  if(bossLock(i)){rect(x,y,w,94,ink,.67);pluma28(x+w/2,y+32,.66);textAt(rango43(i),x+w/2,y+76,16,gold,'center',false,1)}
   rect(x,y+92,w,25,on?co:'#14141f')
-  textAt(i===7?'S. Ocampo':i===8?'V. Ocampo':roster[i][1],x+w/2,y+111,18,on?ink:cream,'center',false,.4,125)
+  textAt(i===7?'S. Ocampo':i===8?'V. Ocampo':roster[i][1],x+w/2,y+111,18,on?ink:cream,'center',false,.25,108)
   border(x,y,w,h,on?co:'#736153',on?3:1)
   if(on){for(const [u,v] of [[0,0],[1,0],[0,1],[1,1]]){const a=x+u*w,b=y+v*h;line([a+(u?-16:16),b,a,b,a,b+(v?-16:16)],4,cream)}border(x-3,y-3,w+6,h+6,co);for(const d of [0,1])diamond(x+d*w,y,4,co)}
   if(!pick&&mode===2&&disponible27(i))diamond(x+w-15,y+14,7,gold)
   if(i===p1&&pick){rect(x,y,32,23,gold);textAt('J1',x+16,y+18,17,ink)}
   buttons.push([x,y,w,h,()=>{if(red40&&red40.yo!==null)return;cursor=i;enter()}])
  }
+ rect(1114,506,116,117,'#11141f',.84)
+ border(1114,506,116,117,bronce28)
+ pluma28(1172,542,.67,co)
+ textAt('23 AUTORES',1172,579,14,co,'center',false,1)
+ textAt('Z · Técnicas',1172,603,15,cream)
  line([48,640,1232,640],1,bronce28)
  const mismo=pick&&mode===2&&cursor===p1
  if(red40){leyenda28(640,673,red40.yo!==null?'ELECCIÓN CONFIRMADA    /    ESPERANDO AL RIVAL    /    ESC   SALIR':bossLock(cursor)?'VENCELO EN ARCADE PARA DESBLOQUEARLO    /    ESC   SALIR':'FLECHAS   MOVER     /     ENTER   CONFIRMAR     /     ESC   SALIR',co);frameEdge();return}
@@ -292,7 +297,7 @@ function avance43(){
  g.drawImage(im,256-w/2,60,w,h)
  line([487,75,487,645],1,bronce28)
  const x=537
- textAt('PRÓXIMOS PERSONAJES     /     0'+(cursor+1)+' DE 03',x,86,16,col,'left',false,2)
+ textAt('NUEVOS PERSONAJES     /     0'+(cursor+1)+' DE 03',x,86,16,col,'left',false,2)
  textAt(nombre+' '+apellido,x,151,49,cream,'left',true,0,645)
  textAt(perfil,x,190,16,gold,'left',false,2)
  movs.forEach(([t,s],i)=>{
@@ -312,7 +317,7 @@ function avance43(){
  btn(635,614,196,'‹  Anterior',false,()=>hojear43('ArrowLeft'),42)
  btn(860,614,204,'Siguiente  ›',true,()=>hojear43('ArrowRight'),42)
  btn(1091,614,204,'Volver  ·  Esc',false,()=>hojear43('Escape'),42)
- textAt('← →   Personaje      /      ↑ ↓   Frase      /      Fichas en preparación · Todavía no se pueden elegir para pelear',640,683,17,cream)
+ textAt('← →   Personaje      /      ↑ ↓   Frase      /      Disponibles en la selección de personajes',640,683,17,cream)
  frameEdge()
 }
 

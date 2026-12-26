@@ -7,13 +7,13 @@ let len={cierre:.41,step:.12,air:.21,hit:.29,heavy:.37,guard:.25,drop:.45,boom:.
 if(kind==='voice'||kind==='hurt')len/=reparto30[who][1]
 let out=new Float32Array(Math.ceil(len*hz)),seed=297+who,low=0,mid=0,prev=0,phase=0
 let formants=kind==='voice'?[765,1300,2650]:[570,1030,2430]
-let filters=formants.map((j,i)=>{let freq=j*([1,1.16,.98,1.22,.95,1.02,.91,1.19,1.11,.99,.98,1.04,.89,.97,.96,1.08,.94,.87,1.01,1.17][who]),d=Math.exp(-pi*(78+38*i)/hz);return {a:2*d*cos(tau*freq/hz),b:-d*d,x:0,y:0,m:[.6,.46,.21][i]}})
+let filters=formants.map((j,i)=>{let freq=j*([1,1.16,.98,1.22,.95,1.02,.91,1.19,1.11,.99,.98,1.04,.89,.97,.96,1.08,.94,.87,1.01,1.17,.96,.87,1.06][who]),d=Math.exp(-pi*(78+38*i)/hz);return {a:2*d*cos(tau*freq/hz),b:-d*d,x:0,y:0,m:[.6,.46,.21][i]}})
 for(let i=0;i<out.length;i++){
 let t=i/hz,u=t/len,n=(seed=seed*16807%2147483647)/1073741824-1;prev=low;low+=.053*(n-low);mid+=.29*(n-mid)
 let value=0
 switch(kind){
 case 'voice':case 'hurt':{
-let attack=kind==='voice',fund=([131,235,149,249,120,157,111,222,194,137,129,146,104,122,117,164,135,102,143,214][who])*(attack?1.33-.51*u:.92+.38*sin(pi*u*1.5))
+let attack=kind==='voice',fund=([131,235,149,249,120,157,111,222,194,137,129,146,104,122,117,164,135,102,143,214,132,100,196][who])*(attack?1.33-.51*u:.92+.38*sin(pi*u*1.5))
 const [tono,ritmo,gesto]=reparto30[who]
 phase+=fund*(.89+.13*tono+.07*sin(pi*u*(gesto+1)))/hz
 let a=phase%1,buzz=sin(tau*a)+.6*sin(2*tau*a)+.25*sin(3*tau*a)
@@ -224,6 +224,7 @@ function announce(text){
  if(!sound)return
  let i=text==='Cruz'?23:text==='¡A pelear!'?20:text==='¡Remate!'?21:text==='Empate'?22:actors[winIndex]?.who
  if(i===undefined)return
+ if(text.startsWith('Gana ')&&i>=20)return ganador51(i)
  callar30()
  if(announcer9)try{announcer9.stop()}catch{}
  if(reproducir38('a'+i,true))return

@@ -7,6 +7,7 @@ const laminas20=[
  'fina16','fin18 pozo','arte17 cruz','arte18 cash piglia31','arte19 galgos'
 ]
 function recursosActor20(i){
+ if(i>=20)return ['ficha'+roster[i][4],...tipos51.map(tipo=>tipo+i)]
  let res=['ficha'+roster[i][4],'caida'+i,'golpe'+i,'paso'+i,...laminas20[i].split(' ')]
  const cara=plancha32('A'+i)
  if(cara)res.push(cara.recurso)
@@ -59,6 +60,8 @@ async function leerArte20(k){
   if(!Array.isArray(voces)||voces.length!==24)throw Error('Voces incompletas')
   voz9.push(...voces);return
  }
+ const virtual=/^(A|B|caida|golpe|paso)(20|21|22)$/.exec(k)
+ if(virtual)return armar51(virtual[1],+virtual[2])
  const retrato=plancha32(k)
  if(retrato)await cargarLote20([retrato.recurso])
  if(Object.hasOwn(poses31,k))await cargarLote20(['piglia31'])

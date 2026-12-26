@@ -13,7 +13,7 @@ function indexKey9(code){
  if(['KeyB','KeyI','Escape','Enter','KeyC'].includes(code))indexToggle9()
  else if(code==='KeyX')index9.device=(index9.device+1)%3
  else if(code==='Space')index9.reverse=!index9.reverse
- else if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp'].includes(code))index9.page=(index9.page+(['ArrowLeft','ArrowUp'].includes(code)?3:1))%4
+ else if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp'].includes(code))index9.page=(index9.page+(['ArrowLeft','ArrowUp'].includes(code)?4:1))%5
 }
 function indexDraw9(){
  const {page,reverse}=index9
@@ -26,7 +26,7 @@ function indexDraw9(){
  rect(83,150,1114,41,'#443333')
  for(let [i,t] of ['PERSONAJE','REMATE',index9.device===0?'SOLO':'J1',index9.device===0?'MANDO':'J2','DISTANCIA'].entries())textAt(t,col[i],177,16,gold,i<2?'left':'center',false,1)
  let y=191,n=finales9.slice(page*5,page*5+5).flat().length,h=Math.floor(337/n)
- for(let j=page*5;j<page*5+5;j++)for(let [s,[id,seq,range]] of finales9[j].entries()){
+ for(let j=page*5;j<Math.min(roster.length,page*5+5);j++)for(let [s,[id,seq,range]] of finales9[j].entries()){
   let who=roster[j].slice(0,2).join(' ').trim()
   rect(83,y,1114,h-1,j%2?'#171925':'#25242a',.93)
   let cy=y+h/2+7
@@ -44,7 +44,7 @@ function indexDraw9(){
  }
  textAt('Izq, Der y Ab indican direcciones. Pulsá X para cambiar de controles o Espacio para invertir los lados.',640,568,18,cream)
  btn(255,633,248,'‹   Anterior',false,()=>indexKey9('ArrowLeft'))
- textAt((page+1)+'   /   4',476,641,23,gold)
+ textAt((page+1)+'   /   5',476,641,23,gold)
  btn(694,633,248,'Siguiente   ›',false,()=>indexKey9('ArrowRight'))
  btn(999,633,248,'Volver   ·   Esc',true,indexToggle9)
  frameEdge()

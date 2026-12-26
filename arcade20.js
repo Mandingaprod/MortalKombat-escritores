@@ -6,7 +6,7 @@ function ruta43(t,jugador){
  if(!Array.isArray(t)||![5,10].includes(t.length)||new Set(t).size!==t.length)return false
  const final=t.length===5?[6]:jefes43
  return final.every((j,k)=>t[t.length-final.length+k]===j)
-  &&t.slice(0,-final.length).every(n=>Number.isInteger(n)&&n>=0&&n<20&&n!==jugador)
+  &&t.slice(0,-final.length).every(n=>Number.isInteger(n)&&n>=0&&n<roster.length&&n!==jugador&&(t.length===5||!jefes43.includes(n)))
 }
 function ultimo43(){return leg===tour.length-1&&tour[leg]===6}
 function etapa43(i=leg,t=tour){
@@ -15,7 +15,7 @@ function etapa43(i=leg,t=tour){
 }
 function valida20(v){
  const indice=(n,tope)=>Number.isInteger(n)&&n>=0&&n<tope
- return v&&indice(v.p1,20)&&ruta43(v.tour,v.p1)&&indice(v.leg,v.tour.length)
+ return v&&indice(v.p1,roster.length)&&ruta43(v.tour,v.p1)&&indice(v.leg,v.tour.length)
   &&(v.version===1&&v.tour.length===5?(v.p1!==6||openBoss):v.version===2&&v.tour.length===10&&libre43(v.p1))
   &&indice(v.place,places.length)&&indice(v.difficulty,3)&&Array.isArray(v.tour)
   &&(!v.secreto27||v.secreto27===acceso27[v.leg])

@@ -20,12 +20,12 @@ function registrar38(indice,cortes,b64){
    if(fin>wav.duration+.025||ini<0||ini>=fin)continue
    // La descarga de las pistas es paralela. Si ya llegó la nueva toma,
    // conservarla aunque la pista original termine de decodificar después.
-   if(indice!==4&&pistas38.get(id)?.nueva)continue
-   if(indice===4){
+   if(indice<4&&pistas38.get(id)?.nueva)continue
+   if(indice>=4){
     pcmCache.delete('voz38/'+id)
     audioCache.delete('voz38/'+id)
    }
-   pistas38.set(id,{canal,rate:wav.sampleRate,ini,fin,nivel,nueva:indice===4})
+   pistas38.set(id,{canal,rate:wav.sampleRate,ini,fin,nivel,nueva:indice>=4})
    if(frase&&(autor!==5||indice===4))textos38.set(autor+'|'+frase,id)
   }
   cargarVoces30()
@@ -44,6 +44,11 @@ const voces42=[
  [.914,.16,.028,.116,.37],[.967,.119,.03,.058,.69],[.953,.11,.116,.077,.52],[1.069,-.052,.083,.092,.62],
  [.987,.076,.062,.085,.48],[.94,.118,.08,.092,.64],[1.022,.051,.094,.058,.34],[.997,.04,.034,.10,.66]
 ]
+// Ajustar cada lectura de Sarmiento sin acelerar la pausa ante «Hernández».
+const mezclaSarmiento51=[
+ [.948,.19,-.028,.065,.73],[.986,.17,-.045,.053,.42],
+ [.961,.21,-.024,.076,.74],[.979,.18,-.045,.062,.81],[.985,.17,-.015,.05,.31]
+]
 function preparar38(id){
  const cache='voz38/'+id
  if(pcmCache.has(cache))return pcmCache.get(cache)
@@ -51,10 +56,11 @@ function preparar38(id){
  const anuncio=id[0]==='a'&&id!=='a23',autor=Number(id.split('_')[0])
  if(id==='a21')fin=25.918
  if(id==='a22')ini=25.942
- const perfil=nueva?null:voces42[autor],tipo=Number(id.split('_')[1])
+ const tipo=Number(id.split('_')[1])
+ const perfil=nueva?null:autor===0?mezclaSarmiento51[tipo]||voces42[0]:voces42[autor]
  const tono=anuncio?(id==='a20'?.948:id==='a21'?.887:.914):perfil?perfil[0]*(tipo===1?1.012:tipo===2?.991:1):1
  // Las tomas de 0.49 ya vienen editadas, con la pausa y la altura definitivas.
- const velocidad=nueva?1:anuncio||id==='a23'?tono:Math.max(tono,(fin-ini)/2.14)
+ const velocidad=nueva?1:anuncio||id==='a23'?tono:Math.max(tono,(fin-ini)/(autor===0?2.3:2.14))
  const n=Math.round((fin-ini)*hz/velocidad),salida=new Float32Array(n+(anuncio?5300:0))
  const ecos=[[433,.082],[773,.061],[1253,-.042],[1949,.039],[3011,.025],[4583,.015]]
  let bajo=0,medio=0,rumor=0,env=0,pico=0,siseo=0,aire=0
@@ -110,6 +116,7 @@ function reproducir38(id,locutor=false){
  return true
 }
 function escucharGanador38(i){
+ if(i>=20)return ganador51(i)
  if(!sound)return
  callar30()
  if(reproducir38('a'+i,true))return
@@ -125,6 +132,7 @@ function vozArlt43(){
 function guia38(i){
  if(!sound)return 'Activá el sonido con M para escuchar las voces.'
  if(!activarVoces30)return 'Activá las frases con F2. Con 4 escuchás al locutor.'
+ if(i>=20&&!pistas38.has('g'+i)&&!voces30.length)return '1, 2 y 3 para las frases. El anuncio de victoria necesita una voz en español del navegador.'
  if(i===5&&!textos38.has(i+'|'+historias29[i][2])){
   const voz=vozArlt43()
   return voz?'Voz del navegador · '+voz.name+' ('+voz.lang+'). Pulsá 1, 2 o 3 para escuchar a Arlt.':'Sin voz en español disponible. Podés leer las frases y oír al locutor con 4.'
@@ -185,7 +193,7 @@ function decir30(i,texto,locutor=false,fallo=null){
  if((!voces30.length&&!arlt)||!s||typeof SpeechSynthesisUtterance==='undefined')return false
  const [tono,ritmo,id]=locutor?[.76,1,0]:reparto30[i]
  const argentinas=voces30.filter(v=>idioma30(v)==='es-ar')
- if(locutor&&!argentinas.length)return false
+ if(locutor&&!argentinas.length&&i<20)return false
  const lista=argentinas.length?argentinas:voces30
  try{
   callar30()

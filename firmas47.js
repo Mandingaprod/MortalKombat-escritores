@@ -144,6 +144,8 @@ function pintar47(j,edad,d,bx,by,ix,iy,copia){
  }
  glow(0,0,168*k,140*k,c,.22*alfa)
  switch(j){
+ case 20:case 21:case 22:
+  emblema51(j,t,k,c,d);break
  case 0:{ // Espada y pluma
   local(0,0,.73*d,k,()=>{
    forma28([-9,66,-7,-116,0,-152,8,-116,9,66],blanco,c,2)
@@ -468,7 +470,7 @@ function muestra47(){
  g.drawImage(home,0,0);rect(0,0,W,H,'#080912',.79);frameEdge()
  const px=334,cx=899
  textAt('COMBOS PROPIOS',94,88,18,gold,'left',false,4)
- textAt(String(i+1).padStart(2,'0')+'   /   20',1186,88,19,gold,'right',false,3)
+ textAt(String(i+1).padStart(2,'0')+'   /   23',1186,88,19,gold,'right',false,3)
  line([94,111,1186,111],1,bronce28)
  line([579,148,579,539],1,bronce28,.7);diamond(579,148,4,gold);diamond(579,539,4,gold)
  const im=images['ficha'+roster[i][4]]

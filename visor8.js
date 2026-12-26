@@ -41,7 +41,7 @@ function labKey(code){
  if(code==='Space'||code==='Enter')lab.playing=!lab.playing
  if(code==='KeyR'){lab.frame=lab.phase=0;lab.playing=true}
  if(code==='KeyS')lab.rate=lab.rate===1?.5:lab.rate===.5?.25:1
- if(['ArrowUp','ArrowDown'].includes(code)){lab.who=(20+lab.who+(code==='ArrowUp'?-1:1))%20;if(lab.k>=count9())changeClip(0)}
+ if(['ArrowUp','ArrowDown'].includes(code)){lab.who=(roster.length+lab.who+(code==='ArrowUp'?-1:1))%roster.length;if(lab.k>=count9())changeClip(0)}
  if(['ArrowLeft','ArrowRight'].includes(code)){changeClip(lab.k+(code==='ArrowLeft'?-1:1));lab.playing=true}
  if(['Period','Comma'].includes(code)){
  lab.playing=false;lab.frame=(lab.frame+n+(code==='Comma'?-1:1))%n;lab.phase=0}
@@ -89,7 +89,7 @@ function labDraw(record=false){
  }
  rect(0,0,W,H,'#0d0e16')
  let q=String(k+1).padStart(2,'0')+'   /   '+count9()
- textAt('PERSONAJE    '+String(lab.who+1).padStart(2,'0')+'  /  20',90,33,16,gold,'left',false,2)
+ textAt('PERSONAJE    '+String(lab.who+1).padStart(2,'0')+'  /  23',90,33,16,gold,'left',false,2)
  for(let [y,code,dir] of [[28,'ArrowUp',1],[65,'ArrowDown',-1]]){
   rect(24,y-16,48,32,'#292735');line([40,y+dir*4,48,y-dir*4,56,y+dir*4],2,gold)
   buttons.push([24,y-16,48,32,()=>labKey(code)])

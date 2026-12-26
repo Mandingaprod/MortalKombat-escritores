@@ -6,8 +6,8 @@ function gancho46(a){
  const t=a.age
  if(t<=6)return agachar22(a,[1,1,2,3,4,3,2][t])
  const sube=S(t,6,14),vuelve=S(t,15,26),carga=1-sube
- const giro=.095*carga-.145*sube*(1-vuelve)
- const paso=24*sube*(1-vuelve)+5*carga
+ const giro=.124*carga-.16*sube*(1-vuelve)
+ const paso=34*sube*(1-vuelve)+5*carga
  const i=t<9?4:t<11?5:t<16?6:t<19?5:t<23?4:0
  if(!a.who){
   const n=i===6?4:i===5?3:i===4?2:0
@@ -15,7 +15,7 @@ function gancho46(a){
   return pose22(a,'jab',n,k,paso+(izq+w/2-259)*k,giro)
  }
  const [,,w,,,,l,r,H]=atlas9['A'+a.who].cells[i]
- const alto=1-.126*carga-.026*win(t,15,20,20,26)
+ const alto=1-.151*carga-.026*win(t,15,20,20,26)
  return pose22(a,'A',i,alto,paso+(w-l-r)*alto*tall9[a.who]/(2*H),giro)
 }
 function ataque24(a){

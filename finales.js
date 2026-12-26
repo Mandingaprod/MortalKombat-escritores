@@ -143,7 +143,8 @@ function finLength(){return finishes[finType][2]}
 function selectEnd(forced){
 if(forced===undefined){
 finType=actors[winIndex].who
-if(finType===6&&decisive==='split')finType=26
+if(finType>=20)finType+=7
+else if(finType===6&&decisive==='split')finType=26
 else if(finType===2&&decisive!=='power')finType=5
 else if(finType>=17)finType+=6
 else if(finType>=14){finType=finType===15&&decisive==="power"?22:finType+5}

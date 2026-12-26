@@ -22,6 +22,10 @@ function drawActor(a){
  if(!a.who&&!a.cage&&!a.bind)drawSarmiento(a)
  else if(!elenco9(a))drawLegacy(a)}
 function drawLegacy(a){
+ if(a.who>=20){
+  if(a.attack==='power'&&!a.stun&&!a.down&&!a.bind)return gesto51(a)
+  return render9(a,'A'+a.who,0,tall9[a.who],2)
+ }
 let k=['01','poeta','mov20','mov10','mov11','mov04','mov05','mov07','mov08','mov15','mov06','mov09','mov17','mov19','fin03','fina16','fin18','arte17','arte18','arte19'][a.who],p=0,bottom=641-a.y,age=a.age,atk=a.attack,offset=0,unit=[.822,.793,.88,.794,.82,.834,.818,.79,.825,.837,.83,.833,.806,.834,.858,.839,.805,.861,.833,.823][a.who]
 let sprite=(atlas,n)=>{if(a.who>=5&&atlas==='andar'){k='paso'+a.who;p=[0,1,2,1,0,2][n]}else{k=atlas+a.who;p=n}}
 let walk=Math.floor(((a.walk%157+157)%157)/157*6),breathe=sin((tick+a.side*46)*.076)
@@ -179,7 +183,7 @@ for(let e of extras){if(e.kind==="roc")thiefDraw10(e);if(e.kind==="cash")burn10(
 visitas14(true)
 for(let p of missiles)p.kind?drawShot(p):p.wave?drawWave(p):inkWave(p)
 for(let p of foams)drawWave(p,true)
-drawTies();drawExtra();setPieces(true);otherPieces(true);verseDraw(true);packDraw9(true);ray9()
+drawTies();drawExtra();setPieces(true);otherPieces(true);verseDraw(true);dibujar51();packDraw9(true);ray9()
 for(let s of sparks){
 if(s.m){contacto20(s);huella35(s);continue}
 if(s.type==='suelo19'){if(s.limon35)restos35('limon',s.x,632,s.t,s.dir,.64);continue}

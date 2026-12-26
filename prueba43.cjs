@@ -37,7 +37,7 @@ for(const m of [0,1,2,3]){
  for(const i of [0,6,17]){cursor=i;enter();assert.equal(pick,0);draw()}
 }
 mode=2;pick=0
-for(let j=0;j<20;j++)for(let k=0;k<20;k++){
+for(let j=0;j<roster.length;j++)for(let k=0;k<roster.length;k++){
  if(j===k||jefes43.includes(k))continue
  p1=j;p2=k;startTour();assert.equal(tour.length,10);assert.equal(tour[0],k);assert(ruta43(tour,j));assert.deepEqual(tour.slice(-3),[17,0,6])
 }
@@ -45,7 +45,7 @@ function asalto(w){intro=0;actors[1-w].hp=1;roundTime=1;simulate();assert.equal(
 function dos(w){asalto(w);asalto(w);assert.equal(screenName,'resultado')}
 function volver(){goTo('inicio');partida20=leer20();cursor=2;enter();assert.equal(screenName,'archivo');draw();enter()}
 for(let nivel=0;nivel<3;nivel++){
- difficulty=nivel;mode=2;p1=2;p2=11;startTour()
+ difficulty=nivel;mode=2;p1=20+nivel;p2=11;startTour()
  for(let j=0;j<10;j++){
   assert.equal(leg,j);assert(enMapa27());draw();volver();assert.equal(leg,j);assert.equal(p2,tour[j])
   if(j===2||j===4){assert(oferta27);jugar27(true);dos(0);assert(!champion());enter();assert.equal(leg,j)}
@@ -62,11 +62,15 @@ assert(valida20({version:1,p1:0,place:0,leg:4,tour:[17,2,3,4,6],difficulty:1,sco
 assert(!ruta43([1,2,3,4,5,7,8,0,17,6],9))
 `)
 run(`
+for(let i of [20,21,22]){
+ assert(ganados29.has(i))
+ assert.equal(records27[i-20].autor,i)
+}
 for(mode of [0,1,2,3])for(let i of [17,0,6]){
  pick=0;assert(!bossLock(i));pick=1;assert.equal(bossLock(i),mode===2)
 }
 `)
-console.log('OK · 323 rutas, tres niveles, reanudación, premios, mandos, avances y guardados anteriores')
+console.log('OK · 440 rutas, tres niveles, reanudación, premios, mandos, avances y guardados anteriores')
 
 run(`
 let starts=0,stops=0,vol=0
@@ -98,7 +102,7 @@ assert.equal(intro,0);assert.deepEqual(turnos,[2,16])
 assert.equal(tick,0);assert(!hablando30)
 winIndex=0;score=[2,0];screenTicks=120;goTo('resultado');resultado42(actors[0])
 for(const s of ['TIERRA','CIELO',...'123456789','10'])assert.equal(dibujado.filter(v=>v===s).length,1)
-for(let j=0;j<20;j++)for(let lado=0;lado<2;lado++){
+for(let j=0;j<roster.length;j++)for(let lado=0;lado<2;lado++){
  const a=fighter(j,lado)
  assert(recarga28(a)>=360)
  for(let age=1;age<=36;age++)assert(ataque24({...a,age,attack:'upper'}))
@@ -122,9 +126,9 @@ const stub=(...args)=>{operaciones++;assert(!args.some(n=>typeof n==='number'&&!
 g=new Proxy({width:1024,height:1536,measureText:()=>({width:80}),save(){depth++},restore(){assert(depth>0);depth--}},{get:(o,k)=>o[k]??stub})
 images=new Proxy({},{get:()=>g});home=g
 document.createElement=()=>({getContext:()=>g})
-assert.equal(new Set(obras47.map(o=>o[0])).size,20)
-const danios=[34,31,32,32,34,33,34,32,32,32,32,33,33,33,33,32,34,33,32,33]
-for(let n=0;n<20;n++)for(let lado=0;lado<2;lado++){
+assert.equal(new Set(obras47.map(o=>o[0])).size,roster.length)
+const danios=[34,31,32,32,34,33,34,32,32,32,32,33,33,33,33,32,34,33,32,33,33,34,32]
+for(let n=0;n<roster.length;n++)for(let lado=0;lado<2;lado++){
  p1=lado?2:n;p2=lado?n:2;newDuel();intro=0
  const a=actors[lado],b=actors[1-lado]
  a.x=lado?731:549;b.x=1280-a.x
@@ -151,7 +155,7 @@ connect(a,b,'kick',1,322);assert(!a.trazo46)
 a.combo=2;b.stun=0;b.guard='';connect(a,b,'kick',1,322);assert(!a.trazo46)
 goTo('inicio');press('KeyZ');assert.equal(screenName,'tecnicas')
 press(padCode9(3,0));assert(book9.visor)
-for(let i=0;i<20;i++){
+for(let i=0;i<roster.length;i++){
  assert.equal(book9.actor,i)
  for(let t of [0,10,29,90]){screenTicks=t;draw();assert.equal(depth,0)}
  screenTicks=0;press('ArrowRight')
@@ -162,8 +166,8 @@ captureSound=(pcm,vol,pan,delay)=>{
  assert(pcm.length<=hz*.55);assert(pcm.every(x=>Number.isFinite(x)&&abs(x)<.81));assert(pcm.some(x=>abs(x)>.01))
  assert(vol>0&&vol<1&&abs(pan)<1&&delay<.1);muestras++
 }
-sound=true;for(let i=0;i<20;i++)sonido47(i,55*i)
-sound=false;sonido47(2);assert.equal(muestras,20)
+sound=true;for(let i=0;i<roster.length;i++)sonido47(i,55*i)
+sound=false;sonido47(2);assert.equal(muestras,roster.length)
 `)
-console.log('OK · 40 combos de autor, daño, bloqueo, duración, audio y visor')
+console.log('OK · 46 combos de autor, daño, bloqueo, duración, audio y visor')
 

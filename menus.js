@@ -102,7 +102,7 @@ guia43=pads9[0]?1:pads9[1]?2:0
 saveCursor=screenName==='duelo'?0:cursor;lastScreen=screenName==='duelo'?'pausa':screenName;goTo('controles')}
 function newDuel(){score=[0,0];round=1;roundOnly=false;begin()}
 function startTour(){
-tour=[p2,...[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19].filter(x=>!jefes43.includes(x)&&x!==p1&&x!==p2)];leg=0
+tour=[p2,...roster.map((_,j)=>j).filter(x=>!jefes43.includes(x)&&x!==p1&&x!==p2)];leg=0
 for(let j=tour.length-1;j>1;j--){let h=1+Math.floor(Math.random()*j);[tour[h],tour[j]]=[tour[j],tour[h]]}
 tour=tour.slice(0,7).concat(jefes43);arranque27({edicion27});newDuel()}
 function champion(){return mode===2&&!secreto27&&!roundOnly&&winIndex===0&&ruta43(tour,p1)&&ultimo43()&&p2===6&&score[0]===2}
@@ -125,10 +125,10 @@ else if(screenName==='archivo'){
  else {goTo('inicio');cursor=2}
 }
 else if(screenName==='seleccion'){
-if(bossLock(cursor)||cursor>=20||pick&&mode===2&&cursor===p1){tone(97,.24);invalid=34;return}
+if(bossLock(cursor)||cursor>=roster.length||pick&&mode===2&&cursor===p1){tone(97,.24);invalid=34;return}
 if(!pick){if(edicion27!==cursor)edicion27=0;p1=cursor;pick=1;
  if(typeof web20!=='undefined'&&web20)cargarLote20(recursosActor20(p1),()=>{},2).catch(()=>{})
- cursor=(p1+1)%20;while(bossLock(cursor))cursor=(cursor+1)%20}
+ cursor=(p1+1)%roster.length;while(bossLock(cursor))cursor=(cursor+1)%roster.length}
 else{p2=cursor;if(mode===2)startTour();else newDuel()}}
 else if(screenName==='pausa'||screenName==='resultado'){
 if(cursor===0){if(screenName==='pausa')goTo('duelo');else resultAction()}
@@ -199,7 +199,7 @@ let d=['ArrowLeft','KeyA','ArrowUp','KeyW'].includes(code)?-1:['ArrowRight','Key
 if(d===0)return
 let h=['ArrowLeft','ArrowRight','KeyA','KeyD'].includes(code)
 if(screenName==='archivo'&&h){if(cursor===1)difficulty=(difficulty+3+d)%3}
-else if(screenName==='seleccion'){cursor=h?cursor-cursor%5+(cursor%5+d+5)%5:(cursor+d*5+20)%20;invalid=0}
+else if(screenName==='seleccion'){cursor=vecino51(cursor,h?d:d*6);invalid=0}
 else if(screenName==='inicio'&&h&&(cursor===0||cursor===2)){if(!cursor||!partida20)difficulty=(difficulty+3+d)%3}
 else {let n=screenName==='inicio'?options.length:3;cursor=(cursor+d+n)%n}
 tone(310,.075)}
