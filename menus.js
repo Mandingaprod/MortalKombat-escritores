@@ -87,6 +87,7 @@ function help(){
  btn(1075,644,242,'Volver   ·   Esc',false,closeHelp)
 }
 function goTo(name){
+if(name!==screenName||name==='duelo')silencio52()
 if(name!==screenName)cortar34()
 if(screenName!==name)callar30()
 cambio28(screenName,name)
@@ -137,6 +138,11 @@ else goTo('inicio')}
 else if(screenName==='controles')closeHelp()}
 function toggleSound(){callar30();sound=!sound;if(!sound)for(const src of fuentes26)try{src.stop()}catch{};el('sound').textContent=(sound?'Silenciar':'Activar sonido')+' [M]';tone(530)}
 function press(code){
+if(screenName==='controles'&&guia43&&!editor39){
+ const i=guia43-1
+ if(code==='KeyV'){prueba52(i);return}
+ if(code==='ArrowLeft'||code==='ArrowRight'){intensidad52(i,niveles52[i]+(code==='ArrowRight'?1:-1));return}
+}
 if(screenName==='controles'&&code==='KeyJ'){vista43((guia43+1)%3);return}
 if(screenName==='inicio'&&code==='KeyO'){abrir40();return}
 if(screenName==='controles'&&(code==='KeyR'||code==='Enter'||code==='NumpadEnter')){iniciar39();return}

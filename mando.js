@@ -30,6 +30,7 @@ function codigo39(c){
  return internos39.some(a=>a.includes(c))?null:c
 }
 function iniciar39(){
+ silencio52()
  editor39={m:copiar39(mapa39),g:guia43?guia43+2:mode===1?1:0,k:4,captura:false,nota:''}
  aviso39='';limpiar39()
 }
@@ -192,12 +193,14 @@ function poll9(){
   if(!v||all.some(p=>p.index===v.index))continue
   for(let k of v.down)releaseKey9('p'+i+'_'+k)
   if(!red40&&screenName==='duelo'&&(!i||mode===1))goTo('pausa')
+  parar52(i);avisar52(i,'')
   pads9[i]=null;using9[i]=false
  }
  for(let p of all){
   let i=pads9.findIndex(v=>v&&v.index===p.index)
   if(i<0){
    i=pads9.indexOf(null);if(i<0)continue
+   avisar52(i,'')
    pads9[i]={index:p.index,down:new Set()}
   }
   const slot=pads9[i],down9=botones28(p,slot.down)
@@ -206,6 +209,10 @@ function poll9(){
   for(let k of down9)if(!slot.down.has(k)){
    if(editor39){editarMando39(k,i);break}
    if(before==='controles'&&guia43&&k!==8&&k!==9&&guia43!==i+1)vista43(i+1)
+   if(before==='controles'&&guia43&&down9.has(7)){
+    if(k===0){prueba52(i);continue}
+    if(k===14||k===15){intensidad52(i,niveles52[i]+(k===15?1:-1));continue}
+   }
    const code=padCode9(k,i)
    if(code){unlock();press9('p'+i+'_'+k,code,i)}
    if(before!==screenName)break
@@ -220,7 +227,7 @@ function hint9(symbol){
 }
 
 let guia43=0
-function vista43(n){guia43=n;aviso39='';limpiar39()}
+function vista43(n){silencio52();avisos52.fill('');guia43=n;aviso39='';limpiar39()}
 function boton43(b){return ['A / ×','B / ○','X / □','Y / △','LB / L1','RB / R1','LT / L2','RT / R2','Select','Start','L3','R3','↑','↓','←','→'][b]}
 function accion43(d,b){
  const k=mapa39[d].indexOf(b)
@@ -302,15 +309,16 @@ function guiaMando43(){
  textAt('L3   ·   Conducta del rival en Práctica',651,425,16,lit(10),'right')
  const prueba=[...down].filter(b=>b!==8&&b!==9).map(b=>boton43(b)+'  ·  '+accion43(d,b)).join('     +     ')
  textAt(prueba||aviso39||(p?'Probá los botones. Se iluminan al pulsarlos.':'Conectá el mando '+guia43+' y pulsá un botón para probarlo.'),640,480,20,blue,'center',false,.6,1090)
- rect(73,498,1134,97,'#101622',.98);border(73,498,1134,97,'#785b40')
+ rect(73,490,1134,62,'#101622',.98);border(73,490,1134,62,'#785b40')
  const tips=[['Bloqueo alto','Mantené '+boton43(alto)],['Bloqueo bajo','Mantené ↓'],['Esquiva','Atrás + '+boton43(alto)],['Gancho / Barrida','↓ + '+boton43(m[4])+'   /   ↓ + '+boton43(m[5])]]
  tips.forEach(([t,s],i)=>{
   const x=206+278*i
-  if(i)line([x-139,516,x-139,577],1,cobre)
-  textAt(t,x,535,23,gold,'center',true);textAt(s,x,570,21,cream,'center',false,0,261)
+  if(i)line([x-139,499,x-139,543],1,cobre)
+  textAt(t,x,514,20,gold,'center',true);textAt(s,x,540,19,cream,'center',false,0,261)
  })
- btn(237,636,317,'Cambiar vista   ·   J / Select',false,()=>vista43((guia43+1)%3),43)
- btn(640,636,317,'Redefinir   ·   R',true,iniciar39,43)
- btn(1043,636,317,'Volver   ·   Esc / Start',false,closeHelp,43)
- textAt('J o Select cambia de vista. Para un bloqueo justo, cubrite un instante antes del golpe.',640,684,17,cream)
+ panel52(guia43-1)
+ btn(237,643,317,'Cambiar vista   ·   J / Select',false,()=>vista43((guia43+1)%3),43)
+ btn(640,643,317,'Redefinir   ·   R',true,iniciar39,43)
+ btn(1043,643,317,'Volver   ·   Esc / Start',false,closeHelp,43)
+ textAt('Intensidad   ← →  o  RT + ← →        ·        Probar   V  o  RT + A',640,684,17,cream)
 }

@@ -60,9 +60,10 @@ if(!asignada&&!keys.flat().includes(e.code)&&!['F2','PageUp','PageDown','KeyZ','
 e.preventDefault();if(e.repeat)return;unlock();press9('kbd'+e.code,physical9(e.code))})
 window.addEventListener('keyup',e=>releaseKey9('kbd'+e.code))
 window.addEventListener('focus',()=>focus9=true)
-window.addEventListener('pagehide',()=>{if(red40)salir40()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)silencio52()})
+window.addEventListener('pagehide',()=>{silencio52();if(red40)salir40()})
 window.addEventListener('paste',e=>{if(red40?.fase==='codigo'){e.preventDefault();pegar40(e.clipboardData.getData('text'))}})
-window.addEventListener('blur',()=>{frenar45();callar30();focus9=false;if(red40){liberar40();return}sources9.clear();held.clear();if(screenName==='duelo'&&!enMapa27())goTo('pausa')})
+window.addEventListener('blur',()=>{silencio52();frenar45();callar30();focus9=false;if(red40){liberar40();return}sources9.clear();held.clear();if(screenName==='duelo'&&!enMapa27())goTo('pausa')})
 c.onclick=e=>{unlock();let r=c.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height
 if(!carga20&&screenName==='estudio'&&x>=60&&x<=1220&&y>=626&&y<=654){lab.playing=false;lab.frame=Math.round(clamp((x-64)/1152)*(series8[lab.k].frames.length-1));return}for(let [a,b,w,h,fn] of buttons)if(x>=a&&x<a+w&&y>=b&&y<b+h){fn();break}c.focus()}
 c.onmousemove=e=>{let r=c.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;c.style.cursor=buttons.some(([a,b,w,h])=>x>=a&&x<a+w&&y>=b&&y<b+h)?'pointer':'default'}
