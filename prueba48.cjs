@@ -20,14 +20,16 @@ const total=Math.max(...Object.values(cortes48).map(x=>x[2]))
 const samples=new Float32Array(total)
 window.OfflineAudioContext=class{async decodeAudioData(datos){assert(datos.byteLength>100000);return {sampleRate:hz,getChannelData:()=>samples}}}
 iniciarArchivo48()
-await Promise.resolve()
+while(estado48==='cargando')await Promise.resolve()
 assert.equal(estado48,'listo')
-assert.equal(archivo48.size,22)
-assert.equal(Object.keys(cruces48).length,14)
+assert.equal(archivo48.size,40)
+assert.equal(invitado49.length,3)
+assert.equal(Object.keys(cruces48).filter(ij=>ij.split('/').includes('15')).length,6)
+assert.equal(Object.keys(cruces48).length,26)
 const panel=el('fuentes48')
 panel.open=true;panel.toggle()
-assert.equal(choices48.length,14)
-assert.equal(choices48.filter(b=>b.disabled).length,2)
+assert.equal(choices48.length,26)
+assert.equal(choices48.filter(b=>b.disabled).length,4)
 function click(b){panel.onclick({target:{closest:()=>b}})}
 click(choices48.find(b=>b.disabled))
 assert.equal(screenName,'inicio')
@@ -44,7 +46,7 @@ function sim(){
 }
 let count=0
 for(const [ij,keys] of Object.entries(cruces48)){
- assert(!ij.split('/').includes('15'))
+ assert(choices48.some(b=>b.dataset.duelo===ij))
  for(let rev of [0,1])for(mode of [0,1,2]){
   ;[p1,p2]=ij.split('/').map(Number)
   if(rev)[p2,p1]=[p1,p2]
@@ -68,7 +70,7 @@ activarVoces30=true;newDuel();simulate();simulate();simulate();assert(hablando30
 round=2;begin(true);assert(!dueto48)
 mode=3;newDuel();assert(!dueto48)
 mode=0;red40={};prepararArchivo48();assert(!dueto48);red40=null
-p1=15;p2=2;newDuel();assert(!dueto48)
+p1=15;p2=2;newDuel();assert(dueto48)
 p1=2;p2=2;newDuel();assert(!dueto48)
 window.OfflineAudioContext=undefined;await cargarArchivo48();assert.equal(estado48,'error')
 p1=11;p2=8;newDuel();assert(!dueto48)
