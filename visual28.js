@@ -80,30 +80,30 @@ function portada28(){
   textAt(roster[j][0].toUpperCase(),x,501,15,c,'center',false,3)
   textAt(shortName(j),x,538,35,papel28,'center',true,1,252)
  }
- for(let i=0;i<options.length;i++){
-  const y=329+i*31,on=cursor===i
+ for(const [fila,i] of orden56.entries()){
+  const y=322+fila*27,on=cursor===i
   const str=i===2&&partida20?'Arcade   ·   Continuar':options[i]
   if(on){
    glow(640,y,281,46,'#c23420',.5)
-   forma28([416,y,441,y-15,839,y-15,864,y,839,y+15,441,y+15],grad(g.createLinearGradient(410,0,870,0),['#532026','#a32d22','#792023','#582025']),gold,1.4)
+   forma28([416,y,441,y-13,839,y-13,864,y,839,y+13,441,y+13],grad(g.createLinearGradient(410,0,870,0),['#532026','#a32d22','#792023','#582025']),gold,1.4)
    for(let d of [-1,1]){diamond(640+d*193,y,5,gold);diamond(640+d*193,y,2,'#892d1c')}
   }
-  textAt(str,640,y+8,on?27:24,on?'#ffefce':'#ebd9bd','center',false,on?1.1:.4,353)
-  buttons.push([420,y-15,440,31,()=>{cursor=i;enter()}])
+  textAt(str,640,y+7,on?24:21,on?'#ffefce':'#ebd9bd','center',false,on?1.1:.4,353)
+  buttons.push([420,y-13,440,27,()=>{cursor=i;enter()}])
  }
  const cambio=(cursor===0||cursor===2)&&!(cursor===2&&partida20)
  const detalle=cambio?(cursor===2?'10 duelos     /     ':'')+'‹    Dificultad    ·    '+levels[difficulty]+'    ›':cursor===2?
  shortName(partida20.p1)+(partida20.secreto27?'    ·    Duelo secreto':'    ·    Duelo '+(partida20.leg+1)+' de '+partida20.tour.length)+'    ·    '+levels[partida20.difficulty]:
- ['','Dos mandos o un teclado compartido','','Entrenador de combos    ·    Sin reloj','Guía de movimientos','Sala privada    ·    Dos equipos    ·    O','Seis obras   ·   Seis reglas de combate','Torneo local    /    El ganador se queda'][cursor]
- textAt(detalle,640,584,20,gold,'center',false,.65,640)
- if(cambio)for(let d of [-1,1])buttons.push([640+(d<0?-155:0),558,155,39,()=>{difficulty=(difficulty+3+d)%3}])
+ ['','Dos mandos o un teclado compartido','','Entrenador de combos    ·    Sin reloj','Guía de movimientos','Sala privada    ·    Dos equipos    ·    O','Seis obras   ·   Seis reglas de combate','Torneo local    /    El ganador se queda','15 obras alteran el duelo   ·   CPU o local','Autores   ·   Obras   ·   Colecciones   ·   Logros'][cursor]
+ textAt(detalle,640,593,20,gold,'center',false,.65,640)
+ if(cambio)for(let d of [-1,1])buttons.push([640+(d<0?-155:0),578,155,25,()=>{difficulty=(difficulty+3+d)%3}])
  const pad=pads9.some(Boolean)
  for(const d of [-1,1]){
   const x=640+d*239
-  line([x,320,x,553],1,bronce28,.54)
-  for(let i=0;i<options.length;i++)diamond(x,329+31*i,i===cursor?5:2.2,i===cursor?gold:bronce28)
+  line([x,312,x,572],1,bronce28,.54)
+  for(let i=0;i<options.length;i++)diamond(x,322+27*orden56.indexOf(i),i===cursor?5:2.2,i===cursor?gold:bronce28)
  }
- textAt(pad?'MANDO CONECTADO    ·    CRUCETA   ELEGIR    ·    A   CONFIRMAR':padWarning||'FLECHAS    ELEGIR      /      ENTER    CONFIRMAR',640,613,14,cream,'center',false,2)
+ textAt(pad?'MANDO CONECTADO    ·    CRUCETA   ELEGIR    ·    A   CONFIRMAR':padWarning||'FLECHAS    ELEGIR      /      ENTER    CONFIRMAR',640,616,14,cream,'center',false,2)
  line([69,632,1211,632],1,bronce28,.73)
  const enlaces=[['Q','Guía',start10],['V','Movimientos',openLab],['Z','Especiales',list9],['B','Remates',indexToggle9],['G','Escenarios',galleryOpen11],['R','Récords',()=>press('KeyR')],['H','Voces y finales',abrir29],['P','Nuevos',mostrar43]]
  enlaces.forEach(([k,n,fn],i)=>{
@@ -129,7 +129,7 @@ function selector28(){
  rect(0,354,504,366,grad(g.createLinearGradient(0,354,0,648),['#0b0c1500','#0b0c15ed','#0b0c15']))
  rect(0,0,W,101,'#080a12',.96)
  pluma28(70,62,.66,co)
- textAt(red40?'ONLINE    /    J'+(red40.lado+1):mode===1?'DOS JUGADORES':options[mode].toUpperCase(),105,68,19,co,'left',false,2)
+ textAt(caos55?'FANTÁSTICO':red40?'ONLINE    /    J'+(red40.lado+1):mode===1?'DOS JUGADORES':options[mode].toUpperCase(),105,68,19,co,'left',false,2)
  textAt(titulo,640,75,43,papel28,'center',true,0,554)
  textAt(red40?estadoRival40():pick?'J1   /   '+shortName(p1):roster.filter((_,i)=>libre43(i)).length+' DISPONIBLES',1214,68,17,co,'right',false,1.5,240)
  line([47,101,1233,101],1,bronce28)

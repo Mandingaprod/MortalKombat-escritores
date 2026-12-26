@@ -23,7 +23,8 @@ const roster=[
 ['Sara','Gallardo','Jauría de galgos','Lanzá una jauría. También podés usar Enero.',13]]
 const shortName=i=>i===7?'Silvina Ocampo':i===8?'Victoria Ocampo':roster[i][1]
 const keys=[['KeyA','KeyD','KeyW','KeyS','KeyF','KeyG','KeyH','KeyR','KeyV'],['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyJ','KeyK','KeyL','KeyU','KeyI']]
-const options=['Contra la computadora','Dos jugadores · Local','Arcade','Práctica','Controles','Duelo online','Desafíos literarios','Entre amigos']
+const options=['Contra la computadora','Dos jugadores · Local','Arcade','Práctica','Controles','Duelo online','Desafíos literarios','Entre amigos','La literatura fantástica','La biblioteca de Babel']
+const orden56=[0,1,2,3,4,5,8,9,6,7]
 const levels=['Fácil','Normal','Difícil'],training=['Libre','Guardia alta','Guardia baja','Salto']
 let mode=0,screenName='inicio',lastScreen='inicio',cursor=0,pick=0,p1=0,p2=1,ground,home,place=-1,ready=false
 let held=new Set(),buttons=[],actors=[],sparks=[],tick=0,roundTime=3600,freeze=0,shake=0,elapsed=0,winIndex=-1,ac=null,sound=true,ai={},intro=0,finalTick=0
@@ -88,9 +89,9 @@ function help(){
 }
 function goTo(name){
 if(name==='seleccion'||name==='llaves')limpiar54()
-if(name==='inicio'){salirMesa53();reto54=-1;limpiar54();trajes54=[-1,-1];contar54=false}
+if(name==='inicio'){caos55=false;sucesos55=[];visor56=null;historia56=null;salirMesa53();reto54=-1;limpiar54();trajes54=[-1,-1];contar54=false}
 if(name==='remate')remate54=true
-if(name==='resultado'){cerrar54();limpiar54()}
+if(name==='resultado'){const contar=contar54;cerrar54();if(contar)resultado56();limpiar54()}
 if(name==='resultado')anotar53()
 if(name!==screenName||name==='duelo')silencio52()
 if(name!==screenName)cortar34()
@@ -101,7 +102,7 @@ function closeHelp(){goTo(lastScreen);cursor=saveCursor}
 function openHelp(){
 if(editor39){cerrar39(false);return}
 aviso39=''
-if(leyendo29()||pagina53()||['desafios','cifras'].includes(screenName))return
+if(['fantastica','lista55','babel','proyeccion'].includes(screenName)||leyendo29()||pagina53()||['desafios','cifras'].includes(screenName))return
 if(screenName==='controles'){closeHelp();return}
 if(screenName==='remate'||screenName==='archivo')return
 guia43=pads9[0]?1:pads9[1]?2:0
@@ -122,6 +123,8 @@ if(red40){tecla40("Enter");return}
 if(leyendo29()){cerrar29();return}
 tone(434,.12)
 if(screenName==='inicio'){
+if(cursor===8)return abrir55()
+if(cursor===9)return biblioteca56()
 if(cursor===7){amigos53();return}
 if(cursor===6){abrir54();return}
 if(cursor===5){abrir40();return}
@@ -161,6 +164,10 @@ if(screenName==='inicio'&&code==='KeyP'){mostrar43();return}
 if(screenName==='avance'&&!['KeyM','KeyN','F2','KeyC'].includes(code)){hojear43(code);return}
 if(code==='F2'){cambiarVoces30();return}
 if(typeof carga20!=="undefined"&&carga20){entradaCarga20(code);return}
+if(code!=='KeyM'&&code!=='KeyN'){
+ if(screenName==='fantastica'||screenName==='lista55')return tecla55(code)
+ if(screenName==='babel'||screenName==='proyeccion')return tecla56(code)
+}
 if(repetir54&&screenName==='duelo'){
  if(['Enter','NumpadEnter','Space'].includes(code))return terminar54()
  if(!['Escape','KeyM','KeyN'].includes(code))return
@@ -192,6 +199,7 @@ else if(screenName==='pausa')goTo('duelo')
 else if(screenName==='controles')closeHelp()
 else if(screenName==='resultado'&&reto54>=0)abrir54(reto54)
 else if(screenName==='resultado'&&mesa53)cuadro53()
+else if(screenName==='seleccion'&&!pick&&caos55)abrir55()
 else if(screenName==='seleccion'&&!pick&&mesa53)cuadro53()
 else if(screenName==='seleccion'&&pick){edicion27=0;pick=0;cursor=p1}
 else if(screenName!=='remate')goTo('inicio')
@@ -229,5 +237,6 @@ let h=['ArrowLeft','ArrowRight','KeyA','KeyD'].includes(code)
 if(screenName==='archivo'&&h){if(cursor===1)difficulty=(difficulty+3+d)%3}
 else if(screenName==='seleccion'){cursor=vecino51(cursor,h?d:d*6);invalid=0}
 else if(screenName==='inicio'&&h&&(cursor===0||cursor===2)){if(!cursor||!partida20)difficulty=(difficulty+3+d)%3}
-else {let n=screenName==='inicio'?options.length:3;cursor=(cursor+d+n)%n}
+else if(screenName==='inicio')cursor=orden56[(orden56.indexOf(cursor)+d+orden56.length)%orden56.length]
+else cursor=(cursor+d+3)%3
 tone(310,.075)}

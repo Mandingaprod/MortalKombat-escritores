@@ -144,7 +144,7 @@ function padCode9(btn,side){
  }
  if(screenName==='duelo'&&repetir54)return ({0:'Enter',9:'Escape'})[btn]
  if(screenName==='seleccion'&&btn===3)return 'KeyX'
- if(pagina53())return ({0:'Enter',1:'Escape',9:'Enter',12:'ArrowUp',13:'ArrowDown',14:'ArrowLeft',15:'ArrowRight'})[btn]
+ if(pagina53()||['fantastica','lista55','babel','proyeccion'].includes(screenName))return ({0:'Enter',1:'Escape',9:'Enter',12:'ArrowUp',13:'ArrowDown',14:'ArrowLeft',15:'ArrowRight'})[btn]
  if(enMapa27())return side?undefined:({0:'Enter',1:'Escape',9:'Enter',12:'ArrowUp',13:'ArrowDown',14:'ArrowLeft',15:'ArrowRight'})[btn]
  if(screenName==='inicio'&&btn===11)return 'KeyP'
  if(screenName==='inicio'&&btn===10)return 'KeyH'

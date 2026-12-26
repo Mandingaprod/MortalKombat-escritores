@@ -155,13 +155,13 @@ rect(0,0,W,155,grad(g.createLinearGradient(0,0,0,155),['#060710ff','#080e19da','
 for(let i=0;i<2;i++){
 let a=actors[i],x=i?1220:60,d=i?-1:1,col=i?blue:gold,align=i?'right':'left'
 barra28(a)
-if(a.who===6&&mode!==3)textAt((a.split?'MONTONERO    ·    ':'')+(a.friendCD?'ALIADOS   '+Math.ceil(a.friendCD/60)+' s':red40?'ALIADOS LISTOS':i?(mode===1?'Z   ESPECIALES':'BIOY    /    SILVINA'):'Z   ESPECIALES'),x,193,15,col,align,false,1)
+if(a.who===6&&mode!==3)textAt((a.split?'MONTONERO    ·    ':'')+(a.friendCD?'ALIADOS   '+Math.ceil(a.friendCD/60)+' s':red40?'ALIADOS LISTOS':i?(mode===1?'Z   ESPECIALES':'BIOY    /    SILVINA'):'Z   ESPECIALES'),x,caos55&&sucesos55.length===2?267:193,15,col,align,false,1)
 let msg=a.lana&&a.bind?'SUÉTER   ·   '+(a.bind/60).toFixed(1).replace('.',',')+' s':clinch&&clinch.b===a&&clinch.t<=10?(i&&mode!==1?'AGARRE':'ESCAPE   ·   '+(red40?(red40.lado===i?tecla39(red40.mando?3:0,9):'RIVAL'):tecla39(using9[i]?3+i:mode!==1?0:1+i,9))):a.notice?a.note:a.answer>0?'CONTRAPUNTO':a.heat>0?'PISO ARDIENTE':a.bind?'INMOVILIZADO':a.guardHit?'BLOQUEO':a.combo>1&&a.show>0?a.combo+' GOLPES  ·  '+a.total+' DE DAÑO':a.down>26?'DERRIBO':''
-if(msg){let y=mode===3&&lesson<0?207:134;rect(x-8*d,y,296*d,43,'#090c17',.84);textAt(msg,x+5*d,y+28,20,col,align,false,1,270)}}
-reloj28()
+if(msg){let y=mode===3&&lesson<0||caos55&&sucesos55.length===2?207:134;rect(x-8*d,y,296*d,43,'#090c17',.84);textAt(msg,x+5*d,y+28,20,col,align,false,1,270)}}
+reloj28();rotulo55()
 rect(0,663,W,57,'#080a12',.83)
 if(red40)return
-textAt(lesson>=0?'ESPACIO   Repetir      ·      Q   Práctica libre':mode===3?'Q  Guía     T  '+training[drill]+'     6  Combo     Espacio  Reiniciar     1 / 2  Ver     5  Remate'+(p1===6?'     3   El Sur     4   Doble':''):reto54>=0?pruebas54[reto54][0]+'   ·   '+aviso54():reto29()||places[place][0].toUpperCase(),640,698,18,gold,'center',false,1.5,933)
+textAt(lesson>=0?'ESPACIO   Repetir      ·      Q   Práctica libre':mode===3?'Q  Guía     T  '+training[drill]+'     6  Combo     Espacio  Reiniciar     1 / 2  Ver     5  Remate'+(p1===6?'     3   El Sur     4   Doble':''):reto54>=0?pruebas54[reto54][0]+'   ·   '+aviso54():caos55?'LA LITERATURA FANTÁSTICA   /   '+niveles55[nivel55].toUpperCase():reto29()||places[place][0].toUpperCase(),640,698,18,gold,'center',false,1.5,933)
 textAt('C   CONTROLES',42,698,14,cream,'left',false,1);textAt('ESC   PAUSA',1238,698,14,cream,'right',false,1)}
 function fight(){
 if(repetir54&&screenName==='duelo')return ver54()
@@ -178,7 +178,7 @@ playFinish();g.restore();return}
 const pulso30=sparks.find(s=>s.m&&s.t<10&&(s.firma||s.type==='heavy'||s.m==='kick'&&s.type!=='guard'))
 const escala=plano25()+(reduce28||!pulso30?0:.022*(1-S(pulso30.t,0,10)))
 g.translate(640,641);g.scale(escala,escala);g.translate(-640,-641)
-utileria54();blancos42();lluvia16(false);visitas14(false);packDraw9(false);verseDraw(false);drawBoss();otherPieces(false);setPieces(false);apparition();for(let gate of gates)drawGate(gate)
+utileria54();pintar55();blancos42();lluvia16(false);visitas14(false);packDraw9(false);verseDraw(false);drawBoss();otherPieces(false);setPieces(false);apparition();for(let gate of gates)drawGate(gate)
 elenco23(place,escenaTick)
 for(const e of ondas23)reaccionSuelo23(place,e.x,tick-e.inicio,e.peso)
 for(let e of extras){if(e.kind==="roc")thiefDraw10(e);if(e.kind==="cash")burn10(e)}
@@ -232,7 +232,7 @@ function resultado42(w){
  }
  const x=julio?990:873,ancho=julio?462:638
  pluma28(x,76,.83,co)
- const etiqueta=reto54>=0?'DESAFÍO    /    '+pruebas54[reto54][0].toUpperCase():mesa53?(mesa53.tipo?'EL GANADOR SE QUEDA':mesa53.ronda===1?'TÍTULO DEL TORNEO':'TORNEO LOCAL'):secreto27?'DUELO SECRETO':arcade?'ARCADE    /    DUELO '+(leg+1)+' DE '+tour.length:mode===1?'DOS JUGADORES':'CONTRA LA COMPUTADORA'
+ const etiqueta=caos55?'LA LITERATURA FANTÁSTICA':reto54>=0?'DESAFÍO    /    '+pruebas54[reto54][0].toUpperCase():mesa53?(mesa53.tipo?'EL GANADOR SE QUEDA':mesa53.ronda===1?'TÍTULO DEL TORNEO':'TORNEO LOCAL'):secreto27?'DUELO SECRETO':arcade?'ARCADE    /    DUELO '+(leg+1)+' DE '+tour.length:mode===1?'DOS JUGADORES':'CONTRA LA COMPUTADORA'
  textAt(etiqueta,x,121,17,co,'center',false,2.7,ancho)
  textAt(titulo,x,181,52,papel28,'center',true,.4,ancho)
  line([x-ancho*.44,210,x+ancho*.44,210],1,bronce28,.8)
@@ -252,5 +252,5 @@ function resultado42(w){
  for(let i=0;i<3;i++)btn(x,431+68*i,408,opts[i],cursor===i,()=>{cursor=i;enter()},50)
  if(arcade&&partida20)textAt(local20?'Progreso guardado en este navegador':'Sin almacenamiento · El progreso se pierde al cerrar la pestaña',x,621,17,local20?blue:gold,'center',false,0,julio?ancho:620)
  textAt(pads9.some(Boolean)?'CRUCETA    ELEGIR      /      A    CONFIRMAR':'FLECHAS    ELEGIR      /      ENTER    CONFIRMAR',x,666,15,cream,'center',false,2,ancho)
- frameEdge()
+ frameEdge();novedades56()
 }

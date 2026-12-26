@@ -1,6 +1,9 @@
 function draw(){
 buttons=[]
 if(red40){dibujar40();return}
+if(screenName==='fantastica'||screenName==='lista55')return menu55()
+if(screenName==='babel')return dibujarBabel56()
+if(screenName==='proyeccion')return proyectar56()
 if(screenName==='desafios')return lista54()
 if(screenName==='cifras')return cifras54()
 if(pagina53()){pantalla53();return}
@@ -18,12 +21,12 @@ function step(time){
 if(listen9&&(pads9.some(Boolean)||screenTicks%10===0))poll9()
 if(esperar20()){prevTime=time;elapsed=0;requestAnimationFrame(step);return}
 let delta=Math.min(.1,Math.max(0,(time-prevTime)/1000));prevTime=time;elapsed+=delta
-while(elapsed>=1/60){screenTicks++;clockMusic();
+while(elapsed>=1/60){screenTicks++;clockMusic();pasarFicha56();
 if(screenName==='resultado'&&screenTicks===140&&winIndex>=0&&mode!==3&&!leyendo29()&&!hablando30)decir30(actors[winIndex].who,historias29[actors[winIndex].who][4])
 if(screenName==='galeria'){if(!gallery11.paused)sonidoEscena11(gallery11.n,++gallery11.t)}else if(screenName==='estudio')labTick();else if(red40)paso40();else simulate();elapsed-=1/60}
 if(esperar20()){elapsed=0;requestAnimationFrame(step);return}
 let key=[sound,activarVoces30,pistas38.size,frases29,epilogo29,screenName,book9.actor,book9.d,book9.visor,index9.page,index9.reverse,index9.device,pads9.filter(Boolean).length,pick,mode,cursor,p1,p2,place,series,difficulty,invalid].join('-')
-if(red40||editor39||screenName==='tecnicas'&&book9.visor||leyendo29()&&screenTicks<60||screenName==='resultado'&&screenTicks<127||screenName==='galeria'||screenName==='estudio'||screenName==='inicio'||pasar28||key!==previousMenu||screenName==='duelo'||screenName==='remate')draw()
+if(screenName==='proyeccion'||red40||editor39||screenName==='tecnicas'&&book9.visor||leyendo29()&&screenTicks<60||screenName==='resultado'&&screenTicks<127||screenName==='galeria'||screenName==='estudio'||screenName==='inicio'||pasar28||key!==previousMenu||screenName==='duelo'||screenName==='remate')draw()
 previousMenu=key
 requestAnimationFrame(step)}
 async function init(){

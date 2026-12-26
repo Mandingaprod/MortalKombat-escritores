@@ -129,7 +129,7 @@ function iniciarArchivo48(){
   unlock()
   if(!activarArchivo48)cambiarArchivo48()
   panel.open=false
-  salirMesa53();reto54=-1;trajes54=[-1,-1];mode=0;pick=0;lesson=-1;drill=0;edicion27=0;frases29=false
+  caos55=false;sucesos55=[];salirMesa53();reto54=-1;trajes54=[-1,-1];mode=0;pick=0;lesson=-1;drill=0;edicion27=0;frases29=false
   p1=i;p2=j
   newDuel();c.focus();c.scrollIntoView?.({block:'nearest'})
  }

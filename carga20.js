@@ -89,6 +89,8 @@ async function cargarLote20(lista,avance=()=>{},paralelo=6){
  await Promise.all(Array.from({length:Math.min(total,paralelo)},hilo))
 }
 function pendientes20(){
+ if(screenName==='babel')return roster.map(r=>'ficha'+r[4])
+ if(screenName==='proyeccion')return recursosDuelo20(p1,p2,place)
  if(screenName==='avance')return invitados43.map(a=>a[2])
  if(screenName==='seleccion'||screenName==='finales')return ['epocas54',...roster.map(r=>'ficha'+r[4])]
  if(screenName==='archivo')return [partida20.p1,partida20.secreto27||partida20.tour[partida20.leg]].map(i=>'ficha'+roster[i][4])

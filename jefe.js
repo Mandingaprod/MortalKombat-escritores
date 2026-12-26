@@ -27,6 +27,7 @@ function ally(a,n){
  if(a.who!==6||a.friendCD||ending||intro||a.hp<=0)return
  const b=actors[1-a.side],d=a.x<b.x?1:-1
  a.anterior21=a.friend
+ poder56(a,n===10?2:3)
  a.friendCD=mode===3?140:jefe21(a)?452:590;a.friend=n
  let x=Math.min(1122,Math.max(158,b.x-322*d))
  if(abs(x-a.x)<145)x=Math.min(1122,Math.max(158,b.x+241*d))
