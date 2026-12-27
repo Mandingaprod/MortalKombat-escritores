@@ -161,11 +161,12 @@ if(msg){let y=mode===3&&lesson<0||caos55&&sucesos55.length===2?207:134;rect(x-8*
 reloj28();rotulo55()
 rect(0,663,W,57,'#080a12',.83)
 if(red40)return
-textAt(lesson>=0?'ESPACIO   Repetir      ·      Q   Práctica libre':mode===3?'Q  Guía     T  '+training[drill]+'     6  Combo     Espacio  Reiniciar     1 / 2  Ver     5  Remate'+(p1===6?'     3   El Sur     4   Doble':''):reto54>=0?pruebas54[reto54][0]+'   ·   '+aviso54():caos55?'LA LITERATURA FANTÁSTICA   /   '+niveles55[nivel55].toUpperCase():reto29()||places[place][0].toUpperCase(),640,698,18,gold,'center',false,1.5,933)
+textAt(lesson>=0?'ESPACIO   Repetir      ·      Q   Práctica libre':mode===3&&pads9[0]?'LT + RT   Borde     RT   Remate     LT + LB/RB   Escenario     LT + View   Combo     View   Reiniciar     L3   '+training[drill]:mode===3?'Q  Guía     T  '+training[drill]+'     6  Combo     7  Borde     5  Remate     Re / Av Pág  Escenario     Espacio  Reiniciar'+(p1===6?'     3   El Sur     4   Doble':''):reto54>=0?pruebas54[reto54][0]+'   ·   '+aviso54():caos55?'LA LITERATURA FANTÁSTICA   /   '+niveles55[nivel55].toUpperCase():reto29()||places[place][0].toUpperCase(),640,698,18,gold,'center',false,1.5,933)
 textAt('C   CONTROLES',42,698,14,cream,'left',false,1);textAt('ESC   PAUSA',1238,698,14,cream,'right',false,1)}
 function fight(){
 if(repetir54&&screenName==='duelo')return ver54()
 if(enMapa27())return recorrido27()
+if(cruce57&&screenName==='duelo'&&cruce57.t>0)return dibujarCruce57()
 if(screenName==='resultado'&&actors[winIndex]&&!roundOnly)return resultado42(actors[winIndex])
 g.save();rect(0,0,W,H,ink);const impulso=sparks.find(s=>s.m&&s.t<4)
 const vibracion=reduce28?0:Math.min(shake,7)
@@ -214,6 +215,11 @@ textAt(result?score.join('  –  '):reto54>=0?pruebas54[reto54][0]:mesa53?format
 ribbon(266)
 const opts=reto54>=0?controles54(result):mesa53?acciones53(result):[result?'Revancha':'Seguir jugando',mode===2&&partida20?'Menú de Arcade':'Elegir personajes','Volver al inicio']
 for(let i=0;i<3;i++)btn(640,327+78*i,372,opts[i],cursor===i,()=>{cursor=i;enter()})
+if(!result){
+ const nombre=pasajes57[place][2]
+ textAt('Remate de escenario     /     '+nombre+'     ·     ↓   ↓   ↓   +   Puño alto',640,541,18,gold,'center',false,0,591)
+ if(!usado57&&lesson<0)textAt('Gancho al borde    →    '+places[pasajes57[place][0]][0],640,563,17,blue,'center',false,0,606)
+}
 if(mode===2&&!result)textAt(consejos21[p2],640,615,20,cream,'center',false,0,630)
 }
 // El retrato, la frase y las acciones tienen zonas separadas. Un solo sistema de coordenadas para ratón y teclado.

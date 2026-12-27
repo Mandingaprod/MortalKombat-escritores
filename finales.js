@@ -187,8 +187,12 @@ function playFinish(){
 let [title,slot]=finishes[finType]
 f=Math.floor(finalTick/2);id=slot;accent='#e1b276'
 g.save()
-if(actors[winIndex].x>actors[1-winIndex].x){g.translate(W,0);g.scale(-1,1)}
-finishes[finType][4](ground);secuencia42(finType,finalTick/2);cierre35(finType,finalTick/2);g.restore()
+if(finType>=inicio57)finishes[finType][4](ground)
+else{
+ if(actors[winIndex].x>actors[1-winIndex].x){g.translate(W,0);g.scale(-1,1)}
+ finishes[finType][4](ground);secuencia42(finType,finalTick/2);cierre35(finType,finalTick/2)
+}
+g.restore()
 rect(0,0,W,101,'#090911',.88)
 textAt(shortName(actors[winIndex].who).toUpperCase(),640,31,17,gold,'center',false,3)
 textAt(title,640,76,39,cream,'center',true,0,990)

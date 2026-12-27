@@ -89,7 +89,7 @@ function help(){
 }
 function goTo(name){
 if(name==='seleccion'||name==='llaves')limpiar54()
-if(name==='inicio'){caos55=false;sucesos55=[];visor56=null;historia56=null;salirMesa53();reto54=-1;limpiar54();trajes54=[-1,-1];contar54=false}
+if(name==='inicio'){restablecer57();caos55=false;sucesos55=[];visor56=null;historia56=null;salirMesa53();reto54=-1;limpiar54();trajes54=[-1,-1];contar54=false}
 if(name==='remate')remate54=true
 if(name==='resultado'){const contar=contar54;cerrar54();if(contar)resultado56();limpiar54()}
 if(name==='resultado')anotar53()
@@ -168,6 +168,7 @@ if(code!=='KeyM'&&code!=='KeyN'){
  if(screenName==='fantastica'||screenName==='lista55')return tecla55(code)
  if(screenName==='babel'||screenName==='proyeccion')return tecla56(code)
 }
+if(cruce57&&screenName==='duelo'&&!['Escape','KeyM','KeyN','KeyC'].includes(code))return
 if(repetir54&&screenName==='duelo'){
  if(['Enter','NumpadEnter','Space'].includes(code))return terminar54()
  if(!['Escape','KeyM','KeyN'].includes(code))return
@@ -182,7 +183,7 @@ if(screenName==='inicio'&&code==='KeyG'){galleryOpen11();return}
 if(screenName==='duelo'&&mode===3&&lesson<0&&!finish9&&['PageUp','PageDown'].includes(code)){
  cortar34();beat=musicSteps=0
  place=(place+places.length+(code==='PageUp'?-1:1))%places.length
- ground=decor(places[place]);escenaTick=0;ondas23=[];note10(actors[0],places[place][0],80);return
+ restablecer57();ground=decor(places[place]);escenaTick=0;ondas23=[];note10(actors[0],places[place][0],80);return
 }
 if(screenName==='tecnicas'){browse9(code);return}
 if(code==='KeyZ'){list9();return}
@@ -206,10 +207,17 @@ else if(screenName!=='remate')goTo('inicio')
 return}
 if(screenName==='remate'&&['Enter','NumpadEnter'].includes(code)){finalTick=finLength()*2;if(mode===3)begin(true);else goTo('resultado');return}
 if(screenName==='duelo'){
+if(cruce57)return
 if(mode===3&&code==='Space'){if(lesson>=0)reset10();else begin(true);return}
 if(mode===3&&code==='KeyQ'&&!finish9){if(lesson>=0){lesson=-1;drill=0;begin(true)}else{lesson=0;reset10()}return}
 if(lesson>=0&&['KeyT','Digit1','Digit2','Digit3','Digit4','Digit5','Numpad1','Numpad2','Numpad3','Numpad4','Numpad5'].includes(code))return
 if(finish9){stepInput9(code);return}
+if(mode===3&&lesson<0&&['Digit7','Numpad7','Borde57'].includes(code)){
+ drill=0;begin(true);actors[0].x=843;actors[1].x=1020
+ const dev=code==='Borde57'?3:0
+ consejo54(actors[0],'Gancho   ·   Mantené '+tecla39(dev,3)+' y pulsá '+tecla39(dev,4),gold,280)
+ return
+}
 if(mode===3&&lesson<0&&['Digit6','Numpad6'].includes(code)){
  begin(true);actors[0].x=549;actors[1].x=731;drill=0;return
 }

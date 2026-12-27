@@ -39,7 +39,7 @@ function pegar40(t){
 }
 function copiar40(link){
  const r=red40
- const s=link?location.origin+location.pathname+'?v=056#sala='+r.id:r.id
+ const s=link?location.origin+location.pathname+'?v=057#sala='+r.id:r.id
  r.nota='Copiá a mano el código que figura arriba.'
  try{navigator.clipboard.writeText(s).then(()=>r.nota=link?'Enlace copiado. Enviáselo a tu rival.':'Código copiado. Enviáselo a tu rival.').catch(()=>{})}catch{}
 }
@@ -99,7 +99,7 @@ function canal40(r,c){
  const inicio=()=>{
   if(red40!==r||r.activa)return
   r.activa=true;r.ultimo=Date.now()
-  enviar40(['hola',51,r.lado]);enviar40(['ping',Date.now()])
+  enviar40(['hola',57,r.lado]);enviar40(['ping',Date.now()])
  }
  c.on('open',inicio);if(c.open)inicio()
 }
@@ -120,7 +120,7 @@ function recibir40(d){
   return
  }
  if(tipo==='hola'&&r.fase==='conectar'){
-  if(n!==51||a!==1-r.lado)return falla40('Necesitan la misma versión del juego.')
+  if(n!==57||a!==1-r.lado)return falla40('Necesitan la misma versión del juego.')
   elegir40();return
  }
  if(n!==r.n)return
@@ -217,7 +217,7 @@ function paso40(){
  aplicar40(0,r.lado?y:x);aplicar40(1,r.lado?x:y)
  simulate();r.frame++
  if(r.frame%120===0||screenName==='resultado'){
-  const estado=JSON.stringify([screenName,round,tick,roundTime,score,winIndex,actors.map(a=>[a.who,a.hp,Math.round(a.x),Math.round(a.y),a.attack,a.stun,a.down])])
+  const estado=JSON.stringify([screenName,round,tick,roundTime,score,winIndex,place,cruce57?.t,screenName==='remate'?finType:null,actors.map(a=>[a.who,a.hp,Math.round(a.x),Math.round(a.y),a.attack,a.stun,a.down])])
   if(!enviar40(['control',r.n,r.frame,estado]))return
   verificar40(r.frame,estado)
   if(r!==red40)return

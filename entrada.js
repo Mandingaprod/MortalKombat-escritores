@@ -63,7 +63,7 @@ if(red40){if(e.code==='Tab'||/^F(?!2$)\d+$/.test(e.code))return;e.preventDefault
 if(editor39){e.preventDefault();if(!e.repeat)manejar39(e.code);return}
 const juega=screenName==='duelo'&&!enMapa27()
 const asignada=juega&&((mode===1?mapa39.slice(1,3):[mapa39[0]]).some(m=>m.includes(e.code))||mode===3&&e.code==='Backspace'&&mapa39[0].includes('Space'))
-if(!asignada&&!keys.flat().includes(e.code)&&!['F2','PageUp','PageDown','KeyZ','KeyB','KeyX','KeyI','KeyV','Period','Comma','KeyQ','KeyE','KeyY','KeyO','KeyP','Digit6','Numpad6','Digit5','Numpad5','Digit3','Digit4','Numpad3','Numpad4','Digit1','Digit2','Numpad1','Numpad2','Escape','KeyM','KeyC','KeyT','KeyN','Space','Enter','NumpadEnter'].includes(e.code))return
+if(!asignada&&!keys.flat().includes(e.code)&&!['F2','PageUp','PageDown','KeyZ','KeyB','KeyX','KeyI','KeyV','Period','Comma','KeyQ','KeyE','KeyY','KeyO','KeyP','Digit7','Numpad7','Digit6','Numpad6','Digit5','Numpad5','Digit3','Digit4','Numpad3','Numpad4','Digit1','Digit2','Numpad1','Numpad2','Escape','KeyM','KeyC','KeyT','KeyN','Space','Enter','NumpadEnter'].includes(e.code))return
 e.preventDefault();if(e.repeat)return;unlock();press9('kbd'+e.code,physical9(e.code))})
 window.addEventListener('keyup',e=>releaseKey9('kbd'+e.code))
 window.addEventListener('focus',()=>focus9=true)

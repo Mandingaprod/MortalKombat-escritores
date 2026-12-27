@@ -23,7 +23,7 @@ function startFinish9(){
  // Dejar espacio para alejarse aun cuando se gana de espaldas al borde.
  if(w.d===1&&v.x<448){w.x+=448-v.x;v.x=448}
  if(w.d===-1&&v.x>832){w.x-=v.x-832;v.x=832}
- const list=finales9[w.who],cpu=winIndex===1&&mode!==1
+ const list=[...finales9[w.who],ambientales57[place]],cpu=winIndex===1&&mode!==1
  finish9={t:0,wait:0,seq:'',last:-1,fall:0,list,cpu,attempt:cpu&&Math.random()<[.28,.53,.79][difficulty]?list[Math.floor(Math.random()*list.length)]:null,index:0,notice:''}
  ending=0;shake=freeze=0;finishReady=false;finalTick=0
  tone(104,.55,.12);announce('¡Remate!')
@@ -107,14 +107,15 @@ function finishDraw9(){
   let [id,seq,range]=z.list[i],cx=40+(i+.5)*width,d=dist9(range),active=seq.startsWith(z.seq)
   let len=Math.min(width-9,539)
   rect(cx-len/2,104,len,106,ink,.91)
-  textAt(finishes[id][0],cx,130,19,cream,'center',true,.2,len-16)
+  if(id>=inicio57)border(cx-len/2,104,len,106,gold)
+  textAt(finishes[id][0],cx,130,19,id>=inicio57?gold:cream,'center',true,.2,len-16)
   for(let j=0;j<seq.length;j++){
    const lab=hint9(seq[j])
    let on=active&&j<z.seq.length,x=cx+58*(j-1.5)
    rect(x-25,139,50,32,on?gold:'#322e39')
    textAt(lab,x,162,lab.length>3?14:18,on?ink:cream)
   }
-  textAt(d?d>0?'ACERCATE':'ALEJATE':['CUALQUIER DISTANCIA','CERCA','MEDIA DISTANCIA'][range],cx,195,15,d?red:blue,'center',false,1)
+  textAt(id>=inicio57?'ESCENARIO   ·   LIBRE':d?d>0?'ACERCATE':'ALEJATE':['CUALQUIER DISTANCIA','CERCA','MEDIA DISTANCIA'][range],cx,195,15,d?red:blue,'center',false,1)
  }
  rect(0,657,W,63,ink,.93)
  textAt(z.cpu?'TURNO DE LA COMPUTADORA':z.wait?z.notice+' y volvé a probar': 'Marcá la secuencia en orden. Podés moverte para ajustar la distancia.',640,696,21,z.wait?red:cream)

@@ -159,7 +159,7 @@ function padCode9(btn,side){
  }
  let move=({12:'ArrowUp',13:'ArrowDown',14:'ArrowLeft',15:'ArrowRight'})[btn]
  if(move)return move
- if(screenName==='galeria')return ({0:'Enter',1:'Escape',2:'Space',3:'KeyI',9:'Escape'})[btn]
+ if(screenName==='galeria')return ({0:'Enter',1:'Escape',2:'Space',3:tiene56('f'+(inicio57+gallery11.n))?'KeyR':'KeyI',4:'KeyI',9:'Escape'})[btn]
  if(screenName==='estudio')return ({0:'Space',1:'Escape',2:'KeyS',3:'KeyR',4:'Comma',5:'Period',9:'Escape'})[btn]
  if(screenName==='tecnicas')return ({0:'Enter',1:'Escape',2:'Space',3:'KeyV',4:'Escape',9:'Escape'})[btn]
  if(btn===4)return 'KeyZ'
@@ -215,6 +215,10 @@ function poll9(){
    if(before==='controles'&&guia43&&down9.has(7)){
     if(k===0){prueba52(i);continue}
     if(k===14||k===15){intensidad52(i,niveles52[i]+(k===15?1:-1));continue}
+   }
+   if(!i&&before==='duelo'&&mode===3&&lesson<0&&!finish9&&down9.has(6)){
+    if(k===7){press('Borde57');continue}
+    if(k===4||k===5){press(k===4?'PageUp':'PageDown');continue}
    }
    if(!i&&before==='duelo'&&mode===3&&lesson<0&&k===8&&down9.has(6)){press('Digit6');continue}
    const code=padCode9(k,i)
@@ -324,5 +328,5 @@ function guiaMando43(){
  btn(237,643,317,'Cambiar vista   ·   J / Select',false,()=>vista43((guia43+1)%3),43)
  btn(640,643,317,'Redefinir   ·   R',true,iniciar39,43)
  btn(1043,643,317,'Volver   ·   Esc / Start',false,closeHelp,43)
- textAt('Intensidad   ← →  o  RT + ← →        ·        Probar   V  o  RT + A',640,684,17,cream)
+ textAt('Vibración   RT + ← →    /    Probar   RT + A    ·    Práctica   LT + RT   Borde    /    LT + LB o RB   Escenario',640,684,17,cream)
 }

@@ -42,7 +42,14 @@ function indexDraw9(){
   textAt(['Libre','Cerca','Media'][range],col[4]-15,cy,18,cream)
   y+=h
  }
- textAt('Izq, Der y Ab indican direcciones. Pulsá X para cambiar de controles o Espacio para invertir los lados.',640,568,18,cream)
+ const live=['duelo','pausa'].includes(index9.back)
+ const t=live?pasajes57[place][2]:'Remate de escenario'
+ const dispositivos=[[0,3],[1,2],[3,4]][index9.device]
+ rect(83,535,1114,56,'#372627');border(83,535,1114,56,bronce28)
+ textAt('ESCENARIO',105,569,17,gold,'left',false,1.4)
+ textAt(t,354,570,20,cream,'left',true,0,305)
+ dispositivos.forEach((dev,j)=>textAt(txt9(claveRemate57,1,dev),col[j+2],569,18,j?blue:cream,'center',false,0,180))
+ textAt('Libre',1132,569,18,cream)
  btn(255,633,248,'‹   Anterior',false,()=>indexKey9('ArrowLeft'))
  textAt((page+1)+'   /   5',476,641,23,gold)
  btn(694,633,248,'Siguiente   ›',false,()=>indexKey9('ArrowRight'))

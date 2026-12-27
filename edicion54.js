@@ -260,21 +260,28 @@ function ver54(){
 }
 // Utilería: se rompe del lado del impacto y permanece en el suelo hasta el próximo asalto.
 let roturas54=[null,null]
-const mueble54=()=>[13,19].includes(place)?1:[5,9,14,16,17].includes(place)?2:0
+const mueble54=()=>[13,19].includes(place)?1:[5,9,14,16,17].includes(place)?2:3
 function romper54(a,b,down,firma){
  const k=mueble54()
  if(!k||!down&&!firma)return
  const j=+(b.x>=640)
  if(roturas54[j]!==null||(!firma&&Math.min(b.x,W-b.x)>376))return
  roturas54[j]=tick
- textura26(k===1?'papel':'madera',.55)
+ if(k===3)ruido57(pasajes57[place][1]);else textura26(k===1?'papel':'madera',.55)
 }
 function utileria54(){
+ publicoLateral57()
  const k=mueble54()
  if(!k)return
  for(let j=0;j<2;j++){
   const t=roturas54[j]===null?-1:reduce28?98:tick-roturas54[j],u=S(t,0,34)
   g.save();g.translate(j?W:0,0);g.scale(j?-1:1,1)
+  if(k===3){
+   const tipo=pasajes57[place][1]
+   // Contrarreflejo de los letreros para que se lean en ambos extremos.
+   if(j&&['cartel','pizarra','cajon'].includes(tipo)){g.translate(198,0);g.scale(-1,1)}
+   objeto57(tipo,t);g.restore();continue
+  }
   glow(108,612,182,20,'#030411',.82)
   function tabla(x,y,w,h,ang=0){
    g.save();g.translate(x,y);g.rotate(ang)

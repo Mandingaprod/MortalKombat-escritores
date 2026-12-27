@@ -15,7 +15,7 @@ function fighter(who,side){
 return{who,side,flex22:0,enlace22:false,run11:0,turn:0,trail:100,notice:0,parry:0,rest:0,air:0,x:side?949:331,d:side?-1:1,y:0,vy:0,vx:0,move:0,walk:0,land:0,hp:100,cd:0,
 guard:'',stun:0,down:0,hurt:'',guardHit:0,attack:'',age:0,landed:false,queue:[],combo:0,total:0,show:0,bind:0,invulnerable:0,origin:0,delay:0,launch:0,low:0}}
 function begin(same=false,repeticion=false){
-limpiar54();roturas54=[null,null];contar54=mode!==3;remate54=false
+limpiar54();restablecer57();contar54=mode!==3;remate54=false
 epilogo29=false;ondas23=[];beat=musicSteps=0
 if(!same)escenaTick=0;clinch=null;completed=0;finish9=null;roundOnly=false
 extras=[];recordings=[[],[]];gates=[];foams=[];ties=[];
@@ -296,7 +296,7 @@ if(!blocked&&enVuelo18(a)&&m==='kick'){
  shake=Math.max(shake,5.5)
 }
 const material=m==='power'?material35(a,specialType,z,dmg):''
-if(!blocked){romper54(a,b,down,firma);if(reto54===2&&b.side)b.ultimo54=tick}
+if(!blocked){romper54(a,b,down,firma);sacudir57(a,b,m,dir,down,firma);if(reto54===2&&b.side)b.ultimo54=tick}
 contacto54(a,blocked,firma)
 impacto52(a,b,m,blocked,precise,firma,material)
 sparks.push({x,y,t:0,m,autor:a.who,firma,precise,aire35:m==='kick'&&enVuelo18(a),
@@ -306,7 +306,7 @@ if(screenName==='proyeccion'&&!visor56?.listo)return
 if(screenName==='remate'||screenName==='proyeccion'){
 if(finType===11&&[181,206,232,257].includes(finalTick))textura26('página',.31)
 if(++finalTick>=finLength()*2){if(visor56)return volverVisor56();if(mode===3){begin(true);return}goTo('resultado');announce('Gana '+shortName(actors[winIndex].who));return}
-if(finalTick%2===0&&finishes[finType][3].includes(finalTick/2)){const ultimo=finishes[finType][3].at(-1)===finalTick/2;if(!visor56)remate52(ultimo);effect(ultimo?'cierre':'invoke',actors[winIndex].who,ultimo?.78:.61);acento26(actors[winIndex].who,'fin')}
+if(finalTick%2===0&&finishes[finType][3].includes(finalTick/2)){const ultimo=finishes[finType][3].at(-1)===finalTick/2;if(!visor56)remate52(ultimo);if(finType>=inicio57)textura26(luces23[place][4],.66);effect(ultimo?'cierre':'invoke',actors[winIndex].who,ultimo?.78:.61);acento26(actors[winIndex].who,'fin')}
 return}
 if(screenName!=='duelo')return
 if(repetir54){if(++repetir54.t>=86)terminar54();return}
@@ -314,6 +314,7 @@ if(finish9){finishTick9();return}
 if(enMapa27())return
 if(intro){escenaTick++;if(microfono30())return;if(--intro===17){tone(612,.27);announce('¡A pelear!')};return}
 if(freeze>0){freeze--;return}
+if(cruce57){avanzar57();return}
 if(lento55())return
 tick++;if(lesson>=0&&completed&&!--completed){lesson++;if(lesson>3){lesson=-1;drill=0;begin(true);note10(actors[0],'PRÁCTICA COMPLETA',120)}else reset10();return}if(!ending)sonidoEscena11(place,++escenaTick);gates=gates.filter(o=>++o.t<45);foams=foams.filter(o=>++o.t<22);ties=ties.filter(o=>++o.t<18);shake*=.59;sparks=sparks.filter(j=>++j.t<19);sigils=sigils.filter(p=>++p.t<51)
 let [a,b]=actors
@@ -393,7 +394,7 @@ if(historia56)for(const o of actors)if(o.hp>0&&o.hp<=10&&actors[1-o.side].hp>=50
 observar54(a,b)
 if(reto54===2&&b.hp>0&&b.hp<100&&tick-(b.ultimo54??0)>180&&tick%12===0)b.hp++
 if(!a.hp||!b.hp||!roundTime){
-sucesos55=[]
+cruce57=null;sucesos55=[]
 winIndex=reto54===1&&!roundTime&&b.hp>0?1:a.hp===b.hp?-1:a.hp>b.hp?0:1
 if(mode!==3&&winIndex>=0)score[winIndex]++
 if(round===1&&winIndex>=0&&historia56)historia56.caida[1-winIndex]=true

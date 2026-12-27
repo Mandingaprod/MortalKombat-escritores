@@ -21,6 +21,12 @@ function gallerySet11(step){
 function galleryInput11(k){
  let o=gallery11
  if(k==='Escape'||k==='KeyG'){o.bg=null;goTo('inicio');cursor=o.returnTo;return}
+ if(k==='KeyR'){
+  const id=inicio57+o.n
+  if(!tiene56('f'+id)){tone(136);return}
+  p1=2;p2=5;place=o.n;ground=null;mode=3;pick=0;lesson=-1
+  visor56={id,listo:false,galeria:true};goTo('proyeccion');return
+ }
  if(k==='KeyT'){o.nivel=(o.nivel+2)%4-1;return}
  if(k==='KeyI'){o.golpe=o.t;o.altura= o.clean?641:506;o.paused=false;return}
  if(k==='KeyC'){gallerySet11(15-o.n);return}
@@ -48,6 +54,11 @@ function galleryDraw11(){
  const nivel=gallery11.nivel<0?'AUTO · '+['INICIO','TENSIÓN','LÍMITE'][Math.floor(beat/128)]:['INICIO','TENSIÓN','LÍMITE'][gallery11.nivel]
  textAt(obras30[n][0].toUpperCase()+'    /    N   '+(music?'APAGAR':'ACTIVAR')+' MÚSICA    /    T   '+nivel,640,514,17,gold,'center',false,1.6,1020)
  buttons.push([470,484,267,45,()=>toggleMusic()],[737,484,375,45,()=>galleryInput11('KeyT')])
+ const logrado=tiene56('f'+(inicio57+n))
+ rect(241,79,798,73,'#090b15',.88);border(241,79,798,73,bronce28)
+ textAt((logrado?'◆   ':'')+pasajes57[n][2]+(logrado?'     /     R o Y   Repetir':'     /     ↓   ↓   ↓   Puño alto'),640,110,23,gold,'center',true,0,758)
+ textAt('Gancho al borde    →    '+places[pasajes57[n][0]][0],640,137,18,blue)
+ if(logrado)buttons.push([241,79,798,73,()=>galleryInput11('KeyR')])
  textAt(places[n][0],640,577,51,cream,'center',true,0,1100)
  textAt(paisajes11[n],640,612,20,cream,'center',false,.5)
  for(let j=0;j<20;j++){let x=640+(j-9.5)*32;diamond(x,644,j===n?4:2.3,j===n?gold:'#827870');buttons.push([x-13,632,26,24,()=>gallerySet11(j-n)])}

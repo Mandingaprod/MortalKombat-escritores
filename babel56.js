@@ -105,7 +105,7 @@ function heredar56(){
   const filas=datos54.map(grupo=>grupo[i])
   if(ganados29.has(i)||filas.some(([v,d])=>v+d))marca56('v'+i)
   if(ganados29.has(i)||filas.some(([v])=>v)){marca56('g'+i);marca56('m11')}
-  if(filas.some(f=>f[2])){marca56('m12');if(finales9[i].length===1)marca56('f'+finales9[i][0][0])}
+  if(filas.some(f=>f[2])){marca56('m12');if(!tiene56('s'+i)&&finales9[i].length===1)marca56('f'+finales9[i][0][0])}
  }
  if(datos54[1].some(([v,d])=>v+d))marca56('m16')
  if(datos54[3].some(([v,d])=>v+d))marca56('m17')
@@ -156,6 +156,7 @@ function resultado56(){
   if(!h.poder[a.side])marca56('m6')
   if(trajes54[a.side]===i)marca56('m14')
   if(h.caida[a.side])marca56('m15')
+  if(remate54&&finType>=inicio57){sellos56.add('s'+i);marca56('f'+finType);marca56('m12')}
   if(remate54&&finales9[i].some(([id])=>id===finType)){marca56('f'+finType);marca56('m12')}
  }
  historia56=null;revisar56()
@@ -234,7 +235,8 @@ function pasar56(d){
  callar30();mensaje56='';hoja56=(hoja56+d+7)%7;opcion56=0;previousMenu=''
 }
 function volverVisor56(){
- visor56=null;finish9=null;remate54=false;winIndex=-1;finalTick=0;score=[0,0];round=1
+ const galeria=visor56?.galeria;visor56=null;finish9=null;remate54=false;winIndex=-1;finalTick=0;score=[0,0];round=1
+ if(galeria){goTo('galeria');return}
  goTo('babel');cursor=lector56
 }
 function proyectar56(){
