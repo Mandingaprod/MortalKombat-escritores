@@ -151,7 +151,7 @@ for(let j=0;j<45;j++){let v=(rand(j)+.028*tick)%1
 oval(47-252*v,-16-145*rand(j+11)*sin(pi*v),1+6*(1-v),3,j%5?'#100c1a':'#f5c370',1-v)}
 g.restore()}
 function hud(){
-rect(0,0,W,155,grad(g.createLinearGradient(0,0,0,155),['#060710ff','#080e19da','#070b1400']))
+rect(0,0,W,152,grad(g.createLinearGradient(0,0,0,152),['#090d13ff','#0d1118f0','#0c1016bf','#0a101600']))
 for(let i=0;i<2;i++){
 let a=actors[i],x=i?1220:60,d=i?-1:1,col=i?blue:gold,align=i?'right':'left'
 barra28(a)
@@ -168,12 +168,16 @@ if(repetir54&&screenName==='duelo')return ver54()
 if(enMapa27())return recorrido27()
 if(cruce57&&screenName==='duelo'&&cruce57.t>0)return dibujarCruce57()
 if(screenName==='resultado'&&actors[winIndex]&&!roundOnly)return resultado42(actors[winIndex])
+if(intro>=32&&screenName==='duelo'){
+ if(intro>151&&mode===2&&p2===6)g.drawImage(ground,0,0)
+ return apertura26()
+}
 g.save();rect(0,0,W,H,ink);const impulso=sparks.find(s=>s.m&&s.t<4)
 const vibracion=reduce28?0:Math.min(shake,7)
 g.translate(impulso?impulso.dir*vibracion*(freeze?1:-.45):vibracion*sin(tick*7),vibracion*cos((tick+freeze)*4)*.36)
 const plano=screenName==='remate'||finish9||intro>=32?null:camara58()
 if(screenName==='remate')g.drawImage(ground,-7,-5,W+14,H+10);else fondo23(place,escenaTick,ground,false,plano)
-if(intro>=32&&screenName==='duelo'){g.restore();apertura26();return}
+
 if(finish9&&screenName==='duelo'){finishDraw9();g.restore();return}
 if(screenName==='remate'){
 playFinish();g.restore();return}
@@ -199,7 +203,7 @@ if(block){oval(s.x,s.y,21+s.t*2,49+s.t*2,col,1-s.t/12,3)}
 else for(let d of [-1,1])line([s.x-28,s.y+28*d,s.x+28,s.y-28*d],4,'#ffecbe',.8-s.t/6)}
 lluvia16(true)
 for(const a of actors)firmaVisual46(a)
-g.restore();captar54(plano,escala);if(!intro||intro<23){hud();avisoJefe12()}if(mode===3&&screenName==='duelo')drill9();for(let e of extras)if(e.kind==='cruz')cruzCaption9(e)
+g.restore();proyeccion59();captar54(plano,escala);if(!intro||intro<23){hud();avisoJefe12()}if(mode===3&&screenName==='duelo')drill9();for(let e of extras)if(e.kind==='cruz')cruzCaption9(e)
 if(intro&&screenName==='duelo')apertura26()
 if(roundOnly&&ending&&ending<83&&screenName==='duelo'){
  rect(285,253,710,152,'#0c0e17',.94);border(292,260,696,138,'#a78b5c',1)

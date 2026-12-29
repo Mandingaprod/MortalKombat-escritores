@@ -38,6 +38,7 @@ let stage=createCanvas(W,H),s=stage.getContext('2d'),code=place[1],im=images[cod
 if(!im)return null
 if(code[1]==='2')s.drawImage(im,0,0,W,H)
 else s.drawImage(im,1,im.height*.5*Number(code[1])+2,im.width-2,im.height/2-4,0,0,W,H)
+revelar59(s,places.indexOf(place))
 s.fillStyle=grad(s.createRadialGradient(640,320,70,640,320,783),['#0812250d','#060e1c3a','#030414b6']);s.fillRect(0,0,W,H);return stage}
 function obj(key,i,x,y,k=1,ang=0,a=1){
 if(a<=0||k<=.001)return;g.save();g.globalAlpha=clamp(a);g.translate(x,y);g.rotate(ang);g.drawImage(images[key],i%3*512+2,Math.floor(i/3)*512+2,508,508,-254*k,-254*k,508*k,508*k);g.restore()}

@@ -183,46 +183,10 @@ function selector28(){
  leyenda28(640,673,mismo?'Elegí otro escritor como primer rival.':pads9.some(Boolean)?'CRUCETA   MOVER     /     LB   ESPECIALES     /     A   ELEGIR     /     B   VOLVER':'FLECHAS   MOVER     /     Z   ESPECIALES     /     ENTER   ELEGIR     /     ESC   VOLVER',mismo?red:co)
  frameEdge()
 }
-function retrato28(i,x,y,d){
- g.save();g.translate(x,y);g.scale(d,1)
- forma28([-40,-44,31,-44,45,-29,45,29,31,44,-40,44],d>0?'#502629':'#153341',d>0?gold:blue,2)
- g.clip();face(i,-47,-42,100,91)
- rect(-46,20,96,26,grad(g.createLinearGradient(0,20,0,46),['#0b101700','#0b1017c0']))
- g.restore()
-}
 function barra28(a){
  const d=a.side?-1:1,col=a.side?blue:gold,x=a.side?1160:120
- const baja=a.hp<=25&&mode!==3,t=reduce28?0:tick
- const leyenda=a.side?(mode===1?'J2':mode===3?'PRÁCTICA':'CPU'):'J1'
- const nombre=(mesa53?turno53(a.side)+'  ·  ':'')+shortName(a.who).toUpperCase()+(variante27(a)?'  ·  '+ediciones27[a.who]:'')
- conTraje54(a,()=>retrato28(a.who,a.side?1218:62,63,d))
  const align=a.side?'right':'left'
- textAt(leyenda,x,42,15,col,align,false,1,42)
- textAt(nombre,x+d*52,43,25,papel28,align,true,.6,300)
- g.save();g.translate(x,0);g.scale(d,1)
- for(let k=0;k<2;k++){
-  const marca=400+k*30,on=score[a.side]>k
-  if(mode===3)break
-  if(on)glow(marca,34,33,24,col,.62)
-  diamond(marca,34,8,on?papel28:bronce28)
-  diamond(marca,34,6,on?col:tinta28)
-  if(on)diamond(marca,34,2,'#592812')
- }
- const forma=[-1,53,451,53,437,81,-1,81]
- forma28(forma,'#27171b','#bf9d6d',1.3)
- if(baja)glow(215,66,263,35,'#ea382b',.38+.17*sin(t*.13))
- g.save();forma28([2,56,446,56,435,78,2,78]);g.clip()
- if(a.trailWaitOld&&a.trail>a.hp)rect(2,56,444*a.trail/100,22,'#cc563c')
- const valor=444*a.hp/100
- const tinte=baja?['#ffe0ac','#eb693b','#a92122']:a.side?['#c9f9ff','#63dce0','#167595']:['#fff6c5','#f2c256','#bf6625']
- rect(2,56,valor,22,grad(g.createLinearGradient(0,56,0,78),tinte))
- rect(2,56,valor,3,'#ffffff',.35)
- for(let j=1;j<10;j++)rect(2+44.4*j,56,1.5,22,'#19131c',.54)
- if(a.hp>0)rect(valor,56,2,22,'#fff4d9',.87)
- g.restore()
- rect(0,87,435,4,'#392f34')
- rect(0,87,435*clamp(1-a.cd/recarga28(a)),4,a.cd?'#ac9d8d':col)
- g.restore()
+ lomo59(a,x,d,col,align)
  const inv=a.who===6&&extras.find(e=>e.side===a.side&&e.kind==='friend'&&e.t<36)
  const activo=a.attack==='power'
  const especial=activo&&a.arrow&&a.who===8?'Flecha de Sur':activo&&a.alt&&secondMoves[a.who]||(!activo&&inv?moveNames9(6)[inv.who===10?2:3]:a.split?'Enciclopédico · Libros':roster[a.who][2])
@@ -234,16 +198,6 @@ function barra28(a){
  }
  const texto=usando?especial.toUpperCase():especial+(a.cd?'    /    '+Math.ceil(a.cd/60)+' s':'    /    LISTO')
  textAt(texto,x+(usando?d*12:0),115,usando?18:16,usando?col:a.cd?cream:col,align,false,usando?1:.4,usando?335:430)
-}
-function reloj28(){
- const libre=mode===3,seg=Math.ceil(roundTime/60)
- forma28([575,47,594,13,686,13,705,47,680,100,600,100],'#0a0a13f5',bronce28,1.7)
- line([586,48,601,21,679,21,694,48],1,gold,.52)
- if(mode===2)textAt(secreto27?'SECRETO':etapa43(),640,41,13,gold,'center',false,1)
- else if(!libre)textAt('ASALTO '+round,640,41,13,gold,'center',false,1)
- textAt(libre?'LIBRE':String(seg).padStart(2,'0'),640,libre?66:83,libre?22:46,!libre&&seg<=10?red:papel28,'center',!libre)
- if(!libre)textAt(score.join('   –   '),640,121,17,gold)
- else pluma28(640,91,.44)
 }
 let pasar28=false
 function cambio28(origen,destino){

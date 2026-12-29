@@ -1,59 +1,13 @@
 // Apertura sin interrumpir la cuenta del motor. El encuadre vuelve al plano de juego antes del primer golpe.
 function apertura26(){
  if(intro>151&&mode===2&&p2===6)return umbral27()
- const largo=round===1?151:75,t=largo-intro
+ if(intro>18)return cartel59()
  const q=1-S(intro,0,19),v=1-q
- const duelo=mode===2&&round===1
- if(intro>18){
-  const u=S(t,-3,12),fuera=S(intro,18,32)
-  const pos=duelo?1-S(t,0,125):1-S(t,0,53)
-  g.save();g.globalAlpha=fuera
-  rect(0,0,W,H,'#060a17',.28)
-  for(const a of actors){
-   const i=a.side,d=a.d,x=i?958:322,color=i?blue:gold
-   g.save();g.beginPath();g.moveTo(i?670:0,0);g.lineTo(i?1280:670,0);g.lineTo(i?1280:610,720);g.lineTo(i?610:0,720);g.closePath();g.clip()
-   rect(0,0,W,H,'#0a0b15',.56)
-   glow(x,322,481,456,i?'#237c92':'#b35826',.82)
-   for(let m=0;m<24;m++){
-    const s=(rand(m+17)*500+t*(.4+rand(m)) )%500
-    diamond(x+(rand(m+19)-.5)*653,578-s,1+rand(m+31)*2,color)
-   }
-   const alto=612+36*pos
-   const centro=x-d*(36*pos+83*(1-u))
-   g.translate(centro,128+alto);g.scale(alto/tall9[a.who],alto/tall9[a.who]);g.translate(-a.x,-641)
-   if(a.who===18)diario31(a,t,false)
-   else conTraje54(a,()=>figura26({...a,sinSombra12:true},marcha26(a,0)))
-   g.restore()
-  }
-  line([670,0,610,720],2,'#ffdb9c',.67)
-  rect(0,0,W,92,'#080b13',.97)
-  line([38,90,1242,90],1,gold,.6)
-  textAt(places[place][0].toUpperCase(),640,59,31,cream,'center',true,2,890)
-  textAt(duelo?secreto27?'DUELO SECRETO':etapa43():'ASALTO 0'+round,48,55,17,gold,'left',false,2)
-  textAt(mode===1?'DOS JUGADORES':levels[difficulty].toUpperCase(),1232,55,17,blue,'right',false,2)
-  rect(0,380,W,270,grad(g.createLinearGradient(0,380,0,650),['#07091200','#070912dc','#070912']))
-  rect(0,647,W,73,'#070912')
-  for(const a of actors){
-   const i=a.side,x=i?950:330,color=i?blue:gold
-   textAt(mesa53?'J'+(i+1)+'   ·   '+turno53(i):variante27(a)?ediciones27[a.who].toUpperCase():i?mode===1?'JUGADOR  2':'COMPUTADORA':'JUGADOR  1',x,513,17,color,'center',false,3,514)
-   textAt(shortName(a.who).toUpperCase(),x,576,49,cream,'center',true,1,552)
-   line([x-101,603,x+101,603],1,color,.85);diamond(x,603,4,color)
-   if(round===1)textAt(dueto48?fraseArchivo48(i):replica29(a.who,actors[1-i].who,i),x,636,23,((intro>88?0:1)^primero53())===i?color:cream,"center",true,0,568)
-  }
-  if(round===1&&!dueto48&&rival53(p1,p2))textAt('RIVALIDAD    /    '+rival53(p1,p2)[2].toUpperCase(),640,695,16,gold,'center',false,2,650)
-  if(dueto48)textAt('VOCES DE ARCHIVO  ·  MONTAJE',640,695,15,gold,'center',false,2,490)
-  g.save();g.translate(640,339);g.rotate(pi/4)
-  rect(-47,-47,94,94,'#0d101b');border(-47,-47,94,94,gold,2);border(-42,-42,84,84,'#826749');g.restore()
-  textAt('VS',640,350,32,gold,'center',true)
-  textAt(duelo?consejos21[p2]:round===3?'DESEMPATE':'ASALTO  '+round,640,665,duelo?23:25,duelo?blue:gold,'center',!duelo,duelo?0:3,1184)
-  g.restore()
- }else{
-  const k=win(intro,0,4,15,19)
-  g.save();g.globalAlpha=k
-  rect(359,293,562,97,grad(g.createLinearGradient(359,0,921,0),['#06091800','#060918ee','#060918ee','#06091800']))
-  textAt('¡A PELEAR!',640,358,43+10*v,gold,'center',true,2+q*6)
-  g.restore()
- }
+ const k=win(intro,0,4,15,19)
+ g.save();g.globalAlpha=k
+ rect(359,293,562,97,grad(g.createLinearGradient(359,0,921,0),['#06091800','#060918ee','#060918ee','#06091800']))
+ textAt('¡A PELEAR!',640,358,43+10*v,gold,'center',true,2+q*6)
+ g.restore()
 }
 // El emblema se construye alrededor del ganador. El tiempo se limita al final
 // de la animación para que el menú quede quieto y siga aceptando entradas.

@@ -2,9 +2,17 @@
 
 ## [▶ Jugar en el navegador](https://mandingaprod.github.io/MortalKombat-escritores/)
 
-**Versión 0.58** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
+**Versión 0.59** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
 
-Juego de combate en español para teclado o mando. El título es provisional. La versión 0.58 incluye 23 escritores, 43 comandos especiales, 30 remates de autor y 20 remates de escenario. Para dos personas en el mismo equipo elegí **Dos jugadores · Local**.
+Juego de combate en español para teclado o mando. El título es provisional. La versión 0.59 incluye 23 escritores, 43 comandos especiales, 30 remates de autor y 20 remates de escenario. Para dos personas en el mismo equipo elegí **Dos jugadores · Local**.
+
+## Afiche, energía y fotografía · 0.59
+
+- **Afiche de combate.** Antes de la pelea se muestran los dos retratos, el escenario y las réplicas. La franja de color identifica el turno de cada voz. En Arcade se conserva el consejo sobre el rival. En los asaltos siguientes figura el marcador. Práctica sigue entrando directamente a la pelea.
+- **Energía.** Cada barra se lee desde el retrato. El tramo rayado indica el daño reciente. Con un cuarto de vida o menos la barra se vuelve roja fuera de Práctica. La línea fina inferior indica la recarga del especial. Cada estrella encendida equivale a un asalto ganado.
+- **Fotografía.** Los 20 escenarios tienen un tratamiento de color inspirado en el cine de época. El grano se calcula una vez al preparar cada fondo y permanece fijo. El marcador y los textos se dibujan después para preservar la legibilidad.
+
+Para verificar los cruces, las voces de archivo, las barras y los asaltos, ejecutá `python3 web.py` y `node prueba59.cjs`.
 
 ## Cámara e iluminación · 0.58
 
