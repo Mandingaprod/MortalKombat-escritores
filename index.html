@@ -16,7 +16,7 @@
 .cruces48 button{border:1px solid #795f3b;padding:8px 12px;text-align:left}
 .cruces48 button:disabled{color:#acaaab;cursor:not-allowed;border-color:#444}
 .cruces48 button:enabled:hover,.cruces48 button:focus-visible{background:#33271b}
-</style></head><body><main><div id="load">Preparando la biblioteca…</div><canvas width="1280" height="720" id="game" aria-label="Letra muerta. Elegí un modo con las flechas y pulsá Enter. Desde la primera opción, flecha arriba para Entre amigos, tres veces arriba para La biblioteca de Babel o cuatro para La literatura fantástica. R para récords y estadísticas. C para ver los controles. Z y después V para ver los combos. J cambia entre la tabla y los dos mandos. G abre los escenarios. En Práctica, 7 prepara un gancho en el borde y 5 permite ensayar remates. O para jugar online. F3 para elegir entre Original, Tinta negra y Al margen. F4 cambia las voces de archivo." tabindex="0"></canvas><footer><span><b>LETRA MUERTA</b> &nbsp; / &nbsp; 0.58 · Duelo de escritores</span><div><button id="help">Controles [C]</button> · <button id="sound">Sonido [M]</button> · <button id="rock45">Original [F3]</button> · <button id="music">Música [N]</button> · <button id="voces">Voces [F2]</button> · <button id="archivo48" type="button" aria-pressed="true">Archivo sí [F4]</button> · <button id="full">Pantalla completa</button></div></footer><details id="fuentes48"><summary>Voces de archivo · 29 duelos y créditos</summary>
+</style></head><body><main><div id="load">Preparando la biblioteca…</div><canvas width="1280" height="720" id="game" aria-label="Letra muerta. Elegí un modo con las flechas y pulsá Enter. Desde la primera opción, flecha arriba para Entre amigos, tres veces arriba para La biblioteca de Babel o cuatro para La literatura fantástica. R para récords y estadísticas. C para ver los controles. Z y después V para ver los combos. J cambia entre la tabla y los dos mandos. G abre los escenarios. En Práctica, 7 prepara un gancho en el borde y 5 permite ensayar remates. O para jugar online. F3 para elegir entre Original, Tinta negra y Al margen. F4 cambia las voces de archivo." tabindex="0"></canvas><footer><span><b>LETRA MUERTA</b> &nbsp; / &nbsp; 0.59 · Duelo de escritores</span><div><button id="help">Controles [C]</button> · <button id="sound">Sonido [M]</button> · <button id="rock45">Original [F3]</button> · <button id="music">Música [N]</button> · <button id="voces">Voces [F2]</button> · <button id="archivo48" type="button" aria-pressed="true">Archivo sí [F4]</button> · <button id="full">Pantalla completa</button></div></footer><details id="fuentes48"><summary>Voces de archivo · 29 duelos y créditos</summary>
 <p>Desde el menú principal, elegí un duelo contra la computadora. Jugás con el primer personaje. Para enfrentar a Borges desde acá, primero tenés que vencerlo en Arcade.</p>
 <p>F4 cambia las voces para el próximo duelo. F2 activa los parlamentos y M controla el sonido.</p>
 <div class="cruces48"><button type="button" data-duelo="12/8">Fogwill vs. Victoria Ocampo</button><button type="button" data-duelo="4/12">Viñas vs. Fogwill</button><button type="button" data-duelo="12/13">Fogwill vs. Saer</button><button type="button" data-duelo="12/16">Fogwill vs. Marechal</button><button type="button" data-duelo="4/3">Viñas vs. Storni</button><button type="button" data-duelo="12/2">Fogwill vs. Cortázar</button><button type="button" data-duelo="11/8">Mujica Láinez vs. Victoria Ocampo</button><button type="button" data-duelo="2/13">Cortázar vs. Saer</button><button type="button" data-duelo="3/8">Storni vs. Victoria Ocampo</button><button type="button" data-duelo="10/3">Bioy Casares vs. Storni</button><button type="button" data-duelo="3/16">Storni vs. Marechal</button><button type="button" data-duelo="11/6">Mujica Láinez vs. Borges</button><button type="button" data-duelo="16/2">Marechal vs. Cortázar</button><button type="button" data-duelo="2/6">Cortázar vs. Borges</button><button type="button" data-duelo="2/15">Cortázar vs. Puig</button><button type="button" data-duelo="4/15">Viñas vs. Puig</button><button type="button" data-duelo="12/15">Fogwill vs. Puig</button><button type="button" data-duelo="8/15">Victoria Ocampo vs. Puig</button><button type="button" data-duelo="15/6">Puig vs. Borges</button><button type="button" data-duelo="15/3">Puig vs. Storni</button><button type="button" data-duelo="18/1">Piglia vs. Pizarnik</button><button type="button" data-duelo="9/6">Aira vs. Borges</button><button type="button" data-duelo="12/9">Fogwill vs. Aira</button><button type="button" data-duelo="18/3">Piglia vs. Storni</button><button type="button" data-duelo="1/2">Pizarnik vs. Cortázar</button><button type="button" data-duelo="12/1">Fogwill vs. Pizarnik</button><button type="button" data-duelo="2/21">Cortázar vs. Laiseca</button><button type="button" data-duelo="21/12">Laiseca vs. Fogwill</button><button type="button" data-duelo="8/21">Victoria Ocampo vs. Laiseca</button></div><p role="status" id="aviso48"></p>
@@ -79,6 +79,7 @@ let stage=createCanvas(W,H),s=stage.getContext('2d'),code=place[1],im=images[cod
 if(!im)return null
 if(code[1]==='2')s.drawImage(im,0,0,W,H)
 else s.drawImage(im,1,im.height*.5*Number(code[1])+2,im.width-2,im.height/2-4,0,0,W,H)
+revelar59(s,places.indexOf(place))
 s.fillStyle=grad(s.createRadialGradient(640,320,70,640,320,783),['#0812250d','#060e1c3a','#030414b6']);s.fillRect(0,0,W,H);return stage}
 function obj(key,i,x,y,k=1,ang=0,a=1){
 if(a<=0||k<=.001)return;g.save();g.globalAlpha=clamp(a);g.translate(x,y);g.rotate(ang);g.drawImage(images[key],i%3*512+2,Math.floor(i/3)*512+2,508,508,-254*k,-254*k,508*k,508*k);g.restore()}
@@ -2394,59 +2395,13 @@ function rodilla42(A,B,C,P,Q,i,falda){
 // Apertura sin interrumpir la cuenta del motor. El encuadre vuelve al plano de juego antes del primer golpe.
 function apertura26(){
  if(intro>151&&mode===2&&p2===6)return umbral27()
- const largo=round===1?151:75,t=largo-intro
+ if(intro>18)return cartel59()
  const q=1-S(intro,0,19),v=1-q
- const duelo=mode===2&&round===1
- if(intro>18){
-  const u=S(t,-3,12),fuera=S(intro,18,32)
-  const pos=duelo?1-S(t,0,125):1-S(t,0,53)
-  g.save();g.globalAlpha=fuera
-  rect(0,0,W,H,'#060a17',.28)
-  for(const a of actors){
-   const i=a.side,d=a.d,x=i?958:322,color=i?blue:gold
-   g.save();g.beginPath();g.moveTo(i?670:0,0);g.lineTo(i?1280:670,0);g.lineTo(i?1280:610,720);g.lineTo(i?610:0,720);g.closePath();g.clip()
-   rect(0,0,W,H,'#0a0b15',.56)
-   glow(x,322,481,456,i?'#237c92':'#b35826',.82)
-   for(let m=0;m<24;m++){
-    const s=(rand(m+17)*500+t*(.4+rand(m)) )%500
-    diamond(x+(rand(m+19)-.5)*653,578-s,1+rand(m+31)*2,color)
-   }
-   const alto=612+36*pos
-   const centro=x-d*(36*pos+83*(1-u))
-   g.translate(centro,128+alto);g.scale(alto/tall9[a.who],alto/tall9[a.who]);g.translate(-a.x,-641)
-   if(a.who===18)diario31(a,t,false)
-   else conTraje54(a,()=>figura26({...a,sinSombra12:true},marcha26(a,0)))
-   g.restore()
-  }
-  line([670,0,610,720],2,'#ffdb9c',.67)
-  rect(0,0,W,92,'#080b13',.97)
-  line([38,90,1242,90],1,gold,.6)
-  textAt(places[place][0].toUpperCase(),640,59,31,cream,'center',true,2,890)
-  textAt(duelo?secreto27?'DUELO SECRETO':etapa43():'ASALTO 0'+round,48,55,17,gold,'left',false,2)
-  textAt(mode===1?'DOS JUGADORES':levels[difficulty].toUpperCase(),1232,55,17,blue,'right',false,2)
-  rect(0,380,W,270,grad(g.createLinearGradient(0,380,0,650),['#07091200','#070912dc','#070912']))
-  rect(0,647,W,73,'#070912')
-  for(const a of actors){
-   const i=a.side,x=i?950:330,color=i?blue:gold
-   textAt(mesa53?'J'+(i+1)+'   ·   '+turno53(i):variante27(a)?ediciones27[a.who].toUpperCase():i?mode===1?'JUGADOR  2':'COMPUTADORA':'JUGADOR  1',x,513,17,color,'center',false,3,514)
-   textAt(shortName(a.who).toUpperCase(),x,576,49,cream,'center',true,1,552)
-   line([x-101,603,x+101,603],1,color,.85);diamond(x,603,4,color)
-   if(round===1)textAt(dueto48?fraseArchivo48(i):replica29(a.who,actors[1-i].who,i),x,636,23,((intro>88?0:1)^primero53())===i?color:cream,"center",true,0,568)
-  }
-  if(round===1&&!dueto48&&rival53(p1,p2))textAt('RIVALIDAD    /    '+rival53(p1,p2)[2].toUpperCase(),640,695,16,gold,'center',false,2,650)
-  if(dueto48)textAt('VOCES DE ARCHIVO  ·  MONTAJE',640,695,15,gold,'center',false,2,490)
-  g.save();g.translate(640,339);g.rotate(pi/4)
-  rect(-47,-47,94,94,'#0d101b');border(-47,-47,94,94,gold,2);border(-42,-42,84,84,'#826749');g.restore()
-  textAt('VS',640,350,32,gold,'center',true)
-  textAt(duelo?consejos21[p2]:round===3?'DESEMPATE':'ASALTO  '+round,640,665,duelo?23:25,duelo?blue:gold,'center',!duelo,duelo?0:3,1184)
-  g.restore()
- }else{
-  const k=win(intro,0,4,15,19)
-  g.save();g.globalAlpha=k
-  rect(359,293,562,97,grad(g.createLinearGradient(359,0,921,0),['#06091800','#060918ee','#060918ee','#06091800']))
-  textAt('¡A PELEAR!',640,358,43+10*v,gold,'center',true,2+q*6)
-  g.restore()
- }
+ const k=win(intro,0,4,15,19)
+ g.save();g.globalAlpha=k
+ rect(359,293,562,97,grad(g.createLinearGradient(359,0,921,0),['#06091800','#060918ee','#060918ee','#06091800']))
+ textAt('¡A PELEAR!',640,358,43+10*v,gold,'center',true,2+q*6)
+ g.restore()
 }
 // El emblema se construye alrededor del ganador. El tiempo se limita al final
 // de la animación para que el menú quede quieto y siga aceptando entradas.
@@ -4751,7 +4706,7 @@ for(let j=0;j<45;j++){let v=(rand(j)+.028*tick)%1
 oval(47-252*v,-16-145*rand(j+11)*sin(pi*v),1+6*(1-v),3,j%5?'#100c1a':'#f5c370',1-v)}
 g.restore()}
 function hud(){
-rect(0,0,W,155,grad(g.createLinearGradient(0,0,0,155),['#060710ff','#080e19da','#070b1400']))
+rect(0,0,W,152,grad(g.createLinearGradient(0,0,0,152),['#090d13ff','#0d1118f0','#0c1016bf','#0a101600']))
 for(let i=0;i<2;i++){
 let a=actors[i],x=i?1220:60,d=i?-1:1,col=i?blue:gold,align=i?'right':'left'
 barra28(a)
@@ -4768,12 +4723,16 @@ if(repetir54&&screenName==='duelo')return ver54()
 if(enMapa27())return recorrido27()
 if(cruce57&&screenName==='duelo'&&cruce57.t>0)return dibujarCruce57()
 if(screenName==='resultado'&&actors[winIndex]&&!roundOnly)return resultado42(actors[winIndex])
+if(intro>=32&&screenName==='duelo'){
+ if(intro>151&&mode===2&&p2===6)g.drawImage(ground,0,0)
+ return apertura26()
+}
 g.save();rect(0,0,W,H,ink);const impulso=sparks.find(s=>s.m&&s.t<4)
 const vibracion=reduce28?0:Math.min(shake,7)
 g.translate(impulso?impulso.dir*vibracion*(freeze?1:-.45):vibracion*sin(tick*7),vibracion*cos((tick+freeze)*4)*.36)
 const plano=screenName==='remate'||finish9||intro>=32?null:camara58()
 if(screenName==='remate')g.drawImage(ground,-7,-5,W+14,H+10);else fondo23(place,escenaTick,ground,false,plano)
-if(intro>=32&&screenName==='duelo'){g.restore();apertura26();return}
+
 if(finish9&&screenName==='duelo'){finishDraw9();g.restore();return}
 if(screenName==='remate'){
 playFinish();g.restore();return}
@@ -4799,7 +4758,7 @@ if(block){oval(s.x,s.y,21+s.t*2,49+s.t*2,col,1-s.t/12,3)}
 else for(let d of [-1,1])line([s.x-28,s.y+28*d,s.x+28,s.y-28*d],4,'#ffecbe',.8-s.t/6)}
 lluvia16(true)
 for(const a of actors)firmaVisual46(a)
-g.restore();captar54(plano,escala);if(!intro||intro<23){hud();avisoJefe12()}if(mode===3&&screenName==='duelo')drill9();for(let e of extras)if(e.kind==='cruz')cruzCaption9(e)
+g.restore();proyeccion59();captar54(plano,escala);if(!intro||intro<23){hud();avisoJefe12()}if(mode===3&&screenName==='duelo')drill9();for(let e of extras)if(e.kind==='cruz')cruzCaption9(e)
 if(intro&&screenName==='duelo')apertura26()
 if(roundOnly&&ending&&ending<83&&screenName==='duelo'){
  rect(285,253,710,152,'#0c0e17',.94);border(292,260,696,138,'#a78b5c',1)
@@ -8182,46 +8141,10 @@ function selector28(){
  leyenda28(640,673,mismo?'Elegí otro escritor como primer rival.':pads9.some(Boolean)?'CRUCETA   MOVER     /     LB   ESPECIALES     /     A   ELEGIR     /     B   VOLVER':'FLECHAS   MOVER     /     Z   ESPECIALES     /     ENTER   ELEGIR     /     ESC   VOLVER',mismo?red:co)
  frameEdge()
 }
-function retrato28(i,x,y,d){
- g.save();g.translate(x,y);g.scale(d,1)
- forma28([-40,-44,31,-44,45,-29,45,29,31,44,-40,44],d>0?'#502629':'#153341',d>0?gold:blue,2)
- g.clip();face(i,-47,-42,100,91)
- rect(-46,20,96,26,grad(g.createLinearGradient(0,20,0,46),['#0b101700','#0b1017c0']))
- g.restore()
-}
 function barra28(a){
  const d=a.side?-1:1,col=a.side?blue:gold,x=a.side?1160:120
- const baja=a.hp<=25&&mode!==3,t=reduce28?0:tick
- const leyenda=a.side?(mode===1?'J2':mode===3?'PRÁCTICA':'CPU'):'J1'
- const nombre=(mesa53?turno53(a.side)+'  ·  ':'')+shortName(a.who).toUpperCase()+(variante27(a)?'  ·  '+ediciones27[a.who]:'')
- conTraje54(a,()=>retrato28(a.who,a.side?1218:62,63,d))
  const align=a.side?'right':'left'
- textAt(leyenda,x,42,15,col,align,false,1,42)
- textAt(nombre,x+d*52,43,25,papel28,align,true,.6,300)
- g.save();g.translate(x,0);g.scale(d,1)
- for(let k=0;k<2;k++){
-  const marca=400+k*30,on=score[a.side]>k
-  if(mode===3)break
-  if(on)glow(marca,34,33,24,col,.62)
-  diamond(marca,34,8,on?papel28:bronce28)
-  diamond(marca,34,6,on?col:tinta28)
-  if(on)diamond(marca,34,2,'#592812')
- }
- const forma=[-1,53,451,53,437,81,-1,81]
- forma28(forma,'#27171b','#bf9d6d',1.3)
- if(baja)glow(215,66,263,35,'#ea382b',.38+.17*sin(t*.13))
- g.save();forma28([2,56,446,56,435,78,2,78]);g.clip()
- if(a.trailWaitOld&&a.trail>a.hp)rect(2,56,444*a.trail/100,22,'#cc563c')
- const valor=444*a.hp/100
- const tinte=baja?['#ffe0ac','#eb693b','#a92122']:a.side?['#c9f9ff','#63dce0','#167595']:['#fff6c5','#f2c256','#bf6625']
- rect(2,56,valor,22,grad(g.createLinearGradient(0,56,0,78),tinte))
- rect(2,56,valor,3,'#ffffff',.35)
- for(let j=1;j<10;j++)rect(2+44.4*j,56,1.5,22,'#19131c',.54)
- if(a.hp>0)rect(valor,56,2,22,'#fff4d9',.87)
- g.restore()
- rect(0,87,435,4,'#392f34')
- rect(0,87,435*clamp(1-a.cd/recarga28(a)),4,a.cd?'#ac9d8d':col)
- g.restore()
+ lomo59(a,x,d,col,align)
  const inv=a.who===6&&extras.find(e=>e.side===a.side&&e.kind==='friend'&&e.t<36)
  const activo=a.attack==='power'
  const especial=activo&&a.arrow&&a.who===8?'Flecha de Sur':activo&&a.alt&&secondMoves[a.who]||(!activo&&inv?moveNames9(6)[inv.who===10?2:3]:a.split?'Enciclopédico · Libros':roster[a.who][2])
@@ -8233,16 +8156,6 @@ function barra28(a){
  }
  const texto=usando?especial.toUpperCase():especial+(a.cd?'    /    '+Math.ceil(a.cd/60)+' s':'    /    LISTO')
  textAt(texto,x+(usando?d*12:0),115,usando?18:16,usando?col:a.cd?cream:col,align,false,usando?1:.4,usando?335:430)
-}
-function reloj28(){
- const libre=mode===3,seg=Math.ceil(roundTime/60)
- forma28([575,47,594,13,686,13,705,47,680,100,600,100],'#0a0a13f5',bronce28,1.7)
- line([586,48,601,21,679,21,694,48],1,gold,.52)
- if(mode===2)textAt(secreto27?'SECRETO':etapa43(),640,41,13,gold,'center',false,1)
- else if(!libre)textAt('ASALTO '+round,640,41,13,gold,'center',false,1)
- textAt(libre?'LIBRE':String(seg).padStart(2,'0'),640,libre?66:83,libre?22:46,!libre&&seg<=10?red:papel28,'center',!libre)
- if(!libre)textAt(score.join('   –   '),640,121,17,gold)
- else pluma28(640,91,.44)
 }
 let pasar28=false
 function cambio28(origen,destino){
@@ -9759,7 +9672,7 @@ function pegar40(t){
 }
 function copiar40(link){
  const r=red40
- const s=link?location.origin+location.pathname+'?v=058#sala='+r.id:r.id
+ const s=link?location.origin+location.pathname+'?v=059#sala='+r.id:r.id
  r.nota='Copiá a mano el código que figura arriba.'
  try{navigator.clipboard.writeText(s).then(()=>r.nota=link?'Enlace copiado. Enviáselo a tu rival.':'Código copiado. Enviáselo a tu rival.').catch(()=>{})}catch{}
 }
@@ -11787,6 +11700,260 @@ function utileria54(plano){
   }
   g.restore()
  }
+}
+
+// Los decorados se revelan una vez al cargar. La curva conserva los negros
+// de imprenta y deja un tono de papel en las altas luces.
+function revelar59(ctx,n){
+ if(n<0||typeof ctx.canvas?.width!=='number'||!ctx.getImageData)return
+ const pic=ctx.getImageData(0,0,W,H),p=pic?.data
+ if(!p?.length)return
+ const noche=[1,8,12,16,19].includes(n),sol=[2,4,6,10,11,18].includes(n)
+ const contraste=sol?1.19:1.16,sat=sol ? .71 : .74
+ let semilla=591+n
+ for(let i=0;i<p.length;i+=4){
+  const r=p[i],v=p[i+1],b=p[i+2],l=(54*r+183*v+19*b)/256
+  semilla=(Math.imul(semilla,1664525)+1013904223)>>>0
+  const grano=((semilla>>>24)-128)*.046
+  const medio=l/255,aluz=medio*medio,sombra=(1-medio)*(1-medio)
+  const y=(l-114)*contraste+114+grano+3
+  p[i]=y+(r-l)*sat+6*sombra+(noche?8:18)*aluz
+  p[i+1]=y+(v-l)*sat+15*sombra+aluz
+  p[i+2]=y+(b-l)*sat+(noche?26:19)*sombra-(noche?15:32)*aluz
+ }
+ ctx.putImageData(pic,0,0)
+}
+let lente59=null
+function proyeccion59(){
+ if(!lente59){
+  lente59=grad(g.createRadialGradient(640,365,165,640,365,790),
+   ['#ffbd5803','#ca925406','#041e3029','#0206108c'])
+ }
+ rect(0,0,W,H,lente59)
+}
+const hoja59='#efdcb1',negro59='#151b20',ocre59='#ab3826',petroleo59='#195261'
+function estrella59(x,y,r,c){
+ const p=[]
+ for(let j=0;j<10;j++){
+  const t=pi*j/5-pi/2,l=j%2?r*.43:r
+  p.push(x+cos(t)*l,y+sin(t)*l)
+ }
+ forma28(p,c)
+}
+function filete59(x,y,w,h,color,ancho=1){
+ g.save();g.strokeStyle=color;g.lineWidth=ancho;g.strokeRect(x,y,w,h);g.restore()
+}
+// Se recorta cada ficha por el eje de los ojos, respetando la proporción
+// de la fotografía y el traje elegido. Ambas miradas apuntan al centro.
+function busto59(a,x){
+ const n=roster[a.who][4],im=images['ficha'+n],d=a.side?-1:1
+ const alto=303/(encuadre30[n]??.25),w=alto*im.width/im.height
+ const eje=headX[n]+(n===17?.049*im.height/im.width:0)
+ g.save();g.translate(x,0);g.scale(d,1)
+ g.drawImage(im,-w*eje,a.who===21?127:109,w,alto)
+ g.restore()
+}
+function imprimir59(ctx){
+ if(!ctx.getImageData)return
+ const pic=ctx.getImageData(0,0,W,H),p=pic?.data
+ if(!p?.length)return
+ let seed=59
+ for(let k=0;k<p.length;k+=4){
+  const x=(k/4)%W,y=Math.floor(k/(4*W))
+  seed=(Math.imul(1664525,seed)+1013904223)>>>0
+  const noise=((seed>>>24)-127)*.12
+  const r=p[k],v=p[k+1],b=p[k+2],l=(r*2+v*5+b)/8
+  const trama=((x+y)%5===0&&(x-y)%5===0)?-27:0
+  const luz=(l-120)*1.13+117+noise+trama
+  p[k]=luz+(r-l)*.83+5;p[k+1]=luz+(v-l)*.84;p[k+2]=luz+(b-l)*.86
+ }
+ ctx.putImageData(pic,0,0)
+}
+function impresion59(){
+ rect(0,0,W,H,hoja59)
+ rect(19,19,W-38,680,negro59)
+ rect(23,23,W-46,672,hoja59)
+ const vs=640
+ for(const a of actors){
+  const i=a.side,x=i?941:339,c=i?petroleo59:ocre59
+  g.save()
+  forma28(i?[661,96,1251,96,1251,470,619,470]:[29,96,661,96,619,470,29,470],c)
+  g.clip()
+  for(let j=0;j<34;j++){
+   const t=tau*j/34
+   forma28([x,371,x+580*cos(t),371+580*sin(t),x+580*cos(t+.093),371+580*sin(t+.093)],'#fce5ac25')
+  }
+  for(let k=0;k<4;k++)oval(x,326,211+7*k,211+7*k,hoja59,k===0?.56:.27,k===0?3:1)
+  if(ground){
+   g.save();g.globalCompositeOperation='multiply';g.globalAlpha=.39
+   g.drawImage(ground,0,-62,W,H);g.restore()
+  }
+  conTraje54(a,()=>busto59(a,x))
+  rect(24,370,1232,101,grad(g.createLinearGradient(0,370,0,471),['#07131900','#11131e28','#0f161ec8']))
+  const esquina=i?1160:120
+  rect(esquina-90,108,180,33,negro59)
+  textAt(mesa53?'J'+(i+1)+'  ·  '+turno53(i):variante27(a)?ediciones27[a.who].toUpperCase():i?(mode===1?'JUGADOR 2':'COMPUTADORA'):'JUGADOR 1',esquina,132,17,hoja59,'center',false,2,164)
+  g.restore()
+  const [nombre,apellido]=roster[a.who]
+  const centro=i?944:336
+  for(const s of [-1,1]){
+   line([centro+s*128,495,centro+s*262,495],1.8,c)
+   estrella59(centro+s*113,495,6,c)
+  }
+  if(nombre)textAt(nombre.toUpperCase(),centro,503,23,c,'center',false,3,191)
+  else pluma28(centro,495,.52,c)
+  textAt(apellido.toUpperCase(),centro,568,76,negro59,'center',true,-1,554)
+ }
+ line([661,96,619,468],7,hoja59)
+ for(const y of [89,475,582,645])rect(29,y,1222,3,negro59)
+ rect(29,96,1222,3,negro59)
+ rect(29,467,1222,3,negro59)
+ const duelo=mode===2&&round===1
+ textAt(duelo?secreto27?'DUELO SECRETO':etapa43():round===3?'DESEMPATE':'ASALTO  0'+round,54,66,24,negro59,'left',false,3,236)
+ const archivo=dueto48?'VOCES DE ARCHIVO  ·  MONTAJE':null
+ const par=round===1&&!dueto48&&rival53(p1,p2)
+ const marca=archivo||(par?'RIVALIDAD  ·  '+par[2].toUpperCase():'')
+ textAt(duelo&&marca?marca:red40?'DUELO ONLINE':mesa53?'ENTRE AMIGOS':mode===1?'DOS JUGADORES':levels[difficulty].toUpperCase(),1226,66,24,negro59,'right',false,3,236)
+ for(const s of [-1,1]){
+  for(let j=0;j<3;j++)line([vs+s*228,48+j*7,vs+s*(318-j*15),48+j*7],3,ocre59)
+  estrella59(vs+s*208,55,11,ocre59)
+ }
+ textAt('LETRA MUERTA',vs,72,52,negro59,'center',true,2,371)
+ oval(vs,291,83,83,negro59)
+ oval(vs,291,79,79,hoja59,1,4)
+ oval(vs,291,71,71,hoja59,1,1)
+ estrella59(vs,242,9,hoja59);estrella59(vs,340,9,hoja59)
+ textAt('VS',vs,317,80,hoja59,'center',true,0,115)
+ const info=marca||(caos55?'LA LITERATURA FANTÁSTICA':'DUELO DE ESCRITORES')
+ textAt(places[place][0].toUpperCase(),43,680,22,negro59,'left',false,2,548)
+ pluma28(vs,669,.61,ocre59)
+ textAt(duelo?consejos21[p2]:info,1237,680,20,negro59,'right',false,duelo?0:2,550)
+}
+// Guardar solamente la impresión del cruce actual, sin las frases activas.
+let afiche59=null
+function cartel59(){
+ const alfa=S(intro,18,32),original=g
+ const cache=typeof g.canvas?.width==='number'&&typeof createCanvas==='function'
+ g.save();g.globalAlpha*=alfa
+ if(cache){
+  if(afiche59?.actor!==actors[0]||afiche59.fondo!==ground||afiche59.dueto!==dueto48||afiche59.round!==round){
+   const papel=createCanvas(W,H)
+   try{g=papel.getContext('2d');impresion59();imprimir59(g)}finally{g=original}
+   afiche59={actor:actors[0],fondo:ground,dueto:dueto48,round,papel}
+  }
+  g.drawImage(afiche59.papel,0,0)
+ }else impresion59()
+ if(round===1){
+  const turno=(intro>88?0:1)^primero53()
+  for(const a of actors){
+   const i=a.side,x=i?944:336,habla=turno===i
+   const frase=dueto48?fraseArchivo48(i):replica29(a.who,actors[1-i].who,i)
+   if(habla)rect(x-304,585,608,60,i?petroleo59:ocre59)
+   textAt(frase,x,623,26,habla?'#fff4d9':negro59,'center',true,0,574)
+  }
+ }else{
+  textAt(score.join('    –    '),640,628,39,negro59,'center',true)
+  for(const a of actors)textAt(shortName(a.who).toUpperCase(),a.side?944:336,624,22,a.side?petroleo59:ocre59,'center',false,3,460)
+ }
+ g.restore()
+}
+
+// Dos lomos enfrentados, con nervios de encuadernación y canto dorado.
+// Las medidas de vida y recarga se leen siempre desde el retrato.
+function dorado59(y,h){
+ return grad(g.createLinearGradient(0,y,0,y+h),['#ae743c','#ffde99','#91613b','#e5bd76','#795331'])
+}
+function medallon59(a,d,col){
+ g.save();g.translate(a.side?1218:62,63);g.scale(d,1)
+ const aro=dorado59(-48,96)
+ rect(-45,-49,90,98,'#10151b')
+ filete59(-45,-49,90,98,aro,2)
+ filete59(-41,-45,82,90,'#b69361',1)
+ for(const j of [-1,1])for(const k of [-1,1]){
+  const x=j*43,y=k*47
+  forma28([x,y,x-j*18,y,x,y-k*18],aro)
+  oval(x-j*5,y-k*5,1.7,1.7,negro59)
+ }
+ g.beginPath();g.ellipse(0,0,38,43,0,0,tau);g.clip()
+ rect(-40,-45,80,90,a.side?'#204454':'#67362b')
+ glow(0,-8,49,52,col,.44)
+ conTraje54(a,()=>face(a.who,-43,-42,89,88))
+ g.restore()
+ oval(a.side?1218:62,63,38,43,aro,1,1.6)
+}
+function salud59(a){
+ return {vida:clamp(a.hp/100),rastro:clamp((a.trailWaitOld?Math.max(a.hp,a.trail):a.hp)/100),
+  carga:clamp(1-a.cd/recarga28(a)),critica:a.hp<=25&&mode!==3}
+}
+function lomo59(a,x,d,col,align){
+ const {vida,rastro,carga,critica}=salud59(a)
+ const leyenda=a.side?(mode===1?'J2':mode===3?'PRÁCTICA':'CPU'):'J1'
+ const nombre=(mesa53?turno53(a.side)+'  ·  ':'')+shortName(a.who).toUpperCase()+(variante27(a)?'  ·  '+ediciones27[a.who]:'')
+ medallon59(a,d,col)
+ const etiqueta=leyenda.length>4?81:43
+ textAt(leyenda,x,39,16,col,align,false,1,etiqueta-9)
+ textAt(nombre,x+d*etiqueta,40,26,papel28,align,true,.5,mode===3?438-etiqueta:374-etiqueta)
+ g.save();g.translate(x,0);g.scale(d,1)
+ if(mode!==3)for(let k=0;k<2;k++){
+  const u=399+31*k,on=score[a.side]>k
+  oval(u,30,12,12,'#11161d')
+  oval(u,30,11,11,on?col:bronce28,1,1)
+  if(on)glow(u,30,21,20,col,.46)
+  estrella59(u,30,on?9:6,on?papel28:'#725c43')
+ }
+ const oro=dorado59(49,36)
+ rect(-6,48,457,37,'#15151a')
+ filete59(-6,48,457,37,oro,2)
+ filete59(-3,51,451,31,'#916c43',1)
+ rect(0,54,445,25,'#2d2425')
+ if(critica)glow(444*vida,66,91,29,'#f7351c',reduce28?.26:.31+.14*sin(tick*.14))
+ if(rastro>vida){
+  rect(0,54,445*rastro,25,'#8c3c36')
+  g.save();g.beginPath();g.rect(445*vida,54,445*(rastro-vida),25);g.clip()
+  for(let i=Math.floor(vida*445);i<445*rastro+18;i+=7)line([i,54,i-14,79],2,'#f5a16b',.64)
+  g.restore()
+ }
+ const tonos=critica?['#ff9769','#e75031','#a82724']:a.side?['#a4eee1','#50c0bc','#1b838e']:['#ffdc8d','#ecac4e','#bb6827']
+ rect(0,54,445*vida,25,grad(g.createLinearGradient(0,54,0,79),tonos))
+ // Filetes finos, sin cortes entre las diez divisiones.
+ for(let i=0;i<4;i++)rect(0,57+5*i,445*vida,1,'#461e16',.085)
+ for(let j=1;j<10;j++){
+  const u=44.5*j
+  rect(u,54,1,25,negro59,.32)
+  for(const y of [54,79])rect(u-1,y,3,y===54?4:-4,'#171217',.67)
+ }
+ if(vida>0)rect(445*vida-2,54,2,25,'#fff4cd')
+ for(const u of [-7,445]){
+  rect(u,47,7,39,oro)
+  rect(u+2,50,1,33,'#402d28',.55)
+ }
+ rect(0,89,444,5,'#48393a')
+ rect(0,89,444*carga,5,a.cd?'#c5b79c':col)
+ g.restore()
+}
+function reloj28(){
+ const libre=mode===3,seg=Math.ceil(roundTime/60)
+ const oro=dorado59(7,113)
+ g.save();g.translate(640,61)
+ for(const d of [-1,1])for(let i=0;i<3;i++){
+  line([d*49,16-i*8,d*(64-2*i),16-i*8],2,'#c99b5e')
+ }
+ oval(0,0,57,57,'#0d1219');oval(0,0,55,55,oro,1,2.4)
+ oval(0,0,51,51,'#ae8758',1,1)
+ for(let j=0;j<60;j++){
+  const ang=j*pi/30,r=j%5?48:45
+  line([r*cos(ang),r*sin(ang),50*cos(ang),50*sin(ang)],j%5?1:2,'#dcba79',.89)
+ }
+ const etiqueta=mode===2?secreto27?'SECRETO':etapa43():'ASALTO '+round
+ if(libre){
+  pluma28(0,-17,.56,gold)
+  textAt('LIBRE',0,20,23,hoja59,'center',false,1)
+ }else{
+  textAt(etiqueta,0,-19,13,gold,'center',false,.6,65)
+  textAt(String(seg).padStart(2,'0'),0,20,45,seg<=10?red:papel28,'center',true,0,70)
+  textAt(score.join('  –  '),0,39,15,gold)
+ }
+ g.restore()
 }
 
 // Obra de entrada, semblanza y lectura de diseño. La última columna es ficción del juego.
