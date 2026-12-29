@@ -2,9 +2,17 @@
 
 ## [▶ Jugar en el navegador](https://mandingaprod.github.io/MortalKombat-escritores/)
 
-**Versión 0.57** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
+**Versión 0.58** · Esperá a que cargue la biblioteca y pulsá **Enter** para empezar o **Q** para practicar. No hace falta instalar nada.
 
-Juego de combate en español para teclado o mando. El título es provisional. La versión 0.57 incluye 23 escritores, 43 comandos especiales, 30 remates de autor y 20 remates de escenario. Para dos personas en el mismo equipo elegí **Dos jugadores · Local**.
+Juego de combate en español para teclado o mando. El título es provisional. La versión 0.58 incluye 23 escritores, 43 comandos especiales, 30 remates de autor y 20 remates de escenario. Para dos personas en el mismo equipo elegí **Dos jugadores · Local**.
+
+## Cámara e iluminación · 0.58
+
+La cámara sigue a los dos jugadores, se acerca hasta un 13 % a corta distancia y abre el plano durante los saltos. El fondo, la luz y los objetos laterales se desplazan a distintas velocidades. Práctica y La literatura fantástica tienen un acercamiento máximo del 7 % para dejar espacio a los avisos. La preferencia de movimiento reducido del sistema desactiva el nuevo acercamiento.
+
+Cada escenario tiene su propia iluminación. Las sombras se proyectan desde los apoyos de cada jugador y los reflejos varían con el material del piso. En la galería de Cortázar también podés ver el reflejo de los luchadores cerca del cristal. Los nueve tipos de objeto rompible tienen texturas nuevas.
+
+Para comparar escenarios, elegí **Práctica** y recorré los fondos con **Re Pág** o **Av Pág**, o mantené **LT** y pulsá **LB** o **RB**. Usá **6** o **LT + View** para ver el plano corto y **7** o **LT + RT** para ir al borde. Para verificar la cámara y la carga de las imágenes ejecutá `python3 web.py`, `node prueba58.cjs` y `node pruebaCarga20.cjs`.
 
 ## Escenarios interactivos · 0.57
 
@@ -13,7 +21,7 @@ Juego de combate en español para teclado o mando. El título es provisional. La
 - **Remate de escenario.** Cuando aparezca «¡Remate!», pulsá abajo tres veces y después puño alto. Soltá entre pulsaciones. Sirve a cualquier distancia. El recuadro dorado muestra los botones de quien ganó. En la configuración inicial es **S S S U** en individual, **S S S F** para J1 local, **↓ ↓ ↓ J** para J2 local y **↓ ↓ ↓ A** en Xbox. La secuencia está también en el índice **B**.
 - **Práctica libre.** Cambiá de escenario con Re Pág y Av Pág o mantené **LT** y pulsá **LB** o **RB**. Pulsá **7** o mantené **LT** y pulsá **RT** para prepararte junto al borde. Mantené abajo y pulsá puño alto. Con **5** o **RT** ensayás el remate. Las teclas de combate personalizadas tienen prioridad.
 - **Galería.** Pulsá **G** desde la portada para consultar la conexión y el remate de cada lugar. Los que realices como ganador fuera de Práctica quedan marcados y se pueden volver a ver con **R** o **Y** en un duelo de exhibición. No reemplazan las escenas de autor de Babel.
-- **Online.** Ambos participantes deben cargar la versión 0.57. Para probar el motor, compilá con `python3 web.py` y ejecutá `node prueba57.cjs`.
+- **Online.** Conviene que ambos participantes carguen la versión 0.58. Para probar el motor, compilá con `python3 web.py` y ejecutá `node prueba57.cjs`.
 
 ## La literatura fantástica · 0.56
 

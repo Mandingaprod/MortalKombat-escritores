@@ -19,7 +19,7 @@ function recursosActor20(i){
 }
 function recursosFondo20(n){return [places[n][1][0],...n===15?['andes','tren']:[]]}
 function recursosDuelo20(i,j,n){
- return [...new Set([...recursosFondo20(n),...recursosFondo20(pasajes57[n][0]),...recursosActor20(i),...recursosActor20(j),
+ return [...new Set(['utileria58',...recursosFondo20(n),...recursosFondo20(pasajes57[n][0]),...recursosActor20(i),...recursosActor20(j),
   'p','finq','finr','victim','props','voz20'])]
 }
 const enCurso20=new Map()

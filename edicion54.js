@@ -167,8 +167,8 @@ function observar54(a,b){
 function ayuda54(a){
  const p=a.pista54
  const texto=p&&p.hasta>=tick?p.s:abs(a.x-actors[1].x)>212?(pads9[0]?'Acercate o usá LT + View para practicar de cerca':'Acercate o pulsá 6 para practicar de cerca'):'Seguí los tres botones de izquierda a derecha'
- rect(394,207,492,39,'#070a14',.91)
- textAt(texto,640,233,20,p&&p.hasta>=tick?p.color:cream,'center',false,.35,470)
+ rect(394,646,492,32,'#070a14',.91)
+ textAt(texto,640,668,17,p&&p.hasta>=tick?p.color:cream,'center',false,.35,470)
 }
 // Los trajes se montan con las mismas coordenadas, escalas y puntos de apoyo del original.
 const variantes54=['Edición de cierre','El joven Laiseca','La joven Gorodischer']
@@ -226,7 +226,7 @@ let cinta54=[],repetir54=null,ultimo54=-1
 function limpiar54(){
  cinta54=[];repetir54=null;ultimo54=-1
 }
-function captar54(){
+function captar54(plano,escala=1){
  if(red40||reduce28||mode===3||intro||screenName!=='duelo'||finish9||!score.includes(1)&&!finishReady||
   !g.canvas||typeof g.canvas.width!=='number'||tick===ultimo54||roundOnly)return
  if(!finishReady&&actors[0].hp>50&&actors[1].hp>50)return
@@ -234,7 +234,9 @@ function captar54(){
  const lienzo=cinta54.length>=32?cinta54.shift().lienzo:createCanvas(800,450)
  lienzo.getContext('2d').drawImage(g.canvas,0,0,800,450)
  const s=sparks.find(s=>s.m&&s.t<3)
- cinta54.push({lienzo,t:tick,x:s?.x,y:s?.y,impacto:finishReady})
+ const {z,dx,pie}=plano??neutral58
+ const x=s&&640+dx+(s.x-640)*z*escala,y=s&&pie+(s.y-641)*z*escala
+ cinta54.push({lienzo,t:tick,x,y,impacto:finishReady})
 }
 function camara54(){
  if(red40||reduce28||mode===3||cinta54.length<4){limpiar54();return false}
@@ -268,68 +270,4 @@ function romper54(a,b,down,firma){
  if(roturas54[j]!==null||(!firma&&Math.min(b.x,W-b.x)>376))return
  roturas54[j]=tick
  if(k===3)ruido57(pasajes57[place][1]);else textura26(k===1?'papel':'madera',.55)
-}
-function utileria54(){
- publicoLateral57()
- const k=mueble54()
- if(!k)return
- for(let j=0;j<2;j++){
-  const t=roturas54[j]===null?-1:reduce28?98:tick-roturas54[j],u=S(t,0,34)
-  g.save();g.translate(j?W:0,0);g.scale(j?-1:1,1)
-  if(k===3){
-   const tipo=pasajes57[place][1]
-   // Contrarreflejo de los letreros para que se lean en ambos extremos.
-   if(j&&['cartel','pizarra','cajon'].includes(tipo)){g.translate(198,0);g.scale(-1,1)}
-   objeto57(tipo,t);g.restore();continue
-  }
-  glow(108,612,182,20,'#030411',.82)
-  function tabla(x,y,w,h,ang=0){
-   g.save();g.translate(x,y);g.rotate(ang)
-   rect(0,0,w,h,'#28191b');rect(2,2,w-4,h-5,'#634031')
-   line([2,1,w-2,1],2,'#bea077',.72)
-   line([3,h*.56,w-4,h*.56],1,'#392628')
-   g.restore()
-  }
-  if(k===1){
-   if(t<0)rect(7,298,174,307,'#191520',.85)
-   for(let i=0;i<5;i++){
-    const h=600-i*74
-    tabla(5+u*i*14,h+(594-h)*u,181,14,u*(i%2?-.095:.057))
-   }
-   for(let i=0;i<2;i++)tabla(7+i*160,608,315,14,-pi/2+u*(1.53+i*.02))
-  }else{
-   for(let i=0;i<2;i++){
-    tabla(32+i*141,609,141,17,-pi/2+u*(i?-1.47:1.54))
-    tabla(9+i*104,460+u*123,105,22,u*(i?-.14:.09))
-   }
-   if(t<0){oval(146,455,26,5,'#b39675');rect(131,436,28,18,'#dac5a0');oval(145,436,14,4,'#4c2a23')}
-  }
-  const colores=['#763b2d','#2b4342','#634533','#8c6239','#583137','#3d3740']
-  for(let i=0;i<(k===1?32:4);i++){
-   const q=rand(7+i*17),h=41+15*q,w=12+5*q
-   let x=30+i%8*18,y=k===1?597-Math.floor(i/8)*74:458
-   if(t>=0){
-    const v=Math.min(79,t),p=1-(1-v/79)**3
-    x+=p*(rand(i+11)*312-56)
-    const dy=y-(606-16*q)-(3+8*q)*v+.38*v*v
-    y=606-16*q+Math.min(0,dy)-Math.min(48,Math.max(0,dy)*.66)*(1-S(v,27,62))
-   }
-   g.save();g.translate(x,y)
-   g.rotate(t<0?0:(i%2?1:-1)*((1+2*(i%3))*pi/2+.22*q)*S(t,0,26+33*q))
-   rect(-w/2,-h,w,h,colores[i%6]);border(-w/2,-h,w,h,'#191421')
-   rect(-w/2+1,-h+3,2,h-5,'#dda768',.28)
-   for(let d of [5,10,h-6])line([-w*.32,-d,w*.32,-d],1,'#c6a271',.8)
-   if(i%3)rect(-w*.32,-h*.69,w*.64,9,'#22171d',.7)
-   g.restore()
-  }
-  if(t<0&&k===1){
-   rect(5,293,182,312,grad(g.createLinearGradient(5,0,187,0),['#170f1199','#20171728','#160e1560']))
-   for(let i=0;i<4;i++)rect(13,317+74*i,161,41,grad(g.createLinearGradient(0,317+74*i,0,358+74*i),['#130e19ab','#160c1200']))
-  }
-  if(t>=0&&t<52)for(let i=0;i<11;i++){
-   const x=88+rand(i*8+1)*t*10,y=(k===1?410:480)-t*(5+rand(52+i)*10)+.29*t*t
-   if(y<620){g.save();g.translate(x,y);g.rotate(i+t*.15);rect(-7,-9,16,18,'#ead6ac',1-S(t,23,52));g.restore()}
-  }
-  g.restore()
- }
 }

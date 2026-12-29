@@ -21,12 +21,13 @@ function tormenta23(n,t){
  const q=(t+390)%507
  return .73*win(q,0,8,9,20)+.45*win(q,24,31,32,55)
 }
-function fondo23(n,t,bg,galeria=false){
+function fondo23(n,t,bg,galeria=false,plano=null){
  const [x,y,dest,color,material]=luces23[n]
  const centro=galeria?sin(.014*t)*.86:(actors[0].x+actors[1].x-1280)/920
- const pan=-centro*19,amplitud=galeria?.5+.5*sin(.021*t):1-r(abs(actors[0].x-actors[1].x),180,920)
- const zoom=1.028+.015*amplitud
- g.save();g.translate(640+pan,641);g.scale(zoom,zoom);g.translate(-640,-641)
+ const pan=plano?plano.dx*.40:-centro*19,amplitud=galeria?.5+.5*sin(.021*t):1-r(abs(actors[0].x-actors[1].x),180,920)
+ const zoom=plano?1.03+(plano.z-1)*.54:1.028+.015*amplitud
+ g.save();g.translate(640+pan,plano?plano.pie:641);g.scale(zoom,zoom);g.translate(-640,-641)
+ if(plano)g.drawImage(bg,0,H-32,W,32,-7,H+4,W+14,38)
  g.drawImage(bg,-7,-5,W+14,H+10);ambiente11(n,t,bg)
  const fase=.86+.1*sin(t*.032+n)+.04*cos(t*.079)
  const rayos=tormenta23(n,t)
@@ -46,6 +47,7 @@ function fondo23(n,t,bg,galeria=false){
  }
  g.restore()
  // La luz rasante y las partículas próximas se desplazan más que el fondo.
+ if(plano)ambiente58(n,t,plano)
  glow(dest+pan*1.7,615,356,78,color,.22*fase)
  if(rayos)glow(695,558,924,220,'#b4deff',.26*rayos)
  for(let i=0;i<19;i++){
@@ -59,51 +61,6 @@ function fondo23(n,t,bg,galeria=false){
   const col=s.type==='guard'?'#aee5ff':'#ffad54',a=(1-s.t/10)**2*(s.type==='heavy'?1:.58)
   glow(s.x,s.y,332,263,col,.47*a);glow(s.x,622,193,41,col,.46*a)
  }
-}
-// Un solo pase de las figuras. La silueta y su reflejo se proyectan a
-// partir de los mismos píxeles, sin volver a invocar las poses o los efectos.
-let figuras23,sombra23
-function elenco23(n,t){
- const lista=[...actors].sort((a,b)=>+!!a.attack-+!!b.attack)
- if(!g.canvas||typeof createCanvas!=='function'||typeof g.canvas.width!=='number'){
-  for(let a of lista)drawActor(a)
-  return
- }
- const [x,y,dest,color,material,reflejo]=luces23[n],principal=g
- figuras23??=createCanvas(W,H);sombra23??=createCanvas(640,144)
- try{
-  g=figuras23.getContext('2d')
-  g.clearRect(0,0,W,H)
-  for(let a of lista)receptor47(a)
-  g.save();g.globalCompositeOperation='source-atop'
-  for(const a of lista)if(a.attack==='power'&&!a.stun){
-   const luz=win(a.age,2,14,18,36)
-   if(luz)glow(a.x+128*a.d,389,206,231,tintas26[a.who],.31*luz)
-  }
-  const flash=tormenta23(n,t)
-  glow(x,y,761,544,color,.115+.025*sin(t*.04))
-  if(flash)glow(637,123,890,520,'#cbe3ff',.37*flash)
-  for(const s of sparks)if(s.m&&s.t<9){
-   const fuerza=s.type==='heavy'?.46:s.type==='guard'?.22:.31
-   glow(s.x,s.y,162,174,s.type==='guard'?'#b1e7ff':'#ffbd72',fuerza*(1-s.t/9)**2)
-  }
-  g.restore()
- }finally{g=principal}
- const mask=sombra23.getContext('2d')
- mask.clearRect(0,0,640,144);mask.drawImage(figuras23,0,0,W,641,0,0,640,144)
- mask.save();mask.globalCompositeOperation='source-in';mask.fillStyle='#02030c';mask.fillRect(0,0,640,144);mask.restore()
- g.save();g.translate(0,642);g.transform(1,0,(x-640)/1400,.175,0,0)
- g.globalAlpha=material==='agua'?.26:.43;g.drawImage(sombra23,0,-641,W,641);g.restore()
- if(reflejo){
-  g.save();g.translate(0,642);g.scale(1,-.61)
-  const agua=material==='agua'
-  for(let h=0;h<132;h+=agua?6:132){
-   g.globalAlpha=reflejo*(1-h/145)
-   g.drawImage(figuras23,0,641-h-(agua?6:132),W,agua?6:132,agua?(1+h*.05)*sin(t*.09+h):0,h,W,agua?6:132)
-  }
-  g.restore()
- }
- g.drawImage(figuras23,0,0)
 }
 // Trayectorias independientes del azar del combate. El agua se expande,
 // las hojas de papel voltean y el polvo de tiza queda en suspensión.

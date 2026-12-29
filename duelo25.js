@@ -74,7 +74,7 @@ function practica25(a,dev){
  const t=a.firma25==null?Infinity:tick-a.firma25,exito=t>=0&&t<62
  const n=exito?3:a.attack&&a.serie25?Math.max(0,a.serie25.length-(!a.landed||!a.combo?1:0)):0
  const titulo=exito?'¡'+e.nombre+'!   ·   '+a.total+' de daño':e.nombre
- textAt(titulo,590,187,19,exito?blue:cream,'right',false,0,388)
+ textAt(titulo,590,187,19,exito?blue:cream,'right',false,0,283)
  for(let j=0;j<3;j++){
   const x=626+j*48
   rect(x-19,164,38,30,j<n?blue:'#393642')

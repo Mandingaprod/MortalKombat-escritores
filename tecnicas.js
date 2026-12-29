@@ -119,9 +119,10 @@ function drill9(){
  const a=actors[0],dev=using9[0]?3:0,v=moveNames9(a.who)
  if(a.split)v[0]='Libros'
  const list=v.map((name,i)=>name+'   '+txt9(sequences9[a.who][i],a.d,dev))
- rect(0,129,W,72,'#090911',.86)
- textAt(list.join('      /      '),640,155,18,gold,'center',false,.1,1210)
- let recent=a.read9&&tick-a.readTick<105
- practica25(a,dev);ayuda54(a)
- textAt(recent?txt9(a.read9,a.d,dev)+'    '+(a.match9||''):'Z    /    Especiales y combos',966,186,17,recent?blue:cream,'center',false,0,408)
+ rect(0,124,W,45,'#090911',.78)
+ textAt(list.join('      /      '),24,152,17,gold,'left',false,0,506)
+ g.save();g.translate(245,-36);practica25(a,dev);g.restore()
+ const recent=a.read9&&tick-a.readTick<105
+ textAt(recent?txt9(a.read9,a.d,dev)+'    '+(a.match9||''):'Z   /   Especiales',1252,151,16,recent?blue:cream,'right',false,0,235)
+ ayuda54(a)
 }

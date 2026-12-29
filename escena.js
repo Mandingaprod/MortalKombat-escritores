@@ -159,7 +159,7 @@ if(a.who===6&&mode!==3)textAt((a.split?'MONTONERO    ·    ':'')+(a.friendCD?'AL
 let msg=a.lana&&a.bind?'SUÉTER   ·   '+(a.bind/60).toFixed(1).replace('.',',')+' s':clinch&&clinch.b===a&&clinch.t<=10?(i&&mode!==1?'AGARRE':'ESCAPE   ·   '+(red40?(red40.lado===i?tecla39(red40.mando?3:0,9):'RIVAL'):tecla39(using9[i]?3+i:mode!==1?0:1+i,9))):a.notice?a.note:a.answer>0?'CONTRAPUNTO':a.heat>0?'PISO ARDIENTE':a.bind?'INMOVILIZADO':a.guardHit?'BLOQUEO':a.combo>1&&a.show>0?a.combo+' GOLPES  ·  '+a.total+' DE DAÑO':a.down>26?'DERRIBO':''
 if(msg){let y=mode===3&&lesson<0||caos55&&sucesos55.length===2?207:134;rect(x-8*d,y,296*d,43,'#090c17',.84);textAt(msg,x+5*d,y+28,20,col,align,false,1,270)}}
 reloj28();rotulo55()
-rect(0,663,W,57,'#080a12',.83)
+rect(0,646,W,74,grad(g.createLinearGradient(0,646,0,720),['#080a1200','#080a12be','#080a12fb']))
 if(red40)return
 textAt(lesson>=0?'ESPACIO   Repetir      ·      Q   Práctica libre':mode===3&&pads9[0]?'LT + RT   Borde     RT   Remate     LT + LB/RB   Escenario     LT + View   Combo     View   Reiniciar     L3   '+training[drill]:mode===3?'Q  Guía     T  '+training[drill]+'     6  Combo     7  Borde     5  Remate     Re / Av Pág  Escenario     Espacio  Reiniciar'+(p1===6?'     3   El Sur     4   Doble':''):reto54>=0?pruebas54[reto54][0]+'   ·   '+aviso54():caos55?'LA LITERATURA FANTÁSTICA   /   '+niveles55[nivel55].toUpperCase():reto29()||places[place][0].toUpperCase(),640,698,18,gold,'center',false,1.5,933)
 textAt('C   CONTROLES',42,698,14,cream,'left',false,1);textAt('ESC   PAUSA',1238,698,14,cream,'right',false,1)}
@@ -171,15 +171,17 @@ if(screenName==='resultado'&&actors[winIndex]&&!roundOnly)return resultado42(act
 g.save();rect(0,0,W,H,ink);const impulso=sparks.find(s=>s.m&&s.t<4)
 const vibracion=reduce28?0:Math.min(shake,7)
 g.translate(impulso?impulso.dir*vibracion*(freeze?1:-.45):vibracion*sin(tick*7),vibracion*cos((tick+freeze)*4)*.36)
-if(screenName==='remate')g.drawImage(ground,-7,-5,W+14,H+10);else fondo23(place,escenaTick,ground)
+const plano=screenName==='remate'||finish9||intro>=32?null:camara58()
+if(screenName==='remate')g.drawImage(ground,-7,-5,W+14,H+10);else fondo23(place,escenaTick,ground,false,plano)
 if(intro>=32&&screenName==='duelo'){g.restore();apertura26();return}
 if(finish9&&screenName==='duelo'){finishDraw9();g.restore();return}
 if(screenName==='remate'){
 playFinish();g.restore();return}
 const pulso30=sparks.find(s=>s.m&&s.t<10&&(s.firma||s.type==='heavy'||s.m==='kick'&&s.type!=='guard'))
 const escala=plano25()+(reduce28||!pulso30?0:.022*(1-S(pulso30.t,0,10)))
-g.translate(640,641);g.scale(escala,escala);g.translate(-640,-641)
-utileria54();pintar55();blancos42();lluvia16(false);visitas14(false);packDraw9(false);verseDraw(false);drawBoss();otherPieces(false);setPieces(false);apparition();for(let gate of gates)drawGate(gate)
+const {z,dx,pie}=plano||neutral58
+g.translate(640+dx,pie);g.scale(z*escala,z*escala);g.translate(-640,-641)
+utileria54(plano);pintar55();blancos42();lluvia16(false);visitas14(false);packDraw9(false);verseDraw(false);drawBoss();otherPieces(false);setPieces(false);apparition();for(let gate of gates)drawGate(gate)
 elenco23(place,escenaTick)
 for(const e of ondas23)reaccionSuelo23(place,e.x,tick-e.inicio,e.peso)
 for(let e of extras){if(e.kind==="roc")thiefDraw10(e);if(e.kind==="cash")burn10(e)}
@@ -197,7 +199,7 @@ if(block){oval(s.x,s.y,21+s.t*2,49+s.t*2,col,1-s.t/12,3)}
 else for(let d of [-1,1])line([s.x-28,s.y+28*d,s.x+28,s.y-28*d],4,'#ffecbe',.8-s.t/6)}
 lluvia16(true)
 for(const a of actors)firmaVisual46(a)
-g.restore();captar54();if(!intro||intro<23){hud();avisoJefe12()}if(mode===3&&screenName==='duelo')drill9();for(let e of extras)if(e.kind==='cruz')cruzCaption9(e)
+g.restore();captar54(plano,escala);if(!intro||intro<23){hud();avisoJefe12()}if(mode===3&&screenName==='duelo')drill9();for(let e of extras)if(e.kind==='cruz')cruzCaption9(e)
 if(intro&&screenName==='duelo')apertura26()
 if(roundOnly&&ending&&ending<83&&screenName==='duelo'){
  rect(285,253,710,152,'#0c0e17',.94);border(292,260,696,138,'#a78b5c',1)
